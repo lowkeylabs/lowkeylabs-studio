@@ -130,7 +130,11 @@ Documents declare `roadmap-items` to associate themselves with planned work. Do 
 
 **Experimental provenance:** the source, equipment, material, preparation, conditions, methods and evaluation needed to interpret a result.
 
-**Reproducibility:** the ability to obtain a comparable result under documented conditions. One successful attempt is not proof of repeatability.
+**Repeatability:** the ability to obtain comparable results under substantially identical documented conditions. One successful attempt is not proof of repeatability.
+
+**Reproducibility:** the ability to obtain comparable results under documented changed conditions, such as a different operator or laboratory. State which conditions changed.
+
+**Transferability:** the applicability of a method to another machine, material or configuration. Transferability requires evaluation rather than an assumption that settings are interchangeable.
 
 **Processing envelope:** a characterized range of settings producing acceptable outcomes under specified conditions.
 

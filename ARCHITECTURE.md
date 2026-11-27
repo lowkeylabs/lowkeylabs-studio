@@ -80,7 +80,7 @@ Define a study and roadmap; capture references and observations; investigate; re
 
 External resources (xTool Academy, Materials Lab, YouTube, Instagram, publications and artist portfolios) are integral to research. Manufacturer settings and demonstrations are starting points, not independently validated local recipes. Record source, context, relevance and limitations; link to original material rather than copying it without permission.
 
-Distinguish material composition from form, technology from machine configuration, and experimental outcome from workflow status. Document material identity, equipment, preparation, focus, settings, safety, evaluation and uncertainty as relevant. Processing envelopes and repeatability are more useful than isolated settings alone.
+Distinguish material composition from form, technology from machine configuration, and experimental outcome from workflow status. Document material identity, equipment, preparation, focus, settings, safety, evaluation and uncertainty as relevant. Processing envelopes and repeatability are more useful than isolated settings alone. Distinguish repeatability, reproducibility and transferability as defined in DEFINITIONS.md.
 
 ## Education, safety and collaboration
 

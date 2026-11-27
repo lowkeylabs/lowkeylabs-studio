@@ -53,7 +53,7 @@ The initial Quarto target is 1.11.9. Record actual tool versions when establishi
 
 ## Current implementation stage
 
-Phase 1 establishes the foundational documents. Website configuration, build targets, research content and Python tooling are subsequent phases. There is not yet a project-specific build command or Python package.
+Phase 1 establishes the foundational documents and is ready for closure when this reviewed baseline is committed. Phase 2 (Minimal Quarto website) is the next implementation milestone. Website configuration, build targets, research content and Python tooling are subsequent work. There is not yet a project-specific build command or Python package.
 
 The intended publication workflow is local Quarto rendering into `docs/` and GitHub Pages deployment from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing.
 

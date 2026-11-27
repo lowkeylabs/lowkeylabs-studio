@@ -6,9 +6,11 @@ Implement small, independently verifiable slices. Each phase should leave a usef
 
 ## Phase 1 — Architecture and repository foundation
 
-- [ ] 1.1 Review ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md.
-- [ ] 1.2 Confirm repository location, Git access and installed Python, uv and Quarto versions.
+- [x] 1.1 Review ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md.
+- [x] 1.2 Confirm repository location, Git access and installed Python, uv and Quarto versions.
 - [ ] 1.3 Commit the reviewed foundational documents.
+
+Phase 1 closeout: the five documents were reviewed at commit `19071f50e7d093af69dc3c7d7a8c480e39bea2f3`. Environment readiness and local Git access are based on the maintainer’s confirmation; exact local tool versions have not been independently verified. Mark 1.3 complete when committing this final reviewed baseline.
 
 Acceptance: purpose, single collection, roadmap responsibilities, publication model, LLM collaboration practices and provisional conventions are documented; repository is accessible locally and the commit is recorded. No Python package or website scaffold is required yet.
 

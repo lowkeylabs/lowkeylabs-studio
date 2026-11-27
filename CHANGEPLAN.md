@@ -18,8 +18,8 @@ Acceptance: purpose, single collection, roadmap responsibilities, publication mo
 
 - [x] 2.1 Create `_quarto.yml`, `.gitignore`, Makefile, stylesheet and Home, Notebook and Research pages.
 - [x] 2.2 Create the UV investigation document as the first real collection entry.
-- [ ] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
-- [ ] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
+- [x] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
+- [x] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
 
 Acceptance: the site works locally and at https://lowkeylabs.com/studies/ including nested links and assets. Confirm actual Pages configuration before deployment. Document working commands in README.
 
@@ -29,7 +29,7 @@ Phase 2 review: local rendering succeeded per maintainer; generated HTML, search
 
 - [x] 3.1 Encode the agreed fourteen modules and 162 proposed topics in `roadmap.yml` alongside the UV investigation.
 - [x] 3.2 Review identifiers, topic counts, objectives and exploratory scope.
-- [ ] 3.3 Make the roadmap accessible from the investigation page; verify publication of the YAML asset.
+- [x] 3.3 Make the roadmap accessible from the investigation page; verify publication of the YAML asset.
 
 Phase 3 partial progress: YAML parsed and checked for 4 phases, 14 modules, 162 topics and unique identifiers. Maintainer review of topic wording and Quarto publication verification remain.
 

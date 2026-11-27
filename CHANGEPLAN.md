@@ -6,11 +6,11 @@ Implement small, independently verifiable slices. Each phase should leave a usef
 
 ## Phase 1 — Architecture and repository foundation
 
-- [ ] 1.1 Review ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md and README.md.
+- [ ] 1.1 Review ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md.
 - [ ] 1.2 Confirm repository location, Git access and installed Python, uv and Quarto versions.
 - [ ] 1.3 Commit the reviewed foundational documents.
 
-Acceptance: purpose, single collection, roadmap responsibilities, publication model and provisional conventions are documented; repository is accessible locally and the commit is recorded. No Python package or website scaffold is required yet.
+Acceptance: purpose, single collection, roadmap responsibilities, publication model, LLM collaboration practices and provisional conventions are documented; repository is accessible locally and the commit is recorded. No Python package or website scaffold is required yet.
 
 ## Phase 2 — Minimal Quarto website
 

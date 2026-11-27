@@ -22,6 +22,16 @@
 
 **Technique:** a method of processing, such as surface marking, selective ablation or relief engraving.
 
+## Project governance and collaboration
+
+**Foundational documents:** the version-controlled project context comprising `ARCHITECTURE.md`, `DEFINITIONS.md`, `CHANGEPLAN.md`, `PROMPTS.md` and `README.md`. These are governance documents, not study documents.
+
+**LLM collaboration guide (`PROMPTS.md`):** the authoritative project-specific instructions and reusable working prompts for LLM-assisted development, research, documentation, artistic inquiry and education. It governs collaboration practices, not the architecture or metadata schema.
+
+**LLM-assisted collaboration:** human-directed work in which an LLM assists with planning, analysis, implementation or authoring. Human contributors remain responsible for decisions and verification. LLM-generated suggestions are not experimental evidence.
+
+**Project context:** the current foundational documents, relevant repository state and source evidence needed for a task. Earlier conversations may inform work but do not replace current repository context.
+
 ## Document types
 
 The following vocabulary is an initial convention, not a mandatory schema.

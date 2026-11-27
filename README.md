@@ -13,6 +13,21 @@ Repository: https://github.com/lowkeylabs/studies
 - [Architecture](ARCHITECTURE.md): purpose, principles and system design.
 - [Definitions](DEFINITIONS.md): vocabulary and initial authoring conventions.
 - [Change plan](CHANGEPLAN.md): incremental implementation and acceptance criteria.
+- [LLM collaboration guide](PROMPTS.md): authoritative collaboration instructions and reusable prompts for development, research, documentation, artistic inquiry and education.
+
+## Working with LLMs
+
+Human–LLM collaboration is integral to the project. The five foundational documents preserve shared context across sessions, models and contributors.
+
+Read PROMPTS.md together with the other foundational documents before beginning LLM-assisted work. Use the current repository revision rather than relying on conversation history.
+
+A starting prompt for a new session:
+
+> Inspect the current HEAD of https://github.com/lowkeylabs/studies. Read PROMPTS.md, ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md and README.md. Follow the collaboration guide, inspect relevant sources, and identify the next useful step for the requested task. Report access limitations, assumptions and verification status.
+
+Review proposed changes and research interpretations before accepting them. Preserve actual evidence and distinguish it from LLM suggestions.
+
+The build and publication workflow does not require an LLM.
 
 ## Getting started
 

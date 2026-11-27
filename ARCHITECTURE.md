@@ -8,6 +8,7 @@ The framework supports defining larger studies, documenting progress, identifyin
 
 ## Principles
 
+- **Human–LLM collaboration:** preserve project context and collaboration practices in version-controlled foundational documents, with `PROMPTS.md` as the authoritative collaboration guide. Human contributors retain responsibility for decisions, evidence and publication.
 - **Inquiry first:** documentation and software support laboratory work, not the reverse.
 - **Progressive elaboration:** capture informal notes quickly; develop them into investigations, experiments, recipes and learning resources when useful.
 - **Single source of truth:** authored documents, roadmaps and supporting assets are authoritative; generated views are disposable.
@@ -16,6 +17,26 @@ The framework supports defining larger studies, documenting progress, identifyin
 - **Open formats:** preserve knowledge independently of the presentation system.
 - **Incremental automation:** prefer native Quarto features; introduce Python when it provides demonstrable value.
 - **Extensibility:** adding technologies, materials or contributors must not require reorganizing existing documents.
+
+## Project governance and LLM collaboration
+
+The foundational documents establish durable project context for human and LLM contributors:
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) governs system design.
+- [DEFINITIONS.md](DEFINITIONS.md) governs terminology and conventions.
+- [CHANGEPLAN.md](CHANGEPLAN.md) governs implementation sequencing.
+- [PROMPTS.md](PROMPTS.md) governs LLM collaboration.
+- [README.md](README.md) governs practical repository use.
+
+Human–LLM collaboration is integral to the project, supporting software development, research planning, laboratory documentation, experimental analysis, artistic inquiry and education.
+
+LLM-assisted work begins by reading the foundational documents at the current repository revision and inspecting relevant sources. Collaboration must not depend on a particular model, provider or conversation history.
+
+LLM suggestions are proposals until reviewed. Generated interpretations are not experimental evidence. Conflicts with established decisions must be surfaced and resolved explicitly.
+
+PROMPTS.md is the authoritative source of project-specific LLM collaboration instructions. Other foundational documents reference it rather than duplicate its instructions.
+
+LLMs are collaborators in the development and use of the framework, not required runtime components. Validation, generation and publication remain reproducible without LLM access.
 
 ## Architecture
 

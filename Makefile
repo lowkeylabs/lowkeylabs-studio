@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help check preview render setup test coverage lint format format-check typecheck verify
 
+
 help:
 	@printf '%s\n' 'make check        - report installed tool versions' 'make preview      - start local Quarto preview' 'make render       - render site into docs/ and add .nojekyll' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks'
 
@@ -14,7 +15,6 @@ preview:
 
 render:
 	quarto render
-	touch docs/.nojekyll
 
 setup:
 	uv sync --locked

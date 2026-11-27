@@ -7,19 +7,19 @@ Implement small independently verifiable slices, leaving a useful collection or 
 
 ## Phase 5 — Python foundation
 
-- [ ] 5.1 Initialize minimal uv-managed package with pytest, Ruff, Pyright and appropriate YAML parsing/editing support.
-- [ ] 5.2 Establish discovery of intake files and immediate study folders, safe paths and deterministic ordering.
+- [ ] 5.1 Initialize minimal uv-managed `lowkey_studies` package with Python 3.14, pytest, pytest-cov, Ruff, Pyright and appropriate YAML parsing/editing support (proposed ruamel.yaml). Commit the lock file, add a smoke test and development Makefile targets; preserve existing Quarto targets.
+- [ ] 5.2 Establish read-only discovery of explicitly selected intake files and immediate study folders, native files and missing QMD, safe paths and deterministic ordering. Handle absent optional default intake gracefully.
 - [ ] 5.3 Establish fixtures and tests for missing, malformed and ambiguous inputs; reject duplicate YAML keys.
 
-Acceptance: clean environment runs tests, lint and type checks; no unnecessary framework; no dependency on Quarto for knowledge processing.
+Acceptance: clean environment runs tests, lint and type checks; no unnecessary framework; no dependency on Quarto for knowledge processing; clean checkout works without local-projects; existing Quarto targets preserved.
 
 ## Phase 6 — Import projects
 
 - [ ] 6.1 Discover XS files, ignore unrelated files, match identical existing curated copies independent of folder names.
 - [ ] 6.2 Create safely named folders and copy genuinely new files unchanged; report collisions, changed versions and ambiguous matches without overwrite.
-- [ ] 6.3 Expose independent proposed `make import-projects` target.
+- [ ] 6.3 Expose independent proposed `make import-projects` target, defaulting to optional `local-projects/`, with explicit alternative source support.
 
-Acceptance: current pilot produces zero new folders; new file produces one folder and unchanged copy, no QMD; renamed/consolidated folders recognized; repeated run no-op; conflicts reported. Define matching policy using actual fixtures, not filename alone.
+Acceptance: explicitly supplied copies of the three curated pilot files produce zero new folders; new file produces one folder and unchanged copy, no QMD; renamed/consolidated folders recognized; repeated run no-op; conflicts reported. Define matching policy using actual fixtures, not filename alone.
 
 ## Phase 7 — Initialize studies
 
@@ -30,6 +30,8 @@ Acceptance: current pilot produces zero new folders; new file produces one folde
 Acceptance: baseline creates three documents, leaves UV document unchanged; no XS required; rerun no-op; Quarto discovers initialized entries.
 
 ## Phase 8 — Native XS characterization and extraction
+
+Confirm authorization for representative native fixtures before using them in public tests.
 
 - [ ] 8.1 Inspect actual archive variants, project metadata, notes, reminder flags, covers, optional/null fields and export differences.
 - [ ] 8.2 Resolve equipment, active modes, current artwork, layers, groups, profiles and overrides; distinguish obsolete bindings and exclusions.
@@ -42,7 +44,7 @@ Acceptance: fixtures have independently checked expected values; malformed/unsup
 
 - [ ] 9.1 Establish minimal owned YAML namespace and per-file/aggregate fields based on fixtures; preserve authored metadata and narrative.
 - [ ] 9.2 Synchronize zero, one or multiple XS files; handle additions, removals, renames, changes and extraction failures deterministically.
-- [ ] 9.3 Implement read-only drift/check reporting for intake versus curated sources and XS versus YAML; validate authored assertions where comparable.
+- [ ] 9.3 Implement read-only drift/check reporting for explicitly selected intake versus curated sources and XS versus YAML; validate authored assertions where comparable.
 - [ ] 9.4 Characterize semantic differences and reviewed evidence baselines; choose representation only when needed. Never silently acknowledge changed evidence.
 - [ ] 9.5 Expose proposed `make sync-metadata` and `make validate` targets.
 
@@ -50,12 +52,12 @@ Acceptance: unchanged reruns produce no diff; narrative and unrelated metadata p
 
 ## Phase 10 — Integrated maintenance and publication
 
-- [ ] 10.1 Add explicit composite `make sync` (import, initialize, synchronize) and `make test`; document actual commands.
+- [ ] 10.1 Add explicit composite `make sync` (initialize, synchronize; no implicit import) and integrate the Phase 5 `make test` target; document actual commands.
 - [ ] 10.2 Generate selective processing summaries and cover derivatives if useful, without overwriting authored resources.
 - [ ] 10.3 Exercise all four daily workflows: intake, elaboration, manual notes and publication.
 - [ ] 10.4 Verify Quarto discovery, metadata listings, links, assets and privacy boundaries; ensure render does not mutate source. Verify live/interactive checks outstanding from Phase 2.
 
-Acceptance: clean checkout can run documented maintenance and render; identical inputs produce deterministic source metadata; publication output excludes unintended intake/private assets; native downloads require explicit decision. No deployment changes without authorization.
+Acceptance: clean checkout can run documented maintenance and render; identical inputs produce deterministic source metadata; publication output excludes optional local workspace and unintended private assets; native downloads require explicit decision. No deployment changes without authorization.
 
 ## Phase 11 — Thematic views
 

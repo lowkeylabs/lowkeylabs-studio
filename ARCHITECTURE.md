@@ -23,7 +23,7 @@ ARCHITECTURE.md governs design; DEFINITIONS.md governs terminology and conventio
 
 ```mermaid
 flowchart TD
-    A[xTool Studio] --> B[local-projects: intake]
+    A[xTool Studio / selected external files] --> B[Optional local-projects or explicit source]
     B --> C[Import projects]
     C --> D[studies: independent folders]
     E[Manual authoring] --> D
@@ -36,7 +36,7 @@ flowchart TD
     J --> K[GitHub Pages]
 ```
 
-`local-projects/` receives exported native projects. It is an intake area, not the website's authoritative collection. `studies/` holds curated knowledge. `docs/` is reproducible publication output. The intake currently resides in Git; its long-term retention and privacy policy remain open. Public Git history is public regardless of Quarto exclusions.
+`local-projects/` is an optional, machine-specific, Git-ignored ingestion source and may serve as an xTool Studio workspace. Other explicitly selected files or directories may be imported. Private projects may remain in My Space or OneDrive. `studies/` holds curated knowledge. `docs/` is reproducible publication output. A fresh clone does not require an intake directory. Only projects authorized for public access may enter the curated collection. Public Git history is public regardless of Quarto exclusions.
 
 ### Study folders
 
@@ -48,7 +48,7 @@ A descriptive context-subject naming convention is useful but not a constraint. 
 
 ### Import projects
 
-Discover XS files in `local-projects/`, ignoring unrelated files and Windows download metadata. Determine whether each source is already represented anywhere in the study collection, independent of folder names. Identical content is evidence of an existing copy. Embedded project IDs and filenames can help identify changed versions, but ambiguous matches must be reported. For a genuinely new source, create a folder using its filename stem (with safe normalization if needed), and copy the original file unchanged. Never silently overwrite, delete or relocate a curated file. Report collisions and changed sources for reconciliation. Import does not create QMD. One folder per new source is an initialization convention, not a permanent cardinality rule.
+On explicit import, discover XS files in `local-projects/` by default or an explicitly supplied source file or directory, ignoring unrelated files and Windows download metadata. Report an absent default source without creating it; report an invalid explicit source clearly. Never implicitly scan private workspaces. Determine whether each source is already represented anywhere in the study collection, independent of folder names. Identical content is evidence of an existing copy. Embedded project IDs and filenames can help identify changed versions, but ambiguous matches must be reported. For a genuinely new source, create a folder using its filename stem (with safe normalization if needed), and copy the original file unchanged. Never silently overwrite, delete or relocate a curated file. Report collisions and changed sources for reconciliation. Import does not create QMD. One folder per new source is an initialization convention, not a permanent cardinality rule.
 
 ### Initialize studies
 
@@ -60,7 +60,7 @@ Discover zero, one or more XS files within each study. Extract and normalize rel
 
 ### Validate, generate and render
 
-Validation is read-only. It checks source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives, catalogs and reports without overwriting authored resources. Quarto renders the current curated collection using native listings, search, filtering and RSS where useful. Rendering does not implicitly import or rewrite QMD. An explicit composite maintenance command may run import, initialization and synchronization in order. Review publication changes before committing.
+Validation is read-only. It checks source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives, catalogs and reports without overwriting authored resources. Quarto renders the current curated collection using native listings, search, filtering and RSS where useful. Rendering does not implicitly import or rewrite QMD. A composite maintenance command may run initialization and synchronization in order; ingestion remains a separate explicit action. Validation and rendering must not require or scan the local workspace. Verify that publication excludes private workspace resources. Review publication changes before committing.
 
 ## Native fabrication extraction
 
@@ -94,4 +94,4 @@ QMD for narrative and front matter; YAML for roadmaps and structured knowledge; 
 
 ## Deferred decisions
 
-Exact YAML schema, context/material registries, identity matching beyond initial cases, semantic fingerprint and review mechanism, recursive asset discovery, publication of downloadable native files, intake retention, redirects, evidence grading, CI, licensing and advanced views remain open until justified by actual use.
+Exact YAML schema, context/material registries, identity matching beyond initial cases, semantic fingerprint and review mechanism, recursive asset discovery, publication of downloadable native files, redirects, evidence grading, CI, licensing and advanced views remain open until justified by actual use.

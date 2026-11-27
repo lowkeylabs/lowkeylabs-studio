@@ -36,7 +36,7 @@ SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.
 ## Repository layout
 
 ```text
-local-projects/                 # incoming XS exports
+local-projects/                 # optional local workspace; Git-ignored
 studies/                        # curated collection
   diode-cork-coasters/
     Baird-calavera.xs
@@ -50,7 +50,7 @@ studies/                        # curated collection
 docs/                           # generated website
 ```
 
-This is the observed layout at baseline `f8e6610113796e556379509542dbbb3fca835516`, omitting unrelated files. Three study folders still need QMD initialization. Each intake XS has a byte-identical curated copy according to Git blob IDs. The UV investigation is valid without XS.
+This is the curated layout at `833cd735f48b61d293f21e7d2fedaca9e2f32c84`, with the optional local workspace shown for context. A fresh clone does not contain that workspace. Three study folders still need QMD initialization. The UV investigation is valid without XS.
 
 ## Current commands
 
@@ -68,7 +68,7 @@ The following targets are proposed, **not implemented at the baseline**.
 
 ### A. Add fabrication projects
 
-Export curated XS files into `local-projects/`, then run:
+Place XS files authorized for public access into the optional `local-projects/` workspace, then explicitly run:
 
 ```bash
 make import-projects
@@ -76,7 +76,7 @@ make init-studies
 make sync-metadata
 ```
 
-A future `make sync` may combine these steps. Import recognizes existing copies even in renamed folders, creates folders for new sources and reports conflicts rather than overwriting. Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study.
+Alternatively, use the proposed `make import-projects SOURCE=/path/to/projects` interface or manually copy selected files into study folders. A future `make sync` combines initialization and metadata synchronization only; ingestion remains explicit. Import recognizes existing copies even in renamed folders, creates folders for new sources and reports conflicts rather than overwriting. Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study.
 
 ### B. Elaborate existing studies
 
@@ -105,8 +105,8 @@ The first two targets are planned. Review drift and Git diffs before publishing.
 
 Keep authored metadata and narrative separate from the proposed software-owned `fabrication` YAML section. Do not duplicate settings unnecessarily. Native XS records saved configuration, not proof of manufacture. Preserve failures and uncertainty, and distinguish external references from local evidence. Optional simplified roadmaps express research intentions; the existing detailed UV roadmap remains preserved pending migration.
 
-Check material compatibility, extraction, optical safeguards, fire precautions and supervision before fabrication. Educational activities need appropriate institutional approval. Do not commit private customer information, embedded notes, proprietary designs, student information or unauthorized third-party assets. A public repository is public even if a file is excluded from the website. Intake retention and native-file publication policy remain open.
+Check material compatibility, extraction, optical safeguards, fire precautions and supervision before fabrication. Educational activities need appropriate institutional approval. Do not commit private customer information, embedded notes, proprietary designs, student information or unauthorized third-party assets. A public repository is public even if a file is excluded from the website. Private projects remain outside the curated collection, for example in My Space or OneDrive. The optional local workspace is ignored by Git; publication exclusion must also be verified. Native-file download policy remains open.
 
 ## Current stage and licensing
 
-Phases 1–3 were marked complete by the maintainer; historical verification limitations are recorded in CHANGEPLAN. Phase 4 refreshes architecture and prepares the pilot. Python maintenance scripts are future work. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.
+Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 begins with the Python development foundation. Python maintenance scripts are future work. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.

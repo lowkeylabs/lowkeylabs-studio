@@ -12,7 +12,7 @@
 
 **Supporting resource:** a local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
 
-**Intake:** `local-projects/`, where exported projects arrive before curation. Not an authoritative publication collection.
+**Intake:** an explicitly selected native project source before curation. The conventional default is optional, machine-specific, Git-ignored `local-projects/`; alternative files or directories may be supplied. Not an authoritative publication collection.
 
 **Artifact ID:** the current study folder identifier, optionally shared with Artifact Builder. Not an immutable identity or a required QMD field.
 
@@ -52,7 +52,7 @@ Prefer descriptive names, optionally `<context>-<subject>` with underscores sepa
 
 ## Maintenance and metadata
 
-**Import:** discover unrepresented intake projects, create study folders and copy native sources unchanged. Does not initialize QMD.
+**Import:** explicitly discover unrepresented intake projects, create study folders and copy native sources unchanged. Does not initialize QMD.
 
 **Initialization:** create missing `index.qmd` files without overwriting existing ones.
 
@@ -68,7 +68,7 @@ Prefer descriptive names, optionally `<context>-<subject>` with underscores sepa
 
 **Validation:** read-only checks of structure, references, assertions and drift.
 
-**Project drift:** differences between intake and curated native files representing the same project.
+**Project drift:** differences between explicitly selected intake and curated native files representing the same project. Absence of an optional intake source is not drift.
 
 **Metadata drift:** differences between current native files and their synchronized YAML representation.
 

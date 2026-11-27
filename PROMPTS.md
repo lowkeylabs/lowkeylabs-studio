@@ -12,7 +12,7 @@ PROMPTS.md governs collaboration, not schema or implementation sequencing. Human
 
 - Preserve one curated collection of independent study folders. Do not impose document types, mandatory sections, lifecycle stages or storage hierarchies.
 - Respect folder independence and zero-or-more native sources. Do not infer material, technology or purpose solely from names.
-- Separate intake, import, initialization, synchronization, validation, generation and rendering. Reuse extraction code; keep Python independent of Quarto.
+- Separate intake, import, initialization, synchronization, validation, generation and rendering. Intake is optional and machine-specific; `local-projects/` is Git-ignored. Import only on explicit request from the selected source. Routine synchronization, validation and rendering must not scan private workspaces or require intake. Reuse extraction code; keep Python independent of Quarto.
 - Never silently overwrite native files, existing QMD or authored metadata. Synchronization may update only explicitly software-owned YAML fields; preserve narrative and unrelated metadata. Report extraction errors and drift; do not erase valid metadata on failure.
 - Keep current derived metadata distinct from reviewed evidence baselines. Do not silently acknowledge changed configurations or infer successful fabrication from saved settings.
 - Prefer native Quarto capabilities, open formats and deterministic output. Avoid databases, elaborate schemas, mandatory registries and premature abstractions.
@@ -46,7 +46,7 @@ Catalog relevant xTool Academy, Materials Lab, manufacturer documentation, video
 
 Treat material identification, extraction, fire hazards, optical exposure and equipment limitations as essential constraints. Verify manufacturer guidance and compatibility; do not assume unknown plastics, coatings or composites are safe. Never recommend bypassing safeguards. Clearly distinguish proposed test settings from validated procedures. Educational activities require supervision and institutional approval.
 
-Assume all committed public repository content is public, including intake files, embedded project descriptions/notes, covers, native artwork and Quarto drafts. Do not expose credentials, private customer designs, student information or proprietary records without authorization. Respect copyright and attribution. Do not select a license without approval. Flag publication risks before generating or committing assets.
+Assume all committed public repository content is public, including any imported native files, embedded project descriptions/notes, covers, native artwork and Quarto drafts. Do not expose credentials, private customer designs, student information or proprietary records without authorization. Respect copyright and attribution. Do not select a license without approval. Flag publication risks before generating or committing assets.
 
 ## Artistic and educational inquiry
 
@@ -68,7 +68,7 @@ Optional starting points, not rigid templates:
 
 ### Review maintenance drift
 
-> Compare intake and curated sources and synchronized YAML. Report differences and ambiguous matches. Preserve authored content and reviewed baselines; propose reconciliation without silently overwriting.
+> Compare explicitly selected intake and curated sources when supplied, and compare curated sources with synchronized YAML. Report differences and ambiguous matches. Preserve authored content and reviewed baselines; propose reconciliation without silently overwriting.
 
 ### Capture an observation
 

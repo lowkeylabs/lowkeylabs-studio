@@ -4,39 +4,6 @@
 
 Implement small independently verifiable slices, leaving a useful collection or functioning website at each stage. Research, artistic work and education may proceed independently of software milestones. Update foundational documents when decisions change. Check off work only after verification or explicit maintainer acceptance; retain limitations.
 
-## Phase 1 — Architecture and repository foundation (historical)
-
-- [x] Review the five foundational documents.
-- [x] Confirm repository access and environment readiness.
-- [x] Commit reviewed baseline.
-
-Closeout: reviewed at `19071f50e7d093af69dc3c7d7a8c480e39bea2f3`, committed at `4c4785dc5c4f34eb7609103788d9cf09224892ba`. Environment readiness based on maintainer confirmation; exact local versions not independently verified. Original acceptance: purpose, collection, roadmaps, publication and collaboration documented.
-
-## Phase 2 — Minimal Quarto website (historical)
-
-- [x] Create configuration, Makefile, stylesheet and Home, Notebook and Research pages.
-- [x] Create UV investigation entry.
-- [x] Render and review local scaffold.
-- [x] Commit generated publication files and marker.
-
-Closeout: local rendering reported successful; HTML, search, listings, RSS and `.nojekyll` verified at `4b51d4768702acf8fa917cd195464d31e9742f5a`. Maintainer marked phase complete; interactive browser checks and live Pages configuration remain unverified. Original full acceptance included live site, links and assets; do not claim those checks passed.
-
-## Phase 3 — Initial UV roadmap (historical)
-
-- [x] Encode fourteen modules and 162 proposed topics in `roadmap.yml`.
-- [x] Review structure, identifiers and exploratory scope.
-- [x] Link roadmap from investigation and preserve published asset.
-
-Closeout: roadmap committed at `93e3c42c28f463079726ecf79a7304216f9f2494`; four phases, fourteen modules, 162 topics and unique identifiers previously checked; source and published YAML matched. Maintainer marked complete. Topic wording review and live publication not independently confirmed. Original roadmap is historical research planning, not a claim of machine capability. Future simplified roadmap migration does not undo this milestone.
-
-## Phase 4 — Architectural refinement and pilot
-
-- [ ] 4.1 Review and adopt refreshed ARCHITECTURE, DEFINITIONS, README, PROMPTS and CHANGEPLAN.
-- [ ] 4.2 Confirm pilot layout and intake retention/privacy policy; ignore Windows `*:Zone.Identifier` metadata and remove tracked sidecar only with approval.
-- [ ] 4.3 Preserve existing UV investigation and detailed roadmap; plan explicit simplified migration, including links and Quarto resources.
-- [ ] 4.4 Confirm representative XS fixtures are authorized for testing/public repository use; add X1 examples when available.
-
-Baseline `f8e6610113796e556379509542dbbb3fca835516` contains three intake XS files with matching Git blobs in three differently named study folders, all lacking QMD; UV investigation has QMD and no XS. No scripts implemented. Acceptance: revised architecture adopted, pilot and privacy boundaries understood, no native or narrative loss. X1 characterization can follow in Phase 8.
 
 ## Phase 5 — Python foundation
 

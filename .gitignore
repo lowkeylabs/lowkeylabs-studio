@@ -1,5 +1,9 @@
-/local-projects/
 
+# studies files to ignore
+/local-projects/
+*:Zone.Identifier
+
+# quarto stuff
 .quarto/
 .venv/
 __pycache__/

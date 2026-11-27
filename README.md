@@ -1,3 +1,53 @@
-# lowkeylabs-studies
+# lowkeylabs Studies
 
-Lowkey Labs Studies Site
+An open studio laboratory for material and process studies, exploring digital fabrication, artistic practice and education.
+
+The project preserves research intentions, laboratory observations, experimental evidence, creative work and learning resources in an extensible collection. Its initial research program investigates UV laser processing using the xTool X1.
+
+Website: https://lowkeylabs.com/studies/
+
+Repository: https://github.com/lowkeylabs/studies
+
+## Project documents
+
+- [Architecture](ARCHITECTURE.md): purpose, principles and system design.
+- [Definitions](DEFINITIONS.md): vocabulary and initial authoring conventions.
+- [Change plan](CHANGEPLAN.md): incremental implementation and acceptance criteria.
+
+## Getting started
+
+Development takes place in a WSL shell, preferably in the Linux filesystem. Clone the repository if not already cloned:
+
+```bash
+mkdir -p ~/projects
+cd ~/projects
+git clone git@github.com:lowkeylabs/studies.git
+cd studies
+```
+
+Check the development environment:
+
+```bash
+git status
+python3 --version
+uv --version
+quarto --version
+```
+
+The initial Quarto target is 1.11.9. Record actual tool versions when establishing the build. SSH access to GitHub is assumed; HTTPS cloning is an alternative.
+
+## Current implementation stage
+
+Phase 1 establishes the foundational documents. Website configuration, build targets, research content and Python tooling are subsequent phases. There is not yet a project-specific build command or Python package.
+
+The intended publication workflow is local Quarto rendering into `docs/` and GitHub Pages deployment from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing.
+
+## Authoring direction
+
+The planned `studies/` collection contains one directory per coherent knowledge document, with `index.qmd` and optional supporting assets. Larger investigations may include `roadmap.yml`. Metadata associates documents with technologies, materials, techniques and roadmap items. Quarto listings and future Python-generated views organize the same source collection.
+
+Record actual results, including failures and uncertainty. External references are not evidence of local reproducibility. Do not commit private customer information, sensitive records or third-party content without authorization. Public repository drafts are public source files.
+
+## Licensing
+
+Licensing for software, educational resources and creative work has not yet been established. Public access does not by itself grant reuse permission. Resolve licensing before inviting external contributions or distributing reusable resources under an open license.

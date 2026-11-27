@@ -14,3 +14,11 @@ Thumbs.db
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Python build and coverage output
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/

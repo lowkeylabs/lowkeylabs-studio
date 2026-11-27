@@ -2,111 +2,96 @@
 
 ## Purpose
 
-lowkeylabs Studies is an open studio laboratory exploring digital fabrication, materials, artistic practice and education. It materializes and memorializes laboratory inquiry: turning questions into physical experiments and preserving the observations, methods, artifacts and discoveries that result.
-
-The framework supports defining larger studies, documenting progress, identifying gaps and deciding next steps. It serves makers, artists, researchers, students and educators, including supervised secondary and university learning.
+lowkeylabs Studies is an open studio laboratory for material and process studies, digital fabrication, artistic practice and education. It materializes and memorializes inquiry: turning questions into physical artifacts and preserving processes, observations, evidence and discoveries. It serves makers, artists, researchers, students and educators, including supervised secondary and university learning.
 
 ## Principles
 
-- **Human–LLM collaboration:** preserve project context and collaboration practices in version-controlled foundational documents, with `PROMPTS.md` as the authoritative collaboration guide. Human contributors retain responsibility for decisions, evidence and publication.
-- **Inquiry first:** documentation and software support laboratory work, not the reverse.
-- **Progressive elaboration:** capture informal notes quickly; develop them into investigations, experiments, recipes and learning resources when useful.
-- **Single source of truth:** authored documents, roadmaps and supporting assets are authoritative; generated views are disposable.
-- **Preserve evidence:** retain unsuccessful and inconclusive results, changed hypotheses, limitations and provenance. A planned process is not a demonstrated capability.
-- **Multiple perspectives:** technology, material, technique, artistic concept, author and educational purpose are classification dimensions, not storage hierarchies.
-- **Open formats:** preserve knowledge independently of the presentation system.
-- **Incremental automation:** prefer native Quarto features; introduce Python when it provides demonstrable value.
-- **Extensibility:** adding technologies, materials or contributors must not require reorganizing existing documents.
+- Inquiry first: software supports studio work rather than prescribing it.
+- Progressive elaboration: capture a brief note or import a project now; elaborate it when useful.
+- Study independence: directory names do not constrain content, titles or native filenames.
+- Single authoritative source for each fact: native files own saved fabrication configuration; authored narrative owns observations and interpretation. Synchronized metadata is a derived copy.
+- Preserve evidence, including failures, uncertainty and changed hypotheses.
+- Human-directed collaboration: PROMPTS.md governs LLM assistance; decisions and publication remain human responsibilities.
+- Multiple perspectives: material, technology, operation, context and educational purpose are views, not storage hierarchies.
+- Open formats, deterministic processing, incremental automation and extensibility. No runtime database, service or LLM is required.
 
-## Project governance and LLM collaboration
+## Governance
 
-The foundational documents establish durable project context for human and LLM contributors:
+ARCHITECTURE.md governs design; DEFINITIONS.md governs terminology and conventions; CHANGEPLAN.md governs implementation and acceptance; PROMPTS.md governs collaboration; README.md governs practical use. Read all five at the current revision before repository work. Earlier conversations are not authoritative substitutes. LLM proposals are not evidence.
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) governs system design.
-- [DEFINITIONS.md](DEFINITIONS.md) governs terminology and conventions.
-- [CHANGEPLAN.md](CHANGEPLAN.md) governs implementation sequencing.
-- [PROMPTS.md](PROMPTS.md) governs LLM collaboration.
-- [README.md](README.md) governs practical repository use.
-
-Human–LLM collaboration is integral to the project, supporting software development, research planning, laboratory documentation, experimental analysis, artistic inquiry and education.
-
-LLM-assisted work begins by reading the foundational documents at the current repository revision and inspecting relevant sources. Collaboration must not depend on a particular model, provider or conversation history.
-
-LLM suggestions are proposals until reviewed. Generated interpretations are not experimental evidence. Conflicts with established decisions must be surfaced and resolved explicitly.
-
-PROMPTS.md is the authoritative source of project-specific LLM collaboration instructions. Other foundational documents reference it rather than duplicate its instructions.
-
-LLMs are collaborators in the development and use of the framework, not required runtime components. Validation, generation and publication remain reproducible without LLM access.
-
-## Architecture
+## Repository architecture
 
 ```mermaid
 flowchart TD
-    A[Authored studies and assets] --> C[Python knowledge processing]
-    B[YAML roadmaps] --> C
-    A --> D[Quarto native listings]
-    C --> E[Generated thematic pages and reports]
-    D --> F[Quarto website]
-    E --> F
-    A --> F
-    F --> G[GitHub Pages]
+    A[xTool Studio] --> B[local-projects: intake]
+    B --> C[Import projects]
+    C --> D[studies: independent folders]
+    E[Manual authoring] --> D
+    D --> F[Initialize missing QMD]
+    F --> G[Synchronize derived YAML]
+    G --> D
+    D --> H[Read-only validation and generation]
+    H --> I[Quarto render]
+    I --> J[docs: static website]
+    J --> K[GitHub Pages]
 ```
 
-### Knowledge preservation
+`local-projects/` receives exported native projects. It is an intake area, not the website's authoritative collection. `studies/` holds curated knowledge. `docs/` is reproducible publication output. The intake currently resides in Git; its long-term retention and privacy policy remain open. Public Git history is public regardless of Quarto exclusions.
 
-One logical collection, initially a flat `studies/` directory, contains independently authored documents. Each document occupies a stable, descriptive directory with `index.qmd` and optional local assets. A document represents a coherent unit of knowledge, not necessarily the smallest possible observation. Related notes or experiments may remain sections until independent publication is useful.
+### Study folders
 
-Roadmaps are optional YAML artifacts belonging to larger investigations or modules. They express research intentions, objectives, planned topics, dependencies and priorities. They may reference other roadmaps without imposing a physical hierarchy. Documents link to roadmap items through metadata. Multiple documents can address one item and vice versa.
+A study is an independently named directory immediately under `studies/`, with `index.qmd` and zero or more supporting resources. A newly created folder may temporarily lack its QMD until initialization. Resources can include XS, SVG, PNG, 3MF, photographs, videos, CSV measurements, references and optional roadmaps. Use local relative links. No mandatory sections, document types, asset subdirectories or lifecycle states are imposed. A study may document a customer project, method, artistic work, investigation, tutorial or informal idea. Multiple projects may coexist in one study. Folder names can change without rewriting intrinsic content; incoming links and published URLs may need repair.
 
-Shared assets are reserved for genuinely reusable resources. Photographs, test patterns, models and measurements specific to a document belong with that document. Large originals may remain in a separate archive; published derivatives should be optimized and traceable to originals.
+A descriptive context-subject naming convention is useful but not a constraint. Existing names remain valid. A known-context registry may support generated views without duplicating context in QMD. Artifact Builder identifiers may be shared where useful; the systems remain independent.
 
-### Knowledge processing
+## Maintenance workflows
 
-Python will discover documents, parse metadata and roadmaps, validate relationships, construct indexes and generate thematic pages. Later capabilities may include experimental analysis, coverage reports and authoring assistance. The internal knowledge model should not depend on Quarto.
+### Import projects
 
-Generated content must not overwrite authored documents. Generated files contain no independently maintained research information and must be reproducible from source and configuration. Scientific interpretation remains authored; automated coverage is not proof of success or completion.
+Discover XS files in `local-projects/`, ignoring unrelated files and Windows download metadata. Determine whether each source is already represented anywhere in the study collection, independent of folder names. Identical content is evidence of an existing copy. Embedded project IDs and filenames can help identify changed versions, but ambiguous matches must be reported. For a genuinely new source, create a folder using its filename stem (with safe normalization if needed), and copy the original file unchanged. Never silently overwrite, delete or relocate a curated file. Report collisions and changed sources for reconciliation. Import does not create QMD. One folder per new source is an initialization convention, not a permanent cardinality rule.
 
-### Presentation and publication
+### Initialize studies
 
-Quarto provides rendering, search, navigation, native listings, filtering and RSS where appropriate. The Huffmyer open laboratory notebook is a design precedent, not a dependency or source of copied content.
+Discover study folders and create a minimal `index.qmd` only where absent, including folders with no native files. Supply a reasonable editable title and ordinary Quarto metadata; do not invent observations or experimental dates. Existing QMD files are untouched.
 
-Initial views: Home, Studio Notebook and Research. Later views: Materials, Technologies, Learning, References and Gallery. The notebook is chronological; thematic views organize the same collection by subject. Python-generated pages complement rather than replace native listings.
+### Synchronize metadata
 
-The public site is static, at https://lowkeylabs.com/studies/, with source at https://github.com/lowkeylabs/studies. Initial deployment uses local rendering into `docs/` and GitHub Pages from `main:/docs`, subject to verification. Automated deployment may replace this later. No runtime server or database is required.
+Discover zero, one or more XS files within each study. Extract and normalize relevant metadata using shared extraction code. Reconcile a clearly designated software-owned YAML section, provisionally `fabrication`, containing per-file information and appropriate study-level aggregates. Preserve authored fields, comments where feasible, and narrative bytes. Remove stale derived entries when sources are removed; do not erase metadata on extraction failure. Report errors and avoid partial misleading updates. Deterministic ordering and serialization make repeated runs against unchanged inputs no-ops. Sync reports changes before replacing derived values; a check mode reports without writing. No native source is modified.
 
-## Research workflow
+### Validate, generate and render
 
-Define a study and roadmap; capture references and observations; investigate; record methods, parameters and outcomes; reflect; consolidate reliable knowledge; communicate through tutorials and creative works; refine the roadmap. These activities are iterative, not mandatory sequential gates.
+Validation is read-only. It checks source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives, catalogs and reports without overwriting authored resources. Quarto renders the current curated collection using native listings, search, filtering and RSS where useful. Rendering does not implicitly import or rewrite QMD. An explicit composite maintenance command may run import, initialization and synchronization in order. Review publication changes before committing.
 
-External resources (xTool Academy, Materials Lab, YouTube, Instagram, publications and artist portfolios) are integral to research. Manufacturer settings and demonstrations are starting points, not independently validated local recipes. Record source, context, relevance and limitations; link to original material rather than copying it without permission.
+## Native fabrication extraction
 
-Distinguish material composition from form, technology from machine configuration, and experimental outcome from workflow status. Document material identity, equipment, preparation, focus, settings, safety, evaluation and uncertainty as relevant. Processing envelopes and repeatability are more useful than isolated settings alone. Distinguish repeatability, reproducibility and transferability as defined in DEFINITIONS.md.
+XS is a portable fabrication document, not proof of execution. Characterize actual archive versions and optional fields before formalizing a schema. Preserve project identity, name, description, notes, reminder flags, cover, equipment, canvases, layers, groups, artwork relationships and effective processing settings where supported. My Space tags may not be portable; do not depend on them without evidence.
 
-## Education, safety and collaboration
+Layers organize artwork, not necessarily technology. Groups may express manufacturing relationships such as sticker source artwork and derived cutting geometry. Resolve active device/mode, current artwork IDs, visibility/exclusions, profile bindings and overrides before reporting effective operations. Ignore obsolete bindings when computing current configurations; preserve diagnostic information. Distinguish technology (diode, UV, CO2, MOPA, inkjet), operation (print, cut, engrave) and workflow (print-and-cut). One material per XS is a useful studio convention, not a format guarantee. Unknown material codes, units and settings remain unknown. Never infer a Cartesian product of materials and technologies. Extract comprehensively, present selectively. Initial M2 examples support characterization; X1 and mixed configurations require further verification.
 
-Learning resources should distinguish general principles, technology-specific principles and machine-specific procedures. Activities require appropriate material identification, equipment safeguards, extraction and supervision. Exploratory procedures are not automatically suitable for students. Provide accessible text alternatives and avoid relying on color alone.
+## Metadata ownership and drift
 
-Support multiple authors through metadata and Git collaboration. Intellectual authorship is distinct from commit authorship. Public repositories are not private notebooks: drafts, customer information, proprietary designs and identifiable student information must not be committed without appropriate authorization. Licensing and contribution policies require explicit decisions before broad reuse or outside contributions.
+Authored title, description, date, categories, material assertions, narrative and observations remain human-owned. Extractable project metadata belongs to native files; synchronized YAML is a cache, not a second authority. Validate explicit authored assertions when comparable; unknown is not a contradiction. Preserve authored metadata for notes without XS.
+
+Distinguish intake-to-study file drift, study-to-YAML metadata drift, and changes that invalidate the relationship between evidence and a fabrication configuration. File SHA-256 detects byte changes; normalized semantic comparisons can identify meaningful changes independently of ZIP timestamps or obsolete bindings. Exact normalization and reviewed baseline representation are deferred. Synchronization must not imply experimental review or silently advance a reviewed baseline. Git preserves history but does not replace semantic comparison. Retain evidence-linked configurations or references to their revisions.
+
+## Research and presentation
+
+Roadmaps are optional statements of intended inquiry, not completion records. Prefer a lightweight `roadmap.yaml` with title and desired technologies/materials, expanding only when useful. Existing detailed UV `roadmap.yml` is historical planning to preserve and migrate explicitly. Studies populate the knowledge space independently; derive coverage from actual associations and distinguish references, attempts, outcomes and repeatability. Missing documentation is not incompatibility. Do not infer all technology/material combinations from independent lists.
+
+Initial views are Home, Studio Notebook and Research; later material, technology, operation, context, learning, reference and gallery views reuse the same collection. The Huffmyer open laboratory notebook is a design precedent, not a dependency. Python handles discovery, extraction, normalization, validation and generation at build time; Quarto handles presentation. Keep Python independent of Quarto. Static publication remains https://lowkeylabs.com/studies/ from https://github.com/lowkeylabs/studies, with local rendering to `docs/` and intended Pages source `main:/docs` subject to verification.
+
+## Research, art, education and safety
+
+Research is iterative: questions, references, experiments, observations, interpretation, consolidation and communication. External resources (xTool Academy, Materials Lab, publications, videos, artist portfolios) are starting hypotheses or inspiration, not locally validated recipes. Link and attribute sources. Record actual material composition, form, preparation, equipment, focus, settings, evaluation, uncertainty and outcomes as appropriate. Characterize processing envelopes and repeatability rather than assuming isolated settings transfer.
+
+Artistic inquiry includes line, tone, color, texture, form, light, typography, pattern, composition, scale and permanence. Educational resources distinguish general principles, technology-specific concepts and machine-specific procedures; adapt to audience and prerequisites. Provide accessible captions and alternatives. Require material compatibility, optical safeguards, extraction, fire precautions and appropriate supervision/institutional approval. Exploratory settings are not automatically safe student procedures.
+
+Support multiple authors; distinguish intellectual authorship from Git commits. Do not expose customer designs, embedded notes, private photos, credentials or student information without authorization. Licensing remains undecided.
 
 ## Formats and tooling
 
-| Format/tool | Responsibility |
-|---|---|
-| QMD | Authored knowledge and narrative |
-| YAML | Metadata, roadmaps and knowledge relationships |
-| TOML | Python and development-tool configuration |
-| CSV | Tabular experimental measurements |
-| SVG, PNG, WebP, 3MF | Artwork, images and fabrication assets |
-| Git | History and provenance |
-| Python | Validation, synthesis and generation |
-| Quarto | Presentation and publication |
-
-Development uses WSL, Quarto 1.11.9 initially, Python and uv. Introduce pytest, Ruff and Pyright with the Python package. Record actual versions and pin build dependencies when needed.
-
-## Initial research program
-
-The UV laser investigation is the reference implementation. It spans fourteen modules and 162 proposed topics, from calibration and material studies through subsurface engraving, relief, tooling and micromachining. These are exploratory intentions, not claims of machine support. Begin with actual xTool X1 UV observations and expand to CO2, diode, MOPA and cross-technology studies later.
+QMD for narrative and front matter; YAML for roadmaps and structured knowledge; TOML for tooling; CSV for measurements; XS and other native files for fabrication; SVG, PNG, WebP and 3MF for assets; Git for provenance. WSL, Python/uv, pytest, Ruff and Pyright support incremental development. Quarto 1.11.9 is the initial verified rendering version. Pin versions when needed.
 
 ## Deferred decisions
 
-Formal schemas, controlled vocabularies, author and sample registries, evidence grading, advanced search, automated reference ingestion, licensing and CI deployment will be introduced or resolved when justified. No fixed research schedule is imposed.
+Exact YAML schema, context/material registries, identity matching beyond initial cases, semantic fingerprint and review mechanism, recursive asset discovery, publication of downloadable native files, intake retention, redirects, evidence grading, CI, licensing and advanced views remain open until justified by actual use.

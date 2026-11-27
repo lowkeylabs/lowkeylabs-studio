@@ -1,61 +1,58 @@
 # lowkeylabs Studies
 
-An open studio laboratory for material and process studies, exploring digital fabrication, artistic practice and education.
+An open studio laboratory for material and process studies, exploring digital fabrication, artistic practice and education. We materialize and memorialize inquiry through native fabrication projects, narratives, procedures, observations, photographs and learning resources.
 
-The project preserves research intentions, laboratory observations, experimental evidence, creative work and learning resources in an extensible collection. Its initial research program investigates UV laser processing using the xTool X1.
-
-Website: https://lowkeylabs.com/studies/
-
+Website: https://lowkeylabs.com/studies/  
 Repository: https://github.com/lowkeylabs/studies
 
-## Project documents
+## Foundational documents
 
-- [Architecture](ARCHITECTURE.md): purpose, principles and system design.
-- [Definitions](DEFINITIONS.md): vocabulary and initial authoring conventions.
+- [Architecture](ARCHITECTURE.md): purpose and system design.
+- [Definitions](DEFINITIONS.md): terminology and conventions.
 - [Change plan](CHANGEPLAN.md): incremental implementation and acceptance criteria.
-- [LLM collaboration guide](PROMPTS.md): authoritative collaboration instructions and reusable prompts for development, research, documentation, artistic inquiry and education.
+- [LLM collaboration guide](PROMPTS.md): authoritative collaboration instructions.
 
-## Working with LLMs
+For a new LLM session:
 
-Human–LLM collaboration is integral to the project. The five foundational documents preserve shared context across sessions, models and contributors.
+> Inspect current HEAD of https://github.com/lowkeylabs/studies. Read PROMPTS.md, ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md and README.md. Follow the collaboration guide, inspect relevant sources and identify the next useful step. Report assumptions, limitations and verification status.
 
-Read PROMPTS.md together with the other foundational documents before beginning LLM-assisted work. Use the current repository revision rather than relying on conversation history.
-
-A starting prompt for a new session:
-
-> Inspect the current HEAD of https://github.com/lowkeylabs/studies. Read PROMPTS.md, ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md and README.md. Follow the collaboration guide, inspect relevant sources, and identify the next useful step for the requested task. Report access limitations, assumptions and verification status.
-
-Review proposed changes and research interpretations before accepting them. Preserve actual evidence and distinguish it from LLM suggestions.
-
-The build and publication workflow does not require an LLM.
+The build does not require an LLM. Human contributors review decisions and evidence.
 
 ## Getting started
 
-Development takes place in a WSL shell, preferably in the Linux filesystem. Clone the repository if not already cloned:
+Use WSL, preferably the Linux filesystem:
 
 ```bash
 mkdir -p ~/projects
 cd ~/projects
 git clone git@github.com:lowkeylabs/studies.git
 cd studies
-```
-
-Check the development environment:
-
-```bash
 git status
-python3 --version
-uv --version
-quarto --version
+make check
 ```
 
-The initial Quarto target is 1.11.9. Record actual tool versions when establishing the build. SSH access to GitHub is assumed; HTTPS cloning is an alternative.
+SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.11.9. Python and uv are available per maintainer; package/test infrastructure is planned.
 
-## Current implementation stage
+## Repository layout
 
-Phase 1 is complete. The Phase 2 scaffold and local rendering are verified; live and interactive checks remain open. Phase 3 introduces the UV research roadmap. The Python package and generated roadmap views remain subsequent work.
+```text
+local-projects/                 # incoming XS exports
+studies/                        # curated collection
+  diode-cork-coasters/
+    Baird-calavera.xs
+  investigation-uv-laser/
+    index.qmd
+    roadmap.yml
+  sample-created_by/
+    created_by.xs
+  sample-provenance/
+    Provenance.xs
+docs/                           # generated website
+```
 
-## Local website workflow
+This is the observed layout at baseline `f8e6610113796e556379509542dbbb3fca835516`, omitting unrelated files. Three study folders still need QMD initialization. Each intake XS has a byte-identical curated copy according to Git blob IDs. The UV investigation is valid without XS.
+
+## Current commands
 
 ```bash
 make check
@@ -63,16 +60,53 @@ make preview
 make render
 ```
 
-`make check` reports tool versions. `make preview` starts a local preview; stop it with Ctrl+C. `make render` renders into `docs/` and creates `docs/.nojekyll`. Review generated changes before committing. The maintainer reported a successful local build; committed HTML confirms Quarto 1.11.9.
+`check` reports tool versions; `preview` starts local Quarto preview (Ctrl+C to stop); `render` renders to `docs/` and creates `docs/.nojekyll`. Local rendering and committed HTML were verified previously; interactive and live Pages checks remain open. Review generated changes before committing. Intended publication is `main:/docs`; verify actual settings before deployment.
 
-The intended publication workflow is GitHub Pages from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing. Do not push generated output until publication is intended.
+## Planned everyday workflows
 
-## Authoring direction
+The following targets are proposed, **not implemented at the baseline**.
 
-The `studies/` collection contains one directory per coherent knowledge document, with `index.qmd` and optional supporting assets. Larger investigations may include `roadmap.yml`. Metadata associates documents with technologies, materials, techniques and roadmap items. Quarto listings and future Python-generated views organize the same source collection.
+### A. Add fabrication projects
 
-Record actual results, including failures and uncertainty. External references are not evidence of local reproducibility. Do not commit private customer information, sensitive records or third-party content without authorization. Public repository drafts are public source files.
+Export curated XS files into `local-projects/`, then run:
 
-## Licensing
+```bash
+make import-projects
+make init-studies
+make sync-metadata
+```
 
-Licensing for software, educational resources and creative work has not yet been established. Public access does not by itself grant reuse permission. Resolve licensing before inviting external contributions or distributing reusable resources under an open license.
+A future `make sync` may combine these steps. Import recognizes existing copies even in renamed folders, creates folders for new sources and reports conflicts rather than overwriting. Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study.
+
+### B. Elaborate existing studies
+
+Edit `index.qmd` directly. Add processes, procedures, observations, images of drafts/final artifacts, measurements, references or additional native projects as appropriate. Run `make sync-metadata` after source changes. No prescribed sections or lifecycle. Keep evidence tied to the configuration that produced it.
+
+### C. Capture notes and ideas
+
+```bash
+mkdir studies/note-crystal_focusing
+make init-studies
+```
+
+Edit the new QMD. No XS required. Folder names are independent of content; use descriptive names and relative links. Renaming may require updating incoming links.
+
+### D. Publish
+
+```bash
+make sync-metadata
+make validate
+make render
+```
+
+The first two targets are planned. Review drift and Git diffs before publishing. Rendering stays separate from source modification. A future `make test` runs automated tests. Detailed generated summaries and thematic views will follow native Quarto listings.
+
+## Authoring and safety
+
+Keep authored metadata and narrative separate from the proposed software-owned `fabrication` YAML section. Do not duplicate settings unnecessarily. Native XS records saved configuration, not proof of manufacture. Preserve failures and uncertainty, and distinguish external references from local evidence. Optional simplified roadmaps express research intentions; the existing detailed UV roadmap remains preserved pending migration.
+
+Check material compatibility, extraction, optical safeguards, fire precautions and supervision before fabrication. Educational activities need appropriate institutional approval. Do not commit private customer information, embedded notes, proprietary designs, student information or unauthorized third-party assets. A public repository is public even if a file is excluded from the website. Intake retention and native-file publication policy remain open.
+
+## Current stage and licensing
+
+Phases 1–3 were marked complete by the maintainer; historical verification limitations are recorded in CHANGEPLAN. Phase 4 refreshes architecture and prepares the pilot. Python maintenance scripts are future work. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.

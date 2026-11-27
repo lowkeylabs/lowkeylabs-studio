@@ -1,141 +1,139 @@
 # Definitions
 
-## Core concepts
+## Governance and collection
 
-**Studies:** the overall initiative and authoritative collection of knowledge documents.
+**Foundational documents:** ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md; the authoritative version-controlled project context. PROMPTS.md governs human-directed LLM collaboration. Suggestions are proposals, not evidence.
 
-**Study document:** an independently maintained, coherent unit of knowledge, represented by a directory containing `index.qmd` and optional assets.
+**Studies:** the overall initiative and curated collection.
 
-**Roadmap:** a structured statement of research intentions associated with a larger study. It describes planned work, not evidence of results.
+**Study:** an independently named, self-contained directory under `studies/` containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. Its purpose and contents are independent of its name.
 
-**Roadmap item:** an identifiable planned phase, module or topic. Items can be linked to multiple study documents.
+**Study document:** the `index.qmd` narrative and YAML front matter. It may be a brief note, project, method, investigation, experiment, reference, material profile, lesson, tutorial, recipe, creative work or course. These are descriptive purposes, not required types or stages.
 
-**Listing:** a native Quarto view of documents selected from the collection.
+**Supporting resource:** a local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
 
-**Generated view:** a reproducible page or report derived from authoritative source files by software.
+**Intake:** `local-projects/`, where exported projects arrive before curation. Not an authoritative publication collection.
 
-**Technology:** a fabrication process family, such as UV, CO2, diode or MOPA laser processing.
+**Artifact ID:** the current study folder identifier, optionally shared with Artifact Builder. Not an immutable identity or a required QMD field.
 
-**Equipment:** a particular machine or configuration implementing a technology.
+**Context:** an optional meaningful first component of a folder name, such as `investigation`, `method`, `note`, `tutorial`, `sample`, `fda`, `baird` or `lowkeylabs`. Known contexts may later be registered for interpretation; unknown names remain valid.
 
-**Material:** the substance or composition being processed. Form, coating, dimensions and preparation are separate characteristics where relevant.
+## Naming
 
-**Technique:** a method of processing, such as surface marking, selective ablation or relief engraving.
+Prefer descriptive names, optionally `<context>-<subject>` with underscores separating words in the subject. Import starts from the XS filename stem; safe normalization and collision handling must be documented. Existing names such as `diode-cork-coasters` remain valid. Neither QMD title nor XS filename must match the folder. Renaming a folder may change published URLs and incoming links; local relative references remain portable. Do not duplicate folder identity in front matter. Preserve original native filenames unless explicitly curated.
 
-## Project governance and collaboration
+## Fabrication concepts
 
-**Foundational documents:** the version-controlled project context comprising `ARCHITECTURE.md`, `DEFINITIONS.md`, `CHANGEPLAN.md`, `PROMPTS.md` and `README.md`. These are governance documents, not study documents.
+**Native fabrication project:** a saved machine-oriented design/configuration document such as XS. It is authoritative for its saved configuration, not actual execution or successful outcomes.
 
-**LLM collaboration guide (`PROMPTS.md`):** the authoritative project-specific instructions and reusable working prompts for LLM-assisted development, research, documentation, artistic inquiry and education. It governs collaboration practices, not the architecture or metadata schema.
+**Project identity:** an embedded identifier when present, distinct from filename and study identity. It is a matching clue, not assumed globally unique across copies or versions.
 
-**LLM-assisted collaboration:** human-directed work in which an LLM assists with planning, analysis, implementation or authoring. Human contributors remain responsible for decisions and verification. LLM-generated suggestions are not experimental evidence.
+**Equipment:** a particular machine or configuration implementing technologies.
 
-**Project context:** the current foundational documents, relevant repository state and source evidence needed for a task. Earlier conversations may inform work but do not replace current repository context.
+**Technology:** process family, e.g. diode, CO2, UV, MOPA or inkjet.
 
-## Document types
+**Operation:** processing action such as printing, cutting, filled engraving or vector engraving.
 
-The following vocabulary is an initial convention, not a mandatory schema.
+**Technique:** method such as selective ablation, surface marking or relief engraving.
 
-| Type | Purpose |
-|---|---|
-| `note` | Informal observation, question or laboratory record |
-| `investigation` | Open-ended inquiry or larger research program |
-| `experiment` | Documented test with methods, conditions and outcomes |
-| `reference` | Annotated external resource |
-| `material` | Material characterization and consolidated knowledge |
-| `module` | Curated grouping of research or learning topics |
-| `lesson` | Explanation of a concept or principle |
-| `tutorial` | Guided practical procedure or exercise |
-| `recipe` | Processing method supported by documented evidence, with limitations |
-| `project` | Applied design or fabrication activity |
-| `work` | Creative artifact or collection and its interpretation |
-| `course` | Curated instructional sequence |
+**Fabrication workflow:** related operations producing an artifact, e.g. sticker print-and-cut. Distinct from repository maintenance workflows.
 
-A note need not become another document type. Create separate documents when they represent distinct intellectual contributions; preserve links and provenance.
+**Canvas:** native manufacturing layout or surface.
 
-## Naming conventions
+**Layer:** native visual/organizational classification of artwork. May contain multiple technologies.
 
-Initial proposed convention: type-first, descriptive directory slugs, lowercase ASCII letters, digits and hyphens. Each directory contains `index.qmd`.
+**Group:** artwork association that may have manufacturing semantics, including relationships between source and derived geometry.
 
-```text
-studies/
-  investigation-uv-laser/index.qmd
-  module-uv-fundamentals/index.qmd
-  note-2026-11-22-uv-glass-focus/index.qmd
-  experiment-uv-k5-surface-marking-001/index.qmd
-  material-k5-crystal/index.qmd
-  reference-xtool-materials-lab/index.qmd
-```
+**Artwork object:** a current native display/geometry record, potentially raster, vector or text.
 
-Use `<type>-<technology>-<material>-<subject>` where appropriate; technology and material qualifiers are optional. References may use source and subject. Dates are useful for chronological notes; experiment sequences distinguish repeated tests. Author or equipment qualifiers may resolve collisions. Avoid encoding module order in filenames. Keep published slugs stable even if classification changes; metadata is authoritative. This convention is provisional until exercised with actual documents.
+**Effective processing configuration:** resolved device, mode, technology, operation and applicable settings for current artwork, after resolving profiles and overrides and accounting for exclusions. Stored obsolete bindings are not current operations.
 
-Document-local assets may use `artwork/`, `models/`, `data/`, `photos/` or other meaningful names when needed. Avoid empty placeholder directories.
+**Material:** substance or composition processed; distinguish form, coating, dimensions and preparation. Native material codes require verified mappings. One material per project is a convention, not a guarantee.
 
-## Metadata
+## Maintenance and metadata
 
-Initial authoring convention uses native Quarto fields plus a document type. Additional fields are optional until needed. Example:
+**Import:** discover unrepresented intake projects, create study folders and copy native sources unchanged. Does not initialize QMD.
+
+**Initialization:** create missing `index.qmd` files without overwriting existing ones.
+
+**Extraction:** read native archives and resources without modifying them.
+
+**Normalization:** represent extracted facts consistently, preserving provenance, unknowns and meaningful relationships.
+
+**Synchronization:** discover native files in a study and reconcile software-owned YAML metadata. Zero native files is valid. Synchronization is not evidence review.
+
+**Authored metadata:** human-maintained fields such as title, author, date, description, categories and supplemental material assertions.
+
+**Derived metadata:** reproducible extracted/aggregated facts stored in a designated software-owned section of front matter. Native sources remain authoritative.
+
+**Validation:** read-only checks of structure, references, assertions and drift.
+
+**Project drift:** differences between intake and curated native files representing the same project.
+
+**Metadata drift:** differences between current native files and their synchronized YAML representation.
+
+**Evidence drift:** changes to a configuration that may make previously documented observations inapplicable.
+
+**File fingerprint:** cryptographic hash (proposed SHA-256) of source bytes.
+
+**Semantic fingerprint:** proposed hash of normalized meaningful configuration, independent of incidental serialization changes.
+
+**Reviewed baseline:** explicitly acknowledged configuration associated with evidence; not automatically updated by synchronization. Representation deferred.
+
+**Idempotence:** repeated maintenance with unchanged inputs produces no additional changes.
+
+**Listing:** native Quarto view of selected study documents.
+
+**Generated view:** reproducible summary, catalog or report derived from authoritative sources.
+
+## Metadata convention
+
+Use ordinary Quarto fields and optional authored metadata. The following is illustrative, not a finalized schema:
 
 ```yaml
 ---
-title: Initial UV Surface Marking of K5 Crystal
+title: Cork Coasters
 author: lowkeylabs
-date: 2026-11-22
-description: An initial attempt to mark transparent crystal.
-document-type: experiment
-categories: [UV, Glass, Experiment]
-technologies: [uv]
-materials: [k5-crystal]
-equipment: [xtool-x1-uv-5w]
-roadmap-items: [UV-L03.01, UV-L03.02]
-status: completed
-outcome: unsuccessful
+date: 2026-11-27
+material: cork
+categories: [Coasters]
+fabrication:
+  technologies: [diode]
+  projects:
+    - file: Baird-calavera.xs
+      name: Baird-calavera
+      equipment: xtool-m2
 ---
 ```
 
-Use Quarto's native author representation for multiple authors. Categories support presentation; structured fields support precise relationships and queries. Do not assume Quarto infers material hierarchies or independent facets. Controlled vocabularies and automatic category derivation are deferred.
+The proposed `fabrication` section is software-owned. The remainder is authored. Do not infer material from folder names or overwrite authored assertions. Preserve legacy fields pending explicit migration. Use Quarto's native multiple-author representation. Reject duplicate YAML keys; unknown fields remain preserved. Missing metadata means unknown or not applicable, not failure. Dates generated at initialization must not be presented as experimental dates. Exact fields, vocabulary and serialization will be established by tests.
 
-Suggested workflow statuses: planned, active, completed, deferred. Suggested experiment outcomes: successful, partial, unsuccessful, inconclusive. Status and outcome are independent; a completed experiment may be unsuccessful. Missing outcome means unknown or not applicable, not failure. These vocabularies remain provisional.
+## Roadmaps and evidence
 
-## Roadmaps
-
-An optional `roadmap.yml` resides alongside the owning study document. Initial proposed structure:
+**Roadmap:** optional research intention, independent of individual studies and not evidence of completion. Preferred future lightweight example:
 
 ```yaml
-id: uv-laser
-title: Exploring the Capabilities of the UV Laser
-objectives:
-  - Characterize UV laser interactions with materials.
-phases:
-  - id: UV-foundations
-    title: Foundations
-    modules:
-      - id: UV-L01
-        title: Fundamentals and Calibration
-        topics:
-          - id: UV-L01.01
-            title: Wavelength and Absorption
-          - id: UV-L01.02
-            title: Optical Configuration and Focal Distance
+title: UV Laser Material Investigation
+technologies: [uv]
+materials: [anodized-aluminum, pu-leatherette, k5-crystal]
 ```
 
-Optional objectives, questions, prerequisites and expected artifacts may be added as needed. List order expresses intended sequence; identifiers are stable, not positional. Initially require globally unique linkable item IDs across roadmaps; use technology or program prefixes to avoid collisions. Cross-roadmap references and formal schema versioning can be refined later. Use simple YAML mappings, sequences and scalars; avoid custom tags and aliases. Quote ambiguous strings. Reject duplicate keys when validation is implemented.
+Use `roadmap.yaml` for new simplified roadmaps; preserve existing `roadmap.yml` and its detailed topics until explicit migration. Independent lists do not imply every combination. Add explicit relationships when needed rather than mandatory item IDs. No placeholder QMD per topic.
 
-Documents declare `roadmap-items` to associate themselves with planned work. Do not maintain duplicate lists of associated documents in the roadmap. A topic can exist without a corresponding QMD file. A document can exist without a roadmap association.
+**Documented coverage:** relevant documentation exists; distinguish references, observations, attempted experiments and outcomes.
 
-## Evidence and progress
+**Research gap:** unanswered question or missing evidence; not proof of incompatibility.
 
-**Documented coverage:** a roadmap item has associated knowledge documents. Reference coverage, observation coverage and experimental coverage should be distinguishable.
+**Experimental provenance:** source, material, equipment, preparation, conditions, methods and evaluation needed to interpret a result.
 
-**Research gap:** an unanswered question, missing evidence or planned item lacking relevant documentation. Automated reports identify candidates for review, not scientific conclusions.
+**Repeatability:** comparable results under substantially identical documented conditions.
 
-**Experimental provenance:** the source, equipment, material, preparation, conditions, methods and evaluation needed to interpret a result.
+**Reproducibility:** comparable results under documented changed conditions, e.g. operator or laboratory.
 
-**Repeatability:** the ability to obtain comparable results under substantially identical documented conditions. One successful attempt is not proof of repeatability.
+**Transferability:** applicability to another machine, material or configuration, requiring evaluation.
 
-**Reproducibility:** the ability to obtain comparable results under documented changed conditions, such as a different operator or laboratory. State which conditions changed.
+**Processing envelope:** characterized range of settings producing acceptable outcomes under specified conditions.
 
-**Transferability:** the applicability of a method to another machine, material or configuration. Transferability requires evaluation rather than an assumption that settings are interchangeable.
+**Outcome:** observed result, independent of workflow status; may be successful, partial, unsuccessful or inconclusive. One success is not a repeatable recipe.
 
-**Processing envelope:** a characterized range of settings producing acceptable outcomes under specified conditions.
-
-**Next step:** an authored research action or a clearly labeled derived suggestion. A linked document does not automatically mark a topic complete. Formal evidence grades and progress calculations are deferred until real examples justify them.
+**Next step:** authored research action or explicitly labeled derived suggestion. Automated coverage is not scientific completion.

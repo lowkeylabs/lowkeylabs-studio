@@ -36,7 +36,7 @@
 <section id="scope" class="level2">
 <h2 class="anchored" data-anchor-id="scope">Scope</h2>
 <p>The planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.</p>
-<p>The initial work focuses on the UV laser independently of other laser technologies. The detailed roadmap will be maintained alongside this investigation as the program develops.</p>
+<p>The initial work focuses on the UV laser independently of other laser technologies. The detailed <a href="roadmap.yml">research roadmap (YAML)</a> is maintained alongside this investigation. It is the authoritative record of planned topics; it does not record completion or establish feasibility.</p>
 </section>
 <section id="research-approach" class="level2">
 <h2 class="anchored" data-anchor-id="research-approach">Research approach</h2>

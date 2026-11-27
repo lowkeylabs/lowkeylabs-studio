@@ -18,16 +18,20 @@ Acceptance: purpose, single collection, roadmap responsibilities, publication mo
 
 - [x] 2.1 Create `_quarto.yml`, `.gitignore`, Makefile, stylesheet and Home, Notebook and Research pages.
 - [x] 2.2 Create the UV investigation document as the first real collection entry.
-- [x] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
-- [x] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
+- [ ] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
+- [ ] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
 
 Acceptance: the site works locally and at https://lowkeylabs.com/studies/ including nested links and assets. Confirm actual Pages configuration before deployment. Document working commands in README.
 
+Phase 2 review: local rendering succeeded per maintainer; generated HTML, search, listings, RSS and publication marker verified at `4b51d4768702acf8fa917cd195464d31e9742f5a`. Interactive browser checks and live deployment configuration remain unverified. Proceed to Phase 3 at maintainer direction without claiming full Phase 2 acceptance.
+
 ## Phase 3 — UV research roadmap
 
-- [ ] 3.1 Encode the agreed fourteen modules and 162 proposed topics in `roadmap.yml` alongside the UV investigation.
-- [ ] 3.2 Review identifiers, topic counts, objectives and exploratory scope.
+- [x] 3.1 Encode the agreed fourteen modules and 162 proposed topics in `roadmap.yml` alongside the UV investigation.
+- [x] 3.2 Review identifiers, topic counts, objectives and exploratory scope.
 - [ ] 3.3 Make the roadmap accessible from the investigation page; verify publication of the YAML asset.
+
+Phase 3 partial progress: YAML parsed and checked for 4 phases, 14 modules, 162 topics and unique identifiers. Maintainer review of topic wording and Quarto publication verification remain.
 
 Acceptance: the complete research plan is preserved in YAML without requiring 162 QMD files. Planned activities are clearly distinguished from demonstrated capabilities. Avoid duplicating the complete roadmap manually in QMD.
 

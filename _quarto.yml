@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - "studies/**/roadmap.yml"
   render:
     - "*.qmd"
     - "studies/**/index.qmd"

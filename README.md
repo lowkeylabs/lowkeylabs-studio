@@ -53,7 +53,7 @@ The initial Quarto target is 1.11.9. Record actual tool versions when establishi
 
 ## Current implementation stage
 
-Phase 1 is complete. Phase 2 introduces the minimal Quarto website and the initial UV investigation. The Python package and roadmap generation remain subsequent work.
+Phase 1 is complete. The Phase 2 scaffold and local rendering are verified; live and interactive checks remain open. Phase 3 introduces the UV research roadmap. The Python package and generated roadmap views remain subsequent work.
 
 ## Local website workflow
 
@@ -63,13 +63,13 @@ make preview
 make render
 ```
 
-`make check` reports tool versions. `make preview` starts a local preview; stop it with Ctrl+C. `make render` renders into `docs/` and creates `docs/.nojekyll`. Review generated changes before committing. These commands are pending local verification with Quarto 1.11.9.
+`make check` reports tool versions. `make preview` starts a local preview; stop it with Ctrl+C. `make render` renders into `docs/` and creates `docs/.nojekyll`. Review generated changes before committing. The maintainer reported a successful local build; committed HTML confirms Quarto 1.11.9.
 
 The intended publication workflow is GitHub Pages from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing. Do not push generated output until publication is intended.
 
 ## Authoring direction
 
-The planned `studies/` collection contains one directory per coherent knowledge document, with `index.qmd` and optional supporting assets. Larger investigations may include `roadmap.yml`. Metadata associates documents with technologies, materials, techniques and roadmap items. Quarto listings and future Python-generated views organize the same source collection.
+The `studies/` collection contains one directory per coherent knowledge document, with `index.qmd` and optional supporting assets. Larger investigations may include `roadmap.yml`. Metadata associates documents with technologies, materials, techniques and roadmap items. Quarto listings and future Python-generated views organize the same source collection.
 
 Record actual results, including failures and uncertainty. External references are not evidence of local reproducibility. Do not commit private customer information, sensitive records or third-party content without authorization. Public repository drafts are public source files.
 

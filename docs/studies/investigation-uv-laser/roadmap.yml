@@ -1,0 +1,388 @@
+# Exploratory research intentions, not validated capabilities or operating procedures.
+id: uv-laser
+title: Exploring the Capabilities of the UV Laser
+objectives:
+- Characterize UV laser interactions with materials and processing parameters.
+- Evaluate repeatability and processing envelopes where feasible.
+- Explore artistic applications through physical samples.
+- Develop educational resources grounded in documented evidence.
+- Evaluate feasibility and safety before attempting proposed operations; no topic implies machine support.
+phases:
+- id: UV-foundations
+  title: Foundations
+  modules:
+  - id: UV-L01
+    title: Fundamentals and Calibration
+    topics:
+    - id: UV-L01.01
+      title: Wavelength and absorption
+    - id: UV-L01.02
+      title: Optical configuration and focal distance
+    - id: UV-L01.03
+      title: Automatic and manual focus
+    - id: UV-L01.04
+      title: Power and speed
+    - id: UV-L01.05
+      title: Frequency and pulse energy
+    - id: UV-L01.06
+      title: Line density and pulse overlap
+    - id: UV-L01.07
+      title: Scan direction and passes
+    - id: UV-L01.08
+      title: Positive and negative defocus
+    - id: UV-L01.09
+      title: Minimum feature size and resolution
+    - id: UV-L01.10
+      title: Safety and extraction
+    - id: UV-L01.11
+      title: Standard test artifacts and documentation
+  - id: UV-L02
+    title: Anodized Aluminum
+    topics:
+    - id: UV-L02.01
+      title: Black anodized surface marking
+    - id: UV-L02.02
+      title: Selective anodized coloring removal
+    - id: UV-L02.03
+      title: Fine lines
+    - id: UV-L02.04
+      title: Microtext
+    - id: UV-L02.05
+      title: QR codes
+    - id: UV-L02.06
+      title: Filled areas
+    - id: UV-L02.07
+      title: Grayscale and photographic engraving
+    - id: UV-L02.08
+      title: Depth through anodization
+    - id: UV-L02.09
+      title: Business cards
+    - id: UV-L02.10
+      title: Magnetic name badges
+    - id: UV-L02.11
+      title: Pet tags
+- id: UV-materials
+  title: Direct Material Studies
+  modules:
+  - id: UV-L03
+    title: Glass Surface Processing
+    topics:
+    - id: UV-L03.01
+      title: Transparent material focusing
+    - id: UV-L03.02
+      title: K5 crystal
+    - id: UV-L03.03
+      title: K9 crystal
+    - id: UV-L03.04
+      title: Soda-lime glass
+    - id: UV-L03.05
+      title: Borosilicate glass
+    - id: UV-L03.06
+      title: Lines and text
+    - id: UV-L03.07
+      title: Filled areas and frosting
+    - id: UV-L03.08
+      title: Grayscale and photographic engraving
+    - id: UV-L03.09
+      title: Depth characterization
+    - id: UV-L03.10
+      title: Curved surfaces
+    - id: UV-L03.11
+      title: Drilling and cutting feasibility
+  - id: UV-L04
+    title: Acrylic and Synthetic Polymers
+    topics:
+    - id: UV-L04.01
+      title: Material identification and safety
+    - id: UV-L04.02
+      title: Clear cast acrylic
+    - id: UV-L04.03
+      title: Black acrylic
+    - id: UV-L04.04
+      title: White acrylic
+    - id: UV-L04.05
+      title: Colored acrylic
+    - id: UV-L04.06
+      title: Microtext
+    - id: UV-L04.07
+      title: Transparent and translucent effects
+    - id: UV-L04.08
+      title: Recessed engraving
+    - id: UV-L04.09
+      title: Raised engraving
+    - id: UV-L04.10
+      title: Subsurface feasibility
+    - id: UV-L04.11
+      title: Drilling feasibility
+    - id: UV-L04.12
+      title: Thin material cutting feasibility
+    - id: UV-L04.13
+      title: Compatible engineering plastics
+  - id: UV-L05
+    title: Ceramics and Porcelain
+    topics:
+    - id: UV-L05.01
+      title: Glazed and unglazed ceramics
+    - id: UV-L05.02
+      title: White tile
+    - id: UV-L05.03
+      title: Dark tile
+    - id: UV-L05.04
+      title: Porcelain
+    - id: UV-L05.05
+      title: Color modification
+    - id: UV-L05.06
+      title: Glaze removal
+    - id: UV-L05.07
+      title: Fine artwork
+    - id: UV-L05.08
+      title: Grayscale and photographic engraving
+    - id: UV-L05.09
+      title: Depth characterization
+    - id: UV-L05.10
+      title: Drilling feasibility
+  - id: UV-L06
+    title: Organic Materials
+    topics:
+    - id: UV-L06.01
+      title: Hardwood
+    - id: UV-L06.02
+      title: Basswood
+    - id: UV-L06.03
+      title: Cork
+    - id: UV-L06.04
+      title: Vegetable-tanned leather
+    - id: UV-L06.05
+      title: Verified laser-compatible leatherette
+    - id: UV-L06.06
+      title: Paper and cardstock
+    - id: UV-L06.07
+      title: Fine lines
+    - id: UV-L06.08
+      title: Color and discoloration
+    - id: UV-L06.09
+      title: Depth characterization
+    - id: UV-L06.10
+      title: Cutting and perforation feasibility
+  - id: UV-L07
+    title: Metals and Jewelry
+    topics:
+    - id: UV-L07.01
+      title: Stainless steel
+    - id: UV-L07.02
+      title: Brass
+    - id: UV-L07.03
+      title: Copper
+    - id: UV-L07.04
+      title: Bare aluminum
+    - id: UV-L07.05
+      title: Zinc
+    - id: UV-L07.06
+      title: Stainless steel color modification
+    - id: UV-L07.07
+      title: Surface texture
+    - id: UV-L07.08
+      title: Microtext
+    - id: UV-L07.09
+      title: Photographic engraving
+    - id: UV-L07.10
+      title: Gold-colored and plated metals
+    - id: UV-L07.11
+      title: Pendants
+    - id: UV-L07.12
+      title: Rings and curved surfaces
+    - id: UV-L07.13
+      title: NFC cards
+    - id: UV-L07.14
+      title: Shallow material removal
+  - id: UV-L08
+    title: Natural Stone and River Pebbles
+    topics:
+    - id: UV-L08.01
+      title: Mineral composition and absorption
+    - id: UV-L08.02
+      title: Selection and preparation
+    - id: UV-L08.03
+      title: Direct river stone marking
+    - id: UV-L08.04
+      title: Slate
+    - id: UV-L08.05
+      title: Basalt
+    - id: UV-L08.06
+      title: Granite
+    - id: UV-L08.07
+      title: Marble
+    - id: UV-L08.08
+      title: Contrast and color
+    - id: UV-L08.09
+      title: Fine lettering and botanical artwork
+    - id: UV-L08.10
+      title: Grayscale and photographic engraving
+    - id: UV-L08.11
+      title: Irregular surface focusing
+    - id: UV-L08.12
+      title: Removal per pass
+    - id: UV-L08.13
+      title: Recessed engraving
+    - id: UV-L08.14
+      title: Raised engraving
+    - id: UV-L08.15
+      title: Texture and pattern
+    - id: UV-L08.16
+      title: Outdoor durability
+- id: UV-specialized
+  title: Specialized Techniques
+  modules:
+  - id: UV-L09
+    title: Selective Coating Ablation
+    topics:
+    - id: UV-L09.01
+      title: Ablation thresholds
+    - id: UV-L09.02
+      title: Coating thickness and removal rates
+    - id: UV-L09.03
+      title: Water-based painted surfaces
+    - id: UV-L09.04
+      title: Painted canvas
+    - id: UV-L09.05
+      title: Painted metal
+    - id: UV-L09.06
+      title: Coated glass
+    - id: UV-L09.07
+      title: Plated jewelry
+    - id: UV-L09.08
+      title: Multilayer coatings
+    - id: UV-L09.09
+      title: Partial removal and grayscale
+    - id: UV-L09.10
+      title: Substrate preservation
+  - id: UV-L10
+    title: Two-Dimensional Subsurface Engraving
+    topics:
+    - id: UV-L10.01
+      title: Subsurface principles
+    - id: UV-L10.02
+      title: Optics and internal focus
+    - id: UV-L10.03
+      title: Focal depth and refraction
+    - id: UV-L10.04
+      title: Individual points
+    - id: UV-L10.05
+      title: Point spacing and density
+    - id: UV-L10.06
+      title: Internal lettering
+    - id: UV-L10.07
+      title: Vector artwork
+    - id: UV-L10.08
+      title: Photographic artwork
+    - id: UV-L10.09
+      title: Parallel planes
+    - id: UV-L10.10
+      title: Miniature keychain
+  - id: UV-L11
+    title: Three-Dimensional Subsurface Engraving
+    topics:
+    - id: UV-L11.01
+      title: Point clouds
+    - id: UV-L11.02
+      title: Supported model formats
+    - id: UV-L11.03
+      title: Horizontal and vertical spacing
+    - id: UV-L11.04
+      title: Geometric calibration
+    - id: UV-L11.05
+      title: Surface versus volumetric points
+    - id: UV-L11.06
+      title: Density and brightness
+    - id: UV-L11.07
+      title: Architecture
+    - id: UV-L11.08
+      title: Portrait and sculptural forms
+    - id: UV-L11.09
+      title: Combined internal and external engraving
+- id: UV-dimensional
+  title: Dimensional Fabrication
+  modules:
+  - id: UV-L12
+    title: Controlled Depth and Relief
+    topics:
+    - id: UV-L12.01
+      title: Measuring material removal
+    - id: UV-L12.02
+      title: Depth per pass
+    - id: UV-L12.03
+      title: Volumetric removal rate
+    - id: UV-L12.04
+      title: Depth uniformity
+    - id: UV-L12.05
+      title: Sidewall characterization
+    - id: UV-L12.06
+      title: Uniform recess
+    - id: UV-L12.07
+      title: Discrete multilevel relief
+    - id: UV-L12.08
+      title: Continuous grayscale relief
+    - id: UV-L12.09
+      title: Raised relief
+    - id: UV-L12.10
+      title: Deep engraving and focal adjustment
+    - id: UV-L12.11
+      title: Finishing
+    - id: UV-L12.12
+      title: Challenge coin
+    - id: UV-L12.13
+      title: Copper medallion
+  - id: UV-L13
+    title: Precision Tooling
+    topics:
+    - id: UV-L13.01
+      title: Positive and negative tooling
+    - id: UV-L13.02
+      title: Mirrored artwork
+    - id: UV-L13.03
+      title: Acrylic stamps
+    - id: UV-L13.04
+      title: Copper stamps
+    - id: UV-L13.05
+      title: Brass stamps
+    - id: UV-L13.06
+      title: Stainless steel stamps
+    - id: UV-L13.07
+      title: Fine features
+    - id: UV-L13.08
+      title: Complementary male and female tooling
+    - id: UV-L13.09
+      title: Dimensional accuracy
+    - id: UV-L13.10
+      title: Surface quality
+    - id: UV-L13.11
+      title: Functional durability
+  - id: UV-L14
+    title: Precision Cutting, Drilling and Micromachining
+    topics:
+    - id: UV-L14.01
+      title: Through ablation
+    - id: UV-L14.02
+      title: Kerf characterization
+    - id: UV-L14.03
+      title: Minimum hole diameter
+    - id: UV-L14.04
+      title: Taper and sidewalls
+    - id: UV-L14.05
+      title: Paper cutting
+    - id: UV-L14.06
+      title: Thin acrylic cutting
+    - id: UV-L14.07
+      title: Compatible polymer film
+    - id: UV-L14.08
+      title: Brass sheet
+    - id: UV-L14.09
+      title: Copper sheet
+    - id: UV-L14.10
+      title: Stainless steel sheet
+    - id: UV-L14.11
+      title: Glass drilling
+    - id: UV-L14.12
+      title: Maximum practical thickness
+    - id: UV-L14.13
+      title: Accuracy and repeatability

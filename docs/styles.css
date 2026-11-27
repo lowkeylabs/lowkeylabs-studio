@@ -1,0 +1,14 @@
+/* Minimal studio identity; retain Quarto's responsive layout. */
+:root {
+  --bs-link-color: #345b79;
+  --bs-link-hover-color: #203c52;
+}
+.navbar {
+  border-bottom: 1px solid #dedede;
+}
+.navbar-brand {
+  font-weight: 600;
+}
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+}

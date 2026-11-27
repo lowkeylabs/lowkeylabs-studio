@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>lowkeylabs Studies</title>
+<link>https://lowkeylabs.com/studies/notebook.html</link>
+<atom:link href="https://lowkeylabs.com/studies/notebook.xml" rel="self" type="application/rss+xml"/>
+<description>An open studio laboratory for material and process studies.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Fri, 27 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Exploring the Capabilities of the UV Laser</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://lowkeylabs.com/studies/studies/investigation-uv-laser/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="purpose" class="level2">
+<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
+<p>Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1.</p>
+</section>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<ul>
+<li>Characterize material interactions and the effects of processing parameters.</li>
+<li>Establish documented methods, evaluation criteria and repeatable processing conditions where feasible.</li>
+<li>Explore line, tone, texture, form and other artistic possibilities through physical samples.</li>
+<li>Develop educational resources grounded in documented evidence.</li>
+</ul>
+</section>
+<section id="scope" class="level2">
+<h2 class="anchored" data-anchor-id="scope">Scope</h2>
+<p>The planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.</p>
+<p>The initial work focuses on the UV laser independently of other laser technologies. The detailed roadmap will be maintained alongside this investigation as the program develops.</p>
+</section>
+<section id="research-approach" class="level2">
+<h2 class="anchored" data-anchor-id="research-approach">Research approach</h2>
+<p>Use focused experiments to examine material identity, preparation, focus, processing parameters and outcomes. Treat external settings as hypotheses for local evaluation. Preserve unsuccessful results and distinguish observations from interpretations, repeatability and transferability.</p>
+<p>Material compatibility, extraction, optical safety and equipment limitations must be evaluated before experimental work. Proposed research activities are not validated operating procedures.</p>
+</section>
+<section id="progress" class="level2">
+<h2 class="anchored" data-anchor-id="progress">Progress</h2>
+<p>This document establishes the investigation and its objectives. Individual experiments, references, observations and learning resources will be documented separately as the collection grows.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>UV</category>
+  <category>Investigation</category>
+  <category>Digital Fabrication</category>
+  <guid>https://lowkeylabs.com/studies/studies/investigation-uv-laser/</guid>
+  <pubDate>Fri, 27 Nov 2026 05:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

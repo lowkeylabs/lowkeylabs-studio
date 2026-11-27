@@ -1,0 +1,22 @@
+---
+title: "Material & Process Studies"
+toc: false
+---
+
+An open studio laboratory exploring digital fabrication, materials, artistic practice and education.
+
+*Materializing and memorializing inquiry.*
+
+## Our approach
+
+We turn questions into physical experiments and preserve the methods, observations, artifacts and discoveries that result. Technical characterization and artistic exploration inform one another. Unsuccessful and inconclusive results are part of the record, alongside successful work.
+
+## Current research
+
+[Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd) is our initial investigation, examining material interactions, precision fabrication and creative applications using the xTool X1.
+
+## Explore the laboratory
+
+Visit the [Studio Notebook](notebook.qmd) for the evolving record of inquiry, or [Research](research.qmd) for larger investigations. Learning resources will emerge from documented studies and tested procedures.
+
+lowkeylabs Studies is an initiative of [lowkeylabs LLC](https://lowkeylabs.com/), Richmond, Virginia.

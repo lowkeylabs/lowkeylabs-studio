@@ -1,0 +1,14 @@
+---
+title: Research
+toc: false
+---
+
+Our investigations bring together technical research, artistic inquiry and education. Each larger study may have a roadmap of questions and planned work, with evidence preserved in independently maintained study documents.
+
+## Current investigations
+
+### [Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd)
+
+An exploratory program using the xTool X1 UV laser to characterize material interactions, investigate precision processes and develop creative and educational applications.
+
+Future investigations may address CO2, diode and MOPA lasers and cross-technology studies.

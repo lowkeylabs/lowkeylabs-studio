@@ -53,9 +53,19 @@ The initial Quarto target is 1.11.9. Record actual tool versions when establishi
 
 ## Current implementation stage
 
-Phase 1 establishes the foundational documents and is ready for closure when this reviewed baseline is committed. Phase 2 (Minimal Quarto website) is the next implementation milestone. Website configuration, build targets, research content and Python tooling are subsequent work. There is not yet a project-specific build command or Python package.
+Phase 1 is complete. Phase 2 introduces the minimal Quarto website and the initial UV investigation. The Python package and roadmap generation remain subsequent work.
 
-The intended publication workflow is local Quarto rendering into `docs/` and GitHub Pages deployment from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing.
+## Local website workflow
+
+```bash
+make check
+make preview
+make render
+```
+
+`make check` reports tool versions. `make preview` starts a local preview; stop it with Ctrl+C. `make render` renders into `docs/` and creates `docs/.nojekyll`. Review generated changes before committing. These commands are pending local verification with Quarto 1.11.9.
+
+The intended publication workflow is GitHub Pages from `main:/docs`, followed later by automated deployment. Verify Pages settings and rendering before publishing. Do not push generated output until publication is intended.
 
 ## Authoring direction
 

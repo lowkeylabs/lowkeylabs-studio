@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "studies/**/index.qmd"
+
+website:
+  title: "lowkeylabs Studies"
+  description: "An open studio laboratory for material and process studies."
+  site-url: https://lowkeylabs.com/studies/
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: notebook.qmd
+        text: Studio Notebook
+      - href: research.qmd
+        text: Research
+    right:
+      - href: https://lowkeylabs.com/
+        text: lowkeylabs
+      - icon: github
+        href: https://github.com/lowkeylabs/studies
+        aria-label: GitHub repository
+  page-footer:
+    center: "© 2026 lowkeylabs LLC"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3

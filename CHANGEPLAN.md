@@ -16,10 +16,10 @@ Acceptance: purpose, single collection, roadmap responsibilities, publication mo
 
 ## Phase 2 — Minimal Quarto website
 
-- [ ] 2.1 Create `_quarto.yml`, `.gitignore`, Makefile, stylesheet and Home, Notebook and Research pages.
-- [ ] 2.2 Create the UV investigation document as the first real collection entry.
-- [ ] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
-- [ ] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
+- [x] 2.1 Create `_quarto.yml`, `.gitignore`, Makefile, stylesheet and Home, Notebook and Research pages.
+- [x] 2.2 Create the UV investigation document as the first real collection entry.
+- [x] 2.3 Verify local rendering and preview with Quarto 1.11.9; verify discovery, navigation, search and listing filters.
+- [x] 2.4 Render to `docs/`, preserve required publishing assets, verify `.nojekyll`, commit and publish through GitHub Pages.
 
 Acceptance: the site works locally and at https://lowkeylabs.com/studies/ including nested links and assets. Confirm actual Pages configuration before deployment. Document working commands in README.
 

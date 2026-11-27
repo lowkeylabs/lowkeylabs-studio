@@ -1,3 +1,5 @@
+/local-projects/
+
 .quarto/
 .venv/
 __pycache__/

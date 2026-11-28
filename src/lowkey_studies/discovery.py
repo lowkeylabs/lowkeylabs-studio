@@ -1,0 +1,82 @@
+"""Read-only, nonrecursive discovery of studies and native XS files."""
+
+from pathlib import Path
+
+
+def _checked_path(path: Path) -> Path:
+    """Reject symlink components before resolving a selected path."""
+    absolute = path.absolute()
+    for component in (*reversed(absolute.parents), absolute):
+        if component.is_symlink():
+            raise ValueError(f"Symbolic link is not supported: {component}")
+    return absolute.resolve(strict=True)
+
+
+def _directory(path: Path) -> Path:
+    resolved = _checked_path(path)
+    if not resolved.is_dir():
+        raise NotADirectoryError(resolved)
+    return resolved
+
+
+def _xs_files(directory: Path) -> tuple[Path, ...]:
+    return tuple(
+        sorted(
+            path
+            for path in directory.iterdir()
+            if path.suffix.lower() == ".xs" and not path.is_symlink() and path.is_file()
+        )
+    )
+
+
+def discover_studies(studies_root: Path) -> tuple[Path, ...]:
+    """Return immediate real directories in deterministic name order."""
+    return tuple(
+        sorted(
+            path
+            for path in _directory(studies_root).iterdir()
+            if not path.is_symlink() and path.is_dir()
+        )
+    )
+
+
+def discover_intake_projects(
+    repository_root: Path, source: Path | None = None
+) -> tuple[Path, ...]:
+    """Discover a selected XS file or directory; default intake is optional.
+
+    Relative explicit sources are interpreted relative to repository_root.
+    No other workspace is searched. Missing explicit sources raise an error.
+    """
+    root = _directory(repository_root)
+    selected = root / "local-projects" if source is None else root / source
+    try:
+        selected = _checked_path(selected)
+    except FileNotFoundError:
+        if source is None:
+            return ()
+        raise
+    if selected.is_dir():
+        return _xs_files(selected)
+    if selected.is_file() and selected.suffix.lower() == ".xs":
+        return (selected,)
+    raise ValueError(f"Expected an XS file or directory: {selected}")
+
+
+def discover_study_projects(study: Path) -> tuple[Path, ...]:
+    """Return immediate regular XS files in a study, without parsing them."""
+    return _xs_files(_directory(study))
+
+
+def discover_uninitialized_studies(studies_root: Path) -> tuple[Path, ...]:
+    """Return studies missing index.qmd; reject invalid existing entries."""
+    missing: list[Path] = []
+    for study in discover_studies(studies_root):
+        document = study / "index.qmd"
+        if document.is_symlink():
+            raise ValueError(f"Symbolic link is not supported: {document}")
+        if not document.exists():
+            missing.append(study)
+        elif not document.is_file():
+            raise ValueError(f"Expected a regular QMD file: {document}")
+    return tuple(missing)

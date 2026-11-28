@@ -5,7 +5,7 @@
 help:
 	@printf '%s\n' 'make check        - report installed tool versions' 'make preview      - start local Quarto preview' 'make render       - render site into docs/ and add .nojekyll' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks'
 
-check:
+pre-check:
 	quarto --version
 	python3 --version
 	uv --version
@@ -38,3 +38,5 @@ typecheck:
 	uv run --locked pyright
 
 verify: test lint format-check typecheck
+
+check: test lint format typecheck coverage

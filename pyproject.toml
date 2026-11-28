@@ -20,7 +20,7 @@ build-backend = "hatchling.build"
 dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "pyright>=1.1.400,<2"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/lowkey_studies"]
+packages = ["src/lowkey_studies", "src/lowkey_xs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -41,5 +41,5 @@ venvPath = "."
 venv = ".venv"
 
 [tool.coverage.run]
-source = ["lowkey_studies"]
+source = ["lowkey_studies", "lowkey_xs"]
 branch = true

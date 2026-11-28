@@ -22,13 +22,13 @@ test:
 	uv run --locked pytest
 
 coverage:
-	uv run --locked pytest --cov=lowkey_studies --cov-report=term-missing
+	uv run --locked pytest --cov=lowkey_studies --cov=lowkey_xs --cov-report=term-missing
 
 lint:
 	uv run --locked ruff check src tests --fix
 
 format:
-	uv run --locked ruff format src tests 
+	uv run --locked ruff format src tests
 
 format-check:
 	uv run --locked ruff format --check src tests
@@ -45,4 +45,3 @@ import-projects:
 
 init-studies:
 	uv run --locked lks init-studies
-

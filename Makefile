@@ -1,9 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help check preview render setup test coverage lint format format-check typecheck verify
-
+.PHONY: help pre-check check preview render setup test coverage lint format format-check typecheck verify import-projects
 
 help:
-	@printf '%s\n' 'make check        - report installed tool versions' 'make preview      - start local Quarto preview' 'make render       - render site into docs/ and add .nojekyll' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks'
+	@printf '%s\n' 'make pre-check    - report installed tool versions' 'make check        - run tests, lint, formatting, type checking and coverage' 'make preview      - start local Quarto preview' 'make render       - render site into docs/' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks' 'make import-projects [SOURCE=path] - import selected XS projects'
 
 pre-check:
 	quarto --version

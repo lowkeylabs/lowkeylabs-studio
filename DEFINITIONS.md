@@ -20,7 +20,22 @@
 
 ## Naming
 
-Prefer descriptive names, optionally `<context>-<subject>` with underscores separating words in the subject. Import starts from the XS filename stem; safe normalization and collision handling must be documented. Existing names such as `diode-cork-coasters` remain valid. Neither QMD title nor XS filename must match the folder. Renaming a folder may change published URLs and incoming links; local relative references remain portable. Do not duplicate folder identity in front matter. Preserve original native filenames unless explicitly curated.
+Prefer descriptive names, optionally `<context>-<subject>` with underscores separating words in the subject. Existing names such as `diode-cork-coasters` remain valid. Neither QMD title nor XS filename must match the folder. Renaming a folder may change published URLs and incoming links; local relative references remain portable. Do not duplicate folder identity in front matter. Preserve original native filenames unless explicitly curated.
+
+Import normalizes the XS filename stem by lowercasing it, replacing runs of characters outside ASCII letters, digits, underscores and hyphens with one underscore, and stripping leading and trailing underscores and hyphens. Empty normalized names, occupied study names (case-insensitive), and distinct new contents competing for the same normalized name are collisions. Import does not invent suffixes or overwrite existing folders. This is an import convention, not a restriction on manually named studies.
+
+## Import matching
+
+Discovery examines immediate XS files in the selected intake directory or a single selected XS file, and immediate XS files within immediate study directories. XS suffix matching is case-insensitive. Unrelated files and symlink entries are ignored; explicitly selected symlink paths are rejected.
+
+- **Identical:** SHA-256 matches one or more curated files, regardless of folder or filename. No new copy is needed.
+- **Changed:** nonidentical bytes, exactly one matching embedded project ID, and no conflicting filename candidate.
+- **Ambiguous:** conflicting identity or filename candidates, missing identity when exact matching fails, or distinct new contents sharing an embedded project ID in the intake batch. A missing curated identity also prevents otherwise unmatched sources from being confidently classified as new.
+- **New:** no exact, identity or case-insensitive filename match, with sufficient identity information to distinguish the source.
+- **Collision:** a new source cannot be assigned its normalized folder safely.
+- **Imported:** a new source was copied unchanged into a newly created study folder, with its original filename and verified fingerprint.
+
+Exact matches take precedence over identity checks. Filenames alone do not establish identity. Malformed archives encountered during identity extraction are errors. Conflicts require human reconciliation; import does not replace existing native files or initialize QMD. Batch import is not an all-or-nothing transaction.
 
 ## Fabrication concepts
 
@@ -74,7 +89,7 @@ Prefer descriptive names, optionally `<context>-<subject>` with underscores sepa
 
 **Evidence drift:** changes to a configuration that may make previously documented observations inapplicable.
 
-**File fingerprint:** cryptographic hash (proposed SHA-256) of source bytes.
+**File fingerprint:** SHA-256 cryptographic hash of source bytes.
 
 **Semantic fingerprint:** proposed hash of normalized meaningful configuration, independent of incidental serialization changes.
 

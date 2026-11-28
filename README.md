@@ -27,16 +27,19 @@ mkdir -p ~/projects
 cd ~/projects
 git clone git@github.com:lowkeylabs/studies.git
 cd studies
-git status
-make check
+make pre-check
+make setup
+make verify
 ```
 
-SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.11.9. Python and uv are available per maintainer; package/test infrastructure is planned.
+SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.11.9. The Python package uses Python 3.14, uv, Click, ruamel.yaml, pytest, pytest-cov, Ruff and Pyright. The distribution is `lowkey-studies`, the Python namespace is `lowkey_studies`, and the installed CLI is `lks`.
 
 ## Repository layout
 
 ```text
 local-projects/                 # optional local workspace; Git-ignored
+src/lowkey_studies/             # Python maintenance tools
+tests/                          # automated tests
 studies/                        # curated collection
   diode-cork-coasters/
     Baird-calavera.xs
@@ -50,21 +53,27 @@ studies/                        # curated collection
 docs/                           # generated website
 ```
 
-This is the curated layout at `833cd735f48b61d293f21e7d2fedaca9e2f32c84`, with the optional local workspace shown for context. A fresh clone does not contain that workspace. Three study folders still need QMD initialization. The UV investigation is valid without XS.
+A fresh clone does not contain the optional local workspace. At the Phase 6 baseline three study folders still need QMD initialization. The UV investigation is valid without XS.
 
 ## Current commands
 
-```bash
-make check
-make preview
-make render
-```
+| Command | Purpose |
+| --- | --- |
+| `make pre-check` | Report installed tool versions |
+| `make setup` | Synchronize the locked Python environment |
+| `make test` | Run automated tests |
+| `make verify` | Run tests, lint, format check and type checking without formatting files |
+| `make check` | Run tests, lint, formatting, type checking and coverage; may modify formatting |
+| `make coverage` | Run tests with coverage |
+| `make lint` / `make format-check` / `make typecheck` | Individual checks |
+| `make format` | Format Python source and tests |
+| `make import-projects` | Explicitly import selected XS projects |
+| `make preview` | Start local Quarto preview (Ctrl+C to stop) |
+| `make render` | Render to `docs/` |
 
-`check` reports tool versions; `preview` starts local Quarto preview (Ctrl+C to stop); `render` renders to `docs/` and creates `docs/.nojekyll`. Local rendering and committed HTML were verified previously; interactive and live Pages checks remain open. Review generated changes before committing. Intended publication is `main:/docs`; verify actual settings before deployment.
+Local rendering and committed HTML were verified previously; interactive and live Pages checks remain open. Review generated changes before committing. Intended publication is `main:/docs`; verify actual settings before deployment.
 
-## Planned everyday workflows
-
-The following targets are proposed, **not implemented at the baseline**.
+## Everyday workflows
 
 ### A. Add fabrication projects
 
@@ -72,34 +81,47 @@ Place XS files authorized for public access into the optional `local-projects/` 
 
 ```bash
 make import-projects
+```
+
+Alternatively, select a directory or individual XS file:
+
+```bash
+make import-projects SOURCE=/path/to/projects
+make import-projects SOURCE="/path/to/Project Name.xs"
+uv run --locked lks import-projects --source /path/to/projects
+uv run --locked lks --help
+```
+
+Import recognizes exact byte matches anywhere in immediate study folders, creates folders for genuinely new sources, and reports changed versions, ambiguous identities and collisions without overwriting. It preserves original native filenames and does not create QMD. An absent default intake is a successful no-op; an invalid explicit source is an error. The CLI exits nonzero for unresolved conflicts or operational errors; eligible files may already have been imported when a conflict is reported. See DEFINITIONS.md for matching and naming rules.
+
+You may also manually copy selected files into study folders. The following commands are planned, not yet implemented:
+
+```bash
 make init-studies
 make sync-metadata
 ```
 
-Alternatively, use the proposed `make import-projects SOURCE=/path/to/projects` interface or manually copy selected files into study folders. A future `make sync` combines initialization and metadata synchronization only; ingestion remains explicit. Import recognizes existing copies even in renamed folders, creates folders for new sources and reports conflicts rather than overwriting. Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study.
+Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study. A future `make sync` combines initialization and metadata synchronization only; ingestion remains explicit.
 
 ### B. Elaborate existing studies
 
-Edit `index.qmd` directly. Add processes, procedures, observations, images of drafts/final artifacts, measurements, references or additional native projects as appropriate. Run `make sync-metadata` after source changes. No prescribed sections or lifecycle. Keep evidence tied to the configuration that produced it.
+Edit `index.qmd` directly. Add processes, procedures, observations, images of drafts/final artifacts, measurements, references or additional native projects as appropriate. Run the planned `make sync-metadata` after source changes once implemented. No prescribed sections or lifecycle. Keep evidence tied to the configuration that produced it.
 
 ### C. Capture notes and ideas
 
 ```bash
 mkdir studies/note-crystal_focusing
-make init-studies
 ```
 
-Edit the new QMD. No XS required. Folder names are independent of content; use descriptive names and relative links. Renaming may require updating incoming links.
+Create `index.qmd` manually until the planned `make init-studies` is implemented. No XS required. Folder names are independent of content; use descriptive names and relative links. Renaming may require updating incoming links.
 
 ### D. Publish
 
 ```bash
-make sync-metadata
-make validate
 make render
 ```
 
-The first two targets are planned. Review drift and Git diffs before publishing. Rendering stays separate from source modification. A future `make test` runs automated tests. Detailed generated summaries and thematic views will follow native Quarto listings.
+The planned `make sync-metadata` and `make validate` will precede rendering when implemented. Review drift and Git diffs before publishing. Rendering stays separate from source modification. Detailed generated summaries and thematic views will follow native Quarto listings.
 
 ## Authoring and safety
 
@@ -109,4 +131,4 @@ Check material compatibility, extraction, optical safeguards, fire precautions a
 
 ## Current stage and licensing
 
-Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 begins with the Python development foundation. Python maintenance scripts are future work. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.
+Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 provides the Python foundation. Phase 6 import implementation and CLI integration are in place; real XS acceptance remains to be confirmed. Phase 7 introduces study initialization. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.

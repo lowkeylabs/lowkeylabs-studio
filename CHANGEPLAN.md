@@ -5,26 +5,10 @@
 Implement small independently verifiable slices, leaving a useful collection or functioning website at each stage. Research, artistic work and education may proceed independently of software milestones. Update foundational documents when decisions change. Check off work only after verification or explicit maintainer acceptance; retain limitations.
 
 
-## Phase 5 — Python foundation
-
-- [x] 5.1 Initialize minimal uv-managed `lowkey_studies` package with Python 3.14, pytest, pytest-cov, Ruff, Pyright and appropriate YAML parsing/editing support (proposed ruamel.yaml). Commit the lock file, add a smoke test and development Makefile targets; preserve existing Quarto targets.
-- [x] 5.2 Establish read-only discovery of explicitly selected intake files and immediate study folders, native files and missing QMD, safe paths and deterministic ordering. Handle absent optional default intake gracefully.
-- [x] 5.3 Establish fixtures and tests for missing, malformed and ambiguous inputs; reject duplicate YAML keys.
-
-Acceptance: clean environment runs tests, lint and type checks; no unnecessary framework; no dependency on Quarto for knowledge processing; clean checkout works without local-projects; existing Quarto targets preserved.
-
-## Phase 6 — Import projects
-
-- [x] 6.1 Discover XS files, ignore unrelated files, match identical existing curated copies independent of folder names.
-- [x] 6.2 Create safely named folders and copy genuinely new files unchanged; report collisions, changed versions and ambiguous matches without overwrite.
-- [x] 6.3 Expose independent proposed `make import-projects` target, defaulting to optional `local-projects/`, with explicit alternative source support.
-
-Acceptance: explicitly supplied copies of the three curated pilot files produce zero new folders; new file produces one folder and unchanged copy, no QMD; renamed/consolidated folders recognized; repeated run no-op; conflicts reported. Define matching policy using actual fixtures, not filename alone.
-
 ## Phase 7 — Initialize studies
 
-- [ ] 7.1 Create minimal default `index.qmd` for folders lacking one, including empty/manual folders.
-- [ ] 7.2 Preserve existing QMD byte-for-byte; editable title and ordinary Quarto metadata, no invented experimental facts.
+- [x] 7.1 Create minimal default `index.qmd` for folders lacking one, including empty/manual folders.
+- [x] 7.2 Preserve existing QMD byte-for-byte; editable title and ordinary Quarto metadata, no invented experimental facts.
 - [ ] 7.3 Expose proposed `make init-studies` target.
 
 Acceptance: baseline creates three documents, leaves UV document unchanged; no XS required; rerun no-op; Quarto discovers initialized entries.

@@ -40,3 +40,6 @@ typecheck:
 verify: test lint format-check typecheck
 
 check: test lint format typecheck coverage
+
+import-projects:
+	uv run --locked lks import-projects $(if $(SOURCE),--source "$(SOURCE)")

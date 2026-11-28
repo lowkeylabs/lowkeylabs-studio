@@ -1,0 +1,37 @@
+"""Command-line entry points for explicit study maintenance."""
+
+from pathlib import Path
+
+import click
+
+from lowkey_studies.importing import import_projects
+
+
+@click.group()
+def cli() -> None:
+    """Maintain the lowkeylabs Studies collection."""
+
+
+@cli.command("import-projects")
+@click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
+@click.option("--source", type=click.Path(path_type=Path), default=None)
+def import_command(repository_root: Path, source: Path | None) -> None:
+    """Import selected XS projects without overwriting curated files."""
+    try:
+        results = import_projects(repository_root, source)
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    if not results:
+        click.echo("No intake projects found.")
+        return
+    conflicts = 0
+    for project, result in results.items():
+        click.echo(f"{result.status}: {project}")
+        if result.destination is not None:
+            click.echo(f"  Destination: {result.destination}")
+        for match in result.matches:
+            click.echo(f"  Match: {match}")
+        if result.status not in ("imported", "identical"):
+            conflicts += 1
+    if conflicts:
+        raise click.ClickException(f"{conflicts} unresolved import conflict(s).")

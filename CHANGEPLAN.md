@@ -16,8 +16,8 @@ Acceptance: clean environment runs tests, lint and type checks; no unnecessary f
 ## Phase 6 — Import projects
 
 - [x] 6.1 Discover XS files, ignore unrelated files, match identical existing curated copies independent of folder names.
-- [ ] 6.2 Create safely named folders and copy genuinely new files unchanged; report collisions, changed versions and ambiguous matches without overwrite.
-- [ ] 6.3 Expose independent proposed `make import-projects` target, defaulting to optional `local-projects/`, with explicit alternative source support.
+- [x] 6.2 Create safely named folders and copy genuinely new files unchanged; report collisions, changed versions and ambiguous matches without overwrite.
+- [x] 6.3 Expose independent proposed `make import-projects` target, defaulting to optional `local-projects/`, with explicit alternative source support.
 
 Acceptance: explicitly supplied copies of the three curated pilot files produce zero new folders; new file produces one folder and unchanged copy, no QMD; renamed/consolidated folders recognized; repeated run no-op; conflicts reported. Define matching policy using actual fixtures, not filename alone.
 

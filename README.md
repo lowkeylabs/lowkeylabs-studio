@@ -68,6 +68,7 @@ A fresh clone does not contain the optional local workspace. At the Phase 6 base
 | `make lint` / `make format-check` / `make typecheck` | Individual checks |
 | `make format` | Format Python source and tests |
 | `make import-projects` | Explicitly import selected XS projects |
+| `make init-studies` | Create missing study documents |
 | `make preview` | Start local Quarto preview (Ctrl+C to stop) |
 | `make render` | Render to `docs/` |
 
@@ -94,14 +95,14 @@ uv run --locked lks --help
 
 Import recognizes exact byte matches anywhere in immediate study folders, creates folders for genuinely new sources, and reports changed versions, ambiguous identities and collisions without overwriting. It preserves original native filenames and does not create QMD. An absent default intake is a successful no-op; an invalid explicit source is an error. The CLI exits nonzero for unresolved conflicts or operational errors; eligible files may already have been imported when a conflict is reported. See DEFINITIONS.md for matching and naming rules.
 
-You may also manually copy selected files into study folders. The following commands are planned, not yet implemented:
+You may also manually copy selected files into study folders. Initialize missing study documents explicitly:
 
 ```bash
 make init-studies
-make sync-metadata
+# Equivalent: uv run --locked lks init-studies
 ```
 
-Initialization creates missing QMD only. Sync derives YAML metadata from all XS files in each study. A future `make sync` combines initialization and metadata synchronization only; ingestion remains explicit.
+Initialization creates missing QMD only, with an editable title and no inferred experimental metadata. Existing documents remain unchanged. The planned `make sync-metadata` derives YAML metadata from all XS files in each study. A future `make sync` combines initialization and metadata synchronization only; ingestion remains explicit.
 
 ### B. Elaborate existing studies
 
@@ -111,9 +112,10 @@ Edit `index.qmd` directly. Add processes, procedures, observations, images of dr
 
 ```bash
 mkdir studies/note-crystal_focusing
+make init-studies
 ```
 
-Create `index.qmd` manually until the planned `make init-studies` is implemented. No XS required. Folder names are independent of content; use descriptive names and relative links. Renaming may require updating incoming links.
+Edit the newly initialized `index.qmd`. No XS required. Folder names are independent of content; use descriptive names and relative links. Renaming may require updating incoming links.
 
 ### D. Publish
 
@@ -131,4 +133,4 @@ Check material compatibility, extraction, optical safeguards, fire precautions a
 
 ## Current stage and licensing
 
-Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 provides the Python foundation. Phase 6 import implementation and CLI integration are in place; real XS acceptance remains to be confirmed. Phase 7 introduces study initialization. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.
+Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 provides the Python foundation. Phase 6 import implementation and CLI integration are in place; real XS acceptance remains to be confirmed. Phase 7 implements study initialization and CLI integration; baseline initialization and Quarto acceptance remain to be confirmed. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.

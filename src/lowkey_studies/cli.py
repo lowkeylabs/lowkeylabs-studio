@@ -5,6 +5,7 @@ from pathlib import Path
 import click
 
 from lowkey_studies.importing import import_projects
+from lowkey_studies.initialization import initialize_studies
 
 
 @click.group()
@@ -35,3 +36,18 @@ def import_command(repository_root: Path, source: Path | None) -> None:
             conflicts += 1
     if conflicts:
         raise click.ClickException(f"{conflicts} unresolved import conflict(s).")
+
+
+@cli.command("init-studies")
+@click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
+def init_command(repository_root: Path) -> None:
+    """Create missing study documents without overwriting existing ones."""
+    try:
+        created = initialize_studies(repository_root)
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    if not created:
+        click.echo("No study documents need initialization.")
+        return
+    for document in created:
+        click.echo(f"created: {document}")

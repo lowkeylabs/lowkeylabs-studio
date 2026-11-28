@@ -5,14 +5,6 @@
 Implement small independently verifiable slices, leaving a useful collection or functioning website at each stage. Research, artistic work and education may proceed independently of software milestones. Update foundational documents when decisions change. Check off work only after verification or explicit maintainer acceptance; retain limitations.
 
 
-## Phase 7 — Initialize studies
-
-- [x] 7.1 Create minimal default `index.qmd` for folders lacking one, including empty/manual folders.
-- [x] 7.2 Preserve existing QMD byte-for-byte; editable title and ordinary Quarto metadata, no invented experimental facts.
-- [ ] 7.3 Expose proposed `make init-studies` target.
-
-Acceptance: baseline creates three documents, leaves UV document unchanged; no XS required; rerun no-op; Quarto discovers initialized entries.
-
 ## Phase 8 — Native XS characterization and extraction
 
 Confirm authorization for representative native fixtures before using them in public tests.

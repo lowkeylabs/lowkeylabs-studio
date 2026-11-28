@@ -7,15 +7,15 @@ Implement small independently verifiable slices, leaving a useful collection or 
 
 ## Phase 5 — Python foundation
 
-- [ ] 5.1 Initialize minimal uv-managed `lowkey_studies` package with Python 3.14, pytest, pytest-cov, Ruff, Pyright and appropriate YAML parsing/editing support (proposed ruamel.yaml). Commit the lock file, add a smoke test and development Makefile targets; preserve existing Quarto targets.
-- [ ] 5.2 Establish read-only discovery of explicitly selected intake files and immediate study folders, native files and missing QMD, safe paths and deterministic ordering. Handle absent optional default intake gracefully.
-- [ ] 5.3 Establish fixtures and tests for missing, malformed and ambiguous inputs; reject duplicate YAML keys.
+- [x] 5.1 Initialize minimal uv-managed `lowkey_studies` package with Python 3.14, pytest, pytest-cov, Ruff, Pyright and appropriate YAML parsing/editing support (proposed ruamel.yaml). Commit the lock file, add a smoke test and development Makefile targets; preserve existing Quarto targets.
+- [x] 5.2 Establish read-only discovery of explicitly selected intake files and immediate study folders, native files and missing QMD, safe paths and deterministic ordering. Handle absent optional default intake gracefully.
+- [x] 5.3 Establish fixtures and tests for missing, malformed and ambiguous inputs; reject duplicate YAML keys.
 
 Acceptance: clean environment runs tests, lint and type checks; no unnecessary framework; no dependency on Quarto for knowledge processing; clean checkout works without local-projects; existing Quarto targets preserved.
 
 ## Phase 6 — Import projects
 
-- [ ] 6.1 Discover XS files, ignore unrelated files, match identical existing curated copies independent of folder names.
+- [x] 6.1 Discover XS files, ignore unrelated files, match identical existing curated copies independent of folder names.
 - [ ] 6.2 Create safely named folders and copy genuinely new files unchanged; report collisions, changed versions and ambiguous matches without overwrite.
 - [ ] 6.3 Expose independent proposed `make import-projects` target, defaulting to optional `local-projects/`, with explicit alternative source support.
 

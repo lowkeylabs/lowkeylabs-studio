@@ -66,7 +66,7 @@ Validation is read-only. It checks source references, metadata consistency, coll
 
 ## Native fabrication extraction
 
-`lowkey_xs` owns read-only extraction, parameter semantics and within-canvas comparison. `lowkey_studies` owns presentation and maintenance. Supported boundaries are recorded in PHASE8.8-ACCEPTANCE.md. Unknown values remain unknown; extraction failures must not erase synchronized metadata.
+`lowkey_xs` owns read-only extraction, parameter semantics and within-canvas comparison. `lowkey_studies` owns presentation and maintenance. Unknown values remain unknown; extraction failures must not erase synchronized metadata.
 
 XS is a portable fabrication document, not proof of execution. Characterize actual archive versions and optional fields before formalizing a schema. Preserve project identity, name, description, notes, reminder flags, cover, equipment, canvases, layers, groups, artwork relationships and effective processing settings where supported. My Space tags may not be portable; do not depend on them without evidence.
 

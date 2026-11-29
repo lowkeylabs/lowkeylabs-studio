@@ -151,6 +151,6 @@ Keep authored metadata and narrative separate from the proposed software-owned `
 
 Check material compatibility, extraction, optical safeguards, fire precautions and supervision before fabrication. Educational activities need appropriate institutional approval. Do not commit private customer information, embedded notes, proprietary designs, student information or unauthorized third-party assets. A public repository is public even if a file is excluded from the website. Private projects remain outside the curated collection, for example in My Space or OneDrive. The optional local workspace is ignored by Git; publication exclusion must also be verified. Native-file download policy remains open.
 
-## Current stage and licensing
+## Licensing
 
-Completed Phases 1–4 have been removed from the active CHANGEPLAN by the maintainer; historical records remain in Git. Phase 5 provides the Python foundation. Phase 6 import implementation and CLI integration are in place; real XS acceptance remains to be confirmed. Phase 7 implements study initialization and CLI integration; baseline initialization and Quarto acceptance remain to be confirmed. Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.
+Licensing for software, educational resources and creative work remains undecided; public access does not grant reuse permission.

@@ -3,6 +3,7 @@
 import json
 
 from lowkey_xs.models import Artwork, Configuration
+from lowkey_xs.parameters import applicable_parameters
 from lowkey_xs.records import Record, record, sequence, string
 from lowkey_xs.technologies import LASERS
 
@@ -54,14 +55,7 @@ def resolve(
             tech, watts = "inkjet", None
         elif tech is None:
             diagnostics.append(f"Unknown laser: {laser_id}")
-        applicable = values.copy()
-        if tech in ("co2", "diode", "inkjet"):
-            for field in ("frequency", "pulseWidth"):
-                applicable.pop(field, None)
-        if values.get("defocus") is False:
-            applicable.pop("defocus_distance", None)
-        if values.get("enableKerf") is False:
-            applicable.pop("kerfDistance", None)
+        applicable = applicable_parameters(values, tech, op)
         configs.append(
             Configuration(
                 op, laser_id, tech, watts, values, applicable, tuple(sorted(ids))

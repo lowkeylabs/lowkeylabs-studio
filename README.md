@@ -5,6 +5,23 @@ An open studio laboratory for material and process studies, exploring digital fa
 Website: https://lowkeylabs.com/studies/  
 Repository: https://github.com/lowkeylabs/studies
 
+## Why Studies?
+
+Fabrication raises research questions; experiments reveal new effects; those effects inform products and customer work. Education and knowledge sharing emerge from all three areas.
+
+![Fabrication, research, and art and design overlap in lowkeylabs Studies.](assets/studies-purpose.svg)
+
+| Studio workflow | Purpose |
+| --- | --- |
+| Product development | Document reusable designs and manufacturing methods. |
+| Customer fabrication | Document customized or bespoke artifacts. |
+| Material characterization | Investigate a material, technology and operation. |
+| Effect development | Explore configurations that achieve intended aesthetic or physical effects. |
+
+Product and customer studies bring together XS files, photographs and narrative, complementing xTool Studio. Material investigations preserve trials, observations and photographs, including failures. Different recipes for the same material operation may intentionally produce different effects, such as light or dense frosting. Selected evidence-supported recipes may be shared with ATOMM Materials Lab; Studies retains the complete investigation.
+
+These are overlapping workflows, not required document types. Publish customer work only when authorized.
+
 ## Foundational documents
 
 - [Architecture](ARCHITECTURE.md): purpose and system design.

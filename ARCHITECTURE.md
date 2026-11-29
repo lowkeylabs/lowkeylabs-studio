@@ -4,6 +4,8 @@
 
 lowkeylabs Studies is an open studio laboratory for material and process studies, digital fabrication, artistic practice and education. It materializes and memorializes inquiry: turning questions into physical artifacts and preserving processes, observations, evidence and discoveries. It serves makers, artists, researchers, students and educators, including supervised secondary and university learning.
 
+Fabrication (products and customer realizations), research (material operations and recipes), and art and design (intentional effects) reinforce one another. Education and knowledge sharing draw on all three. See the purpose figure and workflows in README.md.
+
 ## Principles
 
 - Inquiry first: software supports studio work rather than prescribing it.
@@ -69,6 +71,8 @@ Validation is read-only. It checks source references, metadata consistency, coll
 XS is a portable fabrication document, not proof of execution. Characterize actual archive versions and optional fields before formalizing a schema. Preserve project identity, name, description, notes, reminder flags, cover, equipment, canvases, layers, groups, artwork relationships and effective processing settings where supported. My Space tags may not be portable; do not depend on them without evidence.
 
 Layers organize artwork, not necessarily technology. Groups may express manufacturing relationships such as sticker source artwork and derived cutting geometry. Resolve active device/mode, current artwork IDs, visibility/exclusions, profile bindings and overrides before reporting effective operations. Ignore obsolete bindings when computing current configurations; preserve diagnostic information. Distinguish technology (diode, UV, CO2, MOPA, inkjet), operation (print, cut, engrave) and workflow (print-and-cut). One material per XS is a useful studio convention, not a format guarantee. Unknown material codes, units and settings remain unknown. Never infer a Cartesian product of materials and technologies. Extract comprehensively, present selectively. Initial M2 examples support characterization; X1 and mixed configurations require further verification.
+
+Material operations preserve actual material–technology–operation associations, not inferred combinations of independent lists. Distinguish configured material from actual physical material, intended effect from observed effect, and saved settings from evidence-supported recipes. Product and customer studies combine native projects, photographs and narrative; links to reusable products are optional. Material and effect investigations may span projects. ATOMM Materials Lab is a potential sharing destination for selected recipes, not the authoritative experimental record. No submission integration or mandatory new schema is implied.
 
 ## Metadata ownership and drift
 

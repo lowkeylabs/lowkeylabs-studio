@@ -30,6 +30,8 @@ For Quarto, verify installed version, listing semantics, relative links, assets 
 
 ## Research and laboratory documentation
 
+Support product development, customer fabrication, material characterization and intentional effect development as overlapping workflows. Preserve native files and photographs for fabrication documentation; distinguish desired effects, observed results and recommended recipes. Treat ATOMM Materials Lab as an optional destination for selected evidence-supported recipes. Do not impose new schemas or publish customer material without authorization.
+
 Use optional roadmaps for objectives and desired knowledge space, not proof of capability or completion. Preserve the original UV research plan while simplifying future planning explicitly. Derive gaps from actual collection; missing documentation is not incompatibility. Do not infer Cartesian technology/material combinations. Distinguish references, attempts, successes, repeatability and transferability.
 
 For experiments, distinguish replication, characterization and exploration. State question, material, equipment, variables, controls, safety, test artifacts and evaluation criteria as appropriate. Favor screening followed by refinement and repeatability checks. Manufacturer and external settings are hypotheses, not guaranteed results. Shared wavelength does not establish interchangeable settings.

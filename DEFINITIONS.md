@@ -69,7 +69,15 @@ Exact matches take precedence over identity checks. Filenames alone do not estab
 
 **Semantic equivalence:** conservative equality of retained values and states within a comparable canvas/operation/laser context, not physical interchangeability.
 
-**Material recipe:** evidence-linked recommended configuration for a specified physical material and outcome. Community submission and mobile evidence capture remain deferred.
+**Product development:** design and documentation of a reusable product and its manufacturing method.
+
+**Customer fabrication:** realization and documentation of an individual customized or bespoke artifact; a reusable product relationship is optional.
+
+**Material operation:** an explicit association of material, technology and operation, independent of particular settings or outcomes.
+
+**Effect:** an intended or observed aesthetic or physical characteristic, such as tone, color, frosting, translucency, texture or relief. Different configurations of the same material operation may achieve distinct effects. Distinguish intention from observation.
+
+**Material recipe:** evidence-linked recommended configuration for a specified physical material, equipment, operation and desired effect or outcome. Multiple recipes may serve one material operation. Selected recipes may be shared with ATOMM Materials Lab; automated submission and mobile evidence capture remain deferred.
 
 ## Maintenance and metadata
 

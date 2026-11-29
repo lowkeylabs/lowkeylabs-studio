@@ -7,7 +7,7 @@ Implement small independently verifiable slices, leaving a useful collection or 
 
 ## Phase 9 — Metadata synchronization and drift
 
-- [ ] 9.1 Establish minimal owned YAML namespace and per-file/aggregate fields based on fixtures; preserve authored metadata and narrative.
+- [ ] 9.1 Establish minimal owned YAML namespace and per-file/aggregate fields based on fixtures; preserve actual material–technology–operation associations, authored metadata and narrative. Defer formal product, customer, effect and recipe schemas until representative studies justify them.
 - [ ] 9.2 Synchronize zero, one or multiple XS files; handle additions, removals, renames, changes and extraction failures deterministically.
 - [ ] 9.3 Implement read-only drift/check reporting for explicitly selected intake versus curated sources and XS versus YAML; validate authored assertions where comparable.
 - [ ] 9.4 Characterize semantic differences and reviewed evidence baselines; choose representation only when needed. Never silently acknowledge changed evidence.

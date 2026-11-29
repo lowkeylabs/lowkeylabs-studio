@@ -6,6 +6,7 @@ import click
 
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
+from lowkey_studies.inspection import inspect_project
 
 
 @click.group()
@@ -51,3 +52,20 @@ def init_command(repository_root: Path) -> None:
         return
     for document in created:
         click.echo(f"created: {document}")
+
+
+@cli.command("inspect-project")
+@click.argument("source", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option(
+    "--level", type=click.Choice(["summary", "detail", "raw"]), default="summary"
+)
+@click.option(
+    "--format", "output_format", type=click.Choice(["text", "json"]), default="text"
+)
+def inspect_command(source: Path, level: str, output_format: str) -> None:
+    """Inspect a selected XS file without importing or modifying it."""
+    try:
+        output = inspect_project(source, level, output_format)
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(output)

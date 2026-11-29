@@ -1,8 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help pre-check check preview render setup test coverage lint format format-check typecheck verify import-projects init-studies
+.PHONY: help pre-check check preview render setup test coverage lint format format-check typecheck verify import-projects init-studies inspect-project
 
 help:
-	@printf '%s\n' 'make pre-check    - report installed tool versions' 'make check        - run tests, lint, formatting, type checking and coverage' 'make preview      - start local Quarto preview' 'make render       - render site into docs/' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks' 'make import-projects [SOURCE=path] - import selected XS projects' 'make init-studies - initialize missing study documents'
+	@printf '%s\n' 'make pre-check    - report installed tool versions' 'make check        - run tests, lint, formatting, type checking and coverage' 'make preview      - start local Quarto preview' 'make render       - render site into docs/' 'make setup        - synchronize Python environment' 'make test         - run pytest' 'make coverage     - run tests with coverage' 'make lint         - run Ruff lint checks' 'make format       - format Python files' 'make format-check - check Python formatting' 'make typecheck    - run Pyright' 'make verify       - run all non-mutating Python checks' 'make import-projects [SOURCE=path] - import selected XS projects' 'make init-studies - initialize missing study documents' 'make inspect-project SOURCE=path [LEVEL=summary] [FORMAT=text]'
 
 pre-check:
 	quarto --version
@@ -25,7 +25,7 @@ coverage:
 	uv run --locked pytest --cov=lowkey_studies --cov=lowkey_xs --cov-report=term-missing
 
 lint:
-	uv run --locked ruff check src tests --fix
+	uv run --locked ruff check src tests
 
 format:
 	uv run --locked ruff format src tests
@@ -45,3 +45,7 @@ import-projects:
 
 init-studies:
 	uv run --locked lks init-studies
+
+inspect-project:
+	$(if $(strip $(SOURCE)),,$(error SOURCE must select an XS file))
+	uv run --locked lks inspect-project "$(SOURCE)" --level "$(or $(LEVEL),summary)" --format "$(or $(FORMAT),text)"

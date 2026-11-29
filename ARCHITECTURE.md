@@ -64,6 +64,8 @@ Validation is read-only. It checks source references, metadata consistency, coll
 
 ## Native fabrication extraction
 
+`lowkey_xs` owns read-only extraction, parameter semantics and within-canvas comparison. `lowkey_studies` owns presentation and maintenance. Supported boundaries are recorded in PHASE8.8-ACCEPTANCE.md. Unknown values remain unknown; extraction failures must not erase synchronized metadata.
+
 XS is a portable fabrication document, not proof of execution. Characterize actual archive versions and optional fields before formalizing a schema. Preserve project identity, name, description, notes, reminder flags, cover, equipment, canvases, layers, groups, artwork relationships and effective processing settings where supported. My Space tags may not be portable; do not depend on them without evidence.
 
 Layers organize artwork, not necessarily technology. Groups may express manufacturing relationships such as sticker source artwork and derived cutting geometry. Resolve active device/mode, current artwork IDs, visibility/exclusions, profile bindings and overrides before reporting effective operations. Ignore obsolete bindings when computing current configurations; preserve diagnostic information. Distinguish technology (diode, UV, CO2, MOPA, inkjet), operation (print, cut, engrave) and workflow (print-and-cut). One material per XS is a useful studio convention, not a format guarantee. Unknown material codes, units and settings remain unknown. Never infer a Cartesian product of materials and technologies. Extract comprehensively, present selectively. Initial M2 examples support characterization; X1 and mixed configurations require further verification.

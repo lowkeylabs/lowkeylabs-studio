@@ -15,6 +15,7 @@ def read_artwork(archive: XSArchive, cid: str, meta: Record) -> tuple[Artwork, .
         else [n for n in archive.names if n.startswith(prefix) and n.endswith(".json")]
     )
     groups = record(meta.get("groupData") or {})
+    layers = record(meta.get("layerData") or {})
     result: list[Artwork] = []
     seen: set[str] = set()
 
@@ -33,6 +34,11 @@ def read_artwork(archive: XSArchive, cid: str, meta: Record) -> tuple[Artwork, .
                 for tag in tags
             )
         )
+        layer = raw.get("layerTag")
+        if isinstance(layer, str):
+            visible = (
+                visible and record(layers.get(layer, {})).get("visible") is not False
+            )
         result.append(Artwork(ident, raw, parents, visible))
         if raw.get("type") == "COMPONENT":
             children = raw.get("flattenDisplayJSON")

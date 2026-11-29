@@ -74,13 +74,18 @@ def compact_text(project: Project, data: Record) -> str:
             ]
             blocks.append(block)
         fields["configurations"] = blocks
-    return render_text(data)
+    output = render_text(data)
+    if " (?)" in output:
+        output += "\n\n(?) = applicability undetermined."
+    return output
 
 
 def _heading(key: str) -> str:
     definition = parameter_definition(key)
     if definition is None:
         return key
+    if key in {"bitmapMode", "bitmapEngraveMode", "compensationStrength"}:
+        return definition.label
     return f"{definition.label} ({definition.unit or 'unit unverified'})"
 
 

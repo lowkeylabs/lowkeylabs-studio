@@ -65,6 +65,12 @@ Exact matches take precedence over identity checks. Filenames alone do not estab
 
 **Material:** substance or composition processed; distinguish form, coating, dimensions and preparation. Native material codes require verified mappings. One material per project is a convention, not a guarantee.
 
+**Resolved settings:** base profile values with ordered active overrides applied. Applicability is applicable, inapplicable or undetermined; missing is distinct from null.
+
+**Semantic equivalence:** conservative equality of retained values and states within a comparable canvas/operation/laser context, not physical interchangeability.
+
+**Material recipe:** evidence-linked recommended configuration for a specified physical material and outcome. Community submission and mobile evidence capture remain deferred.
+
 ## Maintenance and metadata
 
 **Import:** explicitly discover unrepresented intake projects, create study folders and copy native sources unchanged. Does not initialize QMD.

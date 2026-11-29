@@ -39,6 +39,8 @@ SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.
 ```text
 local-projects/                 # optional local workspace; Git-ignored
 src/lowkey_studies/             # Python maintenance tools
+src/lowkey_xs/                  # Read-only extraction and comparison
+tests/assets/                   # Native regression fixtures
 tests/                          # automated tests
 studies/                        # curated collection
   diode-cork-coasters/
@@ -53,7 +55,7 @@ studies/                        # curated collection
 docs/                           # generated website
 ```
 
-A fresh clone does not contain the optional local workspace. At the Phase 6 baseline three study folders still need QMD initialization. The UV investigation is valid without XS.
+A fresh clone does not contain the optional local workspace. The UV investigation is valid without XS.
 
 ## Current commands
 
@@ -69,6 +71,7 @@ A fresh clone does not contain the optional local workspace. At the Phase 6 base
 | `make format` | Format Python source and tests |
 | `make import-projects` | Explicitly import selected XS projects |
 | `make init-studies` | Create missing study documents |
+| `make inspect-project SOURCE=path LEVEL=summary FORMAT=text` | Read-only XS inspection; levels summary/detail/raw, formats text/json |
 | `make preview` | Start local Quarto preview (Ctrl+C to stop) |
 | `make render` | Render to `docs/` |
 

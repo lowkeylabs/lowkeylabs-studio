@@ -14,6 +14,11 @@ Confirm authorization for representative native fixtures before using them in pu
 - [ ] 8.3 Test hybrid inkjet/diode projects, sticker source/derived relationships, multiple canvases and repeated groups. Characterize X1 multi-laser samples and disabled objects when available.
 - [ ] 8.4 Normalize relevant facts, preserve unknown codes/units and diagnostics; establish shared read-only extraction interface.
 
+- [ ] 8.5 Read-only inspection CLI.
+- [ ] 8.6 Parameter semantics and permanent native regression fixtures.
+- [ ] 8.7 Conservative comparison and compact reporting.
+- [ ] 8.8 Final hardening and acceptance.
+
 Acceptance: fixtures have independently checked expected values; malformed/unsupported sources fail clearly; no invented material mappings; current configurations distinguished from stale profiles; no native writes. Record unsupported X1 cases explicitly rather than claiming general support.
 
 ## Phase 9 — Metadata synchronization and drift

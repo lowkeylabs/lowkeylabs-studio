@@ -11,7 +11,7 @@ Fabrication (products and customer realizations), research (material operations 
 - Inquiry first: software supports studio work rather than prescribing it.
 - Progressive elaboration: capture a brief note or import a project now; elaborate it when useful.
 - Study independence: directory names do not constrain content, titles or native filenames.
-- Single authoritative source for each fact: native files own saved fabrication configuration; authored narrative owns observations and interpretation. Synchronized metadata is a derived copy.
+- Single authoritative source for each fact: study-owned native files establish saved fabrication configurations for the study; authored narrative owns observations and interpretation. Synchronized metadata is a derived copy. External projects remain independently managed and may change outside the study.
 - Preserve evidence, including failures, uncertainty and changed hypotheses.
 - Human-directed collaboration: PROMPTS.md governs LLM assistance; decisions and publication remain human responsibilities.
 - Multiple perspectives: material, technology, operation, context and educational purpose are views, not storage hierarchies.
@@ -25,24 +25,27 @@ ARCHITECTURE.md governs design; DEFINITIONS.md governs terminology and conventio
 
 ```mermaid
 flowchart TD
-    A[xTool Studio / selected external files] --> B[Optional local-projects or explicit source]
-    B --> C[Import projects]
-    C --> D[studies: independent folders]
+    A[xTool Studio] --> B[Independent fabrication workspace]
+    B --> C[Explicit import or manual copy/move]
+    C --> D[Working studies: independent folders]
+    D -. Optional references .-> B
+    A --> D
     E[Manual authoring] --> D
     D --> F[Initialize missing QMD]
     F --> G[Synchronize derived YAML]
     G --> D
     D --> H[Read-only validation and generation]
-    H --> I[Quarto render]
+    H --> P[Explicitly selected publication collection]
+    P --> I[Quarto render]
     I --> J[docs: static website]
     J --> K[GitHub Pages]
 ```
 
-`local-projects/` is an optional, machine-specific, Git-ignored ingestion source and may serve as an xTool Studio workspace. Other explicitly selected files or directories may be imported. Private projects may remain in My Space or OneDrive. `studies/` holds curated knowledge. `docs/` is reproducible publication output. A fresh clone does not require an intake directory. Only projects authorized for public access may enter the curated collection. Public Git history is public regardless of Quarto exclusions.
+`local-projects/` is a conventional optional fabrication workspace, not a mandatory intake queue. It may reside within the repository (Git-ignored), elsewhere on a local filesystem, or on shared network storage. Intake is an explicit selection of projects for import. The working study collection may likewise reside outside the repository; maintenance selects one study root, defaulting to repository-relative `studies/`. For example, both workspaces may reside on shared storage accessible to XTS and WSL. Working studies may be private. The repository `studies/` collection contains only resources authorized for public access and may coincide with the working collection. Transfer to a separate publication collection is explicit and initially manual. `docs/` is reproducible publication output. A fresh clone does not require external storage. Public Git history is public regardless of Quarto exclusions.
 
 ### Study folders
 
-A study is an independently named directory immediately under `studies/`, with `index.qmd` and zero or more supporting resources. A newly created folder may temporarily lack its QMD until initialization. Resources can include XS, SVG, PNG, 3MF, photographs, videos, CSV measurements, references and optional roadmaps. Use local relative links. No mandatory sections, document types, asset subdirectories or lifecycle states are imposed. A study may document a customer project, method, artistic work, investigation, tutorial or informal idea. Multiple projects may coexist in one study. Folder names can change without rewriting intrinsic content; incoming links and published URLs may need repair.
+A study is an independently named directory immediately under `studies/`, with `index.qmd` and zero or more supporting resources. A newly created folder may temporarily lack its QMD until initialization. Resources can include XS, SVG, PNG, 3MF, photographs, videos, CSV measurements, references and optional roadmaps. Use local relative links. No mandatory sections, document types, asset subdirectories or lifecycle states are imposed. A study may document a customer project, method, artistic work, investigation, tutorial or informal idea. Multiple projects may coexist in one study. Colocated XS files establish the authoritative saved fabrication configurations; documentation should align with them while preserving historical observations. External XS references are optional context, not authoritative study sources. They may change independently and do not contribute automatically to derived fabrication metadata. Copy or move a project into a study when its configuration should become study-owned; no mandatory lifecycle stage is imposed. Folder names can change without rewriting intrinsic content; incoming links and published URLs may need repair.
 
 A descriptive context-subject naming convention is useful but not a constraint. Existing names remain valid. A known-context registry may support generated views without duplicating context in QMD. Artifact Builder identifiers may be shared where useful; the systems remain independent.
 
@@ -50,7 +53,7 @@ A descriptive context-subject naming convention is useful but not a constraint. 
 
 ### Import projects
 
-On explicit import, discover XS files in `local-projects/` by default or an explicitly supplied source file or directory, ignoring unrelated files and Windows download metadata. Report an absent default source without creating it; report an invalid explicit source clearly. Never implicitly scan private workspaces. Determine whether each source is already represented anywhere in the study collection, independent of folder names. Identical content is evidence of an existing copy. Embedded project IDs and filenames can help identify changed versions, but ambiguous matches must be reported. For a genuinely new source, create a folder using its filename stem (with safe normalization if needed), and copy the original file unchanged. Never silently overwrite, delete or relocate a curated file. Report collisions and changed sources for reconciliation. Import does not create QMD. One folder per new source is an initialization convention, not a permanent cardinality rule.
+On explicit import, discover XS files in `local-projects/` by default or an explicitly supplied source file or directory, ignoring unrelated files and Windows download metadata. Report an absent default source without creating it; report an invalid explicit source clearly. Never implicitly scan private workspaces. Determine whether each source is already represented anywhere in the study collection, independent of folder names. Identical content is evidence of an existing copy. Embedded project IDs and filenames are matching clues only; native IDs may change on ordinary saves. Absence of a matching ID does not establish unrelatedness. Ambiguous matches must be reported. Existing matching behavior is subject to review in Phase 9. For a genuinely new source, create a folder using its filename stem (with safe normalization if needed), and copy the original file unchanged. Never silently overwrite, delete or relocate a curated file. Report collisions and changed sources for reconciliation. Import does not create QMD. One folder per new source is an initialization convention, not a permanent cardinality rule.
 
 ### Initialize studies
 
@@ -58,11 +61,11 @@ Discover study folders and create a minimal `index.qmd` only where absent, inclu
 
 ### Synchronize metadata
 
-Discover zero, one or more XS files within each study. Extract and normalize relevant metadata using shared extraction code. Reconcile a clearly designated software-owned YAML section, provisionally `fabrication`, containing per-file information and appropriate study-level aggregates. Preserve authored fields, comments where feasible, and narrative bytes. Remove stale derived entries when sources are removed; do not erase metadata on extraction failure. Report errors and avoid partial misleading updates. Deterministic ordering and serialization make repeated runs against unchanged inputs no-ops. Sync reports changes before replacing derived values; a check mode reports without writing. No native source is modified.
+Discover zero, one or more study-owned XS files within each study of the selected root. Do not follow external references for synchronization. Extract and normalize relevant metadata using shared extraction code. Reconcile a clearly designated software-owned YAML section, provisionally `fabrication`, containing per-file information and appropriate study-level aggregates. Preserve authored fields, comments where feasible, and narrative bytes. Remove stale derived entries when sources are removed; do not erase metadata on extraction failure. Report errors and avoid partial misleading updates. Deterministic ordering and serialization make repeated runs against unchanged inputs no-ops. Sync reports changes before replacing derived values; a check mode reports without writing. No native source is modified.
 
 ### Validate, generate and render
 
-Validation is read-only. It checks source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives, catalogs and reports without overwriting authored resources. Quarto renders the current curated collection using native listings, search, filtering and RSS where useful. Rendering does not implicitly import or rewrite QMD. A composite maintenance command may run initialization and synchronization in order; ingestion remains a separate explicit action. Validation and rendering must not require or scan the local workspace. Verify that publication excludes private workspace resources. Review publication changes before committing.
+Validation is read-only. It checks source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives, catalogs and reports without overwriting authored resources. Quarto renders the current curated collection using native listings, search, filtering and RSS where useful. Rendering does not implicitly import or rewrite QMD. A composite maintenance command may run initialization and synchronization in order; ingestion remains a separate explicit action. Routine validation and rendering must not require or scan the fabrication workspace. Explicit external-reference checks may report unavailable resources without treating their absence as a failure of study-owned metadata. Publication must not depend on private external paths. Verify that publication excludes private workspace resources. Review publication changes before committing.
 
 ## Native fabrication extraction
 
@@ -78,7 +81,7 @@ Material operations preserve actual material–technology–operation associatio
 
 Authored title, description, date, categories, material assertions, narrative and observations remain human-owned. Extractable project metadata belongs to native files; synchronized YAML is a cache, not a second authority. Validate explicit authored assertions when comparable; unknown is not a contradiction. Preserve authored metadata for notes without XS.
 
-Distinguish intake-to-study file drift, study-to-YAML metadata drift, and changes that invalidate the relationship between evidence and a fabrication configuration. File SHA-256 detects byte changes; normalized semantic comparisons can identify meaningful changes independently of ZIP timestamps or obsolete bindings. Exact normalization and reviewed baseline representation are deferred. Synchronization must not imply experimental review or silently advance a reviewed baseline. Git preserves history but does not replace semantic comparison. Retain evidence-linked configurations or references to their revisions.
+Distinguish optional explicitly requested external-to-study comparisons, study-to-YAML metadata drift, and changes that may affect the relationship between evidence and a fabrication configuration. Independently managed external projects need not remain synchronized with study-owned copies. File SHA-256 detects byte changes; normalized semantic comparisons can identify meaningful changes independently of ZIP timestamps or obsolete bindings. Exact normalization and reviewed baseline representation are deferred. Synchronization must not imply experimental review or silently advance a reviewed baseline. Git preserves history but does not replace semantic comparison. Retain evidence-linked configurations or references to their revisions.
 
 ## Research and presentation
 
@@ -100,4 +103,4 @@ QMD for narrative and front matter; YAML for roadmaps and structured knowledge; 
 
 ## Deferred decisions
 
-Exact YAML schema, context/material registries, identity matching beyond initial cases, semantic fingerprint and review mechanism, recursive asset discovery, publication of downloadable native files, redirects, evidence grading, CI, licensing and advanced views remain open until justified by actual use.
+Exact study-root configuration and external-reference syntax, YAML schema, context/material registries, identity matching beyond initial cases, semantic fingerprint and review mechanism, recursive asset discovery, publication of downloadable native files, redirects, evidence grading, CI, licensing and advanced views remain open until justified by actual use.

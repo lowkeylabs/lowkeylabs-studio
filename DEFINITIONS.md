@@ -6,13 +6,19 @@
 
 **Studies:** the overall initiative and curated collection.
 
+**Study collection:** a selected root containing independent study folders; may reside outside the software repository.
+
+**Publication collection:** studies and resources explicitly authorized for public dissemination; may coincide with the working collection.
+
+**Fabrication workspace:** independently managed native projects, conventionally `local-projects/`, on local or shared storage.
+
 **Study:** an independently named, self-contained directory under `studies/` containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. Its purpose and contents are independent of its name.
 
 **Study document:** the `index.qmd` narrative and YAML front matter. It may be a brief note, project, method, investigation, experiment, reference, material profile, lesson, tutorial, recipe, creative work or course. These are descriptive purposes, not required types or stages.
 
 **Supporting resource:** a local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
 
-**Intake:** an explicitly selected native project source before curation. The conventional default is optional, machine-specific, Git-ignored `local-projects/`; alternative files or directories may be supplied. Not an authoritative publication collection.
+**Intake:** an explicitly selected native project source for potential import. The conventional default is optional repository-relative, Git-ignored `local-projects/`; alternative files or directories may be supplied. A fabrication workspace is not necessarily intake.
 
 **Artifact ID:** the current study folder identifier, optionally shared with Artifact Builder. Not an immutable identity or a required QMD field.
 
@@ -35,13 +41,19 @@ Discovery examines immediate XS files in the selected intake directory or a sing
 - **Collision:** a new source cannot be assigned its normalized folder safely.
 - **Imported:** a new source was copied unchanged into a newly created study folder, with its original filename and verified fingerprint.
 
-Exact matches take precedence over identity checks. Filenames alone do not establish identity. Malformed archives encountered during identity extraction are errors. Conflicts require human reconciliation; import does not replace existing native files or initialize QMD. Batch import is not an all-or-nothing transaction.
+These rules describe the current import implementation, not a guarantee of persistent native identity. Phase 9 will review them; a changed UUID alone does not establish unrelatedness. Exact matches take precedence over identity checks. Filenames alone do not establish identity. Malformed archives encountered during identity extraction are errors. Conflicts require human reconciliation; import does not replace existing native files or initialize QMD. Batch import is not an all-or-nothing transaction.
 
 ## Fabrication concepts
 
 **Native fabrication project:** a saved machine-oriented design/configuration document such as XS. It is authoritative for its saved configuration, not actual execution or successful outcomes.
 
-**Project identity:** an embedded identifier when present, distinct from filename and study identity. It is a matching clue, not assumed globally unique across copies or versions.
+**Study-owned project:** a native fabrication file within a study folder, authoritative for its saved configuration within that study.
+
+**External project:** a native file outside the study folder, independently managed and potentially changing.
+
+**External reference:** an authored association with an external resource; not automatically included in derived fabrication metadata.
+
+**Project identity:** an embedded identifier when present, distinct from filename and study identity. It is a matching clue, not assumed globally unique or stable across saves, copies or versions.
 
 **Equipment:** a particular machine or configuration implementing technologies.
 
@@ -89,7 +101,7 @@ Exact matches take precedence over identity checks. Filenames alone do not estab
 
 **Normalization:** represent extracted facts consistently, preserving provenance, unknowns and meaningful relationships.
 
-**Synchronization:** discover native files in a study and reconcile software-owned YAML metadata. Zero native files is valid. Synchronization is not evidence review.
+**Synchronization:** discover study-owned native files and reconcile software-owned YAML metadata; exclude external references. Zero native files is valid. Synchronization is not evidence review.
 
 **Authored metadata:** human-maintained fields such as title, author, date, description, categories and supplemental material assertions.
 
@@ -97,7 +109,7 @@ Exact matches take precedence over identity checks. Filenames alone do not estab
 
 **Validation:** read-only checks of structure, references, assertions and drift.
 
-**Project drift:** differences between explicitly selected intake and curated native files representing the same project. Absence of an optional intake source is not drift.
+**Project drift:** differences found in an explicitly requested comparison of external and study-owned native files. Independent evolution is not inherently a discrepancy requiring reconciliation. Absence of an optional external source is not drift.
 
 **Metadata drift:** differences between current native files and their synchronized YAML representation.
 
@@ -135,7 +147,7 @@ fabrication:
 ---
 ```
 
-The proposed `fabrication` section is software-owned. The remainder is authored. Do not infer material from folder names or overwrite authored assertions. Preserve legacy fields pending explicit migration. Use Quarto's native multiple-author representation. Reject duplicate YAML keys; unknown fields remain preserved. Missing metadata means unknown or not applicable, not failure. Dates generated at initialization must not be presented as experimental dates. Exact fields, vocabulary and serialization will be established by tests.
+The proposed `fabrication` section is software-owned and derived only from study-owned files. External references are authored; their structured syntax remains open. The remainder is authored. Do not infer material from folder names or overwrite authored assertions. Preserve legacy fields pending explicit migration. Use Quarto's native multiple-author representation. Reject duplicate YAML keys; unknown fields remain preserved. Missing metadata means unknown or not applicable, not failure. Dates generated at initialization must not be presented as experimental dates. Exact fields, vocabulary and serialization will be established by tests.
 
 ## Roadmaps and evidence
 

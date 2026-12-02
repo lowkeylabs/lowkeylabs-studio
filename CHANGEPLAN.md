@@ -5,24 +5,26 @@
 Implement small independently verifiable slices, leaving a useful collection or functioning website at each stage. Research, artistic work and education may proceed independently of software milestones. Update foundational documents when decisions change. Check off work only after verification or explicit maintainer acceptance; retain limitations.
 
 
-## Phase 9 — Metadata synchronization and drift
+## Phase 9 — Study maintenance and metadata synchronization
 
-- [ ] 9.1 Establish minimal owned YAML namespace and per-file/aggregate fields based on fixtures; preserve actual material–technology–operation associations, authored metadata and narrative. Defer formal product, customer, effect and recipe schemas until representative studies justify them.
-- [ ] 9.2 Synchronize zero, one or multiple XS files; handle additions, removals, renames, changes and extraction failures deterministically.
-- [ ] 9.3 Implement read-only drift/check reporting for explicitly selected intake versus curated sources and XS versus YAML; validate authored assertions where comparable.
-- [ ] 9.4 Characterize semantic differences and reviewed evidence baselines; choose representation only when needed. Never silently acknowledge changed evidence.
-- [ ] 9.5 Expose proposed `make sync-metadata` and `make validate` targets.
+- [ ] 9.1 Establish configurable study roots with repository-relative defaults; support explicit external roots without requiring private workspace access. Review existing import matching in light of nonpersistent native IDs.
+- [ ] 9.2 Establish minimal owned YAML namespace and per-file/aggregate fields based on fixtures; preserve actual material–technology–operation associations, authored metadata and narrative. Defer formal product, customer, effect and recipe schemas until representative studies justify them.
+- [ ] 9.3 Synchronize zero, one or multiple study-owned XS files; handle additions, removals, renames, changes and extraction failures deterministically.
+- [ ] 9.4 Establish minimal optional authored external references as justified by representative studies; exclude them from derived fabrication metadata.
+- [ ] 9.5 Implement read-only validation of study-owned XS versus YAML and comparable authored assertions; support explicitly requested external-reference checks and project comparisons. Independent external evolution does not require reconciliation.
+- [ ] 9.6 Characterize semantic differences and reviewed evidence baselines; choose representation only when needed. Never silently acknowledge changed evidence.
+- [ ] 9.7 Expose proposed `make sync-metadata` and `make validate` targets.
 
-Acceptance: unchanged reruns produce no diff; narrative and unrelated metadata preserved; zero-file notes valid; stale derived entries removed only after successful discovery/extraction; failures do not erase metadata; changed settings reported; unknown assertions distinguished from contradictions. File hashes and semantic comparisons tested as implemented.
+Acceptance: repository-relative and explicit external study roots work; external references do not feed derived metadata or block routine synchronization; native UUID changes do not invalidate colocated study membership; native files remain read-only; unchanged reruns produce no diff; narrative and unrelated metadata preserved; zero-file notes valid; stale derived entries removed only after successful discovery/extraction; failures do not erase metadata; changed settings reported; unknown assertions distinguished from contradictions. File hashes and semantic comparisons tested as implemented.
 
 ## Phase 10 — Integrated maintenance and publication
 
 - [ ] 10.1 Add explicit composite `make sync` (initialize, synchronize; no implicit import) and integrate the Phase 5 `make test` target; document actual commands.
 - [ ] 10.2 Generate selective processing summaries and cover derivatives if useful, without overwriting authored resources.
-- [ ] 10.3 Exercise all four daily workflows: intake, elaboration, manual notes and publication.
+- [ ] 10.3 Exercise independent fabrication, documentation by copy/move/reference, investigation-first authoring, maintenance and explicit publication selection. Initially transfer approved studies/resources manually; defer automated publication transfer.
 - [ ] 10.4 Verify Quarto discovery, metadata listings, links, assets and privacy boundaries; ensure render does not mutate source. Verify live/interactive checks outstanding from Phase 2.
 
-Acceptance: clean checkout can run documented maintenance and render; identical inputs produce deterministic source metadata; publication output excludes optional local workspace and unintended private assets; native downloads require explicit decision. No deployment changes without authorization.
+Acceptance: clean checkout can run documented maintenance and render; identical inputs produce deterministic source metadata; publication output excludes optional local workspace and unintended private assets and does not depend on private external paths; native downloads require explicit decision. No deployment changes without authorization.
 
 ## Phase 11 — Thematic views
 

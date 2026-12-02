@@ -10,9 +10,9 @@ PROMPTS.md governs collaboration, not schema or implementation sequencing. Human
 
 ## Architectural guardrails
 
-- Preserve one curated collection of independent study folders. Do not impose document types, mandatory sections, lifecycle stages or storage hierarchies.
-- Respect folder independence and zero-or-more native sources. Do not infer material, technology or purpose solely from names.
-- Separate intake, import, initialization, synchronization, validation, generation and rendering. Intake is optional and machine-specific; `local-projects/` is Git-ignored. Import only on explicit request from the selected source. Routine synchronization, validation and rendering must not scan private workspaces or require intake. Reuse extraction code; keep Python independent of Quarto.
+- Preserve one selected working collection of independent study folders, which may reside outside the repository. Distinguish it from the authorized publication collection. Do not impose document types, mandatory sections, lifecycle stages or storage hierarchies.
+- Respect folder independence and zero-or-more study-owned native sources. Colocated XS files establish authoritative saved configurations; external references may evolve independently and must not feed derived fabrication metadata. Do not infer material, technology or purpose solely from names.
+- Separate intake, import, initialization, synchronization, validation, generation and rendering. Intake is explicit and optional; the fabrication workspace may be shared, and repository-relative `local-projects/` is Git-ignored. Import only on explicit request from the selected source. Routine synchronization, validation and rendering must not scan private workspaces or require intake. Reuse extraction code; keep Python independent of Quarto.
 - Never silently overwrite native files, existing QMD or authored metadata. Synchronization may update only explicitly software-owned YAML fields; preserve narrative and unrelated metadata. Report extraction errors and drift; do not erase valid metadata on failure.
 - Keep current derived metadata distinct from reviewed evidence baselines. Do not silently acknowledge changed configurations or infer successful fabrication from saved settings.
 - Prefer native Quarto capabilities, open formats and deterministic output. Avoid databases, elaborate schemas, mandatory registries and premature abstractions.
@@ -22,7 +22,7 @@ PROMPTS.md governs collaboration, not schema or implementation sequencing. Human
 
 Work in small independently verifiable slices aligned with CHANGEPLAN. Inspect branch, relevant implementation and tests. Preserve unrelated user changes. No destructive commands, force pushes, deployment changes or publication without authorization.
 
-Use the project's uv-managed Python environment and declared versions, straightforward typed functions/models, pytest, Ruff and Pyright. Use TDD for new behavior and regression fixes where practical. Introduce dependencies only with concrete justification. Test deterministic ordering, no-op reruns, malformed input, missing optional fields, ambiguous identity and preservation of authored bytes. Use representative native fixtures only when authorized for repository use.
+Use the project's uv-managed Python environment and declared versions, straightforward typed functions/models, pytest, Ruff and Pyright. Use TDD for new behavior and regression fixes where practical. Introduce dependencies only with concrete justification. Test deterministic ordering, no-op reruns, malformed input, missing optional fields, ambiguous identity and preservation of authored bytes. Do not assume native UUID stability across saves or introduce custom XS metadata or version control without a demonstrated requirement. Use representative native fixtures only when authorized for repository use.
 
 For XS characterization, inspect actual archive members and JSON records. Distinguish raw stored values from resolved active configurations, and current objects from obsolete bindings. Verify device/mode, profile overrides, visibility, exclusions and group relationships. Do not assume all layers have one technology, all files use one material, or all fields have known units. Record unknowns; do not invent material-code mappings, export behavior or application semantics. A native project is not proof of execution. Report exact source revision/file and verification method.
 
@@ -48,7 +48,7 @@ Catalog relevant xTool Academy, Materials Lab, manufacturer documentation, video
 
 Treat material identification, extraction, fire hazards, optical exposure and equipment limitations as essential constraints. Verify manufacturer guidance and compatibility; do not assume unknown plastics, coatings or composites are safe. Never recommend bypassing safeguards. Clearly distinguish proposed test settings from validated procedures. Educational activities require supervision and institutional approval.
 
-Assume all committed public repository content is public, including any imported native files, embedded project descriptions/notes, covers, native artwork and Quarto drafts. Do not expose credentials, private customer designs, student information or proprietary records without authorization. Respect copyright and attribution. Do not select a license without approval. Flag publication risks before generating or committing assets.
+Private working studies are legitimate; publication requires explicit selection. Assume all committed public repository content is public, including any imported native files, embedded project descriptions/notes, covers, native artwork and Quarto drafts. Do not expose credentials, private customer designs, student information or proprietary records without authorization. Respect copyright and attribution. Do not select a license without approval. Flag publication risks before generating or committing assets.
 
 ## Artistic and educational inquiry
 

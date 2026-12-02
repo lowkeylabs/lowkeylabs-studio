@@ -10,7 +10,7 @@
 <atom:link href="https://lowkeylabs.com/studies/notebook.xml" rel="self" type="application/rss+xml"/>
 <description>An open studio laboratory for material and process studies.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 27 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>Exploring the Capabilities of the UV Laser</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -55,7 +55,7 @@
   <category>Investigation</category>
   <category>Digital Fabrication</category>
   <guid>https://lowkeylabs.com/studies/studies/investigation-uv-laser/</guid>
-  <pubDate>Fri, 27 Nov 2026 05:00:00 GMT</pubDate>
+  <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Diode Cork Coasters</title>
@@ -70,7 +70,7 @@
 
  ]]></description>
   <guid>https://lowkeylabs.com/studies/studies/diode-cork-coasters/</guid>
-  <pubDate>Sat, 28 Nov 2026 12:31:08 GMT</pubDate>
+  <pubDate>Wed, 02 Dec 2026 16:19:01 GMT</pubDate>
 </item>
 <item>
   <title>Sample Created By</title>
@@ -85,7 +85,7 @@
 
  ]]></description>
   <guid>https://lowkeylabs.com/studies/studies/sample-created_by/</guid>
-  <pubDate>Sat, 28 Nov 2026 12:31:08 GMT</pubDate>
+  <pubDate>Wed, 02 Dec 2026 16:19:01 GMT</pubDate>
 </item>
 <item>
   <title>Sample Provenance</title>
@@ -100,7 +100,7 @@
 
  ]]></description>
   <guid>https://lowkeylabs.com/studies/studies/sample-provenance/</guid>
-  <pubDate>Sat, 28 Nov 2026 12:31:08 GMT</pubDate>
+  <pubDate>Wed, 02 Dec 2026 16:19:01 GMT</pubDate>
 </item>
 </channel>
 </rss>

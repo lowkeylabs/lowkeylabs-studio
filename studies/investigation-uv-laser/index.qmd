@@ -1,7 +1,7 @@
 ---
 title: "Exploring the Capabilities of the UV Laser"
 author: lowkeylabs
-date: 2026-11-27
+date: 2026-11-28
 description: "An exploratory investigation of UV laser material interactions, precision fabrication and creative applications."
 document-type: investigation
 status: active

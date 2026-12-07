@@ -8,7 +8,7 @@ project:
     - "studies/**/index.qmd"
 
 website:
-  title: "lowkeylabs Studies"
+  title: "The Studio at Lowkey Labs"
   description: "An open studio laboratory for material and process studies."
   site-url: https://lowkeylabs.com/studies/
   search: true
@@ -24,7 +24,7 @@ website:
       - href: https://lowkeylabs.com/
         text: lowkeylabs
       - icon: github
-        href: https://github.com/lowkeylabs/studies
+        href: https://github.com/lowkeylabs/lowkeylabs-studio
         aria-label: GitHub repository
   page-footer:
     center: "© 2026 lowkeylabs LLC"

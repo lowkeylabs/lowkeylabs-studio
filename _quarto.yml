@@ -8,7 +8,7 @@ project:
     - "studies/**/index.qmd"
 
 website:
-  title: "The Studio at Lowkey Labs"
+  title: "Studio"
   description: "An open studio laboratory for material and process studies."
   site-url: https://lowkeylabs.com/studies/
   search: true

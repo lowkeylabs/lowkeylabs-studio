@@ -10,7 +10,7 @@ project:
 website:
   title: "Studio"
   description: "An open studio laboratory for material and process studies."
-  site-url: https://lowkeylabs.com/studies/
+  site-url: https://studio.lowkeylabs.com
   search: true
   navbar:
     left:

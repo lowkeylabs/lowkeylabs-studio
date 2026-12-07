@@ -2,60 +2,90 @@
 
 ## Governance and collection
 
-**Foundational documents:** ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md; the authoritative version-controlled project context. PROMPTS.md governs human-directed LLM collaboration. Suggestions are proposals, not evidence.
+**Foundational documents:** ARCHITECTURE.md, DEFINITIONS.md, CHANGEPLAN.md, PROMPTS.md and README.md; authoritative version-controlled project context. PROMPTS.md governs human-directed LLM collaboration. Suggestions are proposals, not evidence.
 
-**Studies:** the overall initiative and curated collection.
+**lowkeylabs Studio:** the overall open studio initiative for fabrication, research, artistic practice and education; an initiative of lowkeylabs LLC, not a separate legal entity. Public site: https://studio.lowkeylabs.com/; repository: https://github.com/lowkeylabs/lowkeylabs-studio.
 
-**Study collection:** a selected root containing independent study folders; may reside outside the software repository.
+**LLC site:** separate commercial website at https://lowkeylabs.com/. Its platform, transactions and publication are outside Studio scope.
 
-**Publication collection:** studies and resources explicitly authorized for public dissemination; may coincide with the working collection.
+**Studies:** the curated inquiry collection within the Studio; also the historical initiative name. Existing `lowkey-studies`, `lowkey_studies`, `lks` and `studies/` identifiers remain unchanged.
+
+**Study collection:** selected root containing independent study folders; may reside outside software repository.
+
+**Publication collection:** studies and resources explicitly authorized for public dissemination; may coincide with working collection.
 
 **Fabrication workspace:** independently managed native projects, conventionally `local-projects/`, on local or shared storage.
 
-**Study:** an independently named, self-contained directory under `studies/` containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. Its purpose and contents are independent of its name.
+**Study:** independently named directory immediately under selected study root, containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. Purpose and contents independent of name.
 
-**Study document:** the `index.qmd` narrative and YAML front matter. It may be a brief note, project, method, investigation, experiment, reference, material profile, lesson, tutorial, recipe, creative work or course. These are descriptive purposes, not required types or stages.
+**Study document:** `index.qmd` narrative and YAML front matter. May be brief note, project, method, investigation, experiment, reference, material profile, lesson, tutorial, recipe, creative work or course. Descriptive purposes, not required types or stages.
 
-**Supporting resource:** a local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
+**Supporting resource:** local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
 
-**Intake:** an explicitly selected native project source for potential import. The conventional default is optional repository-relative, Git-ignored `local-projects/`; alternative files or directories may be supplied. A fabrication workspace is not necessarily intake.
+**Intake:** explicitly selected native project source for potential import. Conventional default is optional repository-relative Git-ignored `local-projects/`; alternative files or directories may be supplied. Fabrication workspace is not necessarily intake.
 
-**Artifact ID:** the current study folder identifier, optionally shared with Artifact Builder. Not an immutable identity or a required QMD field.
+**Artifact ID:** current study folder identifier, optionally shared with Artifact Builder. Not immutable identity or required QMD field.
 
-**Context:** an optional meaningful first component of a folder name, such as `investigation`, `method`, `note`, `tutorial`, `sample`, `fda`, `baird` or `lowkeylabs`. Known contexts may later be registered for interpretation; unknown names remain valid.
+**Context:** optional meaningful first component of folder name, such as `investigation`, `method`, `note`, `tutorial`, `sample`, `fda`, `baird` or `lowkeylabs`. Known contexts may later be registered; unknown names remain valid.
+
+## Public studio presentation
+
+**Studio identity:** recognizable lowkeylabs STUDIO branding, distinct palette, typography, navigation and explicit LLC link. Dark Workshop is the initial proposed visual direction, not an immutable standard.
+
+**Capability:** a process or resource available for consideration in studio work, qualified by equipment, materials, limitations and evidence. Not a promise of feasibility or access.
+
+**Installed capability:** verified equipment or configuration present in the studio; does not imply a particular process has been validated.
+
+**Tested process:** process with documented local trial evidence; specify outcome and limitations. A single successful test is not repeatability.
+
+**Exploratory possibility:** proposed application or research question not yet locally established.
+
+**Capabilities view:** visitor-facing description of processes, equipment and materials with links to evidence; stable equipment descriptions belong here.
+
+**Project (public view):** curated example of creative or fabrication work, possibly linked to one or more studies. Distinct from native fabrication project; not a required storage hierarchy or document type.
+
+**Notebook:** chronological, searchable and filterable public view of authorized studies, including failures and inconclusive results.
+
+**Research view:** organized presentation of sustained investigations and their linked studies and roadmaps.
+
+**Collaborator:** artist, maker, researcher, educator or other person working with the Studio under agreed conditions; does not imply open access or publication permission.
+
+**Canonical site URL:** public Studio base URL used for Quarto metadata, sitemap and feeds; https://studio.lowkeylabs.com/.
+
+**Technical fixture:** sample used for software development or regression verification; not automatically a visitor-facing project or evidence of fabrication.
 
 ## Naming
 
-Prefer descriptive names, optionally `<context>-<subject>` with underscores separating words in the subject. Existing names such as `diode-cork-coasters` remain valid. Neither QMD title nor XS filename must match the folder. Renaming a folder may change published URLs and incoming links; local relative references remain portable. Do not duplicate folder identity in front matter. Preserve original native filenames unless explicitly curated.
+Prefer descriptive names, optionally `<context>-<subject>` with underscores separating words in subject. Existing names such as `diode-cork-coasters` remain valid. Neither QMD title nor XS filename must match folder. Renaming may change URLs and incoming links; local relative references remain portable. Do not duplicate folder identity in front matter. Preserve original native filenames unless explicitly curated.
 
-Import normalizes the XS filename stem by lowercasing it, replacing runs of characters outside ASCII letters, digits, underscores and hyphens with one underscore, and stripping leading and trailing underscores and hyphens. Empty normalized names, occupied study names (case-insensitive), and distinct new contents competing for the same normalized name are collisions. Import does not invent suffixes or overwrite existing folders. This is an import convention, not a restriction on manually named studies.
+Import normalizes XS filename stem by lowercasing, replacing runs outside ASCII letters, digits, underscores and hyphens with one underscore, and stripping leading/trailing underscores and hyphens. Empty normalized names, occupied study names (case-insensitive), and distinct new contents competing for same normalized name are collisions. Import does not invent suffixes or overwrite folders. This is an import convention, not restriction on manually named studies.
 
 ## Import matching
 
-Discovery examines immediate XS files in the selected intake directory or a single selected XS file, and immediate XS files within immediate study directories. XS suffix matching is case-insensitive. Unrelated files and symlink entries are ignored; explicitly selected symlink paths are rejected.
+Discovery examines immediate XS files in selected intake directory or single selected XS file, and immediate XS files within immediate study directories. XS suffix matching is case-insensitive. Unrelated files and symlink entries ignored; explicitly selected symlink paths rejected.
 
-- **Identical:** SHA-256 matches one or more curated files, regardless of folder or filename. No new copy is needed.
+- **Identical:** SHA-256 matches one or more curated files, regardless of folder or filename. No new copy needed.
 - **Changed:** nonidentical bytes, exactly one matching embedded project ID, and no conflicting filename candidate.
-- **Ambiguous:** conflicting identity or filename candidates, missing identity when exact matching fails, or distinct new contents sharing an embedded project ID in the intake batch. A missing curated identity also prevents otherwise unmatched sources from being confidently classified as new.
-- **New:** no exact, identity or case-insensitive filename match, with sufficient identity information to distinguish the source.
-- **Collision:** a new source cannot be assigned its normalized folder safely.
-- **Imported:** a new source was copied unchanged into a newly created study folder, with its original filename and verified fingerprint.
+- **Ambiguous:** conflicting identity or filename candidates, missing identity when exact matching fails, or distinct new contents sharing embedded project ID in intake batch. Missing curated identity also prevents otherwise unmatched sources from confidently being classified as new.
+- **New:** no exact, identity or case-insensitive filename match, with sufficient identity information to distinguish source.
+- **Collision:** new source cannot be assigned normalized folder safely.
+- **Imported:** new source copied unchanged into newly created study folder, with original filename and verified fingerprint.
 
-These rules describe the current import implementation, not a guarantee of persistent native identity. Phase 9 will review them; a changed UUID alone does not establish unrelatedness. Exact matches take precedence over identity checks. Filenames alone do not establish identity. Malformed archives encountered during identity extraction are errors. Conflicts require human reconciliation; import does not replace existing native files or initialize QMD. Batch import is not an all-or-nothing transaction.
+These describe current implementation, not guarantee of persistent native identity. Phase 9 will review them; changed UUID alone does not establish unrelatedness. Exact matches take precedence over identity checks. Filenames alone do not establish identity. Malformed archives during identity extraction are errors. Conflicts require human reconciliation; import does not replace native files or initialize QMD. Batch import is not all-or-nothing transaction.
 
 ## Fabrication concepts
 
-**Native fabrication project:** a saved machine-oriented design/configuration document such as XS. It is authoritative for its saved configuration, not actual execution or successful outcomes.
+**Native fabrication project:** saved machine-oriented design/configuration document such as XS. Authoritative for saved configuration, not actual execution or successful outcomes.
 
-**Study-owned project:** a native fabrication file within a study folder, authoritative for its saved configuration within that study.
+**Study-owned project:** native fabrication file within study folder, authoritative for saved configuration within that study.
 
-**External project:** a native file outside the study folder, independently managed and potentially changing.
+**External project:** native file outside study folder, independently managed and potentially changing.
 
-**External reference:** an authored association with an external resource; not automatically included in derived fabrication metadata.
+**External reference:** authored association with external resource; not automatically included in derived fabrication metadata.
 
-**Project identity:** an embedded identifier when present, distinct from filename and study identity. It is a matching clue, not assumed globally unique or stable across saves, copies or versions.
+**Project identity:** embedded identifier when present, distinct from filename and study identity. Matching clue, not assumed globally unique or stable across saves, copies or versions.
 
-**Equipment:** a particular machine or configuration implementing technologies.
+**Equipment:** particular machine or configuration implementing technologies.
 
 **Technology:** process family, e.g. diode, CO2, UV, MOPA or inkjet.
 
@@ -63,7 +93,7 @@ These rules describe the current import implementation, not a guarantee of persi
 
 **Technique:** method such as selective ablation, surface marking or relief engraving.
 
-**Fabrication workflow:** related operations producing an artifact, e.g. sticker print-and-cut. Distinct from repository maintenance workflows.
+**Fabrication workflow:** related operations producing artifact, e.g. sticker print-and-cut. Distinct from repository maintenance workflows.
 
 **Canvas:** native manufacturing layout or surface.
 
@@ -71,53 +101,53 @@ These rules describe the current import implementation, not a guarantee of persi
 
 **Group:** artwork association that may have manufacturing semantics, including relationships between source and derived geometry.
 
-**Artwork object:** a current native display/geometry record, potentially raster, vector or text.
+**Artwork object:** current native display/geometry record, potentially raster, vector or text.
 
 **Effective processing configuration:** resolved device, mode, technology, operation and applicable settings for current artwork, after resolving profiles and overrides and accounting for exclusions. Stored obsolete bindings are not current operations.
 
-**Material:** substance or composition processed; distinguish form, coating, dimensions and preparation. Native material codes require verified mappings. One material per project is a convention, not a guarantee.
+**Material:** substance or composition processed; distinguish form, coating, dimensions and preparation. Native material codes require verified mappings. One material per project is convention, not guarantee.
 
-**Resolved settings:** base profile values with ordered active overrides applied. Applicability is applicable, inapplicable or undetermined; missing is distinct from null.
+**Resolved settings:** base profile values with ordered active overrides applied. Applicability is applicable, inapplicable or undetermined; missing distinct from null.
 
-**Semantic equivalence:** conservative equality of retained values and states within a comparable canvas/operation/laser context, not physical interchangeability.
+**Semantic equivalence:** conservative equality of retained values and states within comparable canvas/operation/laser context, not physical interchangeability.
 
-**Product development:** design and documentation of a reusable product and its manufacturing method.
+**Product development:** design and documentation of reusable product and manufacturing method.
 
-**Customer fabrication:** realization and documentation of an individual customized or bespoke artifact; a reusable product relationship is optional.
+**Customer fabrication:** realization and documentation of individual customized or bespoke artifact; reusable product relationship optional.
 
-**Material operation:** an explicit association of material, technology and operation, independent of particular settings or outcomes.
+**Material operation:** explicit association of material, technology and operation, independent of particular settings or outcomes.
 
-**Effect:** an intended or observed aesthetic or physical characteristic, such as tone, color, frosting, translucency, texture or relief. Different configurations of the same material operation may achieve distinct effects. Distinguish intention from observation.
+**Effect:** intended or observed aesthetic or physical characteristic, such as tone, color, frosting, translucency, texture or relief. Different configurations of same material operation may achieve distinct effects. Distinguish intention from observation.
 
-**Material recipe:** evidence-linked recommended configuration for a specified physical material, equipment, operation and desired effect or outcome. Multiple recipes may serve one material operation. Selected recipes may be shared with ATOMM Materials Lab; automated submission and mobile evidence capture remain deferred.
+**Material recipe:** evidence-linked recommended configuration for specified physical material, equipment, operation and desired effect or outcome. Multiple recipes may serve one material operation. Selected recipes may be shared with ATOMM Materials Lab; automated submission and mobile evidence capture deferred.
 
 ## Maintenance and metadata
 
 **Import:** explicitly discover unrepresented intake projects, create study folders and copy native sources unchanged. Does not initialize QMD.
 
-**Initialization:** create missing `index.qmd` files without overwriting existing ones.
+**Initialization:** create missing `index.qmd` without overwriting existing ones.
 
 **Extraction:** read native archives and resources without modifying them.
 
 **Normalization:** represent extracted facts consistently, preserving provenance, unknowns and meaningful relationships.
 
-**Synchronization:** discover study-owned native files and reconcile software-owned YAML metadata; exclude external references. Zero native files is valid. Synchronization is not evidence review.
+**Synchronization:** discover study-owned native files and reconcile software-owned YAML; exclude external references. Zero native files valid. Not evidence review.
 
 **Authored metadata:** human-maintained fields such as title, author, date, description, categories and supplemental material assertions.
 
-**Derived metadata:** reproducible extracted/aggregated facts stored in a designated software-owned section of front matter. Native sources remain authoritative.
+**Derived metadata:** reproducible extracted/aggregated facts stored in designated software-owned section. Native sources remain authoritative.
 
 **Validation:** read-only checks of structure, references, assertions and drift.
 
-**Project drift:** differences found in an explicitly requested comparison of external and study-owned native files. Independent evolution is not inherently a discrepancy requiring reconciliation. Absence of an optional external source is not drift.
+**Project drift:** differences in explicitly requested comparison of external and study-owned files. Independent evolution not inherently discrepancy. Absence of optional external source not drift.
 
-**Metadata drift:** differences between current native files and their synchronized YAML representation.
+**Metadata drift:** differences between current native files and synchronized YAML.
 
-**Evidence drift:** changes to a configuration that may make previously documented observations inapplicable.
+**Evidence drift:** configuration changes that may make previous observations inapplicable.
 
 **File fingerprint:** SHA-256 cryptographic hash of source bytes.
 
-**Semantic fingerprint:** proposed hash of normalized meaningful configuration, independent of incidental serialization changes.
+**Semantic fingerprint:** proposed hash of normalized meaningful configuration independent of incidental serialization changes.
 
 **Reviewed baseline:** explicitly acknowledged configuration associated with evidence; not automatically updated by synchronization. Representation deferred.
 
@@ -129,7 +159,7 @@ These rules describe the current import implementation, not a guarantee of persi
 
 ## Metadata convention
 
-Use ordinary Quarto fields and optional authored metadata. The following is illustrative, not a finalized schema:
+Use ordinary Quarto fields and optional authored metadata. Illustrative, not finalized schema:
 
 ```yaml
 ---
@@ -147,7 +177,7 @@ fabrication:
 ---
 ```
 
-The proposed `fabrication` section is software-owned and derived only from study-owned files. External references are authored; their structured syntax remains open. The remainder is authored. Do not infer material from folder names or overwrite authored assertions. Preserve legacy fields pending explicit migration. Use Quarto's native multiple-author representation. Reject duplicate YAML keys; unknown fields remain preserved. Missing metadata means unknown or not applicable, not failure. Dates generated at initialization must not be presented as experimental dates. Exact fields, vocabulary and serialization will be established by tests.
+Proposed `fabrication` section is software-owned and derived only from study-owned files. External references authored; structured syntax open. Remainder authored. Do not infer material from folder names or overwrite authored assertions. Preserve legacy fields pending explicit migration. Use Quarto native multiple-author representation. Reject duplicate YAML keys; preserve unknown fields. Missing metadata means unknown or not applicable, not failure. Dates generated at initialization must not be presented as experimental dates. Exact fields, vocabulary and serialization established by tests. No new mandatory metadata fields for Studio views; use curated links until evidence supports filtering.
 
 ## Roadmaps and evidence
 
@@ -159,13 +189,13 @@ technologies: [uv]
 materials: [anodized-aluminum, pu-leatherette, k5-crystal]
 ```
 
-Use `roadmap.yaml` for new simplified roadmaps; preserve existing `roadmap.yml` and its detailed topics until explicit migration. Independent lists do not imply every combination. Add explicit relationships when needed rather than mandatory item IDs. No placeholder QMD per topic.
+Use `roadmap.yaml` for new simplified roadmaps; preserve existing `roadmap.yml` and detailed topics until explicit migration. Independent lists do not imply every combination. Add explicit relationships when needed rather than mandatory item IDs. No placeholder QMD per topic.
 
 **Documented coverage:** relevant documentation exists; distinguish references, observations, attempted experiments and outcomes.
 
 **Research gap:** unanswered question or missing evidence; not proof of incompatibility.
 
-**Experimental provenance:** source, material, equipment, preparation, conditions, methods and evaluation needed to interpret a result.
+**Experimental provenance:** source, material, equipment, preparation, conditions, methods and evaluation needed to interpret result.
 
 **Repeatability:** comparable results under substantially identical documented conditions.
 
@@ -175,6 +205,6 @@ Use `roadmap.yaml` for new simplified roadmaps; preserve existing `roadmap.yml` 
 
 **Processing envelope:** characterized range of settings producing acceptable outcomes under specified conditions.
 
-**Outcome:** observed result, independent of workflow status; may be successful, partial, unsuccessful or inconclusive. One success is not a repeatable recipe.
+**Outcome:** observed result, independent of workflow status; may be successful, partial, unsuccessful or inconclusive. One success not repeatable recipe.
 
 **Next step:** authored research action or explicitly labeled derived suggestion. Automated coverage is not scientific completion.

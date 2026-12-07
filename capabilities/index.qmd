@@ -1,0 +1,132 @@
+
+---
+title: "Capabilities"
+description: "Explore how the Studio connects artistic intentions, material transformation, computational methods, fabrication, research and education."
+toc: true
+---
+
+![The confluence of energy, materials, technology and art at lowkeylabs Studio.](../assets/studio-confluence.svg){width="80%" fig-align="center"}
+
+## From intention to realization
+
+What would you like to create, investigate or communicate? Perhaps an image embedded within crystal, a textured surface, a computationally generated form, an interactive sculpture or a new way of documenting an experiment.
+
+The Studio brings together complementary technologies and practices to explore these possibilities. We begin with an artistic intention, a material, a question or a desired effect, rather than with the selection of a particular machine.
+
+[Explore the equipment](equipment.qmd){.btn .btn-outline-primary} [Explore our research](../research.qmd){.btn .btn-outline-primary}
+
+## Transforming materials
+
+### Laser processing
+
+Explore line, tone, contrast, color, texture, relief and optical effects through controlled interaction between energy and matter. Laser marking, engraving, cutting and selective ablation offer different ways to modify compatible materials. Subsurface modification offers opportunities to create imagery within suitable optical crystal.
+
+The [xTool X1](../notebook/equipment-xtool-x1/index.qmd) combines diode, CO₂, MOPA fiber and UV sources. The [xTool M2](../notebook/equipment-xtool-m2/index.qmd) complements these with diode and infrared processing and a CMYK inkjet head. Material response and achievable effects depend on composition, preparation and processing conditions.
+
+Initial Studio trials include CO₂ frosting of K5 crystal, UV marking of a metal card and UV internal imagery with limited contrast. Earlier work includes engraved cork and selective ablation of painted canvas. The [UV laser investigation](../notebook/investigation-uv-laser/index.qmd) provides a framework for further inquiry.
+
+### Additive fabrication
+
+Create three-dimensional forms, prototypes, fixtures, enclosures and components through controlled deposition of thermoplastic materials. Explore geometry, structure, color and combinations of compatible materials using the five-toolhead [Original Prusa XL](../notebook/equipment-prusa-xl5/index.qmd).
+
+Additive fabrication can also support other Studio processes through purpose-designed positioning fixtures, assembly aids and experimental tooling, subject to suitability and safety evaluation.
+
+### Surface preparation and finishing
+
+Explore pigment, opacity, gradients, masking and layered surfaces through controlled coating deposition. The [Airbrush Station](../notebook/equipment-airbrush-station/index.qmd) supports artistic finishing and preparation of compatible substrates for subsequent fabrication.
+
+Combining deposited coatings with selective removal offers opportunities to create tonal imagery and contrast. Coated crystal ornaments and painted canvas ablation are reported examples of Studio experience. Adhesion, durability and processing compatibility require evaluation for each coating system.
+
+### Mechanical fabrication and assembly
+
+Prepare, shape and assemble wood and combine digitally fabricated components with conventional craftsmanship. The [Woodworking Station](../notebook/equipment-woodworking-station/index.qmd) provides resources for stock preparation, cutting, routing and construction.
+
+Candidate applications include frames, layered panels, recessed inserts and structures that integrate engraved, printed or electronic components.
+
+## Designing and engineering systems
+
+### Computational design and software engineering
+
+Use computation as a creative and investigative medium. Parametric geometry, generative patterns, digital image processing and automated asset preparation connect abstract designs to physical artifacts.
+
+The [Computing and Systems Engineering](../notebook/equipment-computing-systems/index.qmd) environment supports software architecture, implementation, testing, workflow automation and reproducible documentation. The [lowkey Artifact Builder](https://github.com/lowkeylabs/lowkey-artifact-builder) illustrates the application of software engineering to digital fabrication.
+
+### Physical computing and experimental instrumentation
+
+Extend fabricated objects into programmable systems through Arduino, ESP32 and Raspberry Pi development. Explore sensing, communication, programmable illumination, interaction and control.
+
+Potential applications include responsive artwork, kinetic structures, environmental monitoring, experimental apparatus and dedicated multimedia devices. These opportunities combine [Computing and Systems Engineering](../notebook/equipment-computing-systems/index.qmd) with additive, laser and mechanical fabrication. Integrated systems require application-specific testing.
+
+## Observing and communicating
+
+### Photography and digital imaging
+
+Capture original imagery in the Studio and in the field. Explore composition, perspective, tone, texture and detail as both artistic resources and documentary evidence.
+
+The [Photo Station](../notebook/equipment-photo-station/index.qmd) supports photographic source acquisition, image preparation for fabrication and documentation of materials, processes and outcomes. A photograph can become the source of a physical artwork or a record of an experimental observation.
+
+### Multimedia production
+
+Communicate creative processes and technical knowledge through moving images, narration, screen recordings, annotations and presentations.
+
+The [Video Production Station](../notebook/equipment-video-production/index.qmd) integrates camera and audio inputs, a teleprompter, workstation resources and Camtasia. It supports the development of demonstrations, tutorials and educational resources that connect physical experimentation with digital explanation.
+
+## Combining capabilities
+
+The Studio is particularly interested in activities that bring multiple practices together. The following examples illustrate possible workflows, not completed or validated projects.
+
+::: {.studio-grid}
+::: {.studio-panel}
+### Photographic artwork
+
+Capture an architectural or natural subject, prepare a tonal image, apply a compatible coating to canvas and selectively remove it with a laser.
+
+[Photography](../notebook/equipment-photo-station/index.qmd) · [Airbrush](../notebook/equipment-airbrush-station/index.qmd) · [Laser processing](../notebook/equipment-xtool-m2/index.qmd)
+:::
+::: {.studio-panel}
+### Interactive objects
+
+Design a physical form, fabricate its components and integrate programmable lighting or sensing to create an object that responds to its surroundings.
+
+[Computing](../notebook/equipment-computing-systems/index.qmd) · [Additive fabrication](../notebook/equipment-prusa-xl5/index.qmd) · [Laser processing](../notebook/equipment-xtool-x1/index.qmd)
+:::
+::: {.studio-panel}
+### Layered material compositions
+
+Combine engraved surfaces, routed recesses, printed inserts and applied color to explore depth, geometry and material contrast.
+
+[Woodworking](../notebook/equipment-woodworking-station/index.qmd) · [Additive fabrication](../notebook/equipment-prusa-xl5/index.qmd) · [Airbrush](../notebook/equipment-airbrush-station/index.qmd)
+:::
+::: {.studio-panel}
+### Material investigations
+
+Prepare samples, vary processing conditions, document physical outcomes and compare observations to develop a better understanding of material response.
+
+[Laser processing](../notebook/equipment-xtool-x1/index.qmd) · [Photography](../notebook/equipment-photo-station/index.qmd) · [Research](../research.qmd)
+:::
+::: {.studio-panel}
+### Computational fabrication
+
+Generate geometry or artwork programmatically, prepare fabrication assets and evaluate how digital representations translate into physical forms.
+
+[Computing](../notebook/equipment-computing-systems/index.qmd) · [Additive fabrication](../notebook/equipment-prusa-xl5/index.qmd) · [Laser processing](../notebook/equipment-xtool-x1/index.qmd)
+:::
+::: {.studio-panel}
+### Learning through making
+
+Connect a creative or scientific question to a physical experiment, preserve observations and communicate the process through illustrated documentation and video.
+
+[Notebook](../notebook/index.qmd) · [Video production](../notebook/equipment-video-production/index.qmd) · [Research](../research.qmd)
+:::
+:::
+
+## Research, education and collaboration
+
+Fabrication, artistic practice and research reinforce one another. Experiments can reveal new effects, artistic intentions can raise new technical questions, and documentation can make those discoveries available to others. The Studio's computing, storage and network infrastructure supports the preservation and communication of this work.
+
+We welcome conversations with artists, makers, researchers and educators interested in exploring these relationships. Collaboration begins with a question or intention and an assessment of feasibility, safety, available resources and publication expectations.
+
+Installed equipment does not establish that every proposed material, process or effect is achievable. Reported observations are not necessarily repeatable recipes. Exploratory workflows require appropriate evaluation, and educational activities require suitable supervision. The Studio is not a public walk-in fabrication facility.
+
+[Browse equipment profiles](equipment.qmd) · [Read the Studio Notebook](../notebook/index.qmd) · [Explore research](../research.qmd)
+

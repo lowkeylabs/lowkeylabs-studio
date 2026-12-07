@@ -22,3 +22,62 @@ main a:not(.btn) { text-underline-offset: .2em; }
 .studio-note { color: var(--studio-muted); }
 .studio-feature { border-left: 3px solid var(--studio-accent); padding: .25rem 0 .25rem 1.25rem; margin: 1.5rem 0; }
 @media (max-width: 767px) { .studio-grid { grid-template-columns: 1fr; } .studio-hero { padding-top: 2rem; } }
+
+
+
+/* Studio homepage hero layout */
+
+.studio-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.studio-hero-content {
+  min-width: 0;
+}
+
+.studio-hero-content h2 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.12;
+  max-width: none;
+}
+
+.studio-hero-figure {
+  min-width: 0;
+  text-align: center;
+}
+
+.studio-hero-figure img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.studio-hero-figure p,
+.studio-hero-figure figure {
+  margin: 0;
+}
+
+/* Primary button contrast */
+
+.studio-hero .btn-primary {
+  color: #151d24;
+  font-weight: 600;
+}
+
+/* Responsive hero layout */
+
+@media (max-width: 767px) {
+  .studio-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-hero-figure img {
+    max-width: 480px;
+  }
+}
+

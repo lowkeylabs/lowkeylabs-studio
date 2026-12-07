@@ -1,3 +1,4 @@
+
 project:
   type: website
   output-dir: docs
@@ -16,8 +17,10 @@ website:
   search: true
   navbar:
     left:
+      - href: capabilities/index.qmd
+        text: Capabilities
       - href: capabilities/equipment.qmd
-        text: Equipment    
+        text: Equipment
       - href: notebook/index.qmd
         text: Notebook
       - href: research.qmd
@@ -40,4 +43,3 @@ format:
     css: styles.css
     toc: true
     toc-depth: 3
-    

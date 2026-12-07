@@ -22,7 +22,7 @@ We explore digital fabrication, materials research, artistic practice and educat
 
 *Materializing and memorializing inquiry.*
 
-[Explore the Studio Notebook](notebook.qmd){.btn .btn-outline-primary}
+[Explore the Studio Notebook](notebook/index.qmd){.btn .btn-outline-primary}
 [Discover our research](research.qmd){.btn .btn-outline-primary}
 :::
 
@@ -42,7 +42,7 @@ Laser processing, additive manufacturing, digital design, imaging and finishing 
 
 From material samples to artistic objects, fabrication connects design decisions with physical outcomes. Our project documentation grows from actual studio work.
 
-[Browse studio studies](notebook.qmd)
+[Browse studio studies](notebook/index.qmd)
 :::
 
 ::: {.studio-panel}
@@ -50,14 +50,14 @@ From material samples to artistic objects, fabrication connects design decisions
 
 An evolving record of experiments, methods, observations and discoveries, including unsuccessful and inconclusive results.
 
-[Read the notebook](notebook.qmd)
+[Read the notebook](notebook/index.qmd)
 :::
 :::
 
 ## Current investigation
 
 ::: {.studio-feature}
-### [Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd)
+### [Exploring the Capabilities of the UV Laser](notebook/investigation-uv-laser/index.qmd)
 
 An investigation using the xTool X1 to examine material interactions, precision fabrication and creative applications. The roadmap describes questions to explore, not established capabilities.
 :::

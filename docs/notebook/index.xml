@@ -6,15 +6,15 @@
       version="2.0">
 <channel>
 <title>STUDIO</title>
-<link>https://studio.lowkeylabs.com/notebook.html</link>
-<atom:link href="https://studio.lowkeylabs.com/notebook.xml" rel="self" type="application/rss+xml"/>
+<link>https://studio.lowkeylabs.com/notebook/</link>
+<atom:link href="https://studio.lowkeylabs.com/notebook/index.xml" rel="self" type="application/rss+xml"/>
 <description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 28 Nov 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>Exploring the Capabilities of the UV Laser</title>
   <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/studies/investigation-uv-laser/</link>
+  <link>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/</link>
   <description><![CDATA[ 
 
 
@@ -54,12 +54,12 @@
   <category>UV</category>
   <category>Investigation</category>
   <category>Digital Fabrication</category>
-  <guid>https://studio.lowkeylabs.com/studies/investigation-uv-laser/</guid>
+  <guid>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/</guid>
   <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Diode Cork Coasters</title>
-  <link>https://studio.lowkeylabs.com/studies/diode-cork-coasters/</link>
+  <link>https://studio.lowkeylabs.com/notebook/diode-cork-coasters/</link>
   <description><![CDATA[ 
 
 
@@ -69,12 +69,12 @@
 
 
  ]]></description>
-  <guid>https://studio.lowkeylabs.com/studies/diode-cork-coasters/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
+  <guid>https://studio.lowkeylabs.com/notebook/diode-cork-coasters/</guid>
+  <pubDate>Mon, 07 Dec 2026 12:30:06 GMT</pubDate>
 </item>
 <item>
   <title>Sample Created By</title>
-  <link>https://studio.lowkeylabs.com/studies/sample-created_by/</link>
+  <link>https://studio.lowkeylabs.com/notebook/sample-created_by/</link>
   <description><![CDATA[ 
 
 
@@ -84,12 +84,12 @@
 
 
  ]]></description>
-  <guid>https://studio.lowkeylabs.com/studies/sample-created_by/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
+  <guid>https://studio.lowkeylabs.com/notebook/sample-created_by/</guid>
+  <pubDate>Mon, 07 Dec 2026 12:30:06 GMT</pubDate>
 </item>
 <item>
   <title>Sample Provenance</title>
-  <link>https://studio.lowkeylabs.com/studies/sample-provenance/</link>
+  <link>https://studio.lowkeylabs.com/notebook/sample-provenance/</link>
   <description><![CDATA[ 
 
 
@@ -99,8 +99,8 @@
 
 
  ]]></description>
-  <guid>https://studio.lowkeylabs.com/studies/sample-provenance/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
+  <guid>https://studio.lowkeylabs.com/notebook/sample-provenance/</guid>
+  <pubDate>Mon, 07 Dec 2026 12:30:06 GMT</pubDate>
 </item>
 </channel>
 </rss>

@@ -1,11 +1,11 @@
 [
   {
-    "listing": "/notebook.html",
+    "listing": "/notebook/index.html",
     "items": [
-      "/studies/diode-cork-coasters/index.html",
-      "/studies/sample-created_by/index.html",
-      "/studies/sample-provenance/index.html",
-      "/studies/investigation-uv-laser/index.html"
+      "/notebook/diode-cork-coasters/index.html",
+      "/notebook/sample-created_by/index.html",
+      "/notebook/sample-provenance/index.html",
+      "/notebook/investigation-uv-laser/index.html"
     ]
   }
 ]

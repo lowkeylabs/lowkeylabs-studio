@@ -7,7 +7,7 @@ Our investigations bring together technical research, artistic inquiry and educa
 
 ## Current investigations
 
-### [Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd)
+### [Exploring the Capabilities of the UV Laser](notebook/investigation-uv-laser/index.qmd)
 
 An exploratory program using the xTool X1 UV laser to characterize material interactions, investigate precision processes and develop creative and educational applications.
 

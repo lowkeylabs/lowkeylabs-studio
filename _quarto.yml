@@ -3,10 +3,10 @@ project:
   output-dir: docs
   resources:
     - CNAME
-    - "studies/**/roadmap.yml"
+    - "notebook/**/roadmap.yml"
   render:
     - "*.qmd"
-    - "studies/**/index.qmd"
+    - "notebook/**/index.qmd"
 
 website:
   title: "STUDIO"
@@ -15,7 +15,7 @@ website:
   search: true
   navbar:
     left:
-      - href: notebook.qmd
+      - href: notebook/index.qmd
         text: Notebook
       - href: research.qmd
         text: Research

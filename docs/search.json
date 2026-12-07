@@ -1,47 +1,5 @@
 [
   {
-    "objectID": "studies/investigation-uv-laser/index.html",
-    "href": "studies/investigation-uv-laser/index.html",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "",
-    "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
-  },
-  {
-    "objectID": "studies/investigation-uv-laser/index.html#purpose",
-    "href": "studies/investigation-uv-laser/index.html#purpose",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "",
-    "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
-  },
-  {
-    "objectID": "studies/investigation-uv-laser/index.html#objectives",
-    "href": "studies/investigation-uv-laser/index.html#objectives",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "Objectives",
-    "text": "Objectives\n\nCharacterize material interactions and the effects of processing parameters.\nEstablish documented methods, evaluation criteria and repeatable processing conditions where feasible.\nExplore line, tone, texture, form and other artistic possibilities through physical samples.\nDevelop educational resources grounded in documented evidence."
-  },
-  {
-    "objectID": "studies/investigation-uv-laser/index.html#scope",
-    "href": "studies/investigation-uv-laser/index.html#scope",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "Scope",
-    "text": "Scope\nThe planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.\nThe initial work focuses on the UV laser independently of other laser technologies. The detailed research roadmap (YAML) is maintained alongside this investigation. It is the authoritative record of planned topics; it does not record completion or establish feasibility."
-  },
-  {
-    "objectID": "studies/investigation-uv-laser/index.html#research-approach",
-    "href": "studies/investigation-uv-laser/index.html#research-approach",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "Research approach",
-    "text": "Research approach\nUse focused experiments to examine material identity, preparation, focus, processing parameters and outcomes. Treat external settings as hypotheses for local evaluation. Preserve unsuccessful results and distinguish observations from interpretations, repeatability and transferability.\nMaterial compatibility, extraction, optical safety and equipment limitations must be evaluated before experimental work. Proposed research activities are not validated operating procedures."
-  },
-  {
-    "objectID": "studies/investigation-uv-laser/index.html#progress",
-    "href": "studies/investigation-uv-laser/index.html#progress",
-    "title": "Exploring the Capabilities of the UV Laser",
-    "section": "Progress",
-    "text": "Progress\nThis document establishes the investigation and its objectives. Individual experiments, references, observations and learning resources will be documented separately as the collection grows."
-  },
-  {
     "objectID": "research.html",
     "href": "research.html",
     "title": "Research",
@@ -54,6 +12,13 @@
     "title": "Research",
     "section": "Current investigations",
     "text": "Current investigations\n\nExploring the Capabilities of the UV Laser\nAn exploratory program using the xTool X1 UV laser to characterize material interactions, investigate precision processes and develop creative and educational applications.\nFuture investigations may address CO2, diode and MOPA lasers and cross-technology studies."
+  },
+  {
+    "objectID": "notebook/index.html",
+    "href": "notebook/index.html",
+    "title": "Studio Notebook",
+    "section": "",
+    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nDiode Cork Coasters\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSample Created By\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSample Provenance\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -91,10 +56,45 @@
     "text": "Working together\nWe are interested in conversations with artists, makers, researchers and educators who want to explore how digital fabrication can support their work. Collaboration begins with a question, a material or an artistic intention, followed by an assessment of feasibility and safety.\nThe Studio is an initiative of lowkeylabs LLC. Visit the separate LLC site for business inquiries. Studio collaboration is by arrangement; this is not a public walk-in fabrication facility."
   },
   {
-    "objectID": "notebook.html",
-    "href": "notebook.html",
-    "title": "Studio Notebook",
+    "objectID": "notebook/investigation-uv-laser/index.html",
+    "href": "notebook/investigation-uv-laser/index.html",
+    "title": "Exploring the Capabilities of the UV Laser",
     "section": "",
-    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nDiode Cork Coasters\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSample Created By\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSample Provenance\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
+    "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
+  },
+  {
+    "objectID": "notebook/investigation-uv-laser/index.html#purpose",
+    "href": "notebook/investigation-uv-laser/index.html#purpose",
+    "title": "Exploring the Capabilities of the UV Laser",
+    "section": "",
+    "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
+  },
+  {
+    "objectID": "notebook/investigation-uv-laser/index.html#objectives",
+    "href": "notebook/investigation-uv-laser/index.html#objectives",
+    "title": "Exploring the Capabilities of the UV Laser",
+    "section": "Objectives",
+    "text": "Objectives\n\nCharacterize material interactions and the effects of processing parameters.\nEstablish documented methods, evaluation criteria and repeatable processing conditions where feasible.\nExplore line, tone, texture, form and other artistic possibilities through physical samples.\nDevelop educational resources grounded in documented evidence."
+  },
+  {
+    "objectID": "notebook/investigation-uv-laser/index.html#scope",
+    "href": "notebook/investigation-uv-laser/index.html#scope",
+    "title": "Exploring the Capabilities of the UV Laser",
+    "section": "Scope",
+    "text": "Scope\nThe planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.\nThe initial work focuses on the UV laser independently of other laser technologies. The detailed research roadmap (YAML) is maintained alongside this investigation. It is the authoritative record of planned topics; it does not record completion or establish feasibility."
+  },
+  {
+    "objectID": "notebook/investigation-uv-laser/index.html#research-approach",
+    "href": "notebook/investigation-uv-laser/index.html#research-approach",
+    "title": "Exploring the Capabilities of the UV Laser",
+    "section": "Research approach",
+    "text": "Research approach\nUse focused experiments to examine material identity, preparation, focus, processing parameters and outcomes. Treat external settings as hypotheses for local evaluation. Preserve unsuccessful results and distinguish observations from interpretations, repeatability and transferability.\nMaterial compatibility, extraction, optical safety and equipment limitations must be evaluated before experimental work. Proposed research activities are not validated operating procedures."
+  },
+  {
+    "objectID": "notebook/investigation-uv-laser/index.html#progress",
+    "href": "notebook/investigation-uv-laser/index.html#progress",
+    "title": "Exploring the Capabilities of the UV Laser",
+    "section": "Progress",
+    "text": "Progress\nThis document establishes the investigation and its objectives. Individual experiments, references, observations and learning resources will be documented separately as the collection grows."
   }
 ]

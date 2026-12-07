@@ -1,0 +1,125 @@
+---
+title: "Photo Station"
+description: "A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry."
+author: lowkeylabs
+date: 2025-12-06
+categories:
+  - Equipment
+  - Photography
+  - Digital Imaging
+  - Digital Fabrication
+  - Documentation
+---
+
+## Overview
+
+The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.
+
+Photography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry.
+
+## Studio configuration
+
+| Component | Role |
+|---|---|
+| Canon EOS R5 Mark II | Full-frame digital mirrorless camera for still images and video |
+| Interchangeable lenses | Selection of perspective, framing, working distance and detail |
+| Photographic lighting | Controlled illumination for subjects, materials and artifacts |
+| Digital image processing | Preparation of images for publication, analysis and fabrication |
+
+Lens models, lighting configurations and supporting accessories may be documented as their roles in Studio workflows become established.
+
+## Creative image acquisition
+
+Field and Studio photography provide source material for original artistic work. Subjects may include architecture, streetscapes, landscapes, natural forms, manufactured objects and material textures.
+
+Photographic composition, perspective, illumination, tonal relationships and detail influence the possibilities for subsequent fabrication. Capture decisions should consider the intended physical artifact without unnecessarily limiting the original image.
+
+### Photography for laser ablation
+
+A photograph can be transformed into a tonal image suitable for selective removal of a surface coating. For example, a white canvas coated with black paint can be processed with a laser to reveal lighter underlying material in selected areas.
+
+The photographic source, digital tonal mapping, coating preparation and laser exposure all contribute to the final image. The camera records visual information; the fabrication process interprets that information through the response of a physical material.
+
+Preserve the original capture and document significant cropping, tonal adjustments, grayscale conversion, inversion and other transformations. Evaluate the prepared image using representative physical samples rather than assuming that screen appearance predicts the fabricated result.
+
+### Exterior and field photography
+
+Outdoor photography supports architectural studies, neighborhood imagery, environmental observation and the collection of visual references. Natural light, weather, viewpoint and time of day offer opportunities for exploring line, shadow, texture and form.
+
+Respect property access, privacy, copyright and publication permissions when capturing or using imagery.
+
+## Studio documentation
+
+Photography provides a visual record of equipment configurations, procedures, materials, intermediate stages and finished artifacts.
+
+| Subject | Documentation purpose |
+|---|---|
+| Equipment and stations | Record installed resources and configurations |
+| Material samples | Preserve appearance before and after processing |
+| Experimental setups | Document preparation, positioning and relevant conditions |
+| Intermediate stages | Show how a process develops over time |
+| Finished artifacts | Record physical outcomes and artistic details |
+| Unsuccessful trials | Preserve evidence of defects, limitations and unexpected results |
+
+Use consistent lighting, framing, exposure and white balance when comparing samples. Include a scale or color reference when relevant. Record capture conditions when they materially affect interpretation. Photographs alone do not establish quantitative measurements or repeatability.
+
+## Processes
+
+- Still photography and video capture.
+- Controlled illumination and composition.
+- Close-up documentation of surfaces and artifacts.
+- Digital image development and tonal adjustment.
+- Image preparation for laser engraving, ablation and printing.
+- Photographic documentation of experimental procedures.
+
+## Materials and subjects
+
+The Photo Station observes materials rather than directly transforming them. Relevant subjects include wood, cork, glass, crystal, metal, painted canvas, printed polymers and coated surfaces.
+
+Reflective, transparent and textured materials require different illumination strategies. Diffuse lighting can reduce distracting reflections; directional lighting can reveal relief and texture. Transmitted or edge lighting may help visualize features within transparent artifacts. These approaches should be evaluated for each subject.
+
+## Effects
+
+| Visual characteristic | Photographic approach |
+|---|---|
+| Line and geometry | Viewpoint, composition and perspective |
+| Tone and contrast | Exposure, lighting and tonal development |
+| Color | Controlled illumination and color management |
+| Texture and relief | Directional or grazing illumination |
+| Transparency and translucency | Background selection and transmitted illumination |
+| Reflection | Lighting geometry and reflection management |
+| Detail | Appropriate lens, focus and working distance |
+
+Distinguish effects created by photography from physical effects produced by fabrication. A photograph may reveal or conceal a material characteristic depending on capture conditions.
+
+## Image workflow and provenance
+
+1. Identify the artistic or documentary purpose of the capture.
+2. Select appropriate lens, lighting, framing and exposure.
+3. Preserve original captures, preferably RAW when appropriate.
+4. Develop separate working derivatives for fabrication or documentation.
+5. Record significant transformations and retain links to source imagery where practical.
+6. Export appropriately sized publication images, such as WebP, with descriptive captions and alternative text.
+7. Place authorized publication derivatives alongside the relevant Notebook entry.
+
+Original captures and private working files need not be committed to the public repository. Review image metadata, location information, identifiable people and private material before publication. Preserve documentary originals separately from creatively altered images. Disclose edits that materially affect interpretation of experimental evidence.
+
+## Research opportunities
+
+- How does photographic tonal mapping influence laser-ablated imagery?
+- Which lighting arrangements best reveal frosting, subsurface engraving and surface relief?
+- How can consistent image capture support comparison of material processing trials?
+- How do resolution, contrast and image preparation influence fabricated detail?
+- How can photography and computational design be combined to produce new artistic interpretations?
+
+## Limitations and safety
+
+Photographic images depend on illumination, lens characteristics, exposure, focus, processing and display conditions. They are not inherently calibrated measurements of color, dimensions or surface properties.
+
+Keep photographic equipment clear of moving machinery, hot surfaces, airborne contaminants and active laser processing areas. Never bypass laser enclosures or optical safeguards to obtain photographs. Use appropriate access permissions and safe working practices in the field.
+
+## References
+
+- [Canon USA](https://www.usa.canon.com/) — camera and lens information, manuals and support.
+
+Related Notebook entries may be linked as documented photographic and fabrication workflows develop.

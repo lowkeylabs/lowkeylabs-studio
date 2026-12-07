@@ -1,0 +1,88 @@
+---
+title: "Woodworking Station"
+description: "Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication."
+author: lowkeylabs
+date: 2016-08-18
+categories:
+  - Equipment
+  - Woodworking
+  - Mechanical Fabrication
+  - Material Preparation
+  - Hybrid Fabrication
+---
+
+## Overview
+
+The woodworking station complements the Studio's digital fabrication resources with conventional mechanical methods for preparing, shaping and assembling wood. It connects digital design with physical construction, allowing laser-processed and additively manufactured components to become parts of larger artifacts.
+
+Woodworking also provides an independent medium for exploring grain, texture, geometry, joinery and material expression.
+
+## Studio configuration
+
+| Equipment | Role |
+|---|---|
+| Table saw | Sizing stock, straight cuts and preparation of wooden blanks |
+| Router | Edge profiling, grooves, recesses and template-guided shaping |
+| Other saws | Additional cutting operations appropriate to the installed tools |
+| Supporting woodworking tools | Preparation, fitting, assembly and finishing, as appropriate |
+
+Individual models, accessories and working capacities remain to be documented.
+
+## Materials
+
+Candidate materials include solid hardwoods and softwoods, plywood and other suitable engineered wood products. Selection depends on grain, dimensional stability, moisture, adhesive composition, surface quality and the intended fabrication process. Mechanical machinability does not establish laser compatibility; coatings and engineered materials require separate evaluation before laser processing.
+
+## Processes
+
+- Stock sizing and preparation of fabrication blanks.
+- Straight cutting and dimensional shaping.
+- Edge profiling and routing of grooves and recesses.
+- Fitting and assembly of components.
+- Surface preparation for engraving, coating or finishing.
+
+These are candidate workflows, not a verified inventory of every operation supported by the installed equipment.
+
+## Effects
+
+| Effect | Candidate approach |
+|---|---|
+| Geometry | Controlled cutting and shaping |
+| Relief | Routed recesses and assembled layers |
+| Edge detail | Router profiles |
+| Material contrast | Combining woods with different grain and color |
+| Texture | Grain selection and surface preparation |
+| Depth | Layered construction and recessed components |
+
+## Hybrid fabrication
+
+Conventional woodworking can extend the scale and structural possibilities of digital fabrication. Potential applications include preparing consistent blanks for laser engraving, constructing frames for laser-ablated artwork, routing recesses for engraved or printed inserts, and assembling layered wooden maps or decorative panels.
+
+The Studio's 3D printer may support the development of positioning fixtures and assembly aids. Any tooling used near powered cutting equipment must be evaluated for mechanical strength, secure attachment and safe operation; printed parts are not automatically suitable as machine guards or load-bearing fixtures.
+
+The airbrush station offers complementary opportunities for color deposition, coating and finishing. Photographic documentation can record material preparation, construction and finished work.
+
+## Research opportunities
+
+- How do wood species, grain direction and surface preparation influence laser-generated tone and texture?
+- How can mechanically prepared blanks improve fabrication repeatability?
+- How can routed recesses and digitally fabricated inserts be combined into coherent artistic objects?
+- How do coatings and finishing treatments influence the appearance and durability of hybrid artifacts?
+- How can digital design support dimensional planning and assembly without replacing conventional craftsmanship?
+
+## Studio experience
+
+The Studio has a table saw, router and additional woodworking saws and tools. Specific woodworking projects, configurations and experimental outcomes will be documented in independent Notebook entries as evidence becomes available.
+
+## Limitations and safety
+
+Mechanical woodworking introduces cutting, kickback, entanglement, noise and airborne dust hazards. Use appropriate manufacturer-specified guards, workholding, dust extraction, eye and hearing protection, and safe operating procedures. Do not bypass safeguards. Keep dust accumulation and ignition sources under control, especially in a shared fabrication environment. Laser filtration equipment is not automatically suitable for woodworking dust collection.
+
+Material preparation, coating and laser processing require separate compatibility and safety assessments. This profile describes Studio resources and possible applications; it is not an operating manual or an assertion of unrestricted equipment access.
+
+## Related Notebook entries
+
+Related equipment profiles and documented woodworking projects may be linked as the Notebook develops.
+
+## References
+
+Manufacturer documentation for the installed table saw, router and supporting equipment will be added after their models are recorded.

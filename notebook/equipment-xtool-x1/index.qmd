@@ -1,0 +1,144 @@
+---
+title: "xTool X1"
+description: "A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry."
+author: lowkeylabs
+date: 2026-11-18
+categories:
+  - Equipment
+  - Digital Fabrication
+  - Laser
+  - Diode
+  - CO2
+  - MOPA
+  - UV
+---
+
+## Overview
+
+The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.
+
+Rather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects.
+
+## Studio configuration
+
+| Tool | Technology | Candidate applications |
+|---|---|---|
+| 20 W diode | Visible-light laser | Engraving, cutting and selective ablation |
+| 55 W CO₂ | Infrared gas laser | Cutting, engraving and glass frosting |
+| 60 W MOPA | Pulsed fiber laser | Metal marking, coloration and material removal |
+| 5 W UV | Ultraviolet laser | Fine marking, selective modification and subsurface engraving |
+
+The machine is operated using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photographs, computational designs or three-dimensional data where supported by the selected processing mode.
+
+The powers above describe the Studio's installed configuration. Working areas, pulse characteristics, wavelength specifications and supported accessories should be checked against the documentation for the individual modules before use.
+
+### 20 W diode laser
+
+The diode module delivers visible-light energy to a material surface. Absorption and thermal response influence whether the result is coloration, material removal or cutting.
+
+Candidate applications include wood and cork engraving, cutting compatible thin materials, selective removal of coatings and tonal imagery on prepared surfaces. The diode module also provides a basis for comparison with the Studio's earlier diode fabrication experience.
+
+### 55 W CO₂ laser
+
+The CO₂ module provides a complementary infrared source for processing compatible nonmetallic materials. Its interaction with materials differs substantially from that of visible-light diode and near-infrared fiber sources.
+
+Candidate applications include cutting compatible acrylic and wood, engraving organic materials, surface frosting of glass and crystal, and selective ablation of suitable coatings. Glass processing requires particular attention to thermal stress and surface damage.
+
+### 60 W MOPA fiber laser
+
+The master oscillator power amplifier (MOPA) fiber module provides pulsed laser energy for marking and removing material from compatible metals. Pulse duration, repetition frequency, scanning speed and other settings influence energy delivery and the resulting surface.
+
+Candidate applications include fine lettering, metal surface contrast, decorative coloration on suitable alloys, recessed engraving and relief. Color and depth depend on material composition, finish and processing conditions; neither is guaranteed by the laser type alone.
+
+### 5 W UV laser
+
+The ultraviolet module provides a shorter-wavelength source for exploring fine surface modification and precision marking. Material absorption and the balance between thermal and other interactions differ from the longer-wavelength sources.
+
+Candidate applications include fine marking of compatible metals and polymers, selective coating removal, precision fabrication and subsurface modification of suitable optical crystal using supported internal engraving modes.
+
+UV processing is not inherently free of heat or material damage. Transparent materials may transmit the beam rather than absorb it at the intended surface. Material identity, focus and processing mode are essential considerations.
+
+## Materials
+
+| Material | Candidate tools | Potential processes |
+|---|---|---|
+| Wood and cork | Diode, CO₂ | Engraving, cutting, coloration |
+| Compatible acrylic | CO₂, diode where optically suitable | Cutting, engraving |
+| Glass and optical crystal | CO₂, UV where suitable | Surface frosting, subsurface modification |
+| Anodized aluminum | MOPA, UV, diode where suitable | Marking, coating modification |
+| Stainless steel | MOPA, UV | Marking, coloration, engraving |
+| Brass and other compatible metals | MOPA, UV | Marking, material removal |
+| Prepared canvas | Diode, CO₂ where suitable | Selective ablation |
+| Verified compatible polymers | UV or other suitable source | Surface marking, selective modification |
+
+These associations are starting points for investigation, not a compatibility certification or validated operating procedure. Composition, coatings, optical absorption, dimensions and manufacturer guidance must be considered.
+
+## Processes
+
+The four sources support investigation of several families of material transformation:
+
+- **Surface marking:** intentional changes in appearance or surface composition.
+- **Engraving and relief:** controlled removal of material to create recessed features or texture.
+- **Cutting:** separation of compatible materials along designed geometry.
+- **Selective ablation:** removal of a coating or surface layer to reveal underlying material.
+- **Subsurface modification:** localized changes within suitable transparent material using supported internal engraving modes.
+- **Hybrid fabrication:** combining laser processing with coating, color filling, additive manufacturing or assembly in separately evaluated workflows.
+
+## Effects
+
+| Effect | Candidate approach |
+|---|---|
+| Line and fine detail | Vector marking or precision engraving |
+| Tone and contrast | Raster marking, ablation or surface modification |
+| Color | Material-dependent MOPA coloration or subsequent finishing |
+| Frosting and translucency | CO₂ surface modification of suitable glass or crystal |
+| Texture and relief | Controlled engraving and material removal |
+| Geometry | Cutting compatible materials |
+| Internal imagery | UV subsurface modification of suitable optical crystal |
+
+Effects are artistic intentions or observed outcomes, not guaranteed machine capabilities.
+
+## Studio experience
+
+Initial Studio work includes the following observations, drawn from workshop trials and pending fuller documentation in independent Notebook entries:
+
+- CO₂ surface engraving of K5 crystal has produced clean frosted markings in an initial trial.
+- UV surface trials on K5 crystal demonstrated that the beam can pass through the material and mark an underlying support instead of the intended surface. Apparent transferred markings were removable.
+- UV marking of a metal business card succeeded in an initial equipment test.
+- UV internal engraving trials have produced detailed but very dim imagery in optical crystal; improving contrast remains an open investigation.
+
+These observations are not validated recipes or evidence of repeatability. Preserve the associated native projects, material identification, settings and photographs in separate entries as they become available.
+
+## Research opportunities
+
+- Compare material response across the four wavelengths and energy delivery modes.
+- Characterize the relationship between MOPA pulse parameters, metal surface color and relief.
+- Investigate the optical and tactile qualities of CO₂-frosted glass and crystal.
+- Improve contrast and spatial fidelity in UV subsurface engraving.
+- Explore selective removal of coatings and layered materials.
+- Develop repeatable methods for combining laser processing with finishing and additive fabrication.
+
+These questions connect material characterization with artistic practice and educational inquiry.
+
+## Limitations and safety
+
+Each module has its own processing envelope, focus requirements and material limitations. Verify the selected mode, material identity, manufacturer guidance, extraction requirements and equipment safeguards before processing.
+
+Do not process unknown plastics, coatings or composites without establishing compatibility. Consider optical exposure, fire, fumes, reflective materials, thermal stress and transmitted beams. Use manufacturer-approved workholding and protective arrangements; do not bypass safeguards.
+
+This profile describes Studio resources and research opportunities. It is not an operating or safety manual and does not imply public or unsupervised access.
+
+## Related Notebook entries
+
+The Studio's investigation, *Exploring the Capabilities of the UV Laser*, provides a framework for sustained UV research. Additional experimental evidence and equipment profiles will be connected as the Notebook develops.
+
+## References
+
+- [xTool](https://www.xtool.com/) — manufacturer product information.
+- [xTool Support](https://support.xtool.com/) — manufacturer operating and safety documentation.
+- [ATOMM](https://www.atomm.com/) — community fabrication projects and material processing references; community settings require local evaluation.
+
+<!-- Photography plan: add overview.webp, diode-module.webp, co2-module.webp,
+     mopa-module.webp and uv-module.webp using actual authorized Studio photographs.
+     Add image: overview.webp to front matter only after the file exists.
+     Add descriptive captions and alternative text when inserting photographs. -->

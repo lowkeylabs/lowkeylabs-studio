@@ -1,0 +1,114 @@
+---
+title: "xTool M2"
+description: "A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation."
+author: lowkeylabs
+date: 2026-10-10
+categories: [Equipment, Digital Fabrication, Laser, Diode, Infrared, Inkjet]
+---
+
+## Overview
+
+The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact.
+
+## Studio configuration
+
+The Studio has three processing modules and operates the machine using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photography or computational design.
+
+| Tool | Technology | Principal applications |
+|---|---|---|
+| 20 W diode laser | Visible blue light | Engraving, cutting, selective ablation |
+| 3 W infrared laser | Infrared light | Surface marking and engraving |
+| CMYK inkjet head | Digital color printing | Graphics and decoration |
+
+### Technical specifications
+
+Manufacturer nominal specifications, not independent Studio measurements:
+
+| Parameter | Value |
+|---|---|
+| Machine dimensions | 610 × 569 × 180 mm |
+| Diode wavelength | 445 ± 15 nm |
+| Diode working area | 426 × 320 mm |
+| Infrared wavelength | 1064 ± 10 nm |
+| Infrared working area | 412.5 × 310 mm |
+| Inkjet working area | 300 × 284 mm with automatic capping; 370 × 284 mm without automatic capping |
+
+Source: [xTool M2 FAQ](https://support.xtool.com/article/3324) and [M2 user guide](https://support.xtool.com/article/2778).
+
+### 20 W diode laser
+
+Visible-light energy can modify color, texture and geometry through absorption and heating. Candidate applications include engraving wood and cork, cutting compatible acrylic and thin wood, producing tonal imagery, selectively removing coatings and fabricating components for assembly. Results depend on optical absorption, thermal properties, preparation and processing conditions.
+
+### 3 W infrared laser
+
+The infrared wavelength interacts differently with materials than the diode laser. Candidate applications include marking compatible metals, engraving anodized surfaces, fine lettering and personalization. Material composition and surface finish influence contrast and detail.
+
+### CMYK inkjet head
+
+The inkjet module deposits color rather than relying on laser-induced transformation. Candidate applications include illustrations, photographic imagery, surface decoration and print-then-cut workflows. Adhesion, preparation, color reproduction and durability warrant investigation.
+
+## Materials
+
+| Material | Candidate tool | Potential processes |
+|---|---|---|
+| Wood | Diode | Engraving, cutting, coloration |
+| Cork | Diode | Engraving, coloration |
+| Compatible acrylic | Diode | Cutting, engraving |
+| Anodized aluminum | Infrared, diode | Marking, coating modification |
+| Compatible metals | Infrared | Marking |
+| Coated canvas | Diode | Selective ablation |
+| Paper and cardstock | Diode, inkjet | Cutting, marking, printing |
+| Compatible printable surfaces | Inkjet | Color printing |
+
+These are candidate associations, not universal compatibility claims or validated procedures.
+
+## Processes
+
+- **Subtractive:** cutting, engraving, selective ablation and coating removal.
+- **Surface modification:** marking, thermal coloration and texturing.
+- **Additive:** inkjet printing and color deposition.
+- **Hybrid:** printed and cut objects, engraved objects with applied color, photographic imagery combined with vector engraving, and layered assemblies.
+
+## Effects
+
+| Effect | Candidate approach |
+|---|---|
+| Line | Vector engraving or printing |
+| Tone | Raster engraving or ablation |
+| Color | Inkjet or material coloration |
+| Contrast | Selective surface modification |
+| Texture | Engraving and material removal |
+| Relief | Controlled material removal |
+| Geometry | Cutting |
+| Layering | Combined fabrication and assembly |
+
+## Studio experience
+
+Previous Studio work includes engraved cork coasters, crystal ornaments with applied surface coatings, laser-ablated imagery on painted canvas, and cutting and engraving compatible acrylic. These are reported applications; individual evidence and processing configurations should be documented in separate entries. Inkjet performance remains to be characterized.
+
+## Research opportunities
+
+- Compare material response to visible and infrared wavelengths.
+- Explore tonal and textural effects through controlled removal.
+- Evaluate ink adhesion, preparation, color reproduction and durability.
+- Develop repeatable printing, engraving and cutting workflows.
+- Investigate computational artwork tailored to each tool.
+
+## Limitations and safety
+
+Verify material identity, compatibility, extraction, optical safeguards and fire precautions. Do not process unknown plastics or coatings without evaluation. Follow manufacturer instructions, including restrictions on reflective materials. This profile is not an operating or safety manual.
+
+## Related Notebook entries
+
+- [Diode Cork Coasters](../diode-cork-coasters/index.qmd)
+
+## References
+
+- [xTool M2 product page](https://www.xtool.com/pages/xtool-m2-color-craft-laser-cutter-engraver) — product overview and manufacturer reference photographs.
+- [xTool M2 FAQ](https://support.xtool.com/article/3324) — specifications and compatibility.
+- [xTool M2 support](https://support.xtool.com/product/93) — machine and module guides.
+- [ATOMM](https://www.atomm.com/) — community projects and material references.
+
+<!-- Add authorized Studio photographs: overview.webp, diode-module.webp,
+infrared-module.webp, inkjet-module.webp. Set image: overview.webp in front
+matter once available. Use descriptive captions and alternative text. -->

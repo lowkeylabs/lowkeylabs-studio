@@ -1,0 +1,128 @@
+---
+title: "Original Prusa XL"
+description: "A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling."
+author: lowkeylabs
+date: 2024-07-24
+categories:
+  - Equipment
+  - Digital Fabrication
+  - Additive Manufacturing
+  - 3D Printing
+  - Multi-material
+---
+
+## Overview
+
+The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio's five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.
+
+Additive manufacturing complements the Studio's laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects.
+
+## Studio configuration
+
+| Feature | Configuration |
+|---|---|
+| Machine | Original Prusa XL |
+| Motion system | CoreXY |
+| Fabrication technology | Fused-filament fabrication (FFF) |
+| Toolheads | Five independent extrusion toolheads |
+| Nominal build volume | 360 × 360 × 360 mm |
+| Build platform | Segmented heated bed |
+| Slicing software | PrusaSlicer |
+
+The nominal build volume is a model specification, not a guarantee that every multi-tool design can use the entire volume. Nozzle diameters, installed build sheets, enclosure configuration and firmware version should be recorded as appropriate for individual investigations.
+
+### Independent toolheads
+
+The tool-changing architecture allows each toolhead to retain its own filament and extrusion path. Unlike systems that repeatedly exchange filament through a common nozzle, the XL changes complete extrusion tools. This can reduce material purging and facilitate combinations of compatible materials, although priming, ooze control and calibration remain important.
+
+The five toolheads need not be permanently assigned to particular colors or materials. Their configuration can be selected for each project.
+
+## Materials
+
+| Material | Candidate applications |
+|---|---|
+| PLA | Concept models, decorative objects, prototypes |
+| PETG | Functional components, fixtures and positioning jigs |
+| TPU | Flexible components, compliant interfaces and protective elements |
+| ASA | Candidate outdoor and temperature-resistant components |
+| Support materials | Removable interfaces and complex geometry |
+| Filled thermoplastics | Specialized surface appearance or mechanical properties |
+
+These are candidate materials, not a verified inventory or a validated compatibility matrix. Material selection depends on nozzle suitability, adhesion, temperature requirements, ventilation, dimensional stability and intended use. Abrasive filled filaments may require wear-resistant nozzles. Some materials require an enclosure or additional environmental controls.
+
+Multi-material combinations require compatible processing temperatures, interfacial adhesion and shrinkage behavior. A material suitable for independent printing is not necessarily suitable for combination with another polymer.
+
+## Processes
+
+### Additive fabrication
+
+Digital geometry is sliced into layers and translated into extrusion and motion instructions. Toolpaths, layer height, wall structure, infill and orientation influence surface quality, dimensional accuracy and mechanical behavior.
+
+### Multi-color and multi-material fabrication
+
+Independent toolheads provide opportunities to combine colors, contrasting surfaces, flexible and rigid regions, and dedicated support interfaces. Color assignment can become part of the geometry and design process rather than a finishing operation alone.
+
+### Computational and parametric design
+
+Parametric models and programmatically generated geometry allow dimensions, patterns and relationships to be varied systematically. The Studio's Artifact Builder provides a complementary approach to producing digital fabrication assets, including 3MF models.
+
+### Tooling and hybrid fabrication
+
+Printed components can support other Studio processes through:
+
+- Positioning jigs and repeatable registration fixtures.
+- Trays and holders for handling and organizing workpieces.
+- Assembly aids and dimensional prototypes.
+- Experimental stamps, dies and forming tools.
+- Multi-part objects combining printed and laser-processed components.
+
+Printed tooling must be evaluated for mechanical loads, temperature, dimensional stability and compatibility with the process it supports. Keep polymer fixtures outside laser beam paths unless their use has been specifically evaluated for safety.
+
+## Effects
+
+| Effect | Candidate approach |
+|---|---|
+| Form and volume | Layered deposition of digital geometry |
+| Color | Independent filament assignments |
+| Pattern | Parametric geometry and multi-color regions |
+| Texture | Designed surface geometry and controlled toolpaths |
+| Relief | Variable surface height and raised or recessed details |
+| Transparency and translucency | Compatible translucent materials and controlled wall geometry |
+| Flexibility | Suitable elastomeric materials and structural design |
+| Layering | Multi-material fabrication and assembly |
+
+These effects are starting points for artistic inquiry rather than guarantees of particular outcomes.
+
+## Studio experience
+
+The Studio maintains a five-toolhead Prusa XL and develops digital fabrication workflows that include SVG and 3MF assets. The Artifact Builder initiative explores computational generation of artifacts such as coasters, ornaments, charms and earrings.
+
+Successful model generation or import does not establish successful physical printing. Individual Notebook studies should record actual print configurations, photographs, measurements and observations when available.
+
+## Research opportunities
+
+- How do layer orientation and toolpath design influence visual texture and mechanical performance?
+- How can color boundaries and material transitions become expressive design elements?
+- Which material combinations provide useful interfacial adhesion or deliberately separable interfaces?
+- How can parametric design improve repeatability in laser-processing fixtures?
+- How do printed polymer stamps compare with metal tooling for selected low-load forming or marking applications?
+- How can additive fabrication, laser processing and surface finishing be combined into coherent artistic workflows?
+
+## Limitations and safety
+
+FFF printing produces anisotropic parts whose properties depend on material, geometry and processing conditions. Printed components should not be assumed suitable for structural, food-contact, high-temperature or safety-critical applications without appropriate evaluation.
+
+Hot nozzles, heated build surfaces, moving components and airborne emissions require appropriate safeguards. Follow manufacturer guidance for ventilation, material selection, maintenance and supervision. Evaluate the need for enclosure and extraction for the selected filament and environment.
+
+This profile describes Studio resources and research possibilities; it is not an operating or safety manual.
+
+## Related Notebook entries
+
+Related equipment profiles and experimental studies can be linked as they become available. Relevant topics include computational design, laser-processing fixtures, material characterization and hybrid fabrication.
+
+## References
+
+- [Original Prusa XL](https://www.prusa3d.com/category/original-prusa-xl/) — manufacturer product information.
+- [Prusa Knowledge Base](https://help.prusa3d.com/) — operating, maintenance and material guidance.
+- [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) — slicing software and source repository.
+- [lowkey Artifact Builder](https://github.com/lowkeylabs/lowkey-artifact-builder) — Studio computational fabrication initiative.

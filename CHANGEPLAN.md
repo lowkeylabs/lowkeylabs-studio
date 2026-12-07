@@ -11,16 +11,16 @@ This workstream runs independently of Phases 9–13; existing phase numbers and 
 ### S0 — Foundational alignment
 
 - [x] S0.1 Review and accept revised ARCHITECTURE, DEFINITIONS, CHANGEPLAN, PROMPTS and README.
-- [ ] S0.2 Inspect current Quarto configuration, CNAME location, render rules and Pages settings; record actual state and migration gaps.
+- [x] S0.2 Inspect current Quarto configuration, CNAME location, render rules and Pages settings; record actual state and migration gaps.
 
 Acceptance: Studio and LLC boundaries, public audiences, content architecture, terminology and implementation sequence agree across all five documents.
 
 ### S1 — Distinct Quarto identity
 
-- [ ] S1.1 Correct Studio canonical URL and obsolete repository/domain references; preserve CNAME and verify sitemap, feed and search output. Coordinate old URL redirects separately if needed.
+- [x] S1.1 Correct Studio canonical URL and obsolete repository/domain references; preserve CNAME and verify sitemap, feed and search output. Coordinate old URL redirects separately if needed.
 - [x] S1.2 Implement Dark Workshop theme using native Quarto Bootstrap and custom SCSS/CSS; prominent lowkeylabs STUDIO identity, explicit LLC Site link, distinct background, typography and accents.
 - [x] S1.3 Redesign home around capabilities, projects and notebook; retain “Materializing and memorializing inquiry.” Add navigation only to existing pages or pages created in the same slice.
-- [ ] S1.4 Preview and render; inspect mobile/desktop navigation, keyboard focus, contrast, code, tables, listings, search and long-form readability. Verify CNAME survives render and no unintended assets publish.
+- [x] S1.4 Preview and render; inspect mobile/desktop navigation, keyboard focus, contrast, code, tables, listings, search and long-form readability. Verify CNAME survives render and no unintended assets publish.
 
 Acceptance: unmistakable Studio identity, valid navigation and canonical metadata, reproducible Quarto render, no LLC changes, no new runtime framework. Theme colors are starting proposals, subject to visual review.
 
@@ -28,7 +28,7 @@ Acceptance: unmistakable Studio identity, valid navigation and canonical metadat
 
 - [x] S2.0.1 Rename repository collection to `notebook/` and consolidate landing page at `notebook/index.qmd`; preserve existing entries and native files.
 - [x] S2.0.2 Update Quarto render/resource paths, navigation and internal links; committed listing, search, sitemap and RSS reflect migration.
-- [ ] S2.0.3 Review and accept revised foundational documents and content-first approach.
+- [x] S2.0.3 Review and accept revised foundational documents and content-first approach.
 - [ ] S2.0.4 Correct Python default collection paths in import and initialization, audit remaining dependencies and update tests; retain package and CLI names. Verify real default-root behavior, zero-XS profiles and preservation of existing entries. Run `make verify`.
 - [ ] S2.0.5 Review legacy URLs/feed, clean render, CNAME, fixture visibility and live deployment as authorized. Generated output reviewed; independent execution and live checks remain open.
 - [ ] S2.1 Establish lightweight equipment/station profile conventions using the M2 as a representative entry; verify inventory and specifications.

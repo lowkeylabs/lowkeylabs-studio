@@ -6,11 +6,11 @@ Implement small independently verifiable slices. Research, artistic work and edu
 
 ## Studio website workstream — immediate priority
 
-This workstream runs independently of Phases 9–13; existing phase numbers and outstanding work are retained. Baseline: `d5add588ba77474256182e6d6ad8d9c25f4d72d2` (Create CNAME). Foundational revisions are proposed for maintainer review; no implementation or deployment is implied.
+This workstream runs independently of Phases 9–13; existing phase numbers and outstanding work are retained. Baseline: `4b8600d8904513e2497b1c30a0bdf117fde29e2e` (site: moved studies to notebook and cleaned links). Current baseline includes the implemented theme, homepage and Notebook migration. This revision is proposed for maintainer review; no new implementation or deployment is implied.
 
 ### S0 — Foundational alignment
 
-- [ ] S0.1 Review and accept revised ARCHITECTURE, DEFINITIONS, CHANGEPLAN, PROMPTS and README.
+- [x] S0.1 Review and accept revised ARCHITECTURE, DEFINITIONS, CHANGEPLAN, PROMPTS and README.
 - [ ] S0.2 Inspect current Quarto configuration, CNAME location, render rules and Pages settings; record actual state and migration gaps.
 
 Acceptance: Studio and LLC boundaries, public audiences, content architecture, terminology and implementation sequence agree across all five documents.
@@ -18,17 +18,25 @@ Acceptance: Studio and LLC boundaries, public audiences, content architecture, t
 ### S1 — Distinct Quarto identity
 
 - [ ] S1.1 Correct Studio canonical URL and obsolete repository/domain references; preserve CNAME and verify sitemap, feed and search output. Coordinate old URL redirects separately if needed.
-- [ ] S1.2 Implement Dark Workshop theme using native Quarto Bootstrap and custom SCSS/CSS; prominent lowkeylabs STUDIO identity, explicit LLC Site link, distinct background, typography and accents.
-- [ ] S1.3 Redesign home around capabilities, projects and notebook; retain “Materializing and memorializing inquiry.” Add navigation only to existing pages or pages created in the same slice.
+- [x] S1.2 Implement Dark Workshop theme using native Quarto Bootstrap and custom SCSS/CSS; prominent lowkeylabs STUDIO identity, explicit LLC Site link, distinct background, typography and accents.
+- [x] S1.3 Redesign home around capabilities, projects and notebook; retain “Materializing and memorializing inquiry.” Add navigation only to existing pages or pages created in the same slice.
 - [ ] S1.4 Preview and render; inspect mobile/desktop navigation, keyboard focus, contrast, code, tables, listings, search and long-form readability. Verify CNAME survives render and no unintended assets publish.
 
 Acceptance: unmistakable Studio identity, valid navigation and canonical metadata, reproducible Quarto render, no LLC changes, no new runtime framework. Theme colors are starting proposals, subject to visual review.
 
 ### S2 — Capabilities and collaboration
 
-- [ ] S2.1 Add process-first Capabilities landing page, equipment and materials pages; use actual studio photography and verified specifications.
-- [ ] S2.2 Document X1, M2, Prusa XL, finishing and imaging/computational design; link representative evidence and manufacturer resources. Expand individual machine pages as useful.
-- [ ] S2.3 Distinguish installed equipment, tested processes and exploratory possibilities; state limitations, safety and collaboration expectations. Add About page and explicit LLC link.
+- [x] S2.0.1 Rename repository collection to `notebook/` and consolidate landing page at `notebook/index.qmd`; preserve existing entries and native files.
+- [x] S2.0.2 Update Quarto render/resource paths, navigation and internal links; committed listing, search, sitemap and RSS reflect migration.
+- [ ] S2.0.3 Review and accept revised foundational documents and content-first approach.
+- [ ] S2.0.4 Correct Python default collection paths in import and initialization, audit remaining dependencies and update tests; retain package and CLI names. Verify real default-root behavior, zero-XS profiles and preservation of existing entries. Run `make verify`.
+- [ ] S2.0.5 Review legacy URLs/feed, clean render, CNAME, fixture visibility and live deployment as authorized. Generated output reviewed; independent execution and live checks remain open.
+- [ ] S2.1 Establish lightweight equipment/station profile conventions using the M2 as a representative entry; verify inventory and specifications.
+- [ ] S2.2 Populate Notebook equipment profiles for X1, M2, Prusa XL, airbrush station, photobooth, imaging, filtration and computational resources as appropriate; use authorized actual photographs and references.
+- [ ] S2.3 Build `capabilities/equipment.qmd` as curated introduction and native listing of equipment profiles; verify filtering and links.
+- [ ] S2.4 Develop Materials, Processes and Effects profiles and thematic views from actual content; avoid mandatory taxonomy and duplicate descriptions.
+- [ ] S2.5 Build `capabilities/index.qmd` as intention/effect-first overview with native section navigation to all four views; update render rules and navbar only for existing pages.
+- [ ] S2.6 Cross-link evidence, distinguish installed, tested and exploratory possibilities, document limitations and collaboration; add About page and verify accessibility and presentation.
 
 Acceptance: prospective artist can understand what is available, find relevant materials/processes and evidence, and identify how to initiate a collaboration without assuming public access or guaranteed feasibility.
 

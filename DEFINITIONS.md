@@ -8,17 +8,23 @@
 
 **LLC site:** separate commercial website at https://lowkeylabs.com/. Its platform, transactions and publication are outside Studio scope.
 
-**Studies:** the curated inquiry collection within the Studio; also the historical initiative name. Existing `lowkey-studies`, `lowkey_studies`, `lks` and `studies/` identifiers remain unchanged.
+**Notebook:** the evolving Studio knowledge collection, stored in repository `notebook/` for authorized publication; also the chronological public view at `notebook/index.qmd`.
 
-**Study collection:** selected root containing independent study folders; may reside outside software repository.
+**Notebook entry:** independently named immediate child directory of the selected collection root, containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. The landing page is not an entry.
 
-**Publication collection:** studies and resources explicitly authorized for public dissemination; may coincide with working collection.
+**Study:** a Notebook entry involving deliberate inquiry; also a historical generic term in existing maintenance software and technical documentation. Retain `lowkey-studies`, `lowkey_studies`, `lks` and `init-studies` identifiers.
+
+**Study collection:** historical software term for the selected Notebook collection root; may reside outside the repository.
+
+**Publication collection:** entries and resources explicitly authorized for public dissemination; may coincide with working collection.
 
 **Fabrication workspace:** independently managed native projects, conventionally `local-projects/`, on local or shared storage.
 
-**Study:** independently named directory immediately under selected study root, containing `index.qmd` and optional resources. An uninitialized folder may temporarily lack QMD. Purpose and contents independent of name.
+**Study document:** historical software term for an entry's `index.qmd` narrative and YAML front matter. May be a note, project, method, investigation, experiment, reference, profile, lesson, tutorial or creative work. These are descriptive purposes, not mandatory types.
 
-**Study document:** `index.qmd` narrative and YAML front matter. May be brief note, project, method, investigation, experiment, reference, material profile, lesson, tutorial, recipe, creative work or course. Descriptive purposes, not required types or stages.
+**Profile:** reference entry describing a machine, station, material, process or effect. Distinguish verified facts, installed configuration and exploratory possibilities.
+
+**Station:** organized workspace supporting related activities. **Machine:** integrated fabrication or measurement system. **Tool:** functional component of a machine or station. These are descriptive distinctions, not storage hierarchies.
 
 **Supporting resource:** local native fabrication file, artwork, model, image, video, measurement, roadmap or other relevant asset. No required asset hierarchy.
 
@@ -40,11 +46,11 @@
 
 **Exploratory possibility:** proposed application or research question not yet locally established.
 
-**Capabilities view:** visitor-facing description of processes, equipment and materials with links to evidence; stable equipment descriptions belong here.
+**Capabilities view:** visitor-facing introduction to creative possibilities, with Effects, Processes, Materials and Equipment views linking to authoritative Notebook profiles and evidence.
 
 **Project (public view):** curated example of creative or fabrication work, possibly linked to one or more studies. Distinct from native fabrication project; not a required storage hierarchy or document type.
 
-**Notebook:** chronological, searchable and filterable public view of authorized studies, including failures and inconclusive results.
+**Notebook view:** chronological, searchable and filterable public presentation of authorized entries, including failures and inconclusive results.
 
 **Research view:** organized presentation of sustained investigations and their linked studies and roadmaps.
 
@@ -85,11 +91,13 @@ These describe current implementation, not guarantee of persistent native identi
 
 **Project identity:** embedded identifier when present, distinct from filename and study identity. Matching clue, not assumed globally unique or stable across saves, copies or versions.
 
-**Equipment:** particular machine or configuration implementing technologies.
+**Equipment:** machine, station, tool or configuration supporting Studio activities.
 
 **Technology:** process family, e.g. diode, CO2, UV, MOPA or inkjet.
 
 **Operation:** processing action such as printing, cutting, filled engraving or vector engraving.
+
+**Process:** method of intentionally transforming matter or preparing fabrication inputs; distinct from the desired or observed effect.
 
 **Technique:** method such as selective ablation, surface marking or relief engraving.
 
@@ -153,7 +161,7 @@ These describe current implementation, not guarantee of persistent native identi
 
 **Idempotence:** repeated maintenance with unchanged inputs produces no additional changes.
 
-**Listing:** native Quarto view of selected study documents.
+**Listing:** native Quarto view of selected Notebook entries.
 
 **Generated view:** reproducible summary, catalog or report derived from authoritative sources.
 

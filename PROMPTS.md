@@ -12,21 +12,25 @@ PROMPTS.md governs collaboration, not schema or implementation sequencing. Human
 
 - Studio is https://studio.lowkeylabs.com/; LLC business site is https://lowkeylabs.com/. Preserve independent builds and publication. Do not edit LLC, commerce or deployment settings without separate authorization.
 - Use Quarto exclusively for website presentation: native QMD, listings, navigation, search, RSS and Bootstrap theme with custom SCSS/CSS. No second CMS, frontend framework or runtime service. Python remains build-time tooling independent of Quarto.
-- Make Studio visually distinct with prominent lowkeylabs STUDIO identity and explicit LLC Site link. Dark Workshop is the initial proposed palette; validate accessibility and reading comfort before acceptance.
-- Design for an artist or collaborator who needs to understand processes, equipment, materials, limitations and examples before reading technical studies. Use actual authorized photographs; never imply stock imagery depicts studio work.
+- Make Studio visually distinct with terse STUDIO navbar brand linking home without a duplicate Home item and explicit LLC Site link. Dark Workshop is the initial proposed palette; validate accessibility and reading comfort before acceptance.
+- Design for an artist or collaborator who needs to understand desired effects, processes, materials, equipment, limitations and examples before reading technical studies. Use actual authorized photographs; never imply stock imagery depicts studio work.
 - Distinguish installed equipment, tested processes and exploratory possibilities. Verify specifications and avoid guarantees or assumptions of public access, rental, supervision or collaboration terms.
-- Keep capabilities descriptions, curated projects and research views linked to independent notebook studies. Prefer native listings or curated links; no duplicate evidence or mandatory new metadata taxonomy. Exclude fixtures from curated public views without deleting regression evidence.
+- Keep capabilities descriptions, curated projects and research views linked to independent Notebook entries. Prefer native listings or curated links; no duplicate evidence or mandatory new metadata taxonomy. Exclude fixtures from curated public views without deleting regression evidence.
 - Preserve CNAME, verify canonical URL, sitemap, RSS, links, render rules and generated assets. Do not claim live deployment verification from source inspection. Coordinate redirects separately.
 
 ## Architectural guardrails
 
-- Preserve one selected working collection of independent study folders, which may reside outside the repository. Distinguish it from the authorized publication collection. Do not impose document types, mandatory sections, lifecycle stages or storage hierarchies.
+- Preserve one selected working collection of independent Notebook entry folders (repository default `notebook/`), which may reside outside the repository. Distinguish it from the authorized publication collection. Do not impose document types, mandatory sections, lifecycle stages or storage hierarchies.
 - Respect folder independence and zero-or-more study-owned native sources. Colocated XS files establish authoritative saved configurations; external references may evolve independently and must not feed derived fabrication metadata. Do not infer material, technology or purpose solely from names.
 - Separate intake, import, initialization, synchronization, validation, generation and rendering. Intake is explicit and optional; fabrication workspace may be shared and repository-relative `local-projects/` is Git-ignored. Import only on explicit request from selected source. Routine synchronization, validation and rendering must not scan private workspaces or require intake. Reuse extraction code; keep Python independent of Quarto.
 - Never silently overwrite native files, existing QMD or authored metadata. Synchronization may update only explicitly software-owned YAML fields; preserve narrative and unrelated metadata. Report extraction errors and drift; do not erase valid metadata on failure.
 - Keep current derived metadata distinct from reviewed evidence baselines. Do not silently acknowledge changed configurations or infer successful fabrication from saved settings.
 - Prefer open formats and deterministic output. Avoid databases, elaborate schemas, mandatory registries and premature abstractions.
 - Preserve provenance, local assets, existing content and multiple-author support. Flag broken incoming links on rename. Do not create placeholders for every roadmap topic.
+
+## Notebook authoring
+
+Create content before elaborate presentation. Start with one reference profile per meaningful machine or station, describing its component tools; separate investigations when warranted. Use descriptive immediate child folders and `index.qmd`, native categories, actual dates, concise descriptions and authorized local images. Do not require XS, a formal taxonomy or new document types. Keep profiles authoritative for stable descriptions; link independent experimental evidence. Capabilities pages curate Effects, Processes, Materials and Equipment from the same collection; do not create a second blog. Verify listing semantics before adopting new filters. Do not invent specifications or photographs.
 
 ## Development workflow
 

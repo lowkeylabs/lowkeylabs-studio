@@ -25,9 +25,9 @@ Product and customer studies bring together XS files, photographs and narrative,
 
 ## Website direction
 
-The existing Home, Studio Notebook and Research pages are the starting point. The planned navigation is Home, Capabilities, Projects, Notebook, Research and About, with an explicit LLC Site link. Capabilities explains equipment, materials, processes and limitations; Projects shows representative work; Notebook preserves independent studies; Research organizes investigations. Use actual studio photographs and link evidence rather than duplicate it. Distinguish installed, tested and exploratory capabilities. Collaboration does not imply public walk-in access or unsupervised equipment use.
+The existing Home, Studio Notebook and Research pages are the starting point. The planned navigation is STUDIO (home), Capabilities, Projects, Notebook, Research and About, with an explicit LLC Site link. Capabilities introduces artistic possibilities through Effects, Processes, Materials and Equipment; Projects shows representative work; Notebook is the shared knowledge collection; Research organizes investigations. Use actual studio photographs and link evidence rather than duplicate it. Distinguish installed, tested and exploratory capabilities. Collaboration does not imply public walk-in access or unsupervised equipment use.
 
-The initial visual direction is Dark Workshop (charcoal, slate, warm brass and light text), implemented using Quarto's native theme and custom SCSS/CSS. The theme and new pages are planned, not implemented by this documentation revision. See CHANGEPLAN's independent Studio workstream S0–S4.
+The initial visual direction is Dark Workshop (charcoal, slate, warm brass and light text), implemented using Quarto's native theme and custom SCSS/CSS. The theme and homepage are implemented; Capabilities, Projects and About remain planned. See CHANGEPLAN's independent Studio workstream S0–S4.
 
 ## Foundational documents
 
@@ -63,8 +63,8 @@ SSH access is assumed; HTTPS is an alternative. Initial rendering uses Quarto 1.
 ```text
 _quarto.yml                     # website configuration
 index.qmd                       # homepage
-notebook.qmd                    # native Quarto listing
 research.qmd                    # investigations
+custom.scss                     # theme tokens
 styles.css                      # existing styling
 assets/                         # shared assets
 local-projects/                 # optional fabrication workspace; Git-ignored
@@ -72,7 +72,8 @@ src/lowkey_studies/             # Python maintenance tools
 src/lowkey_xs/                  # read-only extraction and comparison
 tests/assets/                   # native regression fixtures
 tests/                          # automated tests
-studies/                        # repository/publication collection
+notebook/                       # repository/publication collection
+  index.qmd                     # native Quarto listing
   diode-cork-coasters/
   investigation-uv-laser/
     index.qmd
@@ -82,7 +83,7 @@ studies/                        # repository/publication collection
 docs/                           # generated website
 ```
 
-Planned additions include `custom.scss`, `capabilities/index.qmd`, `capabilities/equipment.qmd`, `capabilities/materials.qmd`, `projects.qmd`, `about.qmd` and authorized images. A fresh clone does not contain the optional local workspace. The UV investigation is valid without XS. Planned maintenance supports a selected working study root outside the repository, retaining repository-relative defaults. For example, `/mnt/l/local-projects` and `/mnt/l/studies` may be shared studio workspaces. External-root configuration is not yet implemented.
+Planned additions include `capabilities/index.qmd`, `capabilities/equipment.qmd`, `capabilities/materials.qmd`, `capabilities/processes.qmd`, `capabilities/effects.qmd`, `projects.qmd`, `about.qmd` and authorized images. A fresh clone does not contain the optional local workspace. The UV investigation is valid without XS. Planned maintenance supports a selected working study root outside the repository, retaining repository-relative defaults. For example, `/mnt/l/local-projects` and `/mnt/l/notebook` may be shared studio workspaces. External-root configuration is not yet implemented.
 
 ## Current commands
 
@@ -102,9 +103,15 @@ Planned additions include `custom.scss`, `capabilities/index.qmd`, `capabilities
 | `make preview` | Start local Quarto preview (Ctrl+C to stop) |
 | `make render` | Render to `docs/` |
 
-Local rendering and committed HTML were verified previously; interactive and live Pages checks remain open. Intended publication is `main:/docs`; verify actual settings. The baseline HEAD is `d5add588ba77474256182e6d6ad8d9c25f4d72d2` (Create CNAME). Confirm the CNAME location and preservation during rendering, canonical site URL, sitemap, feed and links before publication. Do not edit the LLC site as part of Studio work.
+Committed HTML, listing, search, sitemap and RSS reflect the Notebook migration; interactive and live Pages checks remain open. Intended publication is `main:/docs`; verify actual settings. The baseline HEAD is `4b8600d8904513e2497b1c30a0bdf117fde29e2e` (site: moved studies to notebook and cleaned links). Confirm the CNAME location and preservation during rendering, canonical site URL, sitemap, feed and links before publication. Do not edit the LLC site as part of Studio work.
 
 ## Everyday workflows
+
+**Migration caution:** At the reviewed HEAD, import and initialization still target the former `studies` directory. Do not use these commands against the migrated repository until S2.0.4 is complete. Manual authoring and Quarto rendering can proceed.
+
+### Create a Notebook entry manually
+
+Create `notebook/equipment-xtool-m2/index.qmd` (or another descriptive immediate child folder). Use ordinary Quarto title, description, date and categories; add `image: overview.webp` only when an authorized local image exists. A profile needs no XS file. Keep specifications and configuration in the profile, experiments in separate entries, and link them. Preview with `make preview`. Start with machine or station profiles, then build thematic Capabilities views from actual content.
 
 ### A. Fabricate independently and document selected projects
 
@@ -143,19 +150,19 @@ Edit `index.qmd` directly. Add processes, procedures, observations, photographs,
 ### C. Begin investigations or capture notes and ideas
 
 ```bash
-mkdir studies/note-crystal_focusing
-make init-studies
+mkdir -p notebook/note-crystal_focusing
+# Create index.qmd manually, or use make init-studies after the path fix.
 ```
 
 Edit the initialized QMD. No XS required. Create experimental XS directly in the study when appropriate. Folder names are independent of content; use descriptive names and relative links. Renaming may require incoming link repair.
 
 ### D. Update studio pages
 
-Edit QMD and theme sources, not generated HTML. Use stable equipment descriptions, actual authorized images and links to studies. Prefer native listings or curated links; avoid duplicating experimental narratives. Preview with `make preview` and review mobile and desktop presentation.
+Edit QMD and theme sources, not generated HTML. Use curated introductions and listings of authoritative Notebook profiles, actual authorized images and links to evidence. Prefer native listings or curated links; avoid duplicating experimental narratives. Preview with `make preview` and review mobile and desktop presentation.
 
 ### E. Publish
 
-Explicitly select authorized studies and resources. If working collection is external, manually transfer approved resources to repository `studies/`; do not automatically copy external references. Ensure published content does not depend on private paths.
+Explicitly select authorized studies and resources. If working collection is external, manually transfer approved resources to repository `notebook/`; do not automatically copy external references. Ensure published content does not depend on private paths.
 
 ```bash
 make render

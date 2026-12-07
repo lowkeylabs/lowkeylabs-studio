@@ -1,12 +1,19 @@
 ---
-title: "lowkeylabs Studio"
+title: "Studio@lowkeylabs"
 toc: false
 page-layout: full
+format:
+  html:
+    include-in-header:
+      - text: |
+          <style>
+          #title-block-header {
+            display: none;
+          }
+          </style>
 ---
 
 ::: {.studio-hero}
-[OPEN STUDIO LABORATORY · RICHMOND, VIRGINIA]{.studio-kicker}
-
 ## Where materials, technology and art meet {.unnumbered}
 
 ::: {.studio-lead}

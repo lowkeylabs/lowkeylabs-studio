@@ -9,16 +9,14 @@ project:
     - "studies/**/index.qmd"
 
 website:
-  title: "lowkeylabs STUDIO"
-  description: "An open studio laboratory for digital fabrication, materials research, artistic practice and education."
+  title: "STUDIO"
+  description: "A studio and laboratory for digital fabrication, materials research, artistic practice and education."
   site-url: https://studio.lowkeylabs.com/
   search: true
   navbar:
     left:
-      - href: index.qmd
-        text: Home
       - href: notebook.qmd
-        text: Studio Notebook
+        text: Notebook
       - href: research.qmd
         text: Research
     right:
@@ -28,7 +26,7 @@ website:
         href: https://github.com/lowkeylabs/lowkeylabs-studio
         aria-label: GitHub repository
   page-footer:
-    left: "lowkeylabs STUDIO · Richmond, Virginia"
+    left: "Studio @ lowkeylabs · Richmond, Virginia"
     right: "© 2026 [lowkeylabs LLC](https://lowkeylabs.com/)"
 
 format:
@@ -39,3 +37,4 @@ format:
     css: styles.css
     toc: true
     toc-depth: 3
+    

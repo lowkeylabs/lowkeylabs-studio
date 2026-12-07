@@ -5,10 +5,10 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>lowkeylabs STUDIO</title>
+<title>STUDIO</title>
 <link>https://studio.lowkeylabs.com/notebook.html</link>
 <atom:link href="https://studio.lowkeylabs.com/notebook.xml" rel="self" type="application/rss+xml"/>
-<description>An open studio laboratory for digital fabrication, materials research, artistic practice and education.</description>
+<description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 28 Nov 2026 05:00:00 GMT</lastBuildDate>
 <item>
@@ -70,7 +70,7 @@
 
  ]]></description>
   <guid>https://studio.lowkeylabs.com/studies/diode-cork-coasters/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:39:33 GMT</pubDate>
+  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
 </item>
 <item>
   <title>Sample Created By</title>
@@ -85,7 +85,7 @@
 
  ]]></description>
   <guid>https://studio.lowkeylabs.com/studies/sample-created_by/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:39:33 GMT</pubDate>
+  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
 </item>
 <item>
   <title>Sample Provenance</title>
@@ -100,7 +100,7 @@
 
  ]]></description>
   <guid>https://studio.lowkeylabs.com/studies/sample-provenance/</guid>
-  <pubDate>Mon, 07 Dec 2026 11:39:33 GMT</pubDate>
+  <pubDate>Mon, 07 Dec 2026 11:59:38 GMT</pubDate>
 </item>
 </channel>
 </rss>

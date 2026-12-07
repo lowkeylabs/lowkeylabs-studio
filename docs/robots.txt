@@ -1,1 +1,1 @@
-Sitemap: https://lowkeylabs.com/studies/sitemap.xml
+Sitemap: https://studio.lowkeylabs.com/sitemap.xml

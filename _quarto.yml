@@ -2,15 +2,16 @@ project:
   type: website
   output-dir: docs
   resources:
+    - CNAME
     - "studies/**/roadmap.yml"
   render:
     - "*.qmd"
     - "studies/**/index.qmd"
 
 website:
-  title: "Studio"
-  description: "An open studio laboratory for material and process studies."
-  site-url: https://studio.lowkeylabs.com
+  title: "lowkeylabs STUDIO"
+  description: "An open studio laboratory for digital fabrication, materials research, artistic practice and education."
+  site-url: https://studio.lowkeylabs.com/
   search: true
   navbar:
     left:
@@ -22,16 +23,19 @@ website:
         text: Research
     right:
       - href: https://lowkeylabs.com/
-        text: lowkeylabs
+        text: LLC Site
       - icon: github
         href: https://github.com/lowkeylabs/lowkeylabs-studio
         aria-label: GitHub repository
   page-footer:
-    center: "© 2026 lowkeylabs LLC"
+    left: "lowkeylabs STUDIO · Richmond, Virginia"
+    right: "© 2026 [lowkeylabs LLC](https://lowkeylabs.com/)"
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - darkly
+      - custom.scss
     css: styles.css
     toc: true
     toc-depth: 3

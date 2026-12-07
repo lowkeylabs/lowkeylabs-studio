@@ -1,22 +1,62 @@
 ---
-title: "The Studio at Lowkey Labs"
+title: "lowkeylabs Studio"
 toc: false
+page-layout: full
 ---
 
-An open studio laboratory exploring digital fabrication, materials, artistic practice and education.
+::: {.studio-hero}
+[OPEN STUDIO LABORATORY · RICHMOND, VIRGINIA]{.studio-kicker}
+
+## Where materials, technology and art meet {.unnumbered}
+
+::: {.studio-lead}
+We explore digital fabrication, materials research, artistic practice and education through physical experiments, creative work and shared knowledge.
+:::
 
 *Materializing and memorializing inquiry.*
 
-## Our approach
+[Explore the Studio Notebook](notebook.qmd){.btn .btn-outline-primary}
+[Discover our research](research.qmd){.btn .btn-outline-primary}
+:::
 
-We turn questions into physical experiments and preserve the methods, observations, artifacts and discoveries that result. Technical characterization and artistic exploration inform one another. Unsuccessful and inconclusive results are part of the record, alongside successful work.
+## Explore the studio
 
-## Current research
+::: {.studio-grid}
+::: {.studio-panel}
+### Capabilities
 
-[Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd) is our initial investigation, examining material interactions, precision fabrication and creative applications using the xTool X1.
+Laser processing, additive manufacturing, digital design, imaging and finishing offer starting points for creative inquiry. Specific materials and processes require evaluation.
 
-## Explore the laboratory
+[Explore current research](research.qmd)
+:::
 
-Visit the [Studio Notebook](notebook.qmd) for the evolving record of inquiry, or [Research](research.qmd) for larger investigations. Learning resources will emerge from documented studies and tested procedures.
+::: {.studio-panel}
+### Projects
 
-lowkeylabs Studies is an initiative of [lowkeylabs LLC](https://lowkeylabs.com/), Richmond, Virginia.
+From material samples to artistic objects, fabrication connects design decisions with physical outcomes. Our project documentation grows from actual studio work.
+
+[Browse studio studies](notebook.qmd)
+:::
+
+::: {.studio-panel}
+### Notebook
+
+An evolving record of experiments, methods, observations and discoveries, including unsuccessful and inconclusive results.
+
+[Read the notebook](notebook.qmd)
+:::
+:::
+
+## Current investigation
+
+::: {.studio-feature}
+### [Exploring the Capabilities of the UV Laser](studies/investigation-uv-laser/index.qmd)
+
+An investigation using the xTool X1 to examine material interactions, precision fabrication and creative applications. The roadmap describes questions to explore, not established capabilities.
+:::
+
+## Working together
+
+We are interested in conversations with artists, makers, researchers and educators who want to explore how digital fabrication can support their work. Collaboration begins with a question, a material or an artistic intention, followed by an assessment of feasibility and safety.
+
+The Studio is an initiative of [lowkeylabs LLC](https://lowkeylabs.com/). Visit the separate LLC site for business inquiries. Studio collaboration is by arrangement; this is not a public walk-in fabrication facility.

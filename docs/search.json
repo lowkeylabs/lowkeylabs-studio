@@ -378,6 +378,41 @@
     "text": "References\n\nQNAP — network-attached storage and related technologies.\nArduino — microcontroller development platforms and resources.\nEspressif — ESP32 embedded computing platforms.\nRaspberry Pi — single-board computing platforms.\nPython — programming language and development ecosystem.\nQuarto — technical publishing and reproducible documentation.\nlowkey Artifact Builder — Studio software development initiative."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Studio@lowkeylabs",
+    "section": "",
+    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
+  },
+  {
+    "objectID": "index.html#where-energy-materials-technology-and-art-meet",
+    "href": "index.html#where-energy-materials-technology-and-art-meet",
+    "title": "Studio@lowkeylabs",
+    "section": "",
+    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
+  },
+  {
+    "objectID": "index.html#from-intention-to-realization",
+    "href": "index.html#from-intention-to-realization",
+    "title": "Studio@lowkeylabs",
+    "section": "From intention to realization",
+    "text": "From intention to realization\nThe Studio begins with a question, a material, an artistic intention or a desired effect rather than with the selection of a particular machine.\n\n\nArt and design\nExplore line, tone, color, texture, geometry, light, form and interaction through traditional craftsmanship and emerging technologies.\nExplore creative possibilities\n\n\nFabrication and engineering\nConnect digital representations with physical objects through laser processing, additive fabrication, mechanical construction, software engineering and embedded systems.\nTransforming materials · Designing and engineering systems\n\n\nResearch and education\nInvestigate material behavior, develop experimental methods, preserve observations and communicate discoveries through documentation, demonstrations and educational resources.\nExplore Studio research\n\n\nThe Studio seeks to connect artistic practice, technological development, academic inquiry and community knowledge.\nWe welcome conversations with artists, designers, makers, craftspeople, researchers and educators interested in exploring the relationships among energy, materials, technology and art.\nSend us an email!"
+  },
+  {
+    "objectID": "index.html#explore-the-studio",
+    "href": "index.html#explore-the-studio",
+    "title": "Studio@lowkeylabs",
+    "section": "Explore the Studio",
+    "text": "Explore the Studio\n\n\nCapabilities\nTransform materials, create physical forms, develop computational designs, engineer interactive systems and communicate ideas through photography and multimedia.\nDiscover how complementary technologies and practices can bring artistic intentions and research questions into physical realization.\nExplore Studio capabilities\n\n\nEquipment\nThe Studio brings together laser processing, additive manufacturing, woodworking, surface finishing, computational infrastructure, embedded systems, photography and video production.\nExplore the machines, workstations and development environments that support Studio activities.\nExplore Studio equipment\n\n\nNotebook\nAn evolving record of experiments, observations, methods, creative work and discoveries, including unsuccessful and inconclusive results.\nFollow the development of ideas from initial questions through physical experiments, observations and interpretation.\nRead the Studio Notebook"
+  },
+  {
+    "objectID": "capabilities/equipment.html",
+    "href": "capabilities/equipment.html",
+    "title": "Equipment",
+    "section": "",
+    "text": "Airbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "capabilities/index.html",
     "href": "capabilities/index.html",
     "title": "Capabilities",
@@ -425,41 +460,6 @@
     "title": "Capabilities",
     "section": "Research, education and collaboration",
     "text": "Research, education and collaboration\nFabrication, artistic practice and research reinforce one another. Experiments can reveal new effects, artistic intentions can raise new technical questions, and documentation can make those discoveries available to others. The Studio’s computing, storage and network infrastructure supports the preservation and communication of this work.\nWe welcome conversations with artists, makers, researchers and educators interested in exploring these relationships. Collaboration begins with a question or intention and an assessment of feasibility, safety, available resources and publication expectations.\nInstalled equipment does not establish that every proposed material, process or effect is achievable. Reported observations are not necessarily repeatable recipes. Exploratory workflows require appropriate evaluation, and educational activities require suitable supervision. The Studio is not a public walk-in fabrication facility.\nBrowse equipment profiles · Read the Studio Notebook · Explore research"
-  },
-  {
-    "objectID": "capabilities/equipment.html",
-    "href": "capabilities/equipment.html",
-    "title": "Equipment",
-    "section": "",
-    "text": "Airbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Studio@lowkeylabs",
-    "section": "",
-    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
-  },
-  {
-    "objectID": "index.html#where-energy-materials-technology-and-art-meet",
-    "href": "index.html#where-energy-materials-technology-and-art-meet",
-    "title": "Studio@lowkeylabs",
-    "section": "",
-    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
-  },
-  {
-    "objectID": "index.html#from-intention-to-realization",
-    "href": "index.html#from-intention-to-realization",
-    "title": "Studio@lowkeylabs",
-    "section": "From intention to realization",
-    "text": "From intention to realization\nThe Studio begins with a question, a material, an artistic intention or a desired effect rather than with the selection of a particular machine.\n\n\nArt and design\nExplore line, tone, color, texture, geometry, light, form and interaction through traditional craftsmanship and emerging technologies.\nExplore creative possibilities\n\n\nFabrication and engineering\nConnect digital representations with physical objects through laser processing, additive fabrication, mechanical construction, software engineering and embedded systems.\nTransforming materials · Designing and engineering systems\n\n\nResearch and education\nInvestigate material behavior, develop experimental methods, preserve observations and communicate discoveries through documentation, demonstrations and educational resources.\nExplore Studio research\n\n\nThe Studio seeks to connect artistic practice, technological development, academic inquiry and community knowledge.\nWe welcome conversations with artists, designers, makers, craftspeople, researchers and educators interested in exploring the relationships among energy, materials, technology and art.\nSend us an email!"
-  },
-  {
-    "objectID": "index.html#explore-the-studio",
-    "href": "index.html#explore-the-studio",
-    "title": "Studio@lowkeylabs",
-    "section": "Explore the Studio",
-    "text": "Explore the Studio\n\n\nCapabilities\nTransform materials, create physical forms, develop computational designs, engineer interactive systems and communicate ideas through photography and multimedia.\nDiscover how complementary technologies and practices can bring artistic intentions and research questions into physical realization.\nExplore Studio capabilities\n\n\nEquipment\nThe Studio brings together laser processing, additive manufacturing, woodworking, surface finishing, computational infrastructure, embedded systems, photography and video production.\nExplore the machines, workstations and development environments that support Studio activities.\nExplore Studio equipment\n\n\nNotebook\nAn evolving record of experiments, observations, methods, creative work and discoveries, including unsuccessful and inconclusive results.\nFollow the development of ideas from initial questions through physical experiments, observations and interpretation.\nRead the Studio Notebook"
   },
   {
     "objectID": "notebook/equipment-airbrush-station/index.html",
@@ -795,7 +795,7 @@
     "href": "notebook/index.html",
     "title": "Studio Notebook",
     "section": "",
-    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nDiode Cork Coasters\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface properties, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Deep Engraving of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nDeep Engraving\n\n\n\n\nExploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Engraving and Cutting of a Copper Pendant\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nEngraving\n\nCutting\n\nJewelry\n\n\n\n\nExploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material removal to fabricate personalized jewelry and artistic objects.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Stainless Steel\n\n\n\nExample\n\nMOPA Laser\n\nStainless Steel\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on stainless steel through surface oxidation and thin-film optical interference, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
+    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface properties, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Deep Engraving of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nDeep Engraving\n\n\n\n\nExploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Engraving and Cutting of a Copper Pendant\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nEngraving\n\nCutting\n\nJewelry\n\n\n\n\nExploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material removal to fabricate personalized jewelry and artistic objects.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Stainless Steel\n\n\n\nExample\n\nMOPA Laser\n\nStainless Steel\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on stainless steel through surface oxidation and thin-film optical interference, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "notebook/study-copper/index.html",

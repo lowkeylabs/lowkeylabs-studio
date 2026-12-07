@@ -1,14 +1,24 @@
-/* Minimal studio identity; retain Quarto's responsive layout. */
+/* Studio presentation; Quarto owns navigation, search and document layout. */
 :root {
-  --bs-link-color: #345b79;
-  --bs-link-hover-color: #203c52;
+  --studio-bg: #151d24;
+  --studio-surface: #24313a;
+  --studio-text: #edf0eb;
+  --studio-accent: #d6a76b;
+  --studio-muted: #91a7a6;
 }
-.navbar {
-  border-bottom: 1px solid #dedede;
-}
-.navbar-brand {
-  font-weight: 600;
-}
-h1, h2, h3 {
-  letter-spacing: -0.015em;
-}
+.navbar { border-bottom: 1px solid var(--studio-accent); }
+.navbar-brand { font-weight: 700; letter-spacing: .045em; }
+h1, h2, h3 { letter-spacing: -.025em; }
+main a:not(.btn) { text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--studio-accent); outline-offset: 3px; }
+.studio-hero { padding: clamp(2rem, 6vw, 5rem) 0 2rem; border-bottom: 1px solid #53636c; }
+.studio-kicker { color: var(--studio-accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.studio-hero h2 { font-size: clamp(2.2rem, 5vw, 4.3rem); line-height: 1.12; max-width: 18ch; margin: 1rem 0; border: 0; padding: 0; }
+.studio-lead { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 65ch; }
+.studio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.studio-panel { background: var(--studio-surface); border: 1px solid #53636c; border-top: 3px solid var(--studio-accent); border-radius: .4rem; padding: 1.25rem; min-width: 0; }
+.studio-panel h3 { margin-top: 0; font-size: 1.25rem; }
+.studio-panel p:last-child { margin-bottom: 0; }
+.studio-note { color: var(--studio-muted); }
+.studio-feature { border-left: 3px solid var(--studio-accent); padding: .25rem 0 .25rem 1.25rem; margin: 1.5rem 0; }
+@media (max-width: 767px) { .studio-grid { grid-template-columns: 1fr; } .studio-hero { padding-top: 2rem; } }

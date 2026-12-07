@@ -3,6 +3,8 @@ title: "Airbrush Station"
 description: "A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication."
 author: lowkeylabs
 date: 2026-11-05
+image: equipment-airbrush-station.webp
+image-alt: "Airbrush station"
 categories:
   - Equipment
   - Airbrush
@@ -13,6 +15,8 @@ categories:
 ---
 
 ## Overview
+
+![](equipment-airbrush-station.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Airbrush station"}
 
 The airbrush station brings controlled deposition of pigments and coatings into the Studio's fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.
 

@@ -3,6 +3,8 @@ title: "xTool M2"
 description: "A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation."
 author: lowkeylabs
 date: 2026-10-10
+image: xtool-m2.webp
+image-alt: "Xtool M2 laser station"
 categories: [Equipment, Digital Fabrication, Laser, Diode, Infrared, Inkjet]
 ---
 

@@ -1,0 +1,17 @@
+
+---
+title: "Equipment"
+listing:
+  contents: "../notebook/**/index.qmd"
+  include:
+    categories: Equipment
+  sort: "title asc"
+  type: default
+  fields: [image, title, description]
+  image-height: 150px
+  image-align: right
+  categories: false
+  sort-ui: false
+  filter-ui: false
+toc: false
+---

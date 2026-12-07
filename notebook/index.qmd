@@ -1,17 +1,22 @@
+
 ---
 title: "Studio Notebook"
 listing:
   contents: "**/index.qmd"
+  exclude:
+    categories: Equipment
   sort: "date desc"
   type: default
   categories: true
   sort-ui: true
   filter-ui: true
-  fields: [date, title, description, categories]
+  fields: [date, title, description, categories, image]
   date-format: "YYYY-MM-DD"
+  image-height: 120px
   feed: true
 page-layout: full
 toc: false
 ---
+
 
 The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.

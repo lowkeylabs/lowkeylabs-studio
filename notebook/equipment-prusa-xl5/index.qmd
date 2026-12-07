@@ -3,6 +3,8 @@ title: "Original Prusa XL"
 description: "A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling."
 author: lowkeylabs
 date: 2024-07-24
+image: prusa-xl-plus.webp
+image-alt: "Prusa XL Plus - 5 heads with heated enclosure"
 categories:
   - Equipment
   - Digital Fabrication
@@ -12,6 +14,9 @@ categories:
 ---
 
 ## Overview
+
+
+![](prusa-xl-plus.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Prusa XL with five toolheads and enclosure"}
 
 The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio's five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.
 

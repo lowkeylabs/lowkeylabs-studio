@@ -1,0 +1,132 @@
+---
+title: "Computing and Systems Engineering"
+description: "An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation."
+author: lowkeylabs
+date: 2026-12-07
+image: computing-infrastructure.webp
+image-alt: "Computing and systems engineering infrastructure"
+categories:
+  - Equipment
+  - Computing
+  - Digital Infrastructure
+  - Software Engineering
+  - Embedded Systems
+  - Physical Computing
+  - Computational Design
+  - Electronics
+  - Networking
+---
+
+## Overview
+
+![](computing-infrastructure.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Computing and systems engineering infratructure"}
+
+The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.
+
+High-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.
+
+Embedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.
+
+Together, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art.
+
+## Studio configuration
+
+### Digital infrastructure
+
+A dedicated half-height equipment rack houses a QNAP network-attached storage (NAS) system and networking equipment. This infrastructure provides centralized storage and foundational network services supporting Studio activities, including the management of design files, software, experimental records, photographs and video recordings.
+
+### Computational resources
+
+Workstation computing resources support digital design, computational modeling, image processing, media production and software development. These resources connect digital representations of objects with the Studio's laser processing and additive manufacturing equipment.
+
+### Software design and engineering
+
+The Studio supports software development ranging from small utilities and experimental prototypes to larger applications and integrated systems. Areas of emphasis include:
+
+- Software architecture, design, implementation and testing.
+- Computational geometry, parametric design and generative design.
+- Automated preparation of raster, vector and three-dimensional fabrication assets.
+- Workflow automation and integration of software tools.
+- Version control, technical documentation and reproducible research.
+
+The development environment includes Python, Windows Subsystem for Linux (WSL), Git, GitHub and Quarto. The [lowkey Artifact Builder](https://github.com/lowkeylabs/lowkey-artifact-builder) illustrates the application of software engineering to digital fabrication.
+
+### Embedded systems and physical computing
+
+Arduino and ESP32 development platforms support the exploration of programmable physical systems. Potential applications include sensor integration, actuator control, programmable illumination, wireless communication and interactive objects.
+
+These platforms provide opportunities to integrate electronics with laser-processed materials, additively manufactured components and other fabricated structures.
+
+### Small-scale and distributed computing
+
+Raspberry Pi single-board computers provide a platform for developing small servers, dedicated computing devices and network-connected systems. Potential applications include local data collection, experimental monitoring, multimedia installations, device coordination and edge computing.
+
+The combination of microcontrollers, single-board computers and workstation resources allows systems to be designed at different scales, from individual embedded devices to larger software and networked systems.
+
+## Processes
+
+The computing and systems engineering environment supports several complementary processes:
+
+| Process | Application |
+|---|---|
+| Computational design | Parametric geometry, generative patterns and digital models |
+| Software engineering | Applications, libraries, automation and integrated systems |
+| Embedded programming | Device-level logic, sensing and control |
+| Systems integration | Connecting software, electronics and fabricated components |
+| Data acquisition and analysis | Experimental measurements, processing and visualization |
+| Digital asset management | Organization and preservation of Studio resources |
+| Technical publishing | Research documentation, educational resources and software documentation |
+
+## Materials and effects
+
+Unlike fabrication equipment that directly transforms materials, computing resources primarily operate on information, digital representations and control signals. Their physical effects emerge through integration with fabrication equipment, electronic components and other systems.
+
+Potential outcomes include generative geometry, programmable illumination, responsive surfaces, kinetic structures, interactive installations and instrumented experimental apparatus. Laser-processed wood, acrylic, glass and metal, together with additively manufactured polymer components, offer candidate materials for integrated systems, subject to application-specific evaluation.
+
+## Studio applications
+
+Potential applications of computing and systems engineering include:
+
+- Computationally generated artwork and fabrication-ready designs.
+- Interactive sculpture and programmable illuminated objects.
+- Custom fixtures, enclosures and mechanisms integrating electronics.
+- Environmental sensing and experimental instrumentation.
+- Automated fabrication preparation and documentation workflows.
+- Dedicated multimedia devices and digital exhibitions.
+- Software tools for artists, makers, researchers and educators.
+
+These examples identify opportunities for development rather than a catalog of completed or validated systems.
+
+## Research and educational opportunities
+
+Computing provides a means of connecting artistic intentions, physical processes and systematic inquiry. Embedded devices can be used to investigate how objects respond to their surroundings, while software can generate forms, analyze observations and document experimental methods.
+
+The Studio is interested in exploring how computational methods and physical computing can make digital fabrication more accessible to artists, makers and educators. Potential educational activities include introductory microcontroller projects, computational design exercises, experimental data collection and the development of reproducible fabrication workflows.
+
+## Limitations and responsible development
+
+Computing performance, storage capacity, device compatibility and instrumentation accuracy depend on the specific configuration and application. Experimental systems require appropriate testing before they can be considered reliable or suitable for deployment.
+
+Electronic prototypes require attention to electrical safety, power requirements, thermal management and mechanical integration. Experimental controllers must not replace or bypass the safety systems of fabrication equipment.
+
+Network administration, access controls, credentials and detailed infrastructure configurations are maintained separately from public Studio documentation. Centralized storage alone does not constitute a complete backup or disaster recovery strategy.
+
+## Related Studio equipment
+
+- [xTool X1](../equipment-xtool-x1/index.qmd) — laser processing and computationally prepared artwork.
+- [xTool M2](../equipment-xtool-m2/index.qmd) — laser fabrication and digital design workflows.
+- [Original Prusa XL](../equipment-prusa-xl5/index.qmd) — additive manufacturing of components, fixtures and enclosures.
+- [Woodworking Station](../equipment-woodworking-station/index.qmd) — physical structures and integrated fabrication.
+- [Airbrush Station](../equipment-airbrush-station/index.qmd) — surface preparation and finishing of fabricated objects.
+- [Photo Station](../equipment-photo-station/index.qmd) — digital imaging and experimental documentation.
+- [Video Production Station](../equipment-video-production/index.qmd) — multimedia production and educational communication.
+
+## References
+
+- [QNAP](https://www.qnap.com/) — network-attached storage and related technologies.
+- [Arduino](https://www.arduino.cc/) — microcontroller development platforms and resources.
+- [Espressif](https://www.espressif.com/) — ESP32 embedded computing platforms.
+- [Raspberry Pi](https://www.raspberrypi.com/) — single-board computing platforms.
+- [Python](https://www.python.org/) — programming language and development ecosystem.
+- [Quarto](https://quarto.org/) — technical publishing and reproducible documentation.
+- [lowkey Artifact Builder](https://github.com/lowkeylabs/lowkey-artifact-builder) — Studio software development initiative.

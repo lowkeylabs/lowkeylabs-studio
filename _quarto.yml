@@ -7,6 +7,7 @@ project:
   render:
     - "*.qmd"
     - "notebook/**/index.qmd"
+    - "capabilities/*.qmd"
 
 website:
   title: "STUDIO"
@@ -15,6 +16,8 @@ website:
   search: true
   navbar:
     left:
+      - href: capabilities/equipment.qmd
+        text: Equipment    
       - href: notebook/index.qmd
         text: Notebook
       - href: research.qmd

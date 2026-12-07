@@ -1,0 +1,259 @@
+---
+title: "Copper by laser and material"
+subtitle: "An investigation of energy, materials, technology and art"
+
+description: >
+  An evolving investigation into the interaction of laser energy with
+  copper, exploring optical absorption, thermal behavior, oxidation,
+  material ablation, surface modification and opportunities for
+  artistic expression and digital fabrication.
+
+author: "lowkeylabs Studio"
+
+date: 2026-12-07
+date-modified: last-modified
+
+categories:
+  - Studies
+  - Materials
+  - Copper
+  - Laser Fabrication
+
+keywords:
+  - copper
+  - laser-material interactions
+  - optical absorption
+  - thermal diffusion
+  - oxidation
+  - ablation
+  - surface modification
+  - MOPA
+  - ultraviolet laser
+  - diode laser
+  - CO2 laser
+  - digital fabrication
+  - printmaking
+
+study:
+  id: CU
+  type: material
+  status: exploratory
+  material: copper
+  phase: opportunities
+  equipment:
+    - xTool X1
+  laser-sources:
+    - CO2 55W
+    - Diode 20W
+    - MOPA 60W
+    - UV 5W
+
+draft: false
+
+toc: true
+toc-depth: 3
+toc-title: "Contents"
+
+number-sections: true
+
+format:
+  html:
+    code-fold: true
+    code-tools: false
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    lightbox: true
+
+listing:
+  - id: copper-examples
+    contents:
+      - "../examples/**/index.qmd"
+    include:
+      categories: Copper
+    type: grid
+    grid-columns: 3
+    sort: "title asc"
+    fields:
+      - image
+      - title
+      - description
+      - categories
+    page-size: 12
+    filter-ui: false
+    sort-ui: false
+
+---
+
+Copper is a particularly interesting material for laser fabrication because of its combination of high thermal conductivity, wavelength-dependent reflectivity, oxidation behavior and aesthetic qualities. It is also an excellent candidate for a comparative materials study at lowkeylabs Studio.
+
+# Artistic and fabrication examples
+
+:::{#copper-examples}
+:::
+
+
+# Comparing laser sources for copper
+
+The Xtool X1 of lowkeylabs has four laser sources available to investigate different laser–copper interactions: 55W CO₂, 20W blue diode, 60W MOPA fiber and 5W UV. Each interacts with copper differently.
+
+
+| Characteristic                    | 55W CO₂   | 20W diode       | 60W MOPA   | 5W UV            |
+| --------------------------------- | --------- | --------------- | ---------- | ---------------- |
+| Wavelength                        | 10,600 nm | \~450 nm        | \~1,064 nm | 355 nm           |
+| Initial absorption by bare copper | Very low  | Relatively high | Low        | Relatively high  |
+| Direct marking                    | Poor      | Possible        | Excellent  | Very good        |
+| Deep engraving                    | Poor      | Limited         | Excellent  | Slow             |
+| Oxidation marking                 | Limited   | Possible        | Very good  | Possible         |
+| Fine surface detailing            | Poor      | Moderate        | Very good  | Excellent        |
+| Thin foil cutting                 | Poor      | Limited         | Possible   | Possible, slowly |
+| Coating ablation                  | Good      | Good            | Excellent  | Excellent        |
+
+These are qualitative expectations, rather than experimentally verified results for your X1.
+
+**I would begin with the MOPA and UV lasers**, then investigate the blue diode as an interesting comparison.
+
+# What makes copper interesting?
+
+* Absorption changes substantially with temperature, oxidation, surface roughness and laser intensity. These are representative estimates, not measured X1 performance.
+
+* Despite its relatively poor initial infrared absorption, a pulsed MOPA laser can deliver sufficient peak intensity to initiate material removal. Once the surface changes, subsequent laser pulses can interact differently with the material.
+
+Copper presents several interesting physical phenomena to investigate:
+
+- Optical absorption as a function of wavelength.
+- Thermal diffusion away from the point of energy deposition.
+- Formation of copper oxides.
+- Melting, vaporization and material ablation.
+- Surface microstructuring and changes in reflectivity.
+- Laser-induced changes in color and texture.
+
+Copper is an especially good material for exploring the relationship between energy, materials, technology and art.
+
+
+# Copper materials to acquire
+
+I would establish a small inventory of standardized copper specimens for the Studio.
+
+| Material                | Thickness       | Purpose                       |
+| ----------------------- | --------------- | ----------------------------- |
+| C110 pure copper foil   | 0.05 mm         | Cutting and ablation          |
+| C110 copper sheet       | 0.1 mm          | Thin material processing      |
+| C110 copper sheet       | 0.3 mm          | Surface marking               |
+| C110 copper sheet       | 0.5 mm          | Comparative engraving         |
+| C110 copper sheet       | 1.0 mm          | Deep engraving                |
+| Pure copper coin blanks | 2–3 mm          | Relief engraving              |
+| Copper-clad FR-1 board  | 35 µm copper    | Selective ablation            |
+| Copper-clad polyimide   | 18–35 µm copper | Flexible electronics research |
+
+C110 electrolytic tough pitch copper is approximately 99.9% copper and would make a useful reference material. I would purchase 6 × 6-inch sheets where practical.
+
+Avoid starting with copper-plated steel or unspecified copper alloys. They introduce additional variables into the experiments.
+
+# Initial X1 test grids
+
+These are exploratory starting points, not manufacturer-validated copper presets. Confirm that the manufacturer supports the material and processing mode, particularly for highly reflective surfaces.
+
+## 60W MOPA — surface marking
+
+| Parameter   | Proposed value                 |
+| ----------- | ------------------------------ |
+| Power       | 20, 40, 60, 80, 100%           |
+| Speed       | 200, 400, 600, 800, 1,000 mm/s |
+| Frequency   | 40 kHz                         |
+| Pulse width | 100 ns, if supported           |
+| Lines/cm    | 200                            |
+| Passes      | 1                              |
+| Focus       | Surface                        |
+
+## 5W UV — precision marking
+
+| Parameter | Proposed value               |
+| --------- | ---------------------------- |
+| Power     | 20, 40, 60, 80, 100%         |
+| Speed     | 100, 200, 300, 400, 500 mm/s |
+| Frequency | 40 kHz                       |
+| Lines/cm  | 200                          |
+| Passes    | 1                            |
+| Focus     | Surface                      |
+
+## 20W diode — thermal marking
+
+| Parameter | Proposed value             |
+| --------- | -------------------------- |
+| Power     | 20, 40, 60, 80, 100%       |
+| Speed     | 25, 50, 100, 150, 200 mm/s |
+| Lines/cm  | 200                        |
+| Passes    | 1                          |
+| Focus     | Surface                    |
+
+I would exclude the CO₂ laser from initial bare copper experiments because of its poor absorption and potential for damaging back-reflections.
+
+Use appropriate extraction for metal particulates and fumes. Copper-clad substrates require separate safety consideration because of their underlying polymers and resins.
+
+## MOPA frequency and pulse width investigation
+
+The MOPA is particularly interesting because you can independently investigate several characteristics of pulsed energy deposition.
+
+The nominal pulse energy is:
+
+\\[ E\_{\text{pulse}}=\frac{P\_{\text{avg}}}{f} \\]
+
+And approximate peak power, assuming rectangular pulses, is:
+
+\\[ P\_{\text{peak}}\approx\frac{E\_{\text{pulse}}}{\tau} \\]
+
+### **Interactive MOPA energy calculator**
+
+Average optical power
+
+60 W
+
+Frequency
+
+40 kHz
+
+Pulse width
+
+100 ns
+
+Pulse energy
+
+# **1.500 mJ**
+
+Nominal peak power
+
+# **15.00 kW**
+
+Theoretical calculator. Actual pulse energy, pulse shape and available parameter combinations depend on the laser source's operating envelope.
+
+This would provide a useful foundation for distinguishing thermal oxidation, melting and ablation regimes.
+
+# Proposed lowkeylabs Studio research program
+
+I would organize copper as a dedicated material investigation, rather than treating it exclusively as part of the UV laser studies.
+
+**Copper: Laser–Material Interactions**
+
+| Study  | Investigation                               |
+| ------ | ------------------------------------------- |
+| CU-001 | Comparative wavelength response             |
+| CU-002 | MOPA power and speed calibration            |
+| CU-003 | MOPA frequency and pulse width              |
+| CU-004 | UV precision surface marking                |
+| CU-005 | Blue diode thermal oxidation                |
+| CU-006 | Controlled oxide coloration                 |
+| CU-007 | Engraving depth and material removal rates  |
+| CU-008 | Surface texture and optical reflectivity    |
+| CU-009 | Chemical patination and laser processing    |
+| CU-010 | Copperplate intaglio printmaking            |
+| CU-011 | Architectural and photographic reproduction |
+| CU-012 | Electronic and interactive artifacts        |
+
+Of all these applications, **copperplate intaglio printmaking** particularly interests me for the Studio. It provides a natural bridge between traditional fine art, computational design, materials science and digital fabrication. It could also be an interesting collaborative research and educational activity with printmakers.
+
+Unlike simply engraving an attractive copper object, you would be using laser energy to fabricate a tool for producing another artistic artifact.
+
+
+# Resources
+
+* <https://www.xtool.com/blogs/how-to/laser-engraving-copper>

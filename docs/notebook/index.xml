@@ -10,7 +10,685 @@
 <atom:link href="https://studio.lowkeylabs.com/notebook/index.xml" rel="self" type="application/rss+xml"/>
 <description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sat, 28 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>MOPA Laser Coloration of Copper</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><img src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Copper coloration"></p>
+<blockquote class="instagram-media blockquote" data-instgrm-captioned="" data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+<div style="padding:16px;">
+<a href="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank">
+<div style=" display: flex; flex-direction: row; align-items: center;">
+<div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;">
+
+</div>
+<div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+<div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;">
+
+</div>
+<div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;">
+
+</div>
+</div>
+</div>
+<div style="padding: 19% 0;">
+
+</div>
+<div style="display:block; height:50px; margin:0 auto 12px; width:50px;">
+<svg width="50px" height="50px" viewbox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xlink="https://www.w3.org/1999/xlink">
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g>
+</svg>
+</div>
+<div style="padding-top: 8px;">
+<div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">
+View this post on Instagram
+</div>
+</div>
+<div style="padding: 12.5% 0;">
+
+</div>
+<div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;">
+<div>
+<div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);">
+
+</div>
+<div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;">
+
+</div>
+<div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);">
+
+</div>
+</div>
+<div style="margin-left: 8px;">
+<div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;">
+
+</div>
+<div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)">
+
+</div>
+</div>
+<div style="margin-left: auto;">
+<div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);">
+
+</div>
+<div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);">
+
+</div>
+<div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);">
+
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;">
+<div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;">
+
+</div>
+<div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;">
+
+</div>
+</div>
+</a>
+<p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;">
+<a href="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by HITEC Laser (<span class="citation" data-cites="hitec_cnc">@hitec_cnc</span>)</a>
+</p>
+</div>
+</blockquote>
+<script async="" src="//www.instagram.com/embed.js"></script>
+
+
+
+ ]]></description>
+  <category>Example</category>
+  <category>MOPA Laser</category>
+  <category>Copper</category>
+  <category>Coloration</category>
+  <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>MOPA Laser Deep Engraving of Copper</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><img src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Copper MOPA deep engrave"></p>
+<section id="source" class="level1">
+<h1>source</h1>
+<ul>
+<li><a href="https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/" class="uri">https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Example</category>
+  <category>MOPA Laser</category>
+  <category>Copper</category>
+  <category>Deep Engraving</category>
+  <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>MOPA Laser Engraving and Cutting of a Copper Pendant</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><img src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Popeye and Olive pendant"></p>
+<section id="source" class="level1">
+<h1>Source</h1>
+<ul>
+<li><a href="https://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/" class="uri">https://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Example</category>
+  <category>MOPA Laser</category>
+  <category>Copper</category>
+  <category>Engraving</category>
+  <category>Cutting</category>
+  <category>Jewelry</category>
+  <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>MOPA Laser Coloration of Stainless Steel</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><img src="https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/beachy-smile.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Beachy Smile example"></p>
+<section id="source" class="level1">
+<h1>Source</h1>
+<ul>
+<li><a href="https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn" class="uri">https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Example</category>
+  <category>MOPA Laser</category>
+  <category>Stainless Steel</category>
+  <category>Coloration</category>
+  <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/beachy-smile.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Copper by laser and material</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/study-copper/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Copper is a particularly interesting material for laser fabrication because of its combination of high thermal conductivity, wavelength-dependent reflectivity, oxidation behavior and aesthetic qualities. It is also an excellent candidate for a comparative materials study at lowkeylabs Studio.</p>
+<section id="artistic-and-fabrication-examples" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Artistic and fabrication examples</h1>
+<div id="listing-copper-examples" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-3">
+<div class="g-col-1" data-index="0" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676099179" data-listing-date-modified-sort="1796676099000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
+<a href="../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Coloration of copper plate">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title" data-anchor-id="artistic-and-fabrication-examples">
+MOPA Laser Coloration of Copper
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TU9QQSUyMExhc2Vy'); return false;">MOPA Laser</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29sb3JhdGlvbg=='); return false;">Coloration</div>
+
+</div>
+<div class="card-text listing-description">
+<p>Exploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface…</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676035202" data-listing-date-modified-sort="1796676035000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
+<a href="../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Copper mopa deep engrave">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+MOPA Laser Deep Engraving of Copper
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TU9QQSUyMExhc2Vy'); return false;">MOPA Laser</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGVlcCUyMEVuZ3JhdmluZw=='); return false;">Deep Engraving</div>
+
+</div>
+<div class="card-text listing-description">
+<p>Exploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676165681" data-listing-date-modified-sort="1796676165000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
+<a href="../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Popeye and Olive Pendant">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+MOPA Laser Engraving and Cutting of a Copper Pendant
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TU9QQSUyMExhc2Vy'); return false;">MOPA Laser</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3V0dGluZw=='); return false;">Cutting</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SmV3ZWxyeQ=='); return false;">Jewelry</div>
+
+</div>
+<div class="card-text listing-description">
+<p>Exploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material…</p>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="comparing-laser-sources-for-copper" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Comparing laser sources for copper</h1>
+<p>The Xtool X1 of lowkeylabs has four laser sources available to investigate different laser–copper interactions: 55W CO₂, 20W blue diode, 60W MOPA fiber and 5W UV. Each interacts with copper differently.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 39%">
+<col style="width: 10%">
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Characteristic</th>
+<th>55W CO₂</th>
+<th>20W diode</th>
+<th>60W MOPA</th>
+<th>5W UV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wavelength</td>
+<td>10,600 nm</td>
+<td>~450 nm</td>
+<td>~1,064 nm</td>
+<td>355 nm</td>
+</tr>
+<tr class="even">
+<td>Initial absorption by bare copper</td>
+<td>Very low</td>
+<td>Relatively high</td>
+<td>Low</td>
+<td>Relatively high</td>
+</tr>
+<tr class="odd">
+<td>Direct marking</td>
+<td>Poor</td>
+<td>Possible</td>
+<td>Excellent</td>
+<td>Very good</td>
+</tr>
+<tr class="even">
+<td>Deep engraving</td>
+<td>Poor</td>
+<td>Limited</td>
+<td>Excellent</td>
+<td>Slow</td>
+</tr>
+<tr class="odd">
+<td>Oxidation marking</td>
+<td>Limited</td>
+<td>Possible</td>
+<td>Very good</td>
+<td>Possible</td>
+</tr>
+<tr class="even">
+<td>Fine surface detailing</td>
+<td>Poor</td>
+<td>Moderate</td>
+<td>Very good</td>
+<td>Excellent</td>
+</tr>
+<tr class="odd">
+<td>Thin foil cutting</td>
+<td>Poor</td>
+<td>Limited</td>
+<td>Possible</td>
+<td>Possible, slowly</td>
+</tr>
+<tr class="even">
+<td>Coating ablation</td>
+<td>Good</td>
+<td>Good</td>
+<td>Excellent</td>
+<td>Excellent</td>
+</tr>
+</tbody>
+</table>
+<p>These are qualitative expectations, rather than experimentally verified results for your X1.</p>
+<p><strong>I would begin with the MOPA and UV lasers</strong>, then investigate the blue diode as an interesting comparison.</p>
+</section>
+<section id="what-makes-copper-interesting" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> What makes copper interesting?</h1>
+<ul>
+<li><p>Absorption changes substantially with temperature, oxidation, surface roughness and laser intensity. These are representative estimates, not measured X1 performance.</p></li>
+<li><p>Despite its relatively poor initial infrared absorption, a pulsed MOPA laser can deliver sufficient peak intensity to initiate material removal. Once the surface changes, subsequent laser pulses can interact differently with the material.</p></li>
+</ul>
+<p>Copper presents several interesting physical phenomena to investigate:</p>
+<ul>
+<li>Optical absorption as a function of wavelength.</li>
+<li>Thermal diffusion away from the point of energy deposition.</li>
+<li>Formation of copper oxides.</li>
+<li>Melting, vaporization and material ablation.</li>
+<li>Surface microstructuring and changes in reflectivity.</li>
+<li>Laser-induced changes in color and texture.</li>
+</ul>
+<p>Copper is an especially good material for exploring the relationship between energy, materials, technology and art.</p>
+</section>
+<section id="copper-materials-to-acquire" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Copper materials to acquire</h1>
+<p>I would establish a small inventory of standardized copper specimens for the Studio.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 22%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Thickness</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C110 pure copper foil</td>
+<td>0.05 mm</td>
+<td>Cutting and ablation</td>
+</tr>
+<tr class="even">
+<td>C110 copper sheet</td>
+<td>0.1 mm</td>
+<td>Thin material processing</td>
+</tr>
+<tr class="odd">
+<td>C110 copper sheet</td>
+<td>0.3 mm</td>
+<td>Surface marking</td>
+</tr>
+<tr class="even">
+<td>C110 copper sheet</td>
+<td>0.5 mm</td>
+<td>Comparative engraving</td>
+</tr>
+<tr class="odd">
+<td>C110 copper sheet</td>
+<td>1.0 mm</td>
+<td>Deep engraving</td>
+</tr>
+<tr class="even">
+<td>Pure copper coin blanks</td>
+<td>2–3 mm</td>
+<td>Relief engraving</td>
+</tr>
+<tr class="odd">
+<td>Copper-clad FR-1 board</td>
+<td>35 µm copper</td>
+<td>Selective ablation</td>
+</tr>
+<tr class="even">
+<td>Copper-clad polyimide</td>
+<td>18–35 µm copper</td>
+<td>Flexible electronics research</td>
+</tr>
+</tbody>
+</table>
+<p>C110 electrolytic tough pitch copper is approximately 99.9% copper and would make a useful reference material. I would purchase 6 × 6-inch sheets where practical.</p>
+<p>Avoid starting with copper-plated steel or unspecified copper alloys. They introduce additional variables into the experiments.</p>
+</section>
+<section id="initial-x1-test-grids" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Initial X1 test grids</h1>
+<p>These are exploratory starting points, not manufacturer-validated copper presets. Confirm that the manufacturer supports the material and processing mode, particularly for highly reflective surfaces.</p>
+<section id="w-mopa-surface-marking" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="w-mopa-surface-marking"><span class="header-section-number">5.1</span> 60W MOPA — surface marking</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Proposed value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Power</td>
+<td>20, 40, 60, 80, 100%</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>200, 400, 600, 800, 1,000 mm/s</td>
+</tr>
+<tr class="odd">
+<td>Frequency</td>
+<td>40 kHz</td>
+</tr>
+<tr class="even">
+<td>Pulse width</td>
+<td>100 ns, if supported</td>
+</tr>
+<tr class="odd">
+<td>Lines/cm</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>Passes</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Focus</td>
+<td>Surface</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="w-uv-precision-marking" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="w-uv-precision-marking"><span class="header-section-number">5.2</span> 5W UV — precision marking</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Proposed value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Power</td>
+<td>20, 40, 60, 80, 100%</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>100, 200, 300, 400, 500 mm/s</td>
+</tr>
+<tr class="odd">
+<td>Frequency</td>
+<td>40 kHz</td>
+</tr>
+<tr class="even">
+<td>Lines/cm</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>Passes</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Focus</td>
+<td>Surface</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="w-diode-thermal-marking" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="w-diode-thermal-marking"><span class="header-section-number">5.3</span> 20W diode — thermal marking</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Proposed value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Power</td>
+<td>20, 40, 60, 80, 100%</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>25, 50, 100, 150, 200 mm/s</td>
+</tr>
+<tr class="odd">
+<td>Lines/cm</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>Passes</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Focus</td>
+<td>Surface</td>
+</tr>
+</tbody>
+</table>
+<p>I would exclude the CO₂ laser from initial bare copper experiments because of its poor absorption and potential for damaging back-reflections.</p>
+<p>Use appropriate extraction for metal particulates and fumes. Copper-clad substrates require separate safety consideration because of their underlying polymers and resins.</p>
+</section>
+<section id="mopa-frequency-and-pulse-width-investigation" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="mopa-frequency-and-pulse-width-investigation"><span class="header-section-number">5.4</span> MOPA frequency and pulse width investigation</h2>
+<p>The MOPA is particularly interesting because you can independently investigate several characteristics of pulsed energy deposition.</p>
+<p>The nominal pulse energy is:</p>
+<p>\[ E_{}= \]</p>
+<p>And approximate peak power, assuming rectangular pulses, is:</p>
+<p>\[ P_{} \]</p>
+<section id="interactive-mopa-energy-calculator" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="interactive-mopa-energy-calculator"><span class="header-section-number">5.4.1</span> <strong>Interactive MOPA energy calculator</strong></h3>
+<p>Average optical power</p>
+<p>60 W</p>
+<p>Frequency</p>
+<p>40 kHz</p>
+<p>Pulse width</p>
+<p>100 ns</p>
+<p>Pulse energy</p>
+</section>
+</section>
+</section>
+<section id="mj" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> <strong>1.500 mJ</strong></h1>
+<p>Nominal peak power</p>
+</section>
+<section id="kw" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> <strong>15.00 kW</strong></h1>
+<p>Theoretical calculator. Actual pulse energy, pulse shape and available parameter combinations depend on the laser source’s operating envelope.</p>
+<p>This would provide a useful foundation for distinguishing thermal oxidation, melting and ablation regimes.</p>
+</section>
+<section id="proposed-lowkeylabs-studio-research-program" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Proposed lowkeylabs Studio research program</h1>
+<p>I would organize copper as a dedicated material investigation, rather than treating it exclusively as part of the UV laser studies.</p>
+<p><strong>Copper: Laser–Material Interactions</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Investigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CU-001</td>
+<td>Comparative wavelength response</td>
+</tr>
+<tr class="even">
+<td>CU-002</td>
+<td>MOPA power and speed calibration</td>
+</tr>
+<tr class="odd">
+<td>CU-003</td>
+<td>MOPA frequency and pulse width</td>
+</tr>
+<tr class="even">
+<td>CU-004</td>
+<td>UV precision surface marking</td>
+</tr>
+<tr class="odd">
+<td>CU-005</td>
+<td>Blue diode thermal oxidation</td>
+</tr>
+<tr class="even">
+<td>CU-006</td>
+<td>Controlled oxide coloration</td>
+</tr>
+<tr class="odd">
+<td>CU-007</td>
+<td>Engraving depth and material removal rates</td>
+</tr>
+<tr class="even">
+<td>CU-008</td>
+<td>Surface texture and optical reflectivity</td>
+</tr>
+<tr class="odd">
+<td>CU-009</td>
+<td>Chemical patination and laser processing</td>
+</tr>
+<tr class="even">
+<td>CU-010</td>
+<td>Copperplate intaglio printmaking</td>
+</tr>
+<tr class="odd">
+<td>CU-011</td>
+<td>Architectural and photographic reproduction</td>
+</tr>
+<tr class="even">
+<td>CU-012</td>
+<td>Electronic and interactive artifacts</td>
+</tr>
+</tbody>
+</table>
+<p>Of all these applications, <strong>copperplate intaglio printmaking</strong> particularly interests me for the Studio. It provides a natural bridge between traditional fine art, computational design, materials science and digital fabrication. It could also be an interesting collaborative research and educational activity with printmakers.</p>
+<p>Unlike simply engraving an attractive copper object, you would be using laser energy to fabricate a tool for producing another artistic artifact.</p>
+</section>
+<section id="resources" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Resources</h1>
+<ul>
+<li><a href="https://www.xtool.com/blogs/how-to/laser-engraving-copper" class="uri">https://www.xtool.com/blogs/how-to/laser-engraving-copper</a></li>
+</ul>
+
+
+
+</section>
+
+ ]]></description>
+  <category>Studies</category>
+  <category>Materials</category>
+  <category>Copper</category>
+  <category>Laser Fabrication</category>
+  <guid>https://studio.lowkeylabs.com/notebook/study-copper/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Exploring the Capabilities of the UV Laser</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -70,7 +748,7 @@
 
  ]]></description>
   <guid>https://studio.lowkeylabs.com/notebook/diode-cork-coasters/</guid>
-  <pubDate>Mon, 07 Dec 2026 16:50:52 GMT</pubDate>
+  <pubDate>Mon, 07 Dec 2026 21:25:21 GMT</pubDate>
 </item>
 </channel>
 </rss>

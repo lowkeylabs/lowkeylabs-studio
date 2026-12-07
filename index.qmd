@@ -12,6 +12,7 @@ format:
             display: none;
           }
           </style>
+
 ---
 
 
@@ -117,18 +118,7 @@ Follow the development of ideas from initial questions through physical experime
 :::
 :::
 
-
-## Current investigation
-
-::: {.studio-feature}
-### [Exploring the Capabilities of the UV Laser](notebook/investigation-uv-laser/index.qmd)
-
-An investigation using the xTool X1 to examine material interactions, precision fabrication, optical effects and creative applications.
-
-The investigation connects questions about energy and material response with opportunities for artistic expression and technological development. Its roadmap describes questions to explore, not established capabilities.
-
-[Explore the investigation](notebook/investigation-uv-laser/index.qmd) · [Explore the xTool X1](notebook/equipment-xtool-x1/index.qmd)
-:::
+# About the Studio at Lowkey Labs
 
 The Studio is an initiative of [lowkeylabs LLC](https://lowkeylabs.com/), based in Richmond, Virginia. Visit the separate LLC site for business inquiries.
 

@@ -2,58 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://studio.lowkeylabs.com/research.html</loc>
-    <lastmod>2026-12-07T12:26:13.078Z</lastmod>
+    <lastmod>2026-12-07T21:16:58.204Z</lastmod>
   </url>
   <url>
-    <loc>https://studio.lowkeylabs.com/notebook/index.html</loc>
-    <lastmod>2026-12-07T15:14:05.703Z</lastmod>
+    <loc>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/index.html</loc>
+    <lastmod>2026-12-07T11:01:42.863Z</lastmod>
   </url>
   <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-xtool-m2/index.html</loc>
-    <lastmod>2026-12-07T14:38:32.797Z</lastmod>
+    <loc>https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/index.html</loc>
+    <lastmod>2026-12-07T20:43:32.046Z</lastmod>
   </url>
   <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-video-production/index.html</loc>
-    <lastmod>2026-12-07T15:32:01.068Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-photo-station/index.html</loc>
-    <lastmod>2026-12-07T14:37:49.763Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-airbrush-station/index.html</loc>
-    <lastmod>2026-12-07T15:12:09.572Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/index.html</loc>
-    <lastmod>2026-12-07T16:49:28.985Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/capabilities/equipment.html</loc>
-    <lastmod>2026-12-07T14:35:28.795Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/capabilities/index.html</loc>
-    <lastmod>2026-12-07T16:21:13.572Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-computing-systems/index.html</loc>
-    <lastmod>2026-12-07T15:55:06.709Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-prusa-xl5/index.html</loc>
-    <lastmod>2026-12-07T14:32:06.233Z</lastmod>
-  </url>
-  <url>
-    <loc>https://studio.lowkeylabs.com/notebook/equipment-woodworking-station/index.html</loc>
-    <lastmod>2026-12-07T14:45:17.468Z</lastmod>
+    <loc>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/index.html</loc>
+    <lastmod>2026-12-07T20:40:35.202Z</lastmod>
   </url>
   <url>
     <loc>https://studio.lowkeylabs.com/notebook/equipment-xtool-x1/index.html</loc>
     <lastmod>2026-12-07T14:54:27.634Z</lastmod>
   </url>
   <url>
-    <loc>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/index.html</loc>
-    <lastmod>2026-12-07T11:01:42.863Z</lastmod>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-woodworking-station/index.html</loc>
+    <lastmod>2026-12-07T14:45:17.468Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-prusa-xl5/index.html</loc>
+    <lastmod>2026-12-07T20:40:57.925Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-computing-systems/index.html</loc>
+    <lastmod>2026-12-07T15:55:06.709Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/capabilities/index.html</loc>
+    <lastmod>2026-12-07T16:21:13.572Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/capabilities/equipment.html</loc>
+    <lastmod>2026-12-07T21:14:39.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/index.html</loc>
+    <lastmod>2026-12-07T21:23:53.925Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-airbrush-station/index.html</loc>
+    <lastmod>2026-12-07T15:12:09.572Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-photo-station/index.html</loc>
+    <lastmod>2026-12-07T14:37:49.763Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-video-production/index.html</loc>
+    <lastmod>2026-12-07T15:32:01.068Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/equipment-xtool-m2/index.html</loc>
+    <lastmod>2026-12-07T14:38:32.797Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/index.html</loc>
+    <lastmod>2026-12-07T20:41:39.179Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/index.html</loc>
+    <lastmod>2026-12-07T20:42:45.681Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/index.html</loc>
+    <lastmod>2026-12-07T15:14:05.703Z</lastmod>
+  </url>
+  <url>
+    <loc>https://studio.lowkeylabs.com/notebook/study-copper/index.html</loc>
+    <lastmod>2026-12-07T21:20:13.096Z</lastmod>
   </url>
 </urlset>

@@ -81,3 +81,19 @@ main a:not(.btn) { text-underline-offset: .2em; }
   }
 }
 
+
+/* Remove the metadata column from the equipment listing. */
+
+#listing-equipment-list .listing-date,
+#listing-equipment-list .listing-author,
+#listing-equipment-list .metadata {
+    display: none;
+}
+
+#listing-equipment-list .body {
+    flex: 1;
+    min-width: 0;
+}
+
+
+#listing-current-studies .metadata{ display: none; }

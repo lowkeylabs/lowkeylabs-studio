@@ -2,6 +2,7 @@
 ---
 title: "Equipment"
 listing:
+  id: equipment-list
   contents: "../notebook/**/index.qmd"
   include:
     categories: Equipment

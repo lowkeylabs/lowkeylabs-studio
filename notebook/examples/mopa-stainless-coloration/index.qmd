@@ -1,0 +1,55 @@
+---
+title: "MOPA Laser Coloration of Stainless Steel"
+description: >
+  Exploring the use of MOPA fiber lasers to produce
+  controlled coloration on stainless steel through
+  surface oxidation and thin-film optical interference,
+  without the addition of pigments or coatings.
+author: "lowkeylabs Studio"
+date: 2026-12-07
+date-modified: last-modified
+
+image: beachy-smile.webp
+image-alt: "Beachy smile"
+image-source: "https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn"
+
+categories:
+  - Example
+  - MOPA Laser
+  - Stainless Steel
+  - Coloration
+
+entry-type: example
+
+technologies:
+  - laser-fabrication
+
+tools:
+  - mopa-laser
+
+materials:
+  - stainless-steel
+
+processes:
+  - coloration
+  - controlled-oxidation
+  - surface-modification
+
+applications:
+  - metal-art
+  - jewelry
+  - decorative-plaques
+  - commemorative-artifacts
+  - product-personalization
+
+sources: []
+
+status: exploratory
+draft: false
+---
+
+![](beachy-smile.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Beachy Smile example"}
+
+# Source
+
+* <https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn>

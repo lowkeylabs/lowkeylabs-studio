@@ -100,9 +100,6 @@ Previous Studio work includes engraved cork coasters, crystal ornaments with app
 
 Verify material identity, compatibility, extraction, optical safeguards and fire precautions. Do not process unknown plastics or coatings without evaluation. Follow manufacturer instructions, including restrictions on reflective materials. This profile is not an operating or safety manual.
 
-## Related Notebook entries
-
-- [Diode Cork Coasters](../diode-cork-coasters/index.qmd)
 
 ## References
 

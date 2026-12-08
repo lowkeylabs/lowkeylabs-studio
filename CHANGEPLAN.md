@@ -4,7 +4,7 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `3dfdea3ae121038077f7caa5cb44521ff90972b4`. User reported 266 tests, Ruff, Pyright and manual inventory passing through N3.3. Groups are optional conventions.
+Reviewed HEAD: `95ac0b2787ce156cffdf6c0dcfbfeca99257bba2`. User reported 281 tests, Ruff, Pyright and manual creation passing through N3.4. Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
@@ -19,8 +19,8 @@ Reviewed HEAD: `3dfdea3ae121038077f7caa5cb44521ff90972b4`. User reported 266 tes
     - [x] N3.2.2a Substring matching.
     - [x] N3.2.3 Notebook query API and CLI integration; verified locally.
   - [x] N3.3 Dynamic category discovery and counts; verified locally.
-  - [ ] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions; copy API implemented, local verification pending.
-  - [ ] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry.
+  - [x] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions; verified locally.
+  - [ ] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry; prompting API delivered, local verification pending.
   - [ ] N3.6 CLI integration and documentation.
   - [ ] N3.7 Category maintenance before N4 and N5.
     - [ ] N3.7.1 Reusable round-trip YAML editing, preserving document body.

@@ -1,6 +1,7 @@
 """Explicit template-driven note creation."""
 
 import re
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import cast
@@ -24,9 +25,13 @@ def note_folder(name: str | None = None, *, now: datetime | None = None) -> str:
 
 
 def create_note(
-    notebook_root: Path, name: str | None = None, *, now: datetime | None = None
+    notebook_root: Path,
+    name: str | None = None,
+    *,
+    now: datetime | None = None,
+    populate: Callable[[bytes], bytes] | None = None,
 ) -> Path:
-    """Copy a validated creation template, without replacing existing entries."""
+    """Create from a validated template, optionally populating it before writing."""
     notes = checked_directory(checked_directory(notebook_root) / "notes")
     template = notes / "_index.qmd"
     if template.is_symlink():
@@ -53,6 +58,10 @@ def create_note(
     ):
         raise ValueError("Creation template requires a YAML mapping with string keys")
     destination = notes / note_folder(name, now=now)
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
+    if populate is not None:
+        source = populate(source)
     destination.mkdir()
     document = destination / "index.qmd"
     try:

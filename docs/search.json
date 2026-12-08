@@ -1,626 +1,143 @@
 [
   {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
-    "section": "",
-    "text": "Our investigations bring together technical research, artistic inquiry and education. Each larger study may have a roadmap of questions and planned work, with evidence preserved in independently maintained study documents."
-  },
-  {
-    "objectID": "research.html#current-investigations",
-    "href": "research.html#current-investigations",
-    "title": "Research",
-    "section": "Current investigations",
-    "text": "Current investigations\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "notebook/investigation-uv-laser/index.html",
-    "href": "notebook/investigation-uv-laser/index.html",
+    "objectID": "notebook/studies/uv/index.html",
+    "href": "notebook/studies/uv/index.html",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "",
     "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
   },
   {
-    "objectID": "notebook/investigation-uv-laser/index.html#purpose",
-    "href": "notebook/investigation-uv-laser/index.html#purpose",
+    "objectID": "notebook/studies/uv/index.html#purpose",
+    "href": "notebook/studies/uv/index.html#purpose",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "",
     "text": "Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1."
   },
   {
-    "objectID": "notebook/investigation-uv-laser/index.html#objectives",
-    "href": "notebook/investigation-uv-laser/index.html#objectives",
+    "objectID": "notebook/studies/uv/index.html#objectives",
+    "href": "notebook/studies/uv/index.html#objectives",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "Objectives",
     "text": "Objectives\n\nCharacterize material interactions and the effects of processing parameters.\nEstablish documented methods, evaluation criteria and repeatable processing conditions where feasible.\nExplore line, tone, texture, form and other artistic possibilities through physical samples.\nDevelop educational resources grounded in documented evidence."
   },
   {
-    "objectID": "notebook/investigation-uv-laser/index.html#scope",
-    "href": "notebook/investigation-uv-laser/index.html#scope",
+    "objectID": "notebook/studies/uv/index.html#scope",
+    "href": "notebook/studies/uv/index.html#scope",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "Scope",
     "text": "Scope\nThe planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.\nThe initial work focuses on the UV laser independently of other laser technologies. The detailed research roadmap (YAML) is maintained alongside this investigation. It is the authoritative record of planned topics; it does not record completion or establish feasibility."
   },
   {
-    "objectID": "notebook/investigation-uv-laser/index.html#research-approach",
-    "href": "notebook/investigation-uv-laser/index.html#research-approach",
+    "objectID": "notebook/studies/uv/index.html#research-approach",
+    "href": "notebook/studies/uv/index.html#research-approach",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "Research approach",
     "text": "Research approach\nUse focused experiments to examine material identity, preparation, focus, processing parameters and outcomes. Treat external settings as hypotheses for local evaluation. Preserve unsuccessful results and distinguish observations from interpretations, repeatability and transferability.\nMaterial compatibility, extraction, optical safety and equipment limitations must be evaluated before experimental work. Proposed research activities are not validated operating procedures."
   },
   {
-    "objectID": "notebook/investigation-uv-laser/index.html#progress",
-    "href": "notebook/investigation-uv-laser/index.html#progress",
+    "objectID": "notebook/studies/uv/index.html#progress",
+    "href": "notebook/studies/uv/index.html#progress",
     "title": "Exploring the Capabilities of the UV Laser",
     "section": "Progress",
     "text": "Progress\nThis document establishes the investigation and its objectives. Individual experiments, references, observations and learning resources will be documented separately as the collection grows."
   },
   {
-    "objectID": "notebook/examples/uv-k9-inner-engraving/index.html",
-    "href": "notebook/examples/uv-k9-inner-engraving/index.html",
-    "title": "UV Laser Inner Engraving of K9 Crystal",
+    "objectID": "notebook/index.html",
+    "href": "notebook/index.html",
+    "title": "Studio Notebook",
     "section": "",
-    "text": "Video example"
+    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface properties, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Deep Engraving of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nDeep Engraving\n\n\n\n\nExploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Engraving and Cutting of a Copper Pendant\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nEngraving\n\nCutting\n\nJewelry\n\n\n\n\nExploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material removal to fabricate personalized jewelry and artistic objects.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Stainless Steel\n\n\n\nExample\n\nMOPA Laser\n\nStainless Steel\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on stainless steel through surface oxidation and thin-film optical interference, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nUV Laser Inner Engraving of K9 Crystal\n\n\n\nExample\n\nUV Laser\n\nK9 Crystal\n\nGlass\n\nInner Engraving\n\n3D Engraving\n\n\n\n\nExploring the use of ultraviolet laser energy to create two-dimensional and three-dimensional subsurface engravings within K9 optical crystal through localized material modification while preserving the exterior surfaces.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "notebook/examples/mopa-copper-pendant/index.html",
-    "href": "notebook/examples/mopa-copper-pendant/index.html",
-    "title": "MOPA Laser Engraving and Cutting of a Copper Pendant",
+    "objectID": "notebook/examples/mopa-stainless-coloration/index.html",
+    "href": "notebook/examples/mopa-stainless-coloration/index.html",
+    "title": "MOPA Laser Coloration of Stainless Steel",
     "section": "",
-    "text": "Source\n\nhttps://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/"
+    "text": "Source\n\nhttps://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn"
   },
   {
-    "objectID": "notebook/examples/mopa-copper-coloration/index.html",
-    "href": "notebook/examples/mopa-copper-coloration/index.html",
-    "title": "MOPA Laser Coloration of Copper",
+    "objectID": "notebook/examples/mopa-copper-deep-engrave/index.html",
+    "href": "notebook/examples/mopa-copper-deep-engrave/index.html",
+    "title": "MOPA Laser Deep Engraving of Copper",
     "section": "",
-    "text": "View this post on Instagram\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA post shared by HITEC Laser (@hitec_cnc)"
+    "text": "source\n\nhttps://www.facebook.com/groups/5440421919361046/posts/27746421305001122/"
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html",
-    "href": "notebook/equipment/xtool-m2/index.html",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html",
+    "href": "notebook/equipment/xtool-x1/index.html",
+    "title": "xTool X1",
     "section": "",
-    "text": "The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact."
+    "text": "The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.\nRather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#overview",
-    "href": "notebook/equipment/xtool-m2/index.html#overview",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#overview",
+    "href": "notebook/equipment/xtool-x1/index.html#overview",
+    "title": "xTool X1",
     "section": "",
-    "text": "The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact."
+    "text": "The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.\nRather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#studio-configuration",
-    "href": "notebook/equipment/xtool-m2/index.html#studio-configuration",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#studio-configuration",
+    "href": "notebook/equipment/xtool-x1/index.html#studio-configuration",
+    "title": "xTool X1",
     "section": "Studio configuration",
-    "text": "Studio configuration\nThe Studio has three processing modules and operates the machine using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photography or computational design.\n\n\n\n\n\n\n\n\nTool\nTechnology\nPrincipal applications\n\n\n\n\n20 W diode laser\nVisible blue light\nEngraving, cutting, selective ablation\n\n\n3 W infrared laser\nInfrared light\nSurface marking and engraving\n\n\nCMYK inkjet head\nDigital color printing\nGraphics and decoration\n\n\n\n\nTechnical specifications\nManufacturer nominal specifications, not independent Studio measurements:\n\n\n\n\n\n\n\nParameter\nValue\n\n\n\n\nMachine dimensions\n610 × 569 × 180 mm\n\n\nDiode wavelength\n445 ± 15 nm\n\n\nDiode working area\n426 × 320 mm\n\n\nInfrared wavelength\n1064 ± 10 nm\n\n\nInfrared working area\n412.5 × 310 mm\n\n\nInkjet working area\n300 × 284 mm with automatic capping; 370 × 284 mm without automatic capping\n\n\n\nSource: xTool M2 FAQ and M2 user guide.\n\n\n20 W diode laser\nVisible-light energy can modify color, texture and geometry through absorption and heating. Candidate applications include engraving wood and cork, cutting compatible acrylic and thin wood, producing tonal imagery, selectively removing coatings and fabricating components for assembly. Results depend on optical absorption, thermal properties, preparation and processing conditions.\n\n\n3 W infrared laser\nThe infrared wavelength interacts differently with materials than the diode laser. Candidate applications include marking compatible metals, engraving anodized surfaces, fine lettering and personalization. Material composition and surface finish influence contrast and detail.\n\n\nCMYK inkjet head\nThe inkjet module deposits color rather than relying on laser-induced transformation. Candidate applications include illustrations, photographic imagery, surface decoration and print-then-cut workflows. Adhesion, preparation, color reproduction and durability warrant investigation."
+    "text": "Studio configuration\n\n\n\n\n\n\n\n\nTool\nTechnology\nCandidate applications\n\n\n\n\n20 W diode\nVisible-light laser\nEngraving, cutting and selective ablation\n\n\n55 W CO₂\nInfrared gas laser\nCutting, engraving and glass frosting\n\n\n60 W MOPA\nPulsed fiber laser\nMetal marking, coloration and material removal\n\n\n5 W UV\nUltraviolet laser\nFine marking, selective modification and subsurface engraving\n\n\n\nThe machine is operated using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photographs, computational designs or three-dimensional data where supported by the selected processing mode.\nThe powers above describe the Studio’s installed configuration. Working areas, pulse characteristics, wavelength specifications and supported accessories should be checked against the documentation for the individual modules before use.\n\n20 W diode laser\nThe diode module delivers visible-light energy to a material surface. Absorption and thermal response influence whether the result is coloration, material removal or cutting.\nCandidate applications include wood and cork engraving, cutting compatible thin materials, selective removal of coatings and tonal imagery on prepared surfaces. The diode module also provides a basis for comparison with the Studio’s earlier diode fabrication experience.\n\n\n55 W CO₂ laser\nThe CO₂ module provides a complementary infrared source for processing compatible nonmetallic materials. Its interaction with materials differs substantially from that of visible-light diode and near-infrared fiber sources.\nCandidate applications include cutting compatible acrylic and wood, engraving organic materials, surface frosting of glass and crystal, and selective ablation of suitable coatings. Glass processing requires particular attention to thermal stress and surface damage.\n\n\n60 W MOPA fiber laser\nThe master oscillator power amplifier (MOPA) fiber module provides pulsed laser energy for marking and removing material from compatible metals. Pulse duration, repetition frequency, scanning speed and other settings influence energy delivery and the resulting surface.\nCandidate applications include fine lettering, metal surface contrast, decorative coloration on suitable alloys, recessed engraving and relief. Color and depth depend on material composition, finish and processing conditions; neither is guaranteed by the laser type alone.\n\n\n5 W UV laser\nThe ultraviolet module provides a shorter-wavelength source for exploring fine surface modification and precision marking. Material absorption and the balance between thermal and other interactions differ from the longer-wavelength sources.\nCandidate applications include fine marking of compatible metals and polymers, selective coating removal, precision fabrication and subsurface modification of suitable optical crystal using supported internal engraving modes.\nUV processing is not inherently free of heat or material damage. Transparent materials may transmit the beam rather than absorb it at the intended surface. Material identity, focus and processing mode are essential considerations."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#materials",
-    "href": "notebook/equipment/xtool-m2/index.html#materials",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#materials",
+    "href": "notebook/equipment/xtool-x1/index.html#materials",
+    "title": "xTool X1",
     "section": "Materials",
-    "text": "Materials\n\n\n\nMaterial\nCandidate tool\nPotential processes\n\n\n\n\nWood\nDiode\nEngraving, cutting, coloration\n\n\nCork\nDiode\nEngraving, coloration\n\n\nCompatible acrylic\nDiode\nCutting, engraving\n\n\nAnodized aluminum\nInfrared, diode\nMarking, coating modification\n\n\nCompatible metals\nInfrared\nMarking\n\n\nCoated canvas\nDiode\nSelective ablation\n\n\nPaper and cardstock\nDiode, inkjet\nCutting, marking, printing\n\n\nCompatible printable surfaces\nInkjet\nColor printing\n\n\n\nThese are candidate associations, not universal compatibility claims or validated procedures."
+    "text": "Materials\n\n\n\n\n\n\n\n\nMaterial\nCandidate tools\nPotential processes\n\n\n\n\nWood and cork\nDiode, CO₂\nEngraving, cutting, coloration\n\n\nCompatible acrylic\nCO₂, diode where optically suitable\nCutting, engraving\n\n\nGlass and optical crystal\nCO₂, UV where suitable\nSurface frosting, subsurface modification\n\n\nAnodized aluminum\nMOPA, UV, diode where suitable\nMarking, coating modification\n\n\nStainless steel\nMOPA, UV\nMarking, coloration, engraving\n\n\nBrass and other compatible metals\nMOPA, UV\nMarking, material removal\n\n\nPrepared canvas\nDiode, CO₂ where suitable\nSelective ablation\n\n\nVerified compatible polymers\nUV or other suitable source\nSurface marking, selective modification\n\n\n\nThese associations are starting points for investigation, not a compatibility certification or validated operating procedure. Composition, coatings, optical absorption, dimensions and manufacturer guidance must be considered."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#processes",
-    "href": "notebook/equipment/xtool-m2/index.html#processes",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#processes",
+    "href": "notebook/equipment/xtool-x1/index.html#processes",
+    "title": "xTool X1",
     "section": "Processes",
-    "text": "Processes\n\nSubtractive: cutting, engraving, selective ablation and coating removal.\nSurface modification: marking, thermal coloration and texturing.\nAdditive: inkjet printing and color deposition.\nHybrid: printed and cut objects, engraved objects with applied color, photographic imagery combined with vector engraving, and layered assemblies."
+    "text": "Processes\nThe four sources support investigation of several families of material transformation:\n\nSurface marking: intentional changes in appearance or surface composition.\nEngraving and relief: controlled removal of material to create recessed features or texture.\nCutting: separation of compatible materials along designed geometry.\nSelective ablation: removal of a coating or surface layer to reveal underlying material.\nSubsurface modification: localized changes within suitable transparent material using supported internal engraving modes.\nHybrid fabrication: combining laser processing with coating, color filling, additive manufacturing or assembly in separately evaluated workflows."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#effects",
-    "href": "notebook/equipment/xtool-m2/index.html#effects",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#effects",
+    "href": "notebook/equipment/xtool-x1/index.html#effects",
+    "title": "xTool X1",
     "section": "Effects",
-    "text": "Effects\n\n\n\nEffect\nCandidate approach\n\n\n\n\nLine\nVector engraving or printing\n\n\nTone\nRaster engraving or ablation\n\n\nColor\nInkjet or material coloration\n\n\nContrast\nSelective surface modification\n\n\nTexture\nEngraving and material removal\n\n\nRelief\nControlled material removal\n\n\nGeometry\nCutting\n\n\nLayering\nCombined fabrication and assembly"
+    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nLine and fine detail\nVector marking or precision engraving\n\n\nTone and contrast\nRaster marking, ablation or surface modification\n\n\nColor\nMaterial-dependent MOPA coloration or subsequent finishing\n\n\nFrosting and translucency\nCO₂ surface modification of suitable glass or crystal\n\n\nTexture and relief\nControlled engraving and material removal\n\n\nGeometry\nCutting compatible materials\n\n\nInternal imagery\nUV subsurface modification of suitable optical crystal\n\n\n\nEffects are artistic intentions or observed outcomes, not guaranteed machine capabilities."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#studio-experience",
-    "href": "notebook/equipment/xtool-m2/index.html#studio-experience",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#studio-experience",
+    "href": "notebook/equipment/xtool-x1/index.html#studio-experience",
+    "title": "xTool X1",
     "section": "Studio experience",
-    "text": "Studio experience\nPrevious Studio work includes engraved cork coasters, crystal ornaments with applied surface coatings, laser-ablated imagery on painted canvas, and cutting and engraving compatible acrylic. These are reported applications; individual evidence and processing configurations should be documented in separate entries. Inkjet performance remains to be characterized."
+    "text": "Studio experience\nInitial Studio work includes the following observations, drawn from workshop trials and pending fuller documentation in independent Notebook entries:\n\nCO₂ surface engraving of K5 crystal has produced clean frosted markings in an initial trial.\nUV surface trials on K5 crystal demonstrated that the beam can pass through the material and mark an underlying support instead of the intended surface. Apparent transferred markings were removable.\nUV marking of a metal business card succeeded in an initial equipment test.\nUV internal engraving trials have produced detailed but very dim imagery in optical crystal; improving contrast remains an open investigation.\n\nThese observations are not validated recipes or evidence of repeatability. Preserve the associated native projects, material identification, settings and photographs in separate entries as they become available."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#research-opportunities",
-    "href": "notebook/equipment/xtool-m2/index.html#research-opportunities",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#research-opportunities",
+    "href": "notebook/equipment/xtool-x1/index.html#research-opportunities",
+    "title": "xTool X1",
     "section": "Research opportunities",
-    "text": "Research opportunities\n\nCompare material response to visible and infrared wavelengths.\nExplore tonal and textural effects through controlled removal.\nEvaluate ink adhesion, preparation, color reproduction and durability.\nDevelop repeatable printing, engraving and cutting workflows.\nInvestigate computational artwork tailored to each tool."
+    "text": "Research opportunities\n\nCompare material response across the four wavelengths and energy delivery modes.\nCharacterize the relationship between MOPA pulse parameters, metal surface color and relief.\nInvestigate the optical and tactile qualities of CO₂-frosted glass and crystal.\nImprove contrast and spatial fidelity in UV subsurface engraving.\nExplore selective removal of coatings and layered materials.\nDevelop repeatable methods for combining laser processing with finishing and additive fabrication.\n\nThese questions connect material characterization with artistic practice and educational inquiry."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#limitations-and-safety",
-    "href": "notebook/equipment/xtool-m2/index.html#limitations-and-safety",
-    "title": "xTool M2",
+    "objectID": "notebook/equipment/xtool-x1/index.html#limitations-and-safety",
+    "href": "notebook/equipment/xtool-x1/index.html#limitations-and-safety",
+    "title": "xTool X1",
     "section": "Limitations and safety",
-    "text": "Limitations and safety\nVerify material identity, compatibility, extraction, optical safeguards and fire precautions. Do not process unknown plastics or coatings without evaluation. Follow manufacturer instructions, including restrictions on reflective materials. This profile is not an operating or safety manual."
+    "text": "Limitations and safety\nEach module has its own processing envelope, focus requirements and material limitations. Verify the selected mode, material identity, manufacturer guidance, extraction requirements and equipment safeguards before processing.\nDo not process unknown plastics, coatings or composites without establishing compatibility. Consider optical exposure, fire, fumes, reflective materials, thermal stress and transmitted beams. Use manufacturer-approved workholding and protective arrangements; do not bypass safeguards.\nThis profile describes Studio resources and research opportunities. It is not an operating or safety manual and does not imply public or unsupervised access."
   },
   {
-    "objectID": "notebook/equipment/xtool-m2/index.html#references",
-    "href": "notebook/equipment/xtool-m2/index.html#references",
-    "title": "xTool M2",
-    "section": "References",
-    "text": "References\n\nxTool M2 product page — product overview and manufacturer reference photographs.\nxTool M2 FAQ — specifications and compatibility.\nxTool M2 support — machine and module guides.\nATOMM — community projects and material references."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html",
-    "href": "notebook/equipment/video-production/index.html",
-    "title": "Video Production Station",
-    "section": "",
-    "text": "The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.\nThe station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.\nVideo production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#overview",
-    "href": "notebook/equipment/video-production/index.html#overview",
-    "title": "Video Production Station",
-    "section": "",
-    "text": "The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.\nThe station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.\nVideo production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#studio-configuration",
-    "href": "notebook/equipment/video-production/index.html#studio-configuration",
-    "title": "Video Production Station",
-    "section": "Studio configuration",
-    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nConfiguration or role\n\n\n\n\nComputing workstation\nHigh-performance workstation for multimedia production\n\n\nCamera\nCanon EOS R10 mirrorless digital camera\n\n\nVideo inputs\nMultiple video sources\n\n\nAudio inputs\nMultiple audio sources\n\n\nTeleprompter\nScripted presentation and narration support\n\n\nProduction software\nTechSmith Camtasia\n\n\n\nSpecific workstation specifications, capture interfaces, microphones, lighting arrangements and recording configurations can be documented as appropriate for individual production workflows."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#processes",
-    "href": "notebook/equipment/video-production/index.html#processes",
-    "title": "Video Production Station",
-    "section": "Processes",
-    "text": "Processes\n\nVideo and audio acquisition\nMultiple input sources provide opportunities to combine presenter footage, demonstrations, close-up views of materials and spoken explanations. Recording configurations should be selected according to the subject, available equipment and intended audience.\n\n\nScreen recording and software demonstrations\nCamtasia supports screen-based documentation of digital design, computational workflows, fabrication software and data analysis. Screen recordings can be combined with narration, annotations and camera footage to explain the relationship between digital instructions and physical outcomes.\n\n\nScripted presentation\nThe teleprompter supports prepared explanations, introductions and instructional segments while allowing the presenter to maintain visual engagement with the audience. Scripted material can be combined with unscripted demonstrations and observations.\n\n\nEditing and post-production\nRecorded material can be organized into coherent sequences using editing, transitions, annotations, captions, narration and supporting graphics. Post-production can emphasize important details, clarify procedural steps and make complex technical concepts more accessible.\n\n\nPublication and educational resources\nFinished videos can complement Notebook entries, equipment profiles, research investigations and project documentation. Short demonstrations, extended tutorials and interpretive presentations serve different audiences and learning objectives."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#media-and-effects",
-    "href": "notebook/equipment/video-production/index.html#media-and-effects",
-    "title": "Video Production Station",
-    "section": "Media and effects",
-    "text": "Media and effects\n\n\n\n\n\n\n\nMedium or effect\nCandidate application\n\n\n\n\nPresenter video\nIntroductions, explanations and research summaries\n\n\nProcess footage\nDocumentation of fabrication and finishing workflows\n\n\nClose-up video\nMaterial interactions, surface details and physical transformations\n\n\nScreen recording\nSoftware tutorials and computational design demonstrations\n\n\nNarration\nExplanation of methods, decisions and observations\n\n\nAnnotations and graphics\nIdentification of features, parameters and relationships\n\n\nCaptions\nAccessibility and comprehension\n\n\nTime compression\nPresentation of extended processes in shorter sequences\n\n\nComparative sequences\nExamination of alternative methods and experimental outcomes\n\n\n\nThese are potential production approaches rather than a verified inventory of completed video resources."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#studio-applications",
-    "href": "notebook/equipment/video-production/index.html#studio-applications",
-    "title": "Video Production Station",
-    "section": "Studio applications",
-    "text": "Studio applications\nThe Video Production Station provides opportunities to support several complementary activities:\n\nDocumenting experiments and material transformations for the Studio Notebook.\nProducing tutorials on laser processing, additive manufacturing and computational design.\nExplaining equipment configurations, fabrication methods and experimental results.\nDeveloping educational resources for artists, makers, researchers and educators.\nRecording creative processes and the development of physical artifacts.\nCommunicating research questions, unsuccessful experiments and emerging discoveries.\nSupporting presentations, collaborative discussions and public outreach."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#production-workflow",
-    "href": "notebook/equipment/video-production/index.html#production-workflow",
-    "title": "Video Production Station",
-    "section": "Production workflow",
-    "text": "Production workflow\nA typical production workflow may include:\n\nDefine the audience, purpose and intended learning outcomes.\nPrepare an outline, script or storyboard.\nConfigure camera, audio and screen-recording sources.\nRecord presentation segments and supporting demonstrations.\nOrganize and edit the source material.\nAdd annotations, captions and explanatory graphics as appropriate.\nReview technical accuracy, accessibility and publication permissions.\nExport the finished video and connect it to relevant Studio documentation.\n\nOriginal recordings and editable production projects should be retained separately from public website derivatives. Published videos should be linked to the relevant Notebook entries rather than duplicating the underlying experimental record."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#research-and-educational-opportunities",
-    "href": "notebook/equipment/video-production/index.html#research-and-educational-opportunities",
-    "title": "Video Production Station",
-    "section": "Research and educational opportunities",
-    "text": "Research and educational opportunities\n\nHow can video communicate material transformations that are difficult to convey through still photographs?\nWhich combinations of narration, graphics and demonstrations best support understanding of fabrication processes?\nHow can computational design and physical fabrication be presented as a continuous workflow?\nHow can consistent recording practices improve the comparison of experimental outcomes?\nHow can educational video help connect academic research with artistic and craft communities?\nHow can documentation preserve unsuccessful experiments and uncertainty without obscuring their educational value?"
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#limitations-and-responsible-production",
-    "href": "notebook/equipment/video-production/index.html#limitations-and-responsible-production",
-    "title": "Video Production Station",
-    "section": "Limitations and responsible production",
-    "text": "Limitations and responsible production\nCamera exposure, white balance, lighting, compression and editing can influence the apparent color, texture and contrast of recorded materials. Video intended as experimental evidence should preserve relevant context and distinguish documentary footage from illustrative or creatively modified sequences.\nRecording must not interfere with equipment safeguards, ventilation or safe operation. Laser processes should only be filmed using arrangements consistent with manufacturer safety guidance.\nPublication should respect privacy, consent, copyright and licensing requirements. Captions and transcripts should be reviewed for accuracy, particularly when technical terminology is involved."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#related-notebook-entries",
-    "href": "notebook/equipment/video-production/index.html#related-notebook-entries",
-    "title": "Video Production Station",
+    "objectID": "notebook/equipment/xtool-x1/index.html#related-notebook-entries",
+    "href": "notebook/equipment/xtool-x1/index.html#related-notebook-entries",
+    "title": "xTool X1",
     "section": "Related Notebook entries",
-    "text": "Related Notebook entries\n\n\n\n\n\nAirbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Related Notebook entries\nThe Studio’s investigation, Exploring the Capabilities of the UV Laser, provides a framework for sustained UV research. Additional experimental evidence and equipment profiles will be connected as the Notebook develops."
   },
   {
-    "objectID": "notebook/equipment/video-production/index.html#references",
-    "href": "notebook/equipment/video-production/index.html#references",
-    "title": "Video Production Station",
+    "objectID": "notebook/equipment/xtool-x1/index.html#references",
+    "href": "notebook/equipment/xtool-x1/index.html#references",
+    "title": "xTool X1",
     "section": "References",
-    "text": "References\n\nCanon USA — camera product information and support.\nTechSmith Camtasia — screen recording and video editing software."
-  },
-  {
-    "objectID": "notebook/equipment/video-production/index.html#tests",
-    "href": "notebook/equipment/video-production/index.html#tests",
-    "title": "Video Production Station",
-    "section": "Tests",
-    "text": "Tests\nNotebook: notebook\nNotebok message: Hello from notebook folder\nGroup: equipment\nGroup message: this is an equipment message"
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html",
-    "href": "notebook/equipment/photo-station/index.html",
-    "title": "Photo Station",
-    "section": "",
-    "text": "The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.\nPhotography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#overview",
-    "href": "notebook/equipment/photo-station/index.html#overview",
-    "title": "Photo Station",
-    "section": "",
-    "text": "The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.\nPhotography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#studio-configuration",
-    "href": "notebook/equipment/photo-station/index.html#studio-configuration",
-    "title": "Photo Station",
-    "section": "Studio configuration",
-    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nRole\n\n\n\n\nCanon EOS R5 Mark II\nFull-frame digital mirrorless camera for still images and video\n\n\nInterchangeable lenses\nSelection of perspective, framing, working distance and detail\n\n\nPhotographic lighting\nControlled illumination for subjects, materials and artifacts\n\n\nDigital image processing\nPreparation of images for publication, analysis and fabrication\n\n\n\nLens models, lighting configurations and supporting accessories may be documented as their roles in Studio workflows become established."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#creative-image-acquisition",
-    "href": "notebook/equipment/photo-station/index.html#creative-image-acquisition",
-    "title": "Photo Station",
-    "section": "Creative image acquisition",
-    "text": "Creative image acquisition\nField and Studio photography provide source material for original artistic work. Subjects may include architecture, streetscapes, landscapes, natural forms, manufactured objects and material textures.\nPhotographic composition, perspective, illumination, tonal relationships and detail influence the possibilities for subsequent fabrication. Capture decisions should consider the intended physical artifact without unnecessarily limiting the original image.\n\nPhotography for laser ablation\nA photograph can be transformed into a tonal image suitable for selective removal of a surface coating. For example, a white canvas coated with black paint can be processed with a laser to reveal lighter underlying material in selected areas.\nThe photographic source, digital tonal mapping, coating preparation and laser exposure all contribute to the final image. The camera records visual information; the fabrication process interprets that information through the response of a physical material.\nPreserve the original capture and document significant cropping, tonal adjustments, grayscale conversion, inversion and other transformations. Evaluate the prepared image using representative physical samples rather than assuming that screen appearance predicts the fabricated result.\n\n\nExterior and field photography\nOutdoor photography supports architectural studies, neighborhood imagery, environmental observation and the collection of visual references. Natural light, weather, viewpoint and time of day offer opportunities for exploring line, shadow, texture and form.\nRespect property access, privacy, copyright and publication permissions when capturing or using imagery."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#studio-documentation",
-    "href": "notebook/equipment/photo-station/index.html#studio-documentation",
-    "title": "Photo Station",
-    "section": "Studio documentation",
-    "text": "Studio documentation\nPhotography provides a visual record of equipment configurations, procedures, materials, intermediate stages and finished artifacts.\n\n\n\n\n\n\n\nSubject\nDocumentation purpose\n\n\n\n\nEquipment and stations\nRecord installed resources and configurations\n\n\nMaterial samples\nPreserve appearance before and after processing\n\n\nExperimental setups\nDocument preparation, positioning and relevant conditions\n\n\nIntermediate stages\nShow how a process develops over time\n\n\nFinished artifacts\nRecord physical outcomes and artistic details\n\n\nUnsuccessful trials\nPreserve evidence of defects, limitations and unexpected results\n\n\n\nUse consistent lighting, framing, exposure and white balance when comparing samples. Include a scale or color reference when relevant. Record capture conditions when they materially affect interpretation. Photographs alone do not establish quantitative measurements or repeatability."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#processes",
-    "href": "notebook/equipment/photo-station/index.html#processes",
-    "title": "Photo Station",
-    "section": "Processes",
-    "text": "Processes\n\nStill photography and video capture.\nControlled illumination and composition.\nClose-up documentation of surfaces and artifacts.\nDigital image development and tonal adjustment.\nImage preparation for laser engraving, ablation and printing.\nPhotographic documentation of experimental procedures."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#materials-and-subjects",
-    "href": "notebook/equipment/photo-station/index.html#materials-and-subjects",
-    "title": "Photo Station",
-    "section": "Materials and subjects",
-    "text": "Materials and subjects\nThe Photo Station observes materials rather than directly transforming them. Relevant subjects include wood, cork, glass, crystal, metal, painted canvas, printed polymers and coated surfaces.\nReflective, transparent and textured materials require different illumination strategies. Diffuse lighting can reduce distracting reflections; directional lighting can reveal relief and texture. Transmitted or edge lighting may help visualize features within transparent artifacts. These approaches should be evaluated for each subject."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#effects",
-    "href": "notebook/equipment/photo-station/index.html#effects",
-    "title": "Photo Station",
-    "section": "Effects",
-    "text": "Effects\n\n\n\n\n\n\n\nVisual characteristic\nPhotographic approach\n\n\n\n\nLine and geometry\nViewpoint, composition and perspective\n\n\nTone and contrast\nExposure, lighting and tonal development\n\n\nColor\nControlled illumination and color management\n\n\nTexture and relief\nDirectional or grazing illumination\n\n\nTransparency and translucency\nBackground selection and transmitted illumination\n\n\nReflection\nLighting geometry and reflection management\n\n\nDetail\nAppropriate lens, focus and working distance\n\n\n\nDistinguish effects created by photography from physical effects produced by fabrication. A photograph may reveal or conceal a material characteristic depending on capture conditions."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#image-workflow-and-provenance",
-    "href": "notebook/equipment/photo-station/index.html#image-workflow-and-provenance",
-    "title": "Photo Station",
-    "section": "Image workflow and provenance",
-    "text": "Image workflow and provenance\n\nIdentify the artistic or documentary purpose of the capture.\nSelect appropriate lens, lighting, framing and exposure.\nPreserve original captures, preferably RAW when appropriate.\nDevelop separate working derivatives for fabrication or documentation.\nRecord significant transformations and retain links to source imagery where practical.\nExport appropriately sized publication images, such as WebP, with descriptive captions and alternative text.\nPlace authorized publication derivatives alongside the relevant Notebook entry.\n\nOriginal captures and private working files need not be committed to the public repository. Review image metadata, location information, identifiable people and private material before publication. Preserve documentary originals separately from creatively altered images. Disclose edits that materially affect interpretation of experimental evidence."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#research-opportunities",
-    "href": "notebook/equipment/photo-station/index.html#research-opportunities",
-    "title": "Photo Station",
-    "section": "Research opportunities",
-    "text": "Research opportunities\n\nHow does photographic tonal mapping influence laser-ablated imagery?\nWhich lighting arrangements best reveal frosting, subsurface engraving and surface relief?\nHow can consistent image capture support comparison of material processing trials?\nHow do resolution, contrast and image preparation influence fabricated detail?\nHow can photography and computational design be combined to produce new artistic interpretations?"
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#limitations-and-safety",
-    "href": "notebook/equipment/photo-station/index.html#limitations-and-safety",
-    "title": "Photo Station",
-    "section": "Limitations and safety",
-    "text": "Limitations and safety\nPhotographic images depend on illumination, lens characteristics, exposure, focus, processing and display conditions. They are not inherently calibrated measurements of color, dimensions or surface properties.\nKeep photographic equipment clear of moving machinery, hot surfaces, airborne contaminants and active laser processing areas. Never bypass laser enclosures or optical safeguards to obtain photographs. Use appropriate access permissions and safe working practices in the field."
-  },
-  {
-    "objectID": "notebook/equipment/photo-station/index.html#references",
-    "href": "notebook/equipment/photo-station/index.html#references",
-    "title": "Photo Station",
-    "section": "References",
-    "text": "References\n\nCanon USA — camera and lens information, manuals and support.\n\nRelated Notebook entries may be linked as documented photographic and fabrication workflows develop."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html",
-    "href": "notebook/equipment/airbrush-station/index.html",
-    "title": "Airbrush Station",
-    "section": "",
-    "text": "The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.\nThe station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#overview",
-    "href": "notebook/equipment/airbrush-station/index.html#overview",
-    "title": "Airbrush Station",
-    "section": "",
-    "text": "The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.\nThe station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#studio-configuration",
-    "href": "notebook/equipment/airbrush-station/index.html#studio-configuration",
-    "title": "Airbrush Station",
-    "section": "Studio configuration",
-    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nRole\n\n\n\n\nT TOGUSH portable spray booth\nIlluminated work area, overspray capture and workpiece positioning\n\n\nCalifornia Air Tools 8010A compressor\nCompressed air supply\n\n\nPaasche TG-3AS Talon airbrush\nGravity-feed, dual-action application of compatible coatings\n\n\nPaasche A-191 quick disconnect and air hose\nConnection and interchange of airbrush equipment\n\n\n\nThe compressor and airbrush models reflect the Studio’s reported configuration. Confirm the booth label and accessory specifications before treating this inventory as a technical specification.\n\nSpray booth\nThe booth provides a dedicated area for small workpieces. Lighting and a turntable assist inspection and access to multiple sides of an artifact. The supplied product reference identifies a T TOGUSH booth with these features. Overspray filtration and exhaust routing must be evaluated for each coating; a hobby booth is not automatically suitable for solvent vapors or hazardous aerosols.\n\n\nCompressed air supply\nThe California Air Tools 8010A provides a tank-based air supply. Regulated pressure, suitable fittings and moisture management help maintain consistent atomization. Airbrush operating pressure must be selected for the coating and nozzle rather than inferred from compressor capacity.\n\n\nAirbrush\nThe Paasche Talon is a dual-action gravity-feed airbrush. Independent control of air and paint delivery enables transitions between fine detail and broader coverage. Nozzle selection, coating viscosity, distance and motion influence the deposited film. Record the actual nozzle configuration in individual experiments."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#materials",
-    "href": "notebook/equipment/airbrush-station/index.html#materials",
-    "title": "Airbrush Station",
-    "section": "Materials",
-    "text": "Materials\n\n\n\n\n\n\n\nSubstrate\nCandidate application\n\n\n\n\nCanvas\nOpaque coatings for selective laser ablation; tonal artwork\n\n\nCrystal and glass\nTemporary process coatings or decorative finishes\n\n\nWood\nColor washes, opaque finishes and masked graphics\n\n\nCompatible printed polymers\nPriming and decorative finishing\n\n\nMetal\nDecorative coatings and engraved recess color filling\n\n\nPaper and cardstock\nIllustration, gradients and stencil work\n\n\n\nThese are candidate applications, not validated coating systems. Adhesion, curing, substrate compatibility and subsequent laser safety depend on the specific formulation."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#processes",
-    "href": "notebook/equipment/airbrush-station/index.html#processes",
-    "title": "Airbrush Station",
-    "section": "Processes",
-    "text": "Processes\n\nSurface preparation and masking.\nAtomized coating deposition and layered color application.\nStencil painting, gradients and controlled opacity.\nPreparation of sacrificial coatings for compatible laser processes.\nDecorative finishing and selective color filling.\nDrying, curing and inspection."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#effects",
-    "href": "notebook/equipment/airbrush-station/index.html#effects",
-    "title": "Airbrush Station",
-    "section": "Effects",
-    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nColor\nPigment deposition\n\n\nTone\nControlled coverage and layering\n\n\nContrast\nMasking or selective removal of a coating\n\n\nGradient\nVariation in paint delivery and coverage\n\n\nOpacity\nFilm thickness and pigment selection\n\n\nMetallic appearance\nCompatible metallic-effect coating\n\n\nSurface uniformity\nControlled spray pattern and overlapping coverage"
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#studio-experience",
-    "href": "notebook/equipment/airbrush-station/index.html#studio-experience",
-    "title": "Airbrush Station",
-    "section": "Studio experience",
-    "text": "Studio experience\nThe Studio has used applied coatings in crystal ornament fabrication and painted canvas laser ablation. The ornament workflow includes coating, drying, engraving, washing, drying and packaging. Canvas ablation uses selective removal of a dark coating to reveal a lighter underlying surface. These workflows motivate further characterization of coating consistency and drying capacity.\nIndividual Notebook studies should record actual formulations, preparation, processing settings and outcomes. The equipment profile does not establish validated recipes."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#hybrid-fabrication",
-    "href": "notebook/equipment/airbrush-station/index.html#hybrid-fabrication",
-    "title": "Airbrush Station",
-    "section": "Hybrid fabrication",
-    "text": "Hybrid fabrication\nThe airbrush station complements the xTool M2 and X1 through coating preparation and finishing, and the Prusa XL through potential printed holders, masks and positioning fixtures. Printed tooling must be compatible with the coating and cleaning materials. Keep coating operations separate from laser processing until the material is dry or cured as required and its laser compatibility has been established."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#research-opportunities",
-    "href": "notebook/equipment/airbrush-station/index.html#research-opportunities",
-    "title": "Airbrush Station",
-    "section": "Research opportunities",
-    "text": "Research opportunities\n\nHow do film thickness and uniformity influence laser ablation contrast?\nHow do nozzle selection, viscosity and pressure influence coverage?\nWhich coating systems adhere reliably to glass, metal and printed polymers?\nHow do drying conditions affect repeatability and production throughput?\nCan reusable fixtures improve coating consistency across batches?\nHow do masking and color filling affect edge definition and durability?"
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#limitations-and-safety",
-    "href": "notebook/equipment/airbrush-station/index.html#limitations-and-safety",
-    "title": "Airbrush Station",
-    "section": "Limitations and safety",
-    "text": "Limitations and safety\nReview the safety data sheet and manufacturer guidance for each coating, reducer and cleaner. Even water-based coatings can produce inhalable aerosols. Provide appropriate extraction, ventilation and respiratory protection based on the material and exposure assessment. Do not use flammable or hazardous spray materials unless the entire installation is specifically rated and suitable for them. Particulate filters do not establish vapor protection.\nMaintain filters, hoses, regulators and the compressor according to manufacturer instructions. Use pressure-rated connections and observe airbrush pressure limits. Do not assume decorative coatings are food-contact safe. Before laser processing, verify the substrate and coating composition and suitability for the selected laser and extraction system.\nThis profile describes Studio resources, not an operating or safety manual."
-  },
-  {
-    "objectID": "notebook/equipment/airbrush-station/index.html#references",
-    "href": "notebook/equipment/airbrush-station/index.html#references",
-    "title": "Airbrush Station",
-    "section": "References",
-    "text": "References\n\nSpray booth — supplied product reference\nSupplied equipment reference B07N528213\nSupplied equipment reference B08WHH9W7B\nCalifornia Air Tools\nPaasche Airbrush\n\nThe identities associated with the latter two Amazon references have not been independently confirmed. Manufacturer operating instructions and coating safety documentation should accompany future process studies."
-  },
-  {
-    "objectID": "capabilities/index.html",
-    "href": "capabilities/index.html",
-    "title": "Capabilities",
-    "section": "",
-    "text": "The confluence of energy, materials, technology and art at lowkeylabs Studio."
-  },
-  {
-    "objectID": "capabilities/index.html#from-intention-to-realization",
-    "href": "capabilities/index.html#from-intention-to-realization",
-    "title": "Capabilities",
-    "section": "From intention to realization",
-    "text": "From intention to realization\nWhat would you like to create, investigate or communicate? Perhaps an image embedded within crystal, a textured surface, a computationally generated form, an interactive sculpture or a new way of documenting an experiment.\nThe Studio brings together complementary technologies and practices to explore these possibilities. We begin with an artistic intention, a material, a question or a desired effect, rather than with the selection of a particular machine.\nExplore the equipment Explore our research"
-  },
-  {
-    "objectID": "capabilities/index.html#transforming-materials",
-    "href": "capabilities/index.html#transforming-materials",
-    "title": "Capabilities",
-    "section": "Transforming materials",
-    "text": "Transforming materials\n\nLaser processing\nExplore line, tone, contrast, color, texture, relief and optical effects through controlled interaction between energy and matter. Laser marking, engraving, cutting and selective ablation offer different ways to modify compatible materials. Subsurface modification offers opportunities to create imagery within suitable optical crystal.\nThe xTool X1 combines diode, CO₂, MOPA fiber and UV sources. The xTool M2 complements these with diode and infrared processing and a CMYK inkjet head. Material response and achievable effects depend on composition, preparation and processing conditions.\nInitial Studio trials include CO₂ frosting of K5 crystal, UV marking of a metal card and UV internal imagery with limited contrast. Earlier work includes engraved cork and selective ablation of painted canvas. The UV laser investigation provides a framework for further inquiry.\n\n\nAdditive fabrication\nCreate three-dimensional forms, prototypes, fixtures, enclosures and components through controlled deposition of thermoplastic materials. Explore geometry, structure, color and combinations of compatible materials using the five-toolhead Original Prusa XL.\nAdditive fabrication can also support other Studio processes through purpose-designed positioning fixtures, assembly aids and experimental tooling, subject to suitability and safety evaluation.\n\n\nSurface preparation and finishing\nExplore pigment, opacity, gradients, masking and layered surfaces through controlled coating deposition. The Airbrush Station supports artistic finishing and preparation of compatible substrates for subsequent fabrication.\nCombining deposited coatings with selective removal offers opportunities to create tonal imagery and contrast. Coated crystal ornaments and painted canvas ablation are reported examples of Studio experience. Adhesion, durability and processing compatibility require evaluation for each coating system.\n\n\nMechanical fabrication and assembly\nPrepare, shape and assemble wood and combine digitally fabricated components with conventional craftsmanship. The Woodworking Station provides resources for stock preparation, cutting, routing and construction.\nCandidate applications include frames, layered panels, recessed inserts and structures that integrate engraved, printed or electronic components."
-  },
-  {
-    "objectID": "capabilities/index.html#designing-and-engineering-systems",
-    "href": "capabilities/index.html#designing-and-engineering-systems",
-    "title": "Capabilities",
-    "section": "Designing and engineering systems",
-    "text": "Designing and engineering systems\n\nComputational design and software engineering\nUse computation as a creative and investigative medium. Parametric geometry, generative patterns, digital image processing and automated asset preparation connect abstract designs to physical artifacts.\nThe Computing and Systems Engineering environment supports software architecture, implementation, testing, workflow automation and reproducible documentation. The lowkey Artifact Builder illustrates the application of software engineering to digital fabrication.\n\n\nPhysical computing and experimental instrumentation\nExtend fabricated objects into programmable systems through Arduino, ESP32 and Raspberry Pi development. Explore sensing, communication, programmable illumination, interaction and control.\nPotential applications include responsive artwork, kinetic structures, environmental monitoring, experimental apparatus and dedicated multimedia devices. These opportunities combine Computing and Systems Engineering with additive, laser and mechanical fabrication. Integrated systems require application-specific testing."
-  },
-  {
-    "objectID": "capabilities/index.html#observing-and-communicating",
-    "href": "capabilities/index.html#observing-and-communicating",
-    "title": "Capabilities",
-    "section": "Observing and communicating",
-    "text": "Observing and communicating\n\nPhotography and digital imaging\nCapture original imagery in the Studio and in the field. Explore composition, perspective, tone, texture and detail as both artistic resources and documentary evidence.\nThe Photo Station supports photographic source acquisition, image preparation for fabrication and documentation of materials, processes and outcomes. A photograph can become the source of a physical artwork or a record of an experimental observation.\n\n\nMultimedia production\nCommunicate creative processes and technical knowledge through moving images, narration, screen recordings, annotations and presentations.\nThe Video Production Station integrates camera and audio inputs, a teleprompter, workstation resources and Camtasia. It supports the development of demonstrations, tutorials and educational resources that connect physical experimentation with digital explanation."
-  },
-  {
-    "objectID": "capabilities/index.html#combining-capabilities",
-    "href": "capabilities/index.html#combining-capabilities",
-    "title": "Capabilities",
-    "section": "Combining capabilities",
-    "text": "Combining capabilities\nThe Studio is particularly interested in activities that bring multiple practices together. The following examples illustrate possible workflows, not completed or validated projects.\n\n\nPhotographic artwork\nCapture an architectural or natural subject, prepare a tonal image, apply a compatible coating to canvas and selectively remove it with a laser.\nPhotography · Airbrush · Laser processing\n\n\nInteractive objects\nDesign a physical form, fabricate its components and integrate programmable lighting or sensing to create an object that responds to its surroundings.\nComputing · Additive fabrication · Laser processing\n\n\nLayered material compositions\nCombine engraved surfaces, routed recesses, printed inserts and applied color to explore depth, geometry and material contrast.\nWoodworking · Additive fabrication · Airbrush\n\n\nMaterial investigations\nPrepare samples, vary processing conditions, document physical outcomes and compare observations to develop a better understanding of material response.\nLaser processing · Photography · Research\n\n\nComputational fabrication\nGenerate geometry or artwork programmatically, prepare fabrication assets and evaluate how digital representations translate into physical forms.\nComputing · Additive fabrication · Laser processing\n\n\nLearning through making\nConnect a creative or scientific question to a physical experiment, preserve observations and communicate the process through illustrated documentation and video.\nNotebook · Video production · Research"
-  },
-  {
-    "objectID": "capabilities/index.html#research-education-and-collaboration",
-    "href": "capabilities/index.html#research-education-and-collaboration",
-    "title": "Capabilities",
-    "section": "Research, education and collaboration",
-    "text": "Research, education and collaboration\nFabrication, artistic practice and research reinforce one another. Experiments can reveal new effects, artistic intentions can raise new technical questions, and documentation can make those discoveries available to others. The Studio’s computing, storage and network infrastructure supports the preservation and communication of this work.\nWe welcome conversations with artists, makers, researchers and educators interested in exploring these relationships. Collaboration begins with a question or intention and an assessment of feasibility, safety, available resources and publication expectations.\nInstalled equipment does not establish that every proposed material, process or effect is achievable. Reported observations are not necessarily repeatable recipes. Exploratory workflows require appropriate evaluation, and educational activities require suitable supervision. The Studio is not a public walk-in fabrication facility.\nBrowse equipment profiles · Read the Studio Notebook · Explore research"
-  },
-  {
-    "objectID": "capabilities/equipment.html",
-    "href": "capabilities/equipment.html",
-    "title": "Equipment",
-    "section": "",
-    "text": "Airbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Studio@lowkeylabs",
-    "section": "",
-    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
-  },
-  {
-    "objectID": "index.html#where-energy-materials-technology-and-art-meet",
-    "href": "index.html#where-energy-materials-technology-and-art-meet",
-    "title": "Studio@lowkeylabs",
-    "section": "",
-    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
-  },
-  {
-    "objectID": "index.html#from-intention-to-realization",
-    "href": "index.html#from-intention-to-realization",
-    "title": "Studio@lowkeylabs",
-    "section": "From intention to realization",
-    "text": "From intention to realization\nThe Studio begins with a question, a material, an artistic intention or a desired effect rather than with the selection of a particular machine.\n\n\nArt and design\nExplore line, tone, color, texture, geometry, light, form and interaction through traditional craftsmanship and emerging technologies.\nExplore creative possibilities\n\n\nFabrication and engineering\nConnect digital representations with physical objects through laser processing, additive fabrication, mechanical construction, software engineering and embedded systems.\nTransforming materials · Designing and engineering systems\n\n\nResearch and education\nInvestigate material behavior, develop experimental methods, preserve observations and communicate discoveries through documentation, demonstrations and educational resources.\nExplore Studio research\n\n\nThe Studio seeks to connect artistic practice, technological development, academic inquiry and community knowledge.\nWe welcome conversations with artists, designers, makers, craftspeople, researchers and educators interested in exploring the relationships among energy, materials, technology and art.\nSend us an email!"
-  },
-  {
-    "objectID": "index.html#explore-the-studio",
-    "href": "index.html#explore-the-studio",
-    "title": "Studio@lowkeylabs",
-    "section": "Explore the Studio",
-    "text": "Explore the Studio\n\n\nCapabilities\nTransform materials, create physical forms, develop computational designs, engineer interactive systems and communicate ideas through photography and multimedia.\nDiscover how complementary technologies and practices can bring artistic intentions and research questions into physical realization.\nExplore Studio capabilities\n\n\nEquipment\nThe Studio brings together laser processing, additive manufacturing, woodworking, surface finishing, computational infrastructure, embedded systems, photography and video production.\nExplore the machines, workstations and development environments that support Studio activities.\nExplore Studio equipment\n\n\nNotebook\nAn evolving record of experiments, observations, methods, creative work and discoveries, including unsuccessful and inconclusive results.\nFollow the development of ideas from initial questions through physical experiments, observations and interpretation.\nRead the Studio Notebook"
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html",
-    "href": "notebook/equipment/computing-systems/index.html",
-    "title": "Computing and Systems Engineering",
-    "section": "",
-    "text": "The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.\nHigh-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.\nEmbedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.\nTogether, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#overview",
-    "href": "notebook/equipment/computing-systems/index.html#overview",
-    "title": "Computing and Systems Engineering",
-    "section": "",
-    "text": "The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.\nHigh-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.\nEmbedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.\nTogether, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#studio-configuration",
-    "href": "notebook/equipment/computing-systems/index.html#studio-configuration",
-    "title": "Computing and Systems Engineering",
-    "section": "Studio configuration",
-    "text": "Studio configuration\n\nDigital infrastructure\nA dedicated half-height equipment rack houses a QNAP network-attached storage (NAS) system and networking equipment. This infrastructure provides centralized storage and foundational network services supporting Studio activities, including the management of design files, software, experimental records, photographs and video recordings.\n\n\nComputational resources\nWorkstation computing resources support digital design, computational modeling, image processing, media production and software development. These resources connect digital representations of objects with the Studio’s laser processing and additive manufacturing equipment.\n\n\nSoftware design and engineering\nThe Studio supports software development ranging from small utilities and experimental prototypes to larger applications and integrated systems. Areas of emphasis include:\n\nSoftware architecture, design, implementation and testing.\nComputational geometry, parametric design and generative design.\nAutomated preparation of raster, vector and three-dimensional fabrication assets.\nWorkflow automation and integration of software tools.\nVersion control, technical documentation and reproducible research.\n\nThe development environment includes Python, Windows Subsystem for Linux (WSL), Git, GitHub and Quarto. The lowkey Artifact Builder illustrates the application of software engineering to digital fabrication.\n\n\nEmbedded systems and physical computing\nArduino and ESP32 development platforms support the exploration of programmable physical systems. Potential applications include sensor integration, actuator control, programmable illumination, wireless communication and interactive objects.\nThese platforms provide opportunities to integrate electronics with laser-processed materials, additively manufactured components and other fabricated structures.\n\n\nSmall-scale and distributed computing\nRaspberry Pi single-board computers provide a platform for developing small servers, dedicated computing devices and network-connected systems. Potential applications include local data collection, experimental monitoring, multimedia installations, device coordination and edge computing.\nThe combination of microcontrollers, single-board computers and workstation resources allows systems to be designed at different scales, from individual embedded devices to larger software and networked systems."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#processes",
-    "href": "notebook/equipment/computing-systems/index.html#processes",
-    "title": "Computing and Systems Engineering",
-    "section": "Processes",
-    "text": "Processes\nThe computing and systems engineering environment supports several complementary processes:\n\n\n\n\n\n\n\nProcess\nApplication\n\n\n\n\nComputational design\nParametric geometry, generative patterns and digital models\n\n\nSoftware engineering\nApplications, libraries, automation and integrated systems\n\n\nEmbedded programming\nDevice-level logic, sensing and control\n\n\nSystems integration\nConnecting software, electronics and fabricated components\n\n\nData acquisition and analysis\nExperimental measurements, processing and visualization\n\n\nDigital asset management\nOrganization and preservation of Studio resources\n\n\nTechnical publishing\nResearch documentation, educational resources and software documentation"
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#materials-and-effects",
-    "href": "notebook/equipment/computing-systems/index.html#materials-and-effects",
-    "title": "Computing and Systems Engineering",
-    "section": "Materials and effects",
-    "text": "Materials and effects\nUnlike fabrication equipment that directly transforms materials, computing resources primarily operate on information, digital representations and control signals. Their physical effects emerge through integration with fabrication equipment, electronic components and other systems.\nPotential outcomes include generative geometry, programmable illumination, responsive surfaces, kinetic structures, interactive installations and instrumented experimental apparatus. Laser-processed wood, acrylic, glass and metal, together with additively manufactured polymer components, offer candidate materials for integrated systems, subject to application-specific evaluation."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#studio-applications",
-    "href": "notebook/equipment/computing-systems/index.html#studio-applications",
-    "title": "Computing and Systems Engineering",
-    "section": "Studio applications",
-    "text": "Studio applications\nPotential applications of computing and systems engineering include:\n\nComputationally generated artwork and fabrication-ready designs.\nInteractive sculpture and programmable illuminated objects.\nCustom fixtures, enclosures and mechanisms integrating electronics.\nEnvironmental sensing and experimental instrumentation.\nAutomated fabrication preparation and documentation workflows.\nDedicated multimedia devices and digital exhibitions.\nSoftware tools for artists, makers, researchers and educators.\n\nThese examples identify opportunities for development rather than a catalog of completed or validated systems."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#research-and-educational-opportunities",
-    "href": "notebook/equipment/computing-systems/index.html#research-and-educational-opportunities",
-    "title": "Computing and Systems Engineering",
-    "section": "Research and educational opportunities",
-    "text": "Research and educational opportunities\nComputing provides a means of connecting artistic intentions, physical processes and systematic inquiry. Embedded devices can be used to investigate how objects respond to their surroundings, while software can generate forms, analyze observations and document experimental methods.\nThe Studio is interested in exploring how computational methods and physical computing can make digital fabrication more accessible to artists, makers and educators. Potential educational activities include introductory microcontroller projects, computational design exercises, experimental data collection and the development of reproducible fabrication workflows."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#limitations-and-responsible-development",
-    "href": "notebook/equipment/computing-systems/index.html#limitations-and-responsible-development",
-    "title": "Computing and Systems Engineering",
-    "section": "Limitations and responsible development",
-    "text": "Limitations and responsible development\nComputing performance, storage capacity, device compatibility and instrumentation accuracy depend on the specific configuration and application. Experimental systems require appropriate testing before they can be considered reliable or suitable for deployment.\nElectronic prototypes require attention to electrical safety, power requirements, thermal management and mechanical integration. Experimental controllers must not replace or bypass the safety systems of fabrication equipment.\nNetwork administration, access controls, credentials and detailed infrastructure configurations are maintained separately from public Studio documentation. Centralized storage alone does not constitute a complete backup or disaster recovery strategy."
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#related-studio-equipment",
-    "href": "notebook/equipment/computing-systems/index.html#related-studio-equipment",
-    "title": "Computing and Systems Engineering",
-    "section": "Related Studio equipment",
-    "text": "Related Studio equipment\n\n\n\n\n\nAirbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "notebook/equipment/computing-systems/index.html#references",
-    "href": "notebook/equipment/computing-systems/index.html#references",
-    "title": "Computing and Systems Engineering",
-    "section": "References",
-    "text": "References\n\nQNAP — network-attached storage and related technologies.\nArduino — microcontroller development platforms and resources.\nEspressif — ESP32 embedded computing platforms.\nRaspberry Pi — single-board computing platforms.\nPython — programming language and development ecosystem.\nQuarto — technical publishing and reproducible documentation.\nlowkey Artifact Builder — Studio software development initiative."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html",
-    "href": "notebook/equipment/prusa-xl5/index.html",
-    "title": "Original Prusa XL",
-    "section": "",
-    "text": "The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio’s five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.\nAdditive manufacturing complements the Studio’s laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#overview",
-    "href": "notebook/equipment/prusa-xl5/index.html#overview",
-    "title": "Original Prusa XL",
-    "section": "",
-    "text": "The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio’s five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.\nAdditive manufacturing complements the Studio’s laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#studio-configuration",
-    "href": "notebook/equipment/prusa-xl5/index.html#studio-configuration",
-    "title": "Original Prusa XL",
-    "section": "Studio configuration",
-    "text": "Studio configuration\n\n\n\nFeature\nConfiguration\n\n\n\n\nMachine\nOriginal Prusa XL\n\n\nMotion system\nCoreXY\n\n\nFabrication technology\nFused-filament fabrication (FFF)\n\n\nToolheads\nFive independent extrusion toolheads\n\n\nNominal build volume\n360 × 360 × 360 mm\n\n\nBuild platform\nSegmented heated bed\n\n\nSlicing software\nPrusaSlicer\n\n\n\nThe nominal build volume is a model specification, not a guarantee that every multi-tool design can use the entire volume. Nozzle diameters, installed build sheets, enclosure configuration and firmware version should be recorded as appropriate for individual investigations.\n\nIndependent toolheads\nThe tool-changing architecture allows each toolhead to retain its own filament and extrusion path. Unlike systems that repeatedly exchange filament through a common nozzle, the XL changes complete extrusion tools. This can reduce material purging and facilitate combinations of compatible materials, although priming, ooze control and calibration remain important.\nThe five toolheads need not be permanently assigned to particular colors or materials. Their configuration can be selected for each project."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#materials",
-    "href": "notebook/equipment/prusa-xl5/index.html#materials",
-    "title": "Original Prusa XL",
-    "section": "Materials",
-    "text": "Materials\n\n\n\n\n\n\n\nMaterial\nCandidate applications\n\n\n\n\nPLA\nConcept models, decorative objects, prototypes\n\n\nPETG\nFunctional components, fixtures and positioning jigs\n\n\nTPU\nFlexible components, compliant interfaces and protective elements\n\n\nASA\nCandidate outdoor and temperature-resistant components\n\n\nSupport materials\nRemovable interfaces and complex geometry\n\n\nFilled thermoplastics\nSpecialized surface appearance or mechanical properties\n\n\n\nThese are candidate materials, not a verified inventory or a validated compatibility matrix. Material selection depends on nozzle suitability, adhesion, temperature requirements, ventilation, dimensional stability and intended use. Abrasive filled filaments may require wear-resistant nozzles. Some materials require an enclosure or additional environmental controls.\nMulti-material combinations require compatible processing temperatures, interfacial adhesion and shrinkage behavior. A material suitable for independent printing is not necessarily suitable for combination with another polymer."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#processes",
-    "href": "notebook/equipment/prusa-xl5/index.html#processes",
-    "title": "Original Prusa XL",
-    "section": "Processes",
-    "text": "Processes\n\nAdditive fabrication\nDigital geometry is sliced into layers and translated into extrusion and motion instructions. Toolpaths, layer height, wall structure, infill and orientation influence surface quality, dimensional accuracy and mechanical behavior.\n\n\nMulti-color and multi-material fabrication\nIndependent toolheads provide opportunities to combine colors, contrasting surfaces, flexible and rigid regions, and dedicated support interfaces. Color assignment can become part of the geometry and design process rather than a finishing operation alone.\n\n\nComputational and parametric design\nParametric models and programmatically generated geometry allow dimensions, patterns and relationships to be varied systematically. The Studio’s Artifact Builder provides a complementary approach to producing digital fabrication assets, including 3MF models.\n\n\nTooling and hybrid fabrication\nPrinted components can support other Studio processes through:\n\nPositioning jigs and repeatable registration fixtures.\nTrays and holders for handling and organizing workpieces.\nAssembly aids and dimensional prototypes.\nExperimental stamps, dies and forming tools.\nMulti-part objects combining printed and laser-processed components.\n\nPrinted tooling must be evaluated for mechanical loads, temperature, dimensional stability and compatibility with the process it supports. Keep polymer fixtures outside laser beam paths unless their use has been specifically evaluated for safety."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#effects",
-    "href": "notebook/equipment/prusa-xl5/index.html#effects",
-    "title": "Original Prusa XL",
-    "section": "Effects",
-    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nForm and volume\nLayered deposition of digital geometry\n\n\nColor\nIndependent filament assignments\n\n\nPattern\nParametric geometry and multi-color regions\n\n\nTexture\nDesigned surface geometry and controlled toolpaths\n\n\nRelief\nVariable surface height and raised or recessed details\n\n\nTransparency and translucency\nCompatible translucent materials and controlled wall geometry\n\n\nFlexibility\nSuitable elastomeric materials and structural design\n\n\nLayering\nMulti-material fabrication and assembly\n\n\n\nThese effects are starting points for artistic inquiry rather than guarantees of particular outcomes."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#studio-experience",
-    "href": "notebook/equipment/prusa-xl5/index.html#studio-experience",
-    "title": "Original Prusa XL",
-    "section": "Studio experience",
-    "text": "Studio experience\nThe Studio maintains a five-toolhead Prusa XL and develops digital fabrication workflows that include SVG and 3MF assets. The Artifact Builder initiative explores computational generation of artifacts such as coasters, ornaments, charms and earrings.\nSuccessful model generation or import does not establish successful physical printing. Individual Notebook studies should record actual print configurations, photographs, measurements and observations when available."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#research-opportunities",
-    "href": "notebook/equipment/prusa-xl5/index.html#research-opportunities",
-    "title": "Original Prusa XL",
-    "section": "Research opportunities",
-    "text": "Research opportunities\n\nHow do layer orientation and toolpath design influence visual texture and mechanical performance?\nHow can color boundaries and material transitions become expressive design elements?\nWhich material combinations provide useful interfacial adhesion or deliberately separable interfaces?\nHow can parametric design improve repeatability in laser-processing fixtures?\nHow do printed polymer stamps compare with metal tooling for selected low-load forming or marking applications?\nHow can additive fabrication, laser processing and surface finishing be combined into coherent artistic workflows?"
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#limitations-and-safety",
-    "href": "notebook/equipment/prusa-xl5/index.html#limitations-and-safety",
-    "title": "Original Prusa XL",
-    "section": "Limitations and safety",
-    "text": "Limitations and safety\nFFF printing produces anisotropic parts whose properties depend on material, geometry and processing conditions. Printed components should not be assumed suitable for structural, food-contact, high-temperature or safety-critical applications without appropriate evaluation.\nHot nozzles, heated build surfaces, moving components and airborne emissions require appropriate safeguards. Follow manufacturer guidance for ventilation, material selection, maintenance and supervision. Evaluate the need for enclosure and extraction for the selected filament and environment.\nThis profile describes Studio resources and research possibilities; it is not an operating or safety manual."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#related-notebook-entries",
-    "href": "notebook/equipment/prusa-xl5/index.html#related-notebook-entries",
-    "title": "Original Prusa XL",
-    "section": "Related Notebook entries",
-    "text": "Related Notebook entries\nRelated equipment profiles and experimental studies can be linked as they become available. Relevant topics include computational design, laser-processing fixtures, material characterization and hybrid fabrication."
-  },
-  {
-    "objectID": "notebook/equipment/prusa-xl5/index.html#references",
-    "href": "notebook/equipment/prusa-xl5/index.html#references",
-    "title": "Original Prusa XL",
-    "section": "References",
-    "text": "References\n\nOriginal Prusa XL — manufacturer product information.\nPrusa Knowledge Base — operating, maintenance and material guidance.\nPrusaSlicer — slicing software and source repository.\nlowkey Artifact Builder — Studio computational fabrication initiative."
+    "text": "References\n\nxTool — manufacturer product information.\nxTool Support — manufacturer operating and safety documentation.\nATOMM — community fabrication projects and material processing references; community settings require local evaluation."
   },
   {
     "objectID": "notebook/equipment/woodworking-station/index.html",
@@ -707,134 +224,617 @@
     "text": "References\nManufacturer documentation for the installed table saw, router and supporting equipment will be added after their models are recorded."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html",
-    "href": "notebook/equipment/xtool-x1/index.html",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html",
+    "href": "notebook/equipment/prusa-xl5/index.html",
+    "title": "Original Prusa XL",
     "section": "",
-    "text": "The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.\nRather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects."
+    "text": "The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio’s five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.\nAdditive manufacturing complements the Studio’s laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#overview",
-    "href": "notebook/equipment/xtool-x1/index.html#overview",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#overview",
+    "href": "notebook/equipment/prusa-xl5/index.html#overview",
+    "title": "Original Prusa XL",
     "section": "",
-    "text": "The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.\nRather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects."
+    "text": "The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio’s five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.\nAdditive manufacturing complements the Studio’s laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#studio-configuration",
-    "href": "notebook/equipment/xtool-x1/index.html#studio-configuration",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#studio-configuration",
+    "href": "notebook/equipment/prusa-xl5/index.html#studio-configuration",
+    "title": "Original Prusa XL",
     "section": "Studio configuration",
-    "text": "Studio configuration\n\n\n\n\n\n\n\n\nTool\nTechnology\nCandidate applications\n\n\n\n\n20 W diode\nVisible-light laser\nEngraving, cutting and selective ablation\n\n\n55 W CO₂\nInfrared gas laser\nCutting, engraving and glass frosting\n\n\n60 W MOPA\nPulsed fiber laser\nMetal marking, coloration and material removal\n\n\n5 W UV\nUltraviolet laser\nFine marking, selective modification and subsurface engraving\n\n\n\nThe machine is operated using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photographs, computational designs or three-dimensional data where supported by the selected processing mode.\nThe powers above describe the Studio’s installed configuration. Working areas, pulse characteristics, wavelength specifications and supported accessories should be checked against the documentation for the individual modules before use.\n\n20 W diode laser\nThe diode module delivers visible-light energy to a material surface. Absorption and thermal response influence whether the result is coloration, material removal or cutting.\nCandidate applications include wood and cork engraving, cutting compatible thin materials, selective removal of coatings and tonal imagery on prepared surfaces. The diode module also provides a basis for comparison with the Studio’s earlier diode fabrication experience.\n\n\n55 W CO₂ laser\nThe CO₂ module provides a complementary infrared source for processing compatible nonmetallic materials. Its interaction with materials differs substantially from that of visible-light diode and near-infrared fiber sources.\nCandidate applications include cutting compatible acrylic and wood, engraving organic materials, surface frosting of glass and crystal, and selective ablation of suitable coatings. Glass processing requires particular attention to thermal stress and surface damage.\n\n\n60 W MOPA fiber laser\nThe master oscillator power amplifier (MOPA) fiber module provides pulsed laser energy for marking and removing material from compatible metals. Pulse duration, repetition frequency, scanning speed and other settings influence energy delivery and the resulting surface.\nCandidate applications include fine lettering, metal surface contrast, decorative coloration on suitable alloys, recessed engraving and relief. Color and depth depend on material composition, finish and processing conditions; neither is guaranteed by the laser type alone.\n\n\n5 W UV laser\nThe ultraviolet module provides a shorter-wavelength source for exploring fine surface modification and precision marking. Material absorption and the balance between thermal and other interactions differ from the longer-wavelength sources.\nCandidate applications include fine marking of compatible metals and polymers, selective coating removal, precision fabrication and subsurface modification of suitable optical crystal using supported internal engraving modes.\nUV processing is not inherently free of heat or material damage. Transparent materials may transmit the beam rather than absorb it at the intended surface. Material identity, focus and processing mode are essential considerations."
+    "text": "Studio configuration\n\n\n\nFeature\nConfiguration\n\n\n\n\nMachine\nOriginal Prusa XL\n\n\nMotion system\nCoreXY\n\n\nFabrication technology\nFused-filament fabrication (FFF)\n\n\nToolheads\nFive independent extrusion toolheads\n\n\nNominal build volume\n360 × 360 × 360 mm\n\n\nBuild platform\nSegmented heated bed\n\n\nSlicing software\nPrusaSlicer\n\n\n\nThe nominal build volume is a model specification, not a guarantee that every multi-tool design can use the entire volume. Nozzle diameters, installed build sheets, enclosure configuration and firmware version should be recorded as appropriate for individual investigations.\n\nIndependent toolheads\nThe tool-changing architecture allows each toolhead to retain its own filament and extrusion path. Unlike systems that repeatedly exchange filament through a common nozzle, the XL changes complete extrusion tools. This can reduce material purging and facilitate combinations of compatible materials, although priming, ooze control and calibration remain important.\nThe five toolheads need not be permanently assigned to particular colors or materials. Their configuration can be selected for each project."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#materials",
-    "href": "notebook/equipment/xtool-x1/index.html#materials",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#materials",
+    "href": "notebook/equipment/prusa-xl5/index.html#materials",
+    "title": "Original Prusa XL",
     "section": "Materials",
-    "text": "Materials\n\n\n\n\n\n\n\n\nMaterial\nCandidate tools\nPotential processes\n\n\n\n\nWood and cork\nDiode, CO₂\nEngraving, cutting, coloration\n\n\nCompatible acrylic\nCO₂, diode where optically suitable\nCutting, engraving\n\n\nGlass and optical crystal\nCO₂, UV where suitable\nSurface frosting, subsurface modification\n\n\nAnodized aluminum\nMOPA, UV, diode where suitable\nMarking, coating modification\n\n\nStainless steel\nMOPA, UV\nMarking, coloration, engraving\n\n\nBrass and other compatible metals\nMOPA, UV\nMarking, material removal\n\n\nPrepared canvas\nDiode, CO₂ where suitable\nSelective ablation\n\n\nVerified compatible polymers\nUV or other suitable source\nSurface marking, selective modification\n\n\n\nThese associations are starting points for investigation, not a compatibility certification or validated operating procedure. Composition, coatings, optical absorption, dimensions and manufacturer guidance must be considered."
+    "text": "Materials\n\n\n\n\n\n\n\nMaterial\nCandidate applications\n\n\n\n\nPLA\nConcept models, decorative objects, prototypes\n\n\nPETG\nFunctional components, fixtures and positioning jigs\n\n\nTPU\nFlexible components, compliant interfaces and protective elements\n\n\nASA\nCandidate outdoor and temperature-resistant components\n\n\nSupport materials\nRemovable interfaces and complex geometry\n\n\nFilled thermoplastics\nSpecialized surface appearance or mechanical properties\n\n\n\nThese are candidate materials, not a verified inventory or a validated compatibility matrix. Material selection depends on nozzle suitability, adhesion, temperature requirements, ventilation, dimensional stability and intended use. Abrasive filled filaments may require wear-resistant nozzles. Some materials require an enclosure or additional environmental controls.\nMulti-material combinations require compatible processing temperatures, interfacial adhesion and shrinkage behavior. A material suitable for independent printing is not necessarily suitable for combination with another polymer."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#processes",
-    "href": "notebook/equipment/xtool-x1/index.html#processes",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#processes",
+    "href": "notebook/equipment/prusa-xl5/index.html#processes",
+    "title": "Original Prusa XL",
     "section": "Processes",
-    "text": "Processes\nThe four sources support investigation of several families of material transformation:\n\nSurface marking: intentional changes in appearance or surface composition.\nEngraving and relief: controlled removal of material to create recessed features or texture.\nCutting: separation of compatible materials along designed geometry.\nSelective ablation: removal of a coating or surface layer to reveal underlying material.\nSubsurface modification: localized changes within suitable transparent material using supported internal engraving modes.\nHybrid fabrication: combining laser processing with coating, color filling, additive manufacturing or assembly in separately evaluated workflows."
+    "text": "Processes\n\nAdditive fabrication\nDigital geometry is sliced into layers and translated into extrusion and motion instructions. Toolpaths, layer height, wall structure, infill and orientation influence surface quality, dimensional accuracy and mechanical behavior.\n\n\nMulti-color and multi-material fabrication\nIndependent toolheads provide opportunities to combine colors, contrasting surfaces, flexible and rigid regions, and dedicated support interfaces. Color assignment can become part of the geometry and design process rather than a finishing operation alone.\n\n\nComputational and parametric design\nParametric models and programmatically generated geometry allow dimensions, patterns and relationships to be varied systematically. The Studio’s Artifact Builder provides a complementary approach to producing digital fabrication assets, including 3MF models.\n\n\nTooling and hybrid fabrication\nPrinted components can support other Studio processes through:\n\nPositioning jigs and repeatable registration fixtures.\nTrays and holders for handling and organizing workpieces.\nAssembly aids and dimensional prototypes.\nExperimental stamps, dies and forming tools.\nMulti-part objects combining printed and laser-processed components.\n\nPrinted tooling must be evaluated for mechanical loads, temperature, dimensional stability and compatibility with the process it supports. Keep polymer fixtures outside laser beam paths unless their use has been specifically evaluated for safety."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#effects",
-    "href": "notebook/equipment/xtool-x1/index.html#effects",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#effects",
+    "href": "notebook/equipment/prusa-xl5/index.html#effects",
+    "title": "Original Prusa XL",
     "section": "Effects",
-    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nLine and fine detail\nVector marking or precision engraving\n\n\nTone and contrast\nRaster marking, ablation or surface modification\n\n\nColor\nMaterial-dependent MOPA coloration or subsequent finishing\n\n\nFrosting and translucency\nCO₂ surface modification of suitable glass or crystal\n\n\nTexture and relief\nControlled engraving and material removal\n\n\nGeometry\nCutting compatible materials\n\n\nInternal imagery\nUV subsurface modification of suitable optical crystal\n\n\n\nEffects are artistic intentions or observed outcomes, not guaranteed machine capabilities."
+    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nForm and volume\nLayered deposition of digital geometry\n\n\nColor\nIndependent filament assignments\n\n\nPattern\nParametric geometry and multi-color regions\n\n\nTexture\nDesigned surface geometry and controlled toolpaths\n\n\nRelief\nVariable surface height and raised or recessed details\n\n\nTransparency and translucency\nCompatible translucent materials and controlled wall geometry\n\n\nFlexibility\nSuitable elastomeric materials and structural design\n\n\nLayering\nMulti-material fabrication and assembly\n\n\n\nThese effects are starting points for artistic inquiry rather than guarantees of particular outcomes."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#studio-experience",
-    "href": "notebook/equipment/xtool-x1/index.html#studio-experience",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#studio-experience",
+    "href": "notebook/equipment/prusa-xl5/index.html#studio-experience",
+    "title": "Original Prusa XL",
     "section": "Studio experience",
-    "text": "Studio experience\nInitial Studio work includes the following observations, drawn from workshop trials and pending fuller documentation in independent Notebook entries:\n\nCO₂ surface engraving of K5 crystal has produced clean frosted markings in an initial trial.\nUV surface trials on K5 crystal demonstrated that the beam can pass through the material and mark an underlying support instead of the intended surface. Apparent transferred markings were removable.\nUV marking of a metal business card succeeded in an initial equipment test.\nUV internal engraving trials have produced detailed but very dim imagery in optical crystal; improving contrast remains an open investigation.\n\nThese observations are not validated recipes or evidence of repeatability. Preserve the associated native projects, material identification, settings and photographs in separate entries as they become available."
+    "text": "Studio experience\nThe Studio maintains a five-toolhead Prusa XL and develops digital fabrication workflows that include SVG and 3MF assets. The Artifact Builder initiative explores computational generation of artifacts such as coasters, ornaments, charms and earrings.\nSuccessful model generation or import does not establish successful physical printing. Individual Notebook studies should record actual print configurations, photographs, measurements and observations when available."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#research-opportunities",
-    "href": "notebook/equipment/xtool-x1/index.html#research-opportunities",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#research-opportunities",
+    "href": "notebook/equipment/prusa-xl5/index.html#research-opportunities",
+    "title": "Original Prusa XL",
     "section": "Research opportunities",
-    "text": "Research opportunities\n\nCompare material response across the four wavelengths and energy delivery modes.\nCharacterize the relationship between MOPA pulse parameters, metal surface color and relief.\nInvestigate the optical and tactile qualities of CO₂-frosted glass and crystal.\nImprove contrast and spatial fidelity in UV subsurface engraving.\nExplore selective removal of coatings and layered materials.\nDevelop repeatable methods for combining laser processing with finishing and additive fabrication.\n\nThese questions connect material characterization with artistic practice and educational inquiry."
+    "text": "Research opportunities\n\nHow do layer orientation and toolpath design influence visual texture and mechanical performance?\nHow can color boundaries and material transitions become expressive design elements?\nWhich material combinations provide useful interfacial adhesion or deliberately separable interfaces?\nHow can parametric design improve repeatability in laser-processing fixtures?\nHow do printed polymer stamps compare with metal tooling for selected low-load forming or marking applications?\nHow can additive fabrication, laser processing and surface finishing be combined into coherent artistic workflows?"
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#limitations-and-safety",
-    "href": "notebook/equipment/xtool-x1/index.html#limitations-and-safety",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#limitations-and-safety",
+    "href": "notebook/equipment/prusa-xl5/index.html#limitations-and-safety",
+    "title": "Original Prusa XL",
     "section": "Limitations and safety",
-    "text": "Limitations and safety\nEach module has its own processing envelope, focus requirements and material limitations. Verify the selected mode, material identity, manufacturer guidance, extraction requirements and equipment safeguards before processing.\nDo not process unknown plastics, coatings or composites without establishing compatibility. Consider optical exposure, fire, fumes, reflective materials, thermal stress and transmitted beams. Use manufacturer-approved workholding and protective arrangements; do not bypass safeguards.\nThis profile describes Studio resources and research opportunities. It is not an operating or safety manual and does not imply public or unsupervised access."
+    "text": "Limitations and safety\nFFF printing produces anisotropic parts whose properties depend on material, geometry and processing conditions. Printed components should not be assumed suitable for structural, food-contact, high-temperature or safety-critical applications without appropriate evaluation.\nHot nozzles, heated build surfaces, moving components and airborne emissions require appropriate safeguards. Follow manufacturer guidance for ventilation, material selection, maintenance and supervision. Evaluate the need for enclosure and extraction for the selected filament and environment.\nThis profile describes Studio resources and research possibilities; it is not an operating or safety manual."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#related-notebook-entries",
-    "href": "notebook/equipment/xtool-x1/index.html#related-notebook-entries",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#related-notebook-entries",
+    "href": "notebook/equipment/prusa-xl5/index.html#related-notebook-entries",
+    "title": "Original Prusa XL",
     "section": "Related Notebook entries",
-    "text": "Related Notebook entries\nThe Studio’s investigation, Exploring the Capabilities of the UV Laser, provides a framework for sustained UV research. Additional experimental evidence and equipment profiles will be connected as the Notebook develops."
+    "text": "Related Notebook entries\nRelated equipment profiles and experimental studies can be linked as they become available. Relevant topics include computational design, laser-processing fixtures, material characterization and hybrid fabrication."
   },
   {
-    "objectID": "notebook/equipment/xtool-x1/index.html#references",
-    "href": "notebook/equipment/xtool-x1/index.html#references",
-    "title": "xTool X1",
+    "objectID": "notebook/equipment/prusa-xl5/index.html#references",
+    "href": "notebook/equipment/prusa-xl5/index.html#references",
+    "title": "Original Prusa XL",
     "section": "References",
-    "text": "References\n\nxTool — manufacturer product information.\nxTool Support — manufacturer operating and safety documentation.\nATOMM — community fabrication projects and material processing references; community settings require local evaluation."
+    "text": "References\n\nOriginal Prusa XL — manufacturer product information.\nPrusa Knowledge Base — operating, maintenance and material guidance.\nPrusaSlicer — slicing software and source repository.\nlowkey Artifact Builder — Studio computational fabrication initiative."
   },
   {
-    "objectID": "notebook/examples/mopa-copper-deep-engrave/index.html",
-    "href": "notebook/examples/mopa-copper-deep-engrave/index.html",
-    "title": "MOPA Laser Deep Engraving of Copper",
+    "objectID": "notebook/equipment/computing-systems/index.html",
+    "href": "notebook/equipment/computing-systems/index.html",
+    "title": "Computing and Systems Engineering",
     "section": "",
-    "text": "source\n\nhttps://www.facebook.com/groups/5440421919361046/posts/27746421305001122/"
+    "text": "The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.\nHigh-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.\nEmbedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.\nTogether, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art."
   },
   {
-    "objectID": "notebook/examples/mopa-stainless-coloration/index.html",
-    "href": "notebook/examples/mopa-stainless-coloration/index.html",
-    "title": "MOPA Laser Coloration of Stainless Steel",
+    "objectID": "notebook/equipment/computing-systems/index.html#overview",
+    "href": "notebook/equipment/computing-systems/index.html#overview",
+    "title": "Computing and Systems Engineering",
     "section": "",
-    "text": "Source\n\nhttps://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn"
+    "text": "The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.\nHigh-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.\nEmbedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.\nTogether, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art."
   },
   {
-    "objectID": "notebook/index.html",
-    "href": "notebook/index.html",
-    "title": "Studio Notebook",
+    "objectID": "notebook/equipment/computing-systems/index.html#studio-configuration",
+    "href": "notebook/equipment/computing-systems/index.html#studio-configuration",
+    "title": "Computing and Systems Engineering",
+    "section": "Studio configuration",
+    "text": "Studio configuration\n\nDigital infrastructure\nA dedicated half-height equipment rack houses a QNAP network-attached storage (NAS) system and networking equipment. This infrastructure provides centralized storage and foundational network services supporting Studio activities, including the management of design files, software, experimental records, photographs and video recordings.\n\n\nComputational resources\nWorkstation computing resources support digital design, computational modeling, image processing, media production and software development. These resources connect digital representations of objects with the Studio’s laser processing and additive manufacturing equipment.\n\n\nSoftware design and engineering\nThe Studio supports software development ranging from small utilities and experimental prototypes to larger applications and integrated systems. Areas of emphasis include:\n\nSoftware architecture, design, implementation and testing.\nComputational geometry, parametric design and generative design.\nAutomated preparation of raster, vector and three-dimensional fabrication assets.\nWorkflow automation and integration of software tools.\nVersion control, technical documentation and reproducible research.\n\nThe development environment includes Python, Windows Subsystem for Linux (WSL), Git, GitHub and Quarto. The lowkey Artifact Builder illustrates the application of software engineering to digital fabrication.\n\n\nEmbedded systems and physical computing\nArduino and ESP32 development platforms support the exploration of programmable physical systems. Potential applications include sensor integration, actuator control, programmable illumination, wireless communication and interactive objects.\nThese platforms provide opportunities to integrate electronics with laser-processed materials, additively manufactured components and other fabricated structures.\n\n\nSmall-scale and distributed computing\nRaspberry Pi single-board computers provide a platform for developing small servers, dedicated computing devices and network-connected systems. Potential applications include local data collection, experimental monitoring, multimedia installations, device coordination and edge computing.\nThe combination of microcontrollers, single-board computers and workstation resources allows systems to be designed at different scales, from individual embedded devices to larger software and networked systems."
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#processes",
+    "href": "notebook/equipment/computing-systems/index.html#processes",
+    "title": "Computing and Systems Engineering",
+    "section": "Processes",
+    "text": "Processes\nThe computing and systems engineering environment supports several complementary processes:\n\n\n\n\n\n\n\nProcess\nApplication\n\n\n\n\nComputational design\nParametric geometry, generative patterns and digital models\n\n\nSoftware engineering\nApplications, libraries, automation and integrated systems\n\n\nEmbedded programming\nDevice-level logic, sensing and control\n\n\nSystems integration\nConnecting software, electronics and fabricated components\n\n\nData acquisition and analysis\nExperimental measurements, processing and visualization\n\n\nDigital asset management\nOrganization and preservation of Studio resources\n\n\nTechnical publishing\nResearch documentation, educational resources and software documentation"
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#materials-and-effects",
+    "href": "notebook/equipment/computing-systems/index.html#materials-and-effects",
+    "title": "Computing and Systems Engineering",
+    "section": "Materials and effects",
+    "text": "Materials and effects\nUnlike fabrication equipment that directly transforms materials, computing resources primarily operate on information, digital representations and control signals. Their physical effects emerge through integration with fabrication equipment, electronic components and other systems.\nPotential outcomes include generative geometry, programmable illumination, responsive surfaces, kinetic structures, interactive installations and instrumented experimental apparatus. Laser-processed wood, acrylic, glass and metal, together with additively manufactured polymer components, offer candidate materials for integrated systems, subject to application-specific evaluation."
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#studio-applications",
+    "href": "notebook/equipment/computing-systems/index.html#studio-applications",
+    "title": "Computing and Systems Engineering",
+    "section": "Studio applications",
+    "text": "Studio applications\nPotential applications of computing and systems engineering include:\n\nComputationally generated artwork and fabrication-ready designs.\nInteractive sculpture and programmable illuminated objects.\nCustom fixtures, enclosures and mechanisms integrating electronics.\nEnvironmental sensing and experimental instrumentation.\nAutomated fabrication preparation and documentation workflows.\nDedicated multimedia devices and digital exhibitions.\nSoftware tools for artists, makers, researchers and educators.\n\nThese examples identify opportunities for development rather than a catalog of completed or validated systems."
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#research-and-educational-opportunities",
+    "href": "notebook/equipment/computing-systems/index.html#research-and-educational-opportunities",
+    "title": "Computing and Systems Engineering",
+    "section": "Research and educational opportunities",
+    "text": "Research and educational opportunities\nComputing provides a means of connecting artistic intentions, physical processes and systematic inquiry. Embedded devices can be used to investigate how objects respond to their surroundings, while software can generate forms, analyze observations and document experimental methods.\nThe Studio is interested in exploring how computational methods and physical computing can make digital fabrication more accessible to artists, makers and educators. Potential educational activities include introductory microcontroller projects, computational design exercises, experimental data collection and the development of reproducible fabrication workflows."
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#limitations-and-responsible-development",
+    "href": "notebook/equipment/computing-systems/index.html#limitations-and-responsible-development",
+    "title": "Computing and Systems Engineering",
+    "section": "Limitations and responsible development",
+    "text": "Limitations and responsible development\nComputing performance, storage capacity, device compatibility and instrumentation accuracy depend on the specific configuration and application. Experimental systems require appropriate testing before they can be considered reliable or suitable for deployment.\nElectronic prototypes require attention to electrical safety, power requirements, thermal management and mechanical integration. Experimental controllers must not replace or bypass the safety systems of fabrication equipment.\nNetwork administration, access controls, credentials and detailed infrastructure configurations are maintained separately from public Studio documentation. Centralized storage alone does not constitute a complete backup or disaster recovery strategy."
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#related-studio-equipment",
+    "href": "notebook/equipment/computing-systems/index.html#related-studio-equipment",
+    "title": "Computing and Systems Engineering",
+    "section": "Related Studio equipment",
+    "text": "Related Studio equipment\n\n\n\n\n\nAirbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notebook/equipment/computing-systems/index.html#references",
+    "href": "notebook/equipment/computing-systems/index.html#references",
+    "title": "Computing and Systems Engineering",
+    "section": "References",
+    "text": "References\n\nQNAP — network-attached storage and related technologies.\nArduino — microcontroller development platforms and resources.\nEspressif — ESP32 embedded computing platforms.\nRaspberry Pi — single-board computing platforms.\nPython — programming language and development ecosystem.\nQuarto — technical publishing and reproducible documentation.\nlowkey Artifact Builder — Studio software development initiative."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Studio@lowkeylabs",
     "section": "",
-    "text": "The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface properties, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Deep Engraving of Copper\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nDeep Engraving\n\n\n\n\nExploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Engraving and Cutting of a Copper Pendant\n\n\n\nExample\n\nMOPA Laser\n\nCopper\n\nEngraving\n\nCutting\n\nJewelry\n\n\n\n\nExploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material removal to fabricate personalized jewelry and artistic objects.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nMOPA Laser Coloration of Stainless Steel\n\n\n\nExample\n\nMOPA Laser\n\nStainless Steel\n\nColoration\n\n\n\n\nExploring the use of MOPA fiber lasers to produce controlled coloration on stainless steel through surface oxidation and thin-film optical interference, without the addition of pigments or coatings.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nUV Laser Inner Engraving of K9 Crystal\n\n\n\nExample\n\nUV Laser\n\nK9 Crystal\n\nGlass\n\nInner Engraving\n\n3D Engraving\n\n\n\n\nExploring the use of ultraviolet laser energy to create two-dimensional and three-dimensional subsurface engravings within K9 optical crystal through localized material modification while preserving the exterior surfaces.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n2026-12-07\n\n\n\n\n\n\n\n\n\n\n\n\nExploring the Capabilities of the UV Laser\n\n\n\nUV\n\nInvestigation\n\nDigital Fabrication\n\n\n\n\nAn exploratory investigation of UV laser material interactions, precision fabrication and creative applications.\n\n\n\n\n\n\n2026-11-28\n\n\n\n\n\nNo matching items"
+    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
   },
   {
-    "objectID": "notebook/study-copper/index.html",
-    "href": "notebook/study-copper/index.html",
+    "objectID": "index.html#where-energy-materials-technology-and-art-meet",
+    "href": "index.html#where-energy-materials-technology-and-art-meet",
+    "title": "Studio@lowkeylabs",
+    "section": "",
+    "text": "We explore the relationships among energy, materials, technology and art through creative practice, digital fabrication, computational design, systems engineering, research and education.\n\nMaterializing and memorializing inquiry.\nExplore Studio capabilities Read the Studio Notebook Discover our research"
+  },
+  {
+    "objectID": "index.html#from-intention-to-realization",
+    "href": "index.html#from-intention-to-realization",
+    "title": "Studio@lowkeylabs",
+    "section": "From intention to realization",
+    "text": "From intention to realization\nThe Studio begins with a question, a material, an artistic intention or a desired effect rather than with the selection of a particular machine.\n\n\nArt and design\nExplore line, tone, color, texture, geometry, light, form and interaction through traditional craftsmanship and emerging technologies.\nExplore creative possibilities\n\n\nFabrication and engineering\nConnect digital representations with physical objects through laser processing, additive fabrication, mechanical construction, software engineering and embedded systems.\nTransforming materials · Designing and engineering systems\n\n\nResearch and education\nInvestigate material behavior, develop experimental methods, preserve observations and communicate discoveries through documentation, demonstrations and educational resources.\nExplore Studio research\n\n\nThe Studio seeks to connect artistic practice, technological development, academic inquiry and community knowledge.\nWe welcome conversations with artists, designers, makers, craftspeople, researchers and educators interested in exploring the relationships among energy, materials, technology and art.\nSend us an email!"
+  },
+  {
+    "objectID": "index.html#explore-the-studio",
+    "href": "index.html#explore-the-studio",
+    "title": "Studio@lowkeylabs",
+    "section": "Explore the Studio",
+    "text": "Explore the Studio\n\n\nCapabilities\nTransform materials, create physical forms, develop computational designs, engineer interactive systems and communicate ideas through photography and multimedia.\nDiscover how complementary technologies and practices can bring artistic intentions and research questions into physical realization.\nExplore Studio capabilities\n\n\nEquipment\nThe Studio brings together laser processing, additive manufacturing, woodworking, surface finishing, computational infrastructure, embedded systems, photography and video production.\nExplore the machines, workstations and development environments that support Studio activities.\nExplore Studio equipment\n\n\nNotebook\nAn evolving record of experiments, observations, methods, creative work and discoveries, including unsuccessful and inconclusive results.\nFollow the development of ideas from initial questions through physical experiments, observations and interpretation.\nRead the Studio Notebook"
+  },
+  {
+    "objectID": "capabilities/index.html",
+    "href": "capabilities/index.html",
+    "title": "Capabilities",
+    "section": "",
+    "text": "The confluence of energy, materials, technology and art at lowkeylabs Studio."
+  },
+  {
+    "objectID": "capabilities/index.html#from-intention-to-realization",
+    "href": "capabilities/index.html#from-intention-to-realization",
+    "title": "Capabilities",
+    "section": "From intention to realization",
+    "text": "From intention to realization\nWhat would you like to create, investigate or communicate? Perhaps an image embedded within crystal, a textured surface, a computationally generated form, an interactive sculpture or a new way of documenting an experiment.\nThe Studio brings together complementary technologies and practices to explore these possibilities. We begin with an artistic intention, a material, a question or a desired effect, rather than with the selection of a particular machine.\nExplore the equipment Explore our research"
+  },
+  {
+    "objectID": "capabilities/index.html#transforming-materials",
+    "href": "capabilities/index.html#transforming-materials",
+    "title": "Capabilities",
+    "section": "Transforming materials",
+    "text": "Transforming materials\n\nLaser processing\nExplore line, tone, contrast, color, texture, relief and optical effects through controlled interaction between energy and matter. Laser marking, engraving, cutting and selective ablation offer different ways to modify compatible materials. Subsurface modification offers opportunities to create imagery within suitable optical crystal.\nThe xTool X1 combines diode, CO₂, MOPA fiber and UV sources. The xTool M2 complements these with diode and infrared processing and a CMYK inkjet head. Material response and achievable effects depend on composition, preparation and processing conditions.\nInitial Studio trials include CO₂ frosting of K5 crystal, UV marking of a metal card and UV internal imagery with limited contrast. Earlier work includes engraved cork and selective ablation of painted canvas. The UV laser investigation provides a framework for further inquiry.\n\n\nAdditive fabrication\nCreate three-dimensional forms, prototypes, fixtures, enclosures and components through controlled deposition of thermoplastic materials. Explore geometry, structure, color and combinations of compatible materials using the five-toolhead Original Prusa XL.\nAdditive fabrication can also support other Studio processes through purpose-designed positioning fixtures, assembly aids and experimental tooling, subject to suitability and safety evaluation.\n\n\nSurface preparation and finishing\nExplore pigment, opacity, gradients, masking and layered surfaces through controlled coating deposition. The Airbrush Station supports artistic finishing and preparation of compatible substrates for subsequent fabrication.\nCombining deposited coatings with selective removal offers opportunities to create tonal imagery and contrast. Coated crystal ornaments and painted canvas ablation are reported examples of Studio experience. Adhesion, durability and processing compatibility require evaluation for each coating system.\n\n\nMechanical fabrication and assembly\nPrepare, shape and assemble wood and combine digitally fabricated components with conventional craftsmanship. The Woodworking Station provides resources for stock preparation, cutting, routing and construction.\nCandidate applications include frames, layered panels, recessed inserts and structures that integrate engraved, printed or electronic components."
+  },
+  {
+    "objectID": "capabilities/index.html#designing-and-engineering-systems",
+    "href": "capabilities/index.html#designing-and-engineering-systems",
+    "title": "Capabilities",
+    "section": "Designing and engineering systems",
+    "text": "Designing and engineering systems\n\nComputational design and software engineering\nUse computation as a creative and investigative medium. Parametric geometry, generative patterns, digital image processing and automated asset preparation connect abstract designs to physical artifacts.\nThe Computing and Systems Engineering environment supports software architecture, implementation, testing, workflow automation and reproducible documentation. The lowkey Artifact Builder illustrates the application of software engineering to digital fabrication.\n\n\nPhysical computing and experimental instrumentation\nExtend fabricated objects into programmable systems through Arduino, ESP32 and Raspberry Pi development. Explore sensing, communication, programmable illumination, interaction and control.\nPotential applications include responsive artwork, kinetic structures, environmental monitoring, experimental apparatus and dedicated multimedia devices. These opportunities combine Computing and Systems Engineering with additive, laser and mechanical fabrication. Integrated systems require application-specific testing."
+  },
+  {
+    "objectID": "capabilities/index.html#observing-and-communicating",
+    "href": "capabilities/index.html#observing-and-communicating",
+    "title": "Capabilities",
+    "section": "Observing and communicating",
+    "text": "Observing and communicating\n\nPhotography and digital imaging\nCapture original imagery in the Studio and in the field. Explore composition, perspective, tone, texture and detail as both artistic resources and documentary evidence.\nThe Photo Station supports photographic source acquisition, image preparation for fabrication and documentation of materials, processes and outcomes. A photograph can become the source of a physical artwork or a record of an experimental observation.\n\n\nMultimedia production\nCommunicate creative processes and technical knowledge through moving images, narration, screen recordings, annotations and presentations.\nThe Video Production Station integrates camera and audio inputs, a teleprompter, workstation resources and Camtasia. It supports the development of demonstrations, tutorials and educational resources that connect physical experimentation with digital explanation."
+  },
+  {
+    "objectID": "capabilities/index.html#combining-capabilities",
+    "href": "capabilities/index.html#combining-capabilities",
+    "title": "Capabilities",
+    "section": "Combining capabilities",
+    "text": "Combining capabilities\nThe Studio is particularly interested in activities that bring multiple practices together. The following examples illustrate possible workflows, not completed or validated projects.\n\n\nPhotographic artwork\nCapture an architectural or natural subject, prepare a tonal image, apply a compatible coating to canvas and selectively remove it with a laser.\nPhotography · Airbrush · Laser processing\n\n\nInteractive objects\nDesign a physical form, fabricate its components and integrate programmable lighting or sensing to create an object that responds to its surroundings.\nComputing · Additive fabrication · Laser processing\n\n\nLayered material compositions\nCombine engraved surfaces, routed recesses, printed inserts and applied color to explore depth, geometry and material contrast.\nWoodworking · Additive fabrication · Airbrush\n\n\nMaterial investigations\nPrepare samples, vary processing conditions, document physical outcomes and compare observations to develop a better understanding of material response.\nLaser processing · Photography · Research\n\n\nComputational fabrication\nGenerate geometry or artwork programmatically, prepare fabrication assets and evaluate how digital representations translate into physical forms.\nComputing · Additive fabrication · Laser processing\n\n\nLearning through making\nConnect a creative or scientific question to a physical experiment, preserve observations and communicate the process through illustrated documentation and video.\nNotebook · Video production · Research"
+  },
+  {
+    "objectID": "capabilities/index.html#research-education-and-collaboration",
+    "href": "capabilities/index.html#research-education-and-collaboration",
+    "title": "Capabilities",
+    "section": "Research, education and collaboration",
+    "text": "Research, education and collaboration\nFabrication, artistic practice and research reinforce one another. Experiments can reveal new effects, artistic intentions can raise new technical questions, and documentation can make those discoveries available to others. The Studio’s computing, storage and network infrastructure supports the preservation and communication of this work.\nWe welcome conversations with artists, makers, researchers and educators interested in exploring these relationships. Collaboration begins with a question or intention and an assessment of feasibility, safety, available resources and publication expectations.\nInstalled equipment does not establish that every proposed material, process or effect is achievable. Reported observations are not necessarily repeatable recipes. Exploratory workflows require appropriate evaluation, and educational activities require suitable supervision. The Studio is not a public walk-in fabrication facility.\nBrowse equipment profiles · Read the Studio Notebook · Explore research"
+  },
+  {
+    "objectID": "capabilities/equipment.html",
+    "href": "capabilities/equipment.html",
+    "title": "Equipment",
+    "section": "",
+    "text": "Airbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVideo Production Station\n\n\n\nAn integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "capabilities/research.html",
+    "href": "capabilities/research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Our investigations bring together technical research, artistic inquiry and education. Each larger study may have a roadmap of questions and planned work, with evidence preserved in independently maintained study documents."
+  },
+  {
+    "objectID": "capabilities/research.html#current-investigations",
+    "href": "capabilities/research.html#current-investigations",
+    "title": "Research",
+    "section": "Current investigations",
+    "text": "Current investigations\n\n\n\n\n\n\n\n\n\n\nCopper by laser and material\n\n\n\nStudies\n\nMaterials\n\nCopper\n\nLaser Fabrication\n\n\n\n\nAn evolving investigation into the interaction of laser energy with copper, exploring optical absorption, thermal behavior, oxidation, material ablation, surface modification and opportunities for artistic expression and digital fabrication.\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html",
+    "href": "notebook/equipment/airbrush-station/index.html",
+    "title": "Airbrush Station",
+    "section": "",
+    "text": "The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.\nThe station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#overview",
+    "href": "notebook/equipment/airbrush-station/index.html#overview",
+    "title": "Airbrush Station",
+    "section": "",
+    "text": "The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.\nThe station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#studio-configuration",
+    "href": "notebook/equipment/airbrush-station/index.html#studio-configuration",
+    "title": "Airbrush Station",
+    "section": "Studio configuration",
+    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nRole\n\n\n\n\nT TOGUSH portable spray booth\nIlluminated work area, overspray capture and workpiece positioning\n\n\nCalifornia Air Tools 8010A compressor\nCompressed air supply\n\n\nPaasche TG-3AS Talon airbrush\nGravity-feed, dual-action application of compatible coatings\n\n\nPaasche A-191 quick disconnect and air hose\nConnection and interchange of airbrush equipment\n\n\n\nThe compressor and airbrush models reflect the Studio’s reported configuration. Confirm the booth label and accessory specifications before treating this inventory as a technical specification.\n\nSpray booth\nThe booth provides a dedicated area for small workpieces. Lighting and a turntable assist inspection and access to multiple sides of an artifact. The supplied product reference identifies a T TOGUSH booth with these features. Overspray filtration and exhaust routing must be evaluated for each coating; a hobby booth is not automatically suitable for solvent vapors or hazardous aerosols.\n\n\nCompressed air supply\nThe California Air Tools 8010A provides a tank-based air supply. Regulated pressure, suitable fittings and moisture management help maintain consistent atomization. Airbrush operating pressure must be selected for the coating and nozzle rather than inferred from compressor capacity.\n\n\nAirbrush\nThe Paasche Talon is a dual-action gravity-feed airbrush. Independent control of air and paint delivery enables transitions between fine detail and broader coverage. Nozzle selection, coating viscosity, distance and motion influence the deposited film. Record the actual nozzle configuration in individual experiments."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#materials",
+    "href": "notebook/equipment/airbrush-station/index.html#materials",
+    "title": "Airbrush Station",
+    "section": "Materials",
+    "text": "Materials\n\n\n\n\n\n\n\nSubstrate\nCandidate application\n\n\n\n\nCanvas\nOpaque coatings for selective laser ablation; tonal artwork\n\n\nCrystal and glass\nTemporary process coatings or decorative finishes\n\n\nWood\nColor washes, opaque finishes and masked graphics\n\n\nCompatible printed polymers\nPriming and decorative finishing\n\n\nMetal\nDecorative coatings and engraved recess color filling\n\n\nPaper and cardstock\nIllustration, gradients and stencil work\n\n\n\nThese are candidate applications, not validated coating systems. Adhesion, curing, substrate compatibility and subsequent laser safety depend on the specific formulation."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#processes",
+    "href": "notebook/equipment/airbrush-station/index.html#processes",
+    "title": "Airbrush Station",
+    "section": "Processes",
+    "text": "Processes\n\nSurface preparation and masking.\nAtomized coating deposition and layered color application.\nStencil painting, gradients and controlled opacity.\nPreparation of sacrificial coatings for compatible laser processes.\nDecorative finishing and selective color filling.\nDrying, curing and inspection."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#effects",
+    "href": "notebook/equipment/airbrush-station/index.html#effects",
+    "title": "Airbrush Station",
+    "section": "Effects",
+    "text": "Effects\n\n\n\n\n\n\n\nEffect\nCandidate approach\n\n\n\n\nColor\nPigment deposition\n\n\nTone\nControlled coverage and layering\n\n\nContrast\nMasking or selective removal of a coating\n\n\nGradient\nVariation in paint delivery and coverage\n\n\nOpacity\nFilm thickness and pigment selection\n\n\nMetallic appearance\nCompatible metallic-effect coating\n\n\nSurface uniformity\nControlled spray pattern and overlapping coverage"
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#studio-experience",
+    "href": "notebook/equipment/airbrush-station/index.html#studio-experience",
+    "title": "Airbrush Station",
+    "section": "Studio experience",
+    "text": "Studio experience\nThe Studio has used applied coatings in crystal ornament fabrication and painted canvas laser ablation. The ornament workflow includes coating, drying, engraving, washing, drying and packaging. Canvas ablation uses selective removal of a dark coating to reveal a lighter underlying surface. These workflows motivate further characterization of coating consistency and drying capacity.\nIndividual Notebook studies should record actual formulations, preparation, processing settings and outcomes. The equipment profile does not establish validated recipes."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#hybrid-fabrication",
+    "href": "notebook/equipment/airbrush-station/index.html#hybrid-fabrication",
+    "title": "Airbrush Station",
+    "section": "Hybrid fabrication",
+    "text": "Hybrid fabrication\nThe airbrush station complements the xTool M2 and X1 through coating preparation and finishing, and the Prusa XL through potential printed holders, masks and positioning fixtures. Printed tooling must be compatible with the coating and cleaning materials. Keep coating operations separate from laser processing until the material is dry or cured as required and its laser compatibility has been established."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#research-opportunities",
+    "href": "notebook/equipment/airbrush-station/index.html#research-opportunities",
+    "title": "Airbrush Station",
+    "section": "Research opportunities",
+    "text": "Research opportunities\n\nHow do film thickness and uniformity influence laser ablation contrast?\nHow do nozzle selection, viscosity and pressure influence coverage?\nWhich coating systems adhere reliably to glass, metal and printed polymers?\nHow do drying conditions affect repeatability and production throughput?\nCan reusable fixtures improve coating consistency across batches?\nHow do masking and color filling affect edge definition and durability?"
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#limitations-and-safety",
+    "href": "notebook/equipment/airbrush-station/index.html#limitations-and-safety",
+    "title": "Airbrush Station",
+    "section": "Limitations and safety",
+    "text": "Limitations and safety\nReview the safety data sheet and manufacturer guidance for each coating, reducer and cleaner. Even water-based coatings can produce inhalable aerosols. Provide appropriate extraction, ventilation and respiratory protection based on the material and exposure assessment. Do not use flammable or hazardous spray materials unless the entire installation is specifically rated and suitable for them. Particulate filters do not establish vapor protection.\nMaintain filters, hoses, regulators and the compressor according to manufacturer instructions. Use pressure-rated connections and observe airbrush pressure limits. Do not assume decorative coatings are food-contact safe. Before laser processing, verify the substrate and coating composition and suitability for the selected laser and extraction system.\nThis profile describes Studio resources, not an operating or safety manual."
+  },
+  {
+    "objectID": "notebook/equipment/airbrush-station/index.html#references",
+    "href": "notebook/equipment/airbrush-station/index.html#references",
+    "title": "Airbrush Station",
+    "section": "References",
+    "text": "References\n\nSpray booth — supplied product reference\nSupplied equipment reference B07N528213\nSupplied equipment reference B08WHH9W7B\nCalifornia Air Tools\nPaasche Airbrush\n\nThe identities associated with the latter two Amazon references have not been independently confirmed. Manufacturer operating instructions and coating safety documentation should accompany future process studies."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html",
+    "href": "notebook/equipment/photo-station/index.html",
+    "title": "Photo Station",
+    "section": "",
+    "text": "The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.\nPhotography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#overview",
+    "href": "notebook/equipment/photo-station/index.html#overview",
+    "title": "Photo Station",
+    "section": "",
+    "text": "The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.\nPhotography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#studio-configuration",
+    "href": "notebook/equipment/photo-station/index.html#studio-configuration",
+    "title": "Photo Station",
+    "section": "Studio configuration",
+    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nRole\n\n\n\n\nCanon EOS R5 Mark II\nFull-frame digital mirrorless camera for still images and video\n\n\nInterchangeable lenses\nSelection of perspective, framing, working distance and detail\n\n\nPhotographic lighting\nControlled illumination for subjects, materials and artifacts\n\n\nDigital image processing\nPreparation of images for publication, analysis and fabrication\n\n\n\nLens models, lighting configurations and supporting accessories may be documented as their roles in Studio workflows become established."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#creative-image-acquisition",
+    "href": "notebook/equipment/photo-station/index.html#creative-image-acquisition",
+    "title": "Photo Station",
+    "section": "Creative image acquisition",
+    "text": "Creative image acquisition\nField and Studio photography provide source material for original artistic work. Subjects may include architecture, streetscapes, landscapes, natural forms, manufactured objects and material textures.\nPhotographic composition, perspective, illumination, tonal relationships and detail influence the possibilities for subsequent fabrication. Capture decisions should consider the intended physical artifact without unnecessarily limiting the original image.\n\nPhotography for laser ablation\nA photograph can be transformed into a tonal image suitable for selective removal of a surface coating. For example, a white canvas coated with black paint can be processed with a laser to reveal lighter underlying material in selected areas.\nThe photographic source, digital tonal mapping, coating preparation and laser exposure all contribute to the final image. The camera records visual information; the fabrication process interprets that information through the response of a physical material.\nPreserve the original capture and document significant cropping, tonal adjustments, grayscale conversion, inversion and other transformations. Evaluate the prepared image using representative physical samples rather than assuming that screen appearance predicts the fabricated result.\n\n\nExterior and field photography\nOutdoor photography supports architectural studies, neighborhood imagery, environmental observation and the collection of visual references. Natural light, weather, viewpoint and time of day offer opportunities for exploring line, shadow, texture and form.\nRespect property access, privacy, copyright and publication permissions when capturing or using imagery."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#studio-documentation",
+    "href": "notebook/equipment/photo-station/index.html#studio-documentation",
+    "title": "Photo Station",
+    "section": "Studio documentation",
+    "text": "Studio documentation\nPhotography provides a visual record of equipment configurations, procedures, materials, intermediate stages and finished artifacts.\n\n\n\n\n\n\n\nSubject\nDocumentation purpose\n\n\n\n\nEquipment and stations\nRecord installed resources and configurations\n\n\nMaterial samples\nPreserve appearance before and after processing\n\n\nExperimental setups\nDocument preparation, positioning and relevant conditions\n\n\nIntermediate stages\nShow how a process develops over time\n\n\nFinished artifacts\nRecord physical outcomes and artistic details\n\n\nUnsuccessful trials\nPreserve evidence of defects, limitations and unexpected results\n\n\n\nUse consistent lighting, framing, exposure and white balance when comparing samples. Include a scale or color reference when relevant. Record capture conditions when they materially affect interpretation. Photographs alone do not establish quantitative measurements or repeatability."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#processes",
+    "href": "notebook/equipment/photo-station/index.html#processes",
+    "title": "Photo Station",
+    "section": "Processes",
+    "text": "Processes\n\nStill photography and video capture.\nControlled illumination and composition.\nClose-up documentation of surfaces and artifacts.\nDigital image development and tonal adjustment.\nImage preparation for laser engraving, ablation and printing.\nPhotographic documentation of experimental procedures."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#materials-and-subjects",
+    "href": "notebook/equipment/photo-station/index.html#materials-and-subjects",
+    "title": "Photo Station",
+    "section": "Materials and subjects",
+    "text": "Materials and subjects\nThe Photo Station observes materials rather than directly transforming them. Relevant subjects include wood, cork, glass, crystal, metal, painted canvas, printed polymers and coated surfaces.\nReflective, transparent and textured materials require different illumination strategies. Diffuse lighting can reduce distracting reflections; directional lighting can reveal relief and texture. Transmitted or edge lighting may help visualize features within transparent artifacts. These approaches should be evaluated for each subject."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#effects",
+    "href": "notebook/equipment/photo-station/index.html#effects",
+    "title": "Photo Station",
+    "section": "Effects",
+    "text": "Effects\n\n\n\n\n\n\n\nVisual characteristic\nPhotographic approach\n\n\n\n\nLine and geometry\nViewpoint, composition and perspective\n\n\nTone and contrast\nExposure, lighting and tonal development\n\n\nColor\nControlled illumination and color management\n\n\nTexture and relief\nDirectional or grazing illumination\n\n\nTransparency and translucency\nBackground selection and transmitted illumination\n\n\nReflection\nLighting geometry and reflection management\n\n\nDetail\nAppropriate lens, focus and working distance\n\n\n\nDistinguish effects created by photography from physical effects produced by fabrication. A photograph may reveal or conceal a material characteristic depending on capture conditions."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#image-workflow-and-provenance",
+    "href": "notebook/equipment/photo-station/index.html#image-workflow-and-provenance",
+    "title": "Photo Station",
+    "section": "Image workflow and provenance",
+    "text": "Image workflow and provenance\n\nIdentify the artistic or documentary purpose of the capture.\nSelect appropriate lens, lighting, framing and exposure.\nPreserve original captures, preferably RAW when appropriate.\nDevelop separate working derivatives for fabrication or documentation.\nRecord significant transformations and retain links to source imagery where practical.\nExport appropriately sized publication images, such as WebP, with descriptive captions and alternative text.\nPlace authorized publication derivatives alongside the relevant Notebook entry.\n\nOriginal captures and private working files need not be committed to the public repository. Review image metadata, location information, identifiable people and private material before publication. Preserve documentary originals separately from creatively altered images. Disclose edits that materially affect interpretation of experimental evidence."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#research-opportunities",
+    "href": "notebook/equipment/photo-station/index.html#research-opportunities",
+    "title": "Photo Station",
+    "section": "Research opportunities",
+    "text": "Research opportunities\n\nHow does photographic tonal mapping influence laser-ablated imagery?\nWhich lighting arrangements best reveal frosting, subsurface engraving and surface relief?\nHow can consistent image capture support comparison of material processing trials?\nHow do resolution, contrast and image preparation influence fabricated detail?\nHow can photography and computational design be combined to produce new artistic interpretations?"
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#limitations-and-safety",
+    "href": "notebook/equipment/photo-station/index.html#limitations-and-safety",
+    "title": "Photo Station",
+    "section": "Limitations and safety",
+    "text": "Limitations and safety\nPhotographic images depend on illumination, lens characteristics, exposure, focus, processing and display conditions. They are not inherently calibrated measurements of color, dimensions or surface properties.\nKeep photographic equipment clear of moving machinery, hot surfaces, airborne contaminants and active laser processing areas. Never bypass laser enclosures or optical safeguards to obtain photographs. Use appropriate access permissions and safe working practices in the field."
+  },
+  {
+    "objectID": "notebook/equipment/photo-station/index.html#references",
+    "href": "notebook/equipment/photo-station/index.html#references",
+    "title": "Photo Station",
+    "section": "References",
+    "text": "References\n\nCanon USA — camera and lens information, manuals and support.\n\nRelated Notebook entries may be linked as documented photographic and fabrication workflows develop."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html",
+    "href": "notebook/equipment/video-production/index.html",
+    "title": "Video Production Station",
+    "section": "",
+    "text": "The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.\nThe station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.\nVideo production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#overview",
+    "href": "notebook/equipment/video-production/index.html#overview",
+    "title": "Video Production Station",
+    "section": "",
+    "text": "The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.\nThe station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.\nVideo production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#studio-configuration",
+    "href": "notebook/equipment/video-production/index.html#studio-configuration",
+    "title": "Video Production Station",
+    "section": "Studio configuration",
+    "text": "Studio configuration\n\n\n\n\n\n\n\nComponent\nConfiguration or role\n\n\n\n\nComputing workstation\nHigh-performance workstation for multimedia production\n\n\nCamera\nCanon EOS R10 mirrorless digital camera\n\n\nVideo inputs\nMultiple video sources\n\n\nAudio inputs\nMultiple audio sources\n\n\nTeleprompter\nScripted presentation and narration support\n\n\nProduction software\nTechSmith Camtasia\n\n\n\nSpecific workstation specifications, capture interfaces, microphones, lighting arrangements and recording configurations can be documented as appropriate for individual production workflows."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#processes",
+    "href": "notebook/equipment/video-production/index.html#processes",
+    "title": "Video Production Station",
+    "section": "Processes",
+    "text": "Processes\n\nVideo and audio acquisition\nMultiple input sources provide opportunities to combine presenter footage, demonstrations, close-up views of materials and spoken explanations. Recording configurations should be selected according to the subject, available equipment and intended audience.\n\n\nScreen recording and software demonstrations\nCamtasia supports screen-based documentation of digital design, computational workflows, fabrication software and data analysis. Screen recordings can be combined with narration, annotations and camera footage to explain the relationship between digital instructions and physical outcomes.\n\n\nScripted presentation\nThe teleprompter supports prepared explanations, introductions and instructional segments while allowing the presenter to maintain visual engagement with the audience. Scripted material can be combined with unscripted demonstrations and observations.\n\n\nEditing and post-production\nRecorded material can be organized into coherent sequences using editing, transitions, annotations, captions, narration and supporting graphics. Post-production can emphasize important details, clarify procedural steps and make complex technical concepts more accessible.\n\n\nPublication and educational resources\nFinished videos can complement Notebook entries, equipment profiles, research investigations and project documentation. Short demonstrations, extended tutorials and interpretive presentations serve different audiences and learning objectives."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#media-and-effects",
+    "href": "notebook/equipment/video-production/index.html#media-and-effects",
+    "title": "Video Production Station",
+    "section": "Media and effects",
+    "text": "Media and effects\n\n\n\n\n\n\n\nMedium or effect\nCandidate application\n\n\n\n\nPresenter video\nIntroductions, explanations and research summaries\n\n\nProcess footage\nDocumentation of fabrication and finishing workflows\n\n\nClose-up video\nMaterial interactions, surface details and physical transformations\n\n\nScreen recording\nSoftware tutorials and computational design demonstrations\n\n\nNarration\nExplanation of methods, decisions and observations\n\n\nAnnotations and graphics\nIdentification of features, parameters and relationships\n\n\nCaptions\nAccessibility and comprehension\n\n\nTime compression\nPresentation of extended processes in shorter sequences\n\n\nComparative sequences\nExamination of alternative methods and experimental outcomes\n\n\n\nThese are potential production approaches rather than a verified inventory of completed video resources."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#studio-applications",
+    "href": "notebook/equipment/video-production/index.html#studio-applications",
+    "title": "Video Production Station",
+    "section": "Studio applications",
+    "text": "Studio applications\nThe Video Production Station provides opportunities to support several complementary activities:\n\nDocumenting experiments and material transformations for the Studio Notebook.\nProducing tutorials on laser processing, additive manufacturing and computational design.\nExplaining equipment configurations, fabrication methods and experimental results.\nDeveloping educational resources for artists, makers, researchers and educators.\nRecording creative processes and the development of physical artifacts.\nCommunicating research questions, unsuccessful experiments and emerging discoveries.\nSupporting presentations, collaborative discussions and public outreach."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#production-workflow",
+    "href": "notebook/equipment/video-production/index.html#production-workflow",
+    "title": "Video Production Station",
+    "section": "Production workflow",
+    "text": "Production workflow\nA typical production workflow may include:\n\nDefine the audience, purpose and intended learning outcomes.\nPrepare an outline, script or storyboard.\nConfigure camera, audio and screen-recording sources.\nRecord presentation segments and supporting demonstrations.\nOrganize and edit the source material.\nAdd annotations, captions and explanatory graphics as appropriate.\nReview technical accuracy, accessibility and publication permissions.\nExport the finished video and connect it to relevant Studio documentation.\n\nOriginal recordings and editable production projects should be retained separately from public website derivatives. Published videos should be linked to the relevant Notebook entries rather than duplicating the underlying experimental record."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#research-and-educational-opportunities",
+    "href": "notebook/equipment/video-production/index.html#research-and-educational-opportunities",
+    "title": "Video Production Station",
+    "section": "Research and educational opportunities",
+    "text": "Research and educational opportunities\n\nHow can video communicate material transformations that are difficult to convey through still photographs?\nWhich combinations of narration, graphics and demonstrations best support understanding of fabrication processes?\nHow can computational design and physical fabrication be presented as a continuous workflow?\nHow can consistent recording practices improve the comparison of experimental outcomes?\nHow can educational video help connect academic research with artistic and craft communities?\nHow can documentation preserve unsuccessful experiments and uncertainty without obscuring their educational value?"
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#limitations-and-responsible-production",
+    "href": "notebook/equipment/video-production/index.html#limitations-and-responsible-production",
+    "title": "Video Production Station",
+    "section": "Limitations and responsible production",
+    "text": "Limitations and responsible production\nCamera exposure, white balance, lighting, compression and editing can influence the apparent color, texture and contrast of recorded materials. Video intended as experimental evidence should preserve relevant context and distinguish documentary footage from illustrative or creatively modified sequences.\nRecording must not interfere with equipment safeguards, ventilation or safe operation. Laser processes should only be filmed using arrangements consistent with manufacturer safety guidance.\nPublication should respect privacy, consent, copyright and licensing requirements. Captions and transcripts should be reviewed for accuracy, particularly when technical terminology is involved."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#related-notebook-entries",
+    "href": "notebook/equipment/video-production/index.html#related-notebook-entries",
+    "title": "Video Production Station",
+    "section": "Related Notebook entries",
+    "text": "Related Notebook entries\n\n\n\n\n\nAirbrush Station\n\n\n\nA controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.\n\n\n\n\n\n\n\n\n\n\nComputing and Systems Engineering\n\n\n\nAn integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.\n\n\n\n\n\n\n\n\n\n\nOriginal Prusa XL\n\n\n\nA five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.\n\n\n\n\n\n\n\n\n\n\nPhoto Station\n\n\n\nA photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.\n\n\n\n\n\n\n\n\n\n\nWoodworking Station\n\n\n\nConventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.\n\n\n\n\n\n\n\n\n\n\nxTool M2\n\n\n\nA modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.\n\n\n\n\n\n\n\n\n\n\nxTool X1\n\n\n\nA multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#references",
+    "href": "notebook/equipment/video-production/index.html#references",
+    "title": "Video Production Station",
+    "section": "References",
+    "text": "References\n\nCanon USA — camera product information and support.\nTechSmith Camtasia — screen recording and video editing software."
+  },
+  {
+    "objectID": "notebook/equipment/video-production/index.html#tests",
+    "href": "notebook/equipment/video-production/index.html#tests",
+    "title": "Video Production Station",
+    "section": "Tests",
+    "text": "Tests\nNotebook: notebook\nNotebok message: Hello from notebook folder\nGroup: equipment\nGroup message: this is an equipment message"
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html",
+    "href": "notebook/equipment/xtool-m2/index.html",
+    "title": "xTool M2",
+    "section": "",
+    "text": "The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#overview",
+    "href": "notebook/equipment/xtool-m2/index.html#overview",
+    "title": "xTool M2",
+    "section": "",
+    "text": "The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#studio-configuration",
+    "href": "notebook/equipment/xtool-m2/index.html#studio-configuration",
+    "title": "xTool M2",
+    "section": "Studio configuration",
+    "text": "Studio configuration\nThe Studio has three processing modules and operates the machine using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photography or computational design.\n\n\n\n\n\n\n\n\nTool\nTechnology\nPrincipal applications\n\n\n\n\n20 W diode laser\nVisible blue light\nEngraving, cutting, selective ablation\n\n\n3 W infrared laser\nInfrared light\nSurface marking and engraving\n\n\nCMYK inkjet head\nDigital color printing\nGraphics and decoration\n\n\n\n\nTechnical specifications\nManufacturer nominal specifications, not independent Studio measurements:\n\n\n\n\n\n\n\nParameter\nValue\n\n\n\n\nMachine dimensions\n610 × 569 × 180 mm\n\n\nDiode wavelength\n445 ± 15 nm\n\n\nDiode working area\n426 × 320 mm\n\n\nInfrared wavelength\n1064 ± 10 nm\n\n\nInfrared working area\n412.5 × 310 mm\n\n\nInkjet working area\n300 × 284 mm with automatic capping; 370 × 284 mm without automatic capping\n\n\n\nSource: xTool M2 FAQ and M2 user guide.\n\n\n20 W diode laser\nVisible-light energy can modify color, texture and geometry through absorption and heating. Candidate applications include engraving wood and cork, cutting compatible acrylic and thin wood, producing tonal imagery, selectively removing coatings and fabricating components for assembly. Results depend on optical absorption, thermal properties, preparation and processing conditions.\n\n\n3 W infrared laser\nThe infrared wavelength interacts differently with materials than the diode laser. Candidate applications include marking compatible metals, engraving anodized surfaces, fine lettering and personalization. Material composition and surface finish influence contrast and detail.\n\n\nCMYK inkjet head\nThe inkjet module deposits color rather than relying on laser-induced transformation. Candidate applications include illustrations, photographic imagery, surface decoration and print-then-cut workflows. Adhesion, preparation, color reproduction and durability warrant investigation."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#materials",
+    "href": "notebook/equipment/xtool-m2/index.html#materials",
+    "title": "xTool M2",
+    "section": "Materials",
+    "text": "Materials\n\n\n\nMaterial\nCandidate tool\nPotential processes\n\n\n\n\nWood\nDiode\nEngraving, cutting, coloration\n\n\nCork\nDiode\nEngraving, coloration\n\n\nCompatible acrylic\nDiode\nCutting, engraving\n\n\nAnodized aluminum\nInfrared, diode\nMarking, coating modification\n\n\nCompatible metals\nInfrared\nMarking\n\n\nCoated canvas\nDiode\nSelective ablation\n\n\nPaper and cardstock\nDiode, inkjet\nCutting, marking, printing\n\n\nCompatible printable surfaces\nInkjet\nColor printing\n\n\n\nThese are candidate associations, not universal compatibility claims or validated procedures."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#processes",
+    "href": "notebook/equipment/xtool-m2/index.html#processes",
+    "title": "xTool M2",
+    "section": "Processes",
+    "text": "Processes\n\nSubtractive: cutting, engraving, selective ablation and coating removal.\nSurface modification: marking, thermal coloration and texturing.\nAdditive: inkjet printing and color deposition.\nHybrid: printed and cut objects, engraved objects with applied color, photographic imagery combined with vector engraving, and layered assemblies."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#effects",
+    "href": "notebook/equipment/xtool-m2/index.html#effects",
+    "title": "xTool M2",
+    "section": "Effects",
+    "text": "Effects\n\n\n\nEffect\nCandidate approach\n\n\n\n\nLine\nVector engraving or printing\n\n\nTone\nRaster engraving or ablation\n\n\nColor\nInkjet or material coloration\n\n\nContrast\nSelective surface modification\n\n\nTexture\nEngraving and material removal\n\n\nRelief\nControlled material removal\n\n\nGeometry\nCutting\n\n\nLayering\nCombined fabrication and assembly"
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#studio-experience",
+    "href": "notebook/equipment/xtool-m2/index.html#studio-experience",
+    "title": "xTool M2",
+    "section": "Studio experience",
+    "text": "Studio experience\nPrevious Studio work includes engraved cork coasters, crystal ornaments with applied surface coatings, laser-ablated imagery on painted canvas, and cutting and engraving compatible acrylic. These are reported applications; individual evidence and processing configurations should be documented in separate entries. Inkjet performance remains to be characterized."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#research-opportunities",
+    "href": "notebook/equipment/xtool-m2/index.html#research-opportunities",
+    "title": "xTool M2",
+    "section": "Research opportunities",
+    "text": "Research opportunities\n\nCompare material response to visible and infrared wavelengths.\nExplore tonal and textural effects through controlled removal.\nEvaluate ink adhesion, preparation, color reproduction and durability.\nDevelop repeatable printing, engraving and cutting workflows.\nInvestigate computational artwork tailored to each tool."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#limitations-and-safety",
+    "href": "notebook/equipment/xtool-m2/index.html#limitations-and-safety",
+    "title": "xTool M2",
+    "section": "Limitations and safety",
+    "text": "Limitations and safety\nVerify material identity, compatibility, extraction, optical safeguards and fire precautions. Do not process unknown plastics or coatings without evaluation. Follow manufacturer instructions, including restrictions on reflective materials. This profile is not an operating or safety manual."
+  },
+  {
+    "objectID": "notebook/equipment/xtool-m2/index.html#references",
+    "href": "notebook/equipment/xtool-m2/index.html#references",
+    "title": "xTool M2",
+    "section": "References",
+    "text": "References\n\nxTool M2 product page — product overview and manufacturer reference photographs.\nxTool M2 FAQ — specifications and compatibility.\nxTool M2 support — machine and module guides.\nATOMM — community projects and material references."
+  },
+  {
+    "objectID": "notebook/examples/mopa-copper-coloration/index.html",
+    "href": "notebook/examples/mopa-copper-coloration/index.html",
+    "title": "MOPA Laser Coloration of Copper",
+    "section": "",
+    "text": "View this post on Instagram\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA post shared by HITEC Laser (@hitec_cnc)"
+  },
+  {
+    "objectID": "notebook/examples/mopa-copper-pendant/index.html",
+    "href": "notebook/examples/mopa-copper-pendant/index.html",
+    "title": "MOPA Laser Engraving and Cutting of a Copper Pendant",
+    "section": "",
+    "text": "Source\n\nhttps://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/"
+  },
+  {
+    "objectID": "notebook/examples/uv-k9-inner-engraving/index.html",
+    "href": "notebook/examples/uv-k9-inner-engraving/index.html",
+    "title": "UV Laser Inner Engraving of K9 Crystal",
+    "section": "",
+    "text": "Video example"
+  },
+  {
+    "objectID": "notebook/studies/copper/index.html",
+    "href": "notebook/studies/copper/index.html",
     "title": "Copper by laser and material",
     "section": "",
     "text": "Copper is a particularly interesting material for laser fabrication because of its combination of high thermal conductivity, wavelength-dependent reflectivity, oxidation behavior and aesthetic qualities. It is also an excellent candidate for a comparative materials study at lowkeylabs Studio."
   },
   {
-    "objectID": "notebook/study-copper/index.html#w-mopa-surface-marking",
-    "href": "notebook/study-copper/index.html#w-mopa-surface-marking",
+    "objectID": "notebook/studies/copper/index.html#w-mopa-surface-marking",
+    "href": "notebook/studies/copper/index.html#w-mopa-surface-marking",
     "title": "Copper by laser and material",
     "section": "5.1 60W MOPA — surface marking",
     "text": "5.1 60W MOPA — surface marking\n\n\n\nParameter\nProposed value\n\n\n\n\nPower\n20, 40, 60, 80, 100%\n\n\nSpeed\n200, 400, 600, 800, 1,000 mm/s\n\n\nFrequency\n40 kHz\n\n\nPulse width\n100 ns, if supported\n\n\nLines/cm\n200\n\n\nPasses\n1\n\n\nFocus\nSurface"
   },
   {
-    "objectID": "notebook/study-copper/index.html#w-uv-precision-marking",
-    "href": "notebook/study-copper/index.html#w-uv-precision-marking",
+    "objectID": "notebook/studies/copper/index.html#w-uv-precision-marking",
+    "href": "notebook/studies/copper/index.html#w-uv-precision-marking",
     "title": "Copper by laser and material",
     "section": "5.2 5W UV — precision marking",
     "text": "5.2 5W UV — precision marking\n\n\n\nParameter\nProposed value\n\n\n\n\nPower\n20, 40, 60, 80, 100%\n\n\nSpeed\n100, 200, 300, 400, 500 mm/s\n\n\nFrequency\n40 kHz\n\n\nLines/cm\n200\n\n\nPasses\n1\n\n\nFocus\nSurface"
   },
   {
-    "objectID": "notebook/study-copper/index.html#w-diode-thermal-marking",
-    "href": "notebook/study-copper/index.html#w-diode-thermal-marking",
+    "objectID": "notebook/studies/copper/index.html#w-diode-thermal-marking",
+    "href": "notebook/studies/copper/index.html#w-diode-thermal-marking",
     "title": "Copper by laser and material",
     "section": "5.3 20W diode — thermal marking",
     "text": "5.3 20W diode — thermal marking\n\n\n\nParameter\nProposed value\n\n\n\n\nPower\n20, 40, 60, 80, 100%\n\n\nSpeed\n25, 50, 100, 150, 200 mm/s\n\n\nLines/cm\n200\n\n\nPasses\n1\n\n\nFocus\nSurface\n\n\n\nI would exclude the CO₂ laser from initial bare copper experiments because of its poor absorption and potential for damaging back-reflections.\nUse appropriate extraction for metal particulates and fumes. Copper-clad substrates require separate safety consideration because of their underlying polymers and resins."
   },
   {
-    "objectID": "notebook/study-copper/index.html#mopa-frequency-and-pulse-width-investigation",
-    "href": "notebook/study-copper/index.html#mopa-frequency-and-pulse-width-investigation",
+    "objectID": "notebook/studies/copper/index.html#mopa-frequency-and-pulse-width-investigation",
+    "href": "notebook/studies/copper/index.html#mopa-frequency-and-pulse-width-investigation",
     "title": "Copper by laser and material",
     "section": "5.4 MOPA frequency and pulse width investigation",
     "text": "5.4 MOPA frequency and pulse width investigation\nThe MOPA is particularly interesting because you can independently investigate several characteristics of pulsed energy deposition.\nThe nominal pulse energy is:\n\\[ E_{}= \\]\nAnd approximate peak power, assuming rectangular pulses, is:\n\\[ P_{} \\]\n\n5.4.1 Interactive MOPA energy calculator\nAverage optical power\n60 W\nFrequency\n40 kHz\nPulse width\n100 ns\nPulse energy"

@@ -67,7 +67,7 @@ format:
 listing:
   - id: copper-examples
     contents:
-      - "../examples/**/index.qmd"
+      - "../../examples/**/index.qmd"
     include:
       categories: Copper
     type: grid

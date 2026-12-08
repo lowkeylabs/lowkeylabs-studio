@@ -5,7 +5,7 @@ toc: false
 listing:
   - id: current-studies
     contents:
-      - "notebook/study-*/index.qmd"
+      - "../notebook/**/index.qmd"
     include:
       categories: Studies
     type: default

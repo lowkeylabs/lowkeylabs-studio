@@ -1,17 +1,23 @@
 [
   {
-    "listing": "/research.html",
+    "listing": "/notebook/index.html",
     "items": [
-      "/notebook/study-copper/index.html"
+      "/notebook/examples/mopa-copper-coloration/index.html",
+      "/notebook/examples/mopa-copper-deep-engrave/index.html",
+      "/notebook/examples/mopa-copper-pendant/index.html",
+      "/notebook/examples/mopa-stainless-coloration/index.html",
+      "/notebook/examples/uv-k9-inner-engraving/index.html",
+      "/notebook/studies/copper/index.html",
+      "/notebook/studies/uv/index.html"
     ]
   },
   {
-    "listing": "/notebook/equipment/video-production/index.html",
+    "listing": "/notebook/equipment/computing-systems/index.html",
     "items": [
       "/notebook/equipment/airbrush-station/index.html",
-      "/notebook/equipment/computing-systems/index.html",
       "/notebook/equipment/prusa-xl5/index.html",
       "/notebook/equipment/photo-station/index.html",
+      "/notebook/equipment/video-production/index.html",
       "/notebook/equipment/woodworking-station/index.html",
       "/notebook/equipment/xtool-m2/index.html",
       "/notebook/equipment/xtool-x1/index.html"
@@ -31,31 +37,25 @@
     ]
   },
   {
-    "listing": "/notebook/equipment/computing-systems/index.html",
+    "listing": "/capabilities/research.html",
+    "items": [
+      "/notebook/studies/copper/index.html"
+    ]
+  },
+  {
+    "listing": "/notebook/equipment/video-production/index.html",
     "items": [
       "/notebook/equipment/airbrush-station/index.html",
+      "/notebook/equipment/computing-systems/index.html",
       "/notebook/equipment/prusa-xl5/index.html",
       "/notebook/equipment/photo-station/index.html",
-      "/notebook/equipment/video-production/index.html",
       "/notebook/equipment/woodworking-station/index.html",
       "/notebook/equipment/xtool-m2/index.html",
       "/notebook/equipment/xtool-x1/index.html"
     ]
   },
   {
-    "listing": "/notebook/index.html",
-    "items": [
-      "/notebook/examples/mopa-copper-coloration/index.html",
-      "/notebook/examples/mopa-copper-deep-engrave/index.html",
-      "/notebook/examples/mopa-copper-pendant/index.html",
-      "/notebook/examples/mopa-stainless-coloration/index.html",
-      "/notebook/examples/uv-k9-inner-engraving/index.html",
-      "/notebook/study-copper/index.html",
-      "/notebook/investigation-uv-laser/index.html"
-    ]
-  },
-  {
-    "listing": "/notebook/study-copper/index.html",
+    "listing": "/notebook/studies/copper/index.html",
     "items": [
       "/notebook/examples/mopa-copper-coloration/index.html",
       "/notebook/examples/mopa-copper-deep-engrave/index.html",

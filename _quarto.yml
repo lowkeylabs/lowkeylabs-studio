@@ -23,7 +23,7 @@ website:
         text: Equipment
       - href: notebook/index.qmd
         text: Notebook
-      - href: research.qmd
+      - href: capabilities/research.qmd
         text: Research
     right:
       - href: https://lowkeylabs.com/

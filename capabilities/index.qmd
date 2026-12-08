@@ -13,7 +13,7 @@ What would you like to create, investigate or communicate? Perhaps an image embe
 
 The Studio brings together complementary technologies and practices to explore these possibilities. We begin with an artistic intention, a material, a question or a desired effect, rather than with the selection of a particular machine.
 
-[Explore the equipment](equipment.qmd){.btn .btn-outline-primary} [Explore our research](../research.qmd){.btn .btn-outline-primary}
+[Explore the equipment](equipment.qmd){.btn .btn-outline-primary} [Explore our research](../capabilities/research.qmd){.btn .btn-outline-primary}
 
 ## Transforming materials
 
@@ -23,7 +23,7 @@ Explore line, tone, contrast, color, texture, relief and optical effects through
 
 The [xTool X1](../notebook/equipment/xtool-x1/index.qmd) combines diode, CO₂, MOPA fiber and UV sources. The [xTool M2](../notebook/equipment/xtool-m2/index.qmd) complements these with diode and infrared processing and a CMYK inkjet head. Material response and achievable effects depend on composition, preparation and processing conditions.
 
-Initial Studio trials include CO₂ frosting of K5 crystal, UV marking of a metal card and UV internal imagery with limited contrast. Earlier work includes engraved cork and selective ablation of painted canvas. The [UV laser investigation](../notebook/investigation-uv-laser/index.qmd) provides a framework for further inquiry.
+Initial Studio trials include CO₂ frosting of K5 crystal, UV marking of a metal card and UV internal imagery with limited contrast. Earlier work includes engraved cork and selective ablation of painted canvas. The [UV laser investigation](../notebook/studies/uv/index.qmd) provides a framework for further inquiry.
 
 ### Additive fabrication
 
@@ -102,7 +102,7 @@ Combine engraved surfaces, routed recesses, printed inserts and applied color to
 
 Prepare samples, vary processing conditions, document physical outcomes and compare observations to develop a better understanding of material response.
 
-[Laser processing](../notebook/equipment/xtool-x1/index.qmd) · [Photography](../notebook/equipment/photo-station/index.qmd) · [Research](../research.qmd)
+[Laser processing](../notebook/equipment/xtool-x1/index.qmd) · [Photography](../notebook/equipment/photo-station/index.qmd) · [Research](../capabilities/research.qmd)
 :::
 ::: {.studio-panel}
 ### Computational fabrication
@@ -116,7 +116,7 @@ Generate geometry or artwork programmatically, prepare fabrication assets and ev
 
 Connect a creative or scientific question to a physical experiment, preserve observations and communicate the process through illustrated documentation and video.
 
-[Notebook](../notebook/index.qmd) · [Video production](../notebook/equipment/video-production/index.qmd) · [Research](../research.qmd)
+[Notebook](../notebook/index.qmd) · [Video production](../notebook/equipment/video-production/index.qmd) · [Research](../capabilities/research.qmd)
 :::
 :::
 
@@ -128,5 +128,5 @@ We welcome conversations with artists, makers, researchers and educators interes
 
 Installed equipment does not establish that every proposed material, process or effect is achievable. Reported observations are not necessarily repeatable recipes. Exploratory workflows require appropriate evaluation, and educational activities require suitable supervision. The Studio is not a public walk-in fabrication facility.
 
-[Browse equipment profiles](equipment.qmd) · [Read the Studio Notebook](../notebook/index.qmd) · [Explore research](../research.qmd)
+[Browse equipment profiles](equipment.qmd) · [Read the Studio Notebook](../notebook/index.qmd) · [Explore research](../capabilities/research.qmd)
 

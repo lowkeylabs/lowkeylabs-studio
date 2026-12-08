@@ -229,7 +229,7 @@ View this post on Instagram
 <item>
   <title>Copper by laser and material</title>
   <dc:creator>lowkeylabs Studio</dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/study-copper/</link>
+  <link>https://studio.lowkeylabs.com/notebook/studies/copper/</link>
   <description><![CDATA[ 
 
 
@@ -241,7 +241,7 @@ View this post on Instagram
 <div id="listing-copper-examples" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
 <div class="g-col-1" data-index="0" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676099179" data-listing-date-modified-sort="1796676099000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
-<a href="../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link no-external-icon">
+<a href="../../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Coloration of copper plate">
@@ -268,7 +268,7 @@ MOPA Laser Coloration of Copper
 </div></a>
 </div>
 <div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676035202" data-listing-date-modified-sort="1796676035000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
-<a href="../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
+<a href="../../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Copper mopa deep engrave">
@@ -295,7 +295,7 @@ MOPA Laser Deep Engraving of Copper
 </div></a>
 </div>
 <div class="g-col-1" data-index="2" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676165681" data-listing-date-modified-sort="1796676165000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
-<a href="../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link no-external-icon">
+<a href="../../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Popeye and Olive Pendant">
@@ -714,13 +714,13 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>Materials</category>
   <category>Copper</category>
   <category>Laser Fabrication</category>
-  <guid>https://studio.lowkeylabs.com/notebook/study-copper/</guid>
+  <guid>https://studio.lowkeylabs.com/notebook/studies/copper/</guid>
   <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Exploring the Capabilities of the UV Laser</title>
   <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/</link>
+  <link>https://studio.lowkeylabs.com/notebook/studies/uv/</link>
   <description><![CDATA[ 
 
 
@@ -760,7 +760,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>UV</category>
   <category>Investigation</category>
   <category>Digital Fabrication</category>
-  <guid>https://studio.lowkeylabs.com/notebook/investigation-uv-laser/</guid>
+  <guid>https://studio.lowkeylabs.com/notebook/studies/uv/</guid>
   <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
 </item>
 </channel>

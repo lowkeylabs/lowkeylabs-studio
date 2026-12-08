@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import quote, unquote, urlsplit
 
+from lowkey_studies.batch_move_plan import BatchMovePlan, plan_batch_move
 from lowkey_studies.discovery import NOTEBOOK_ROOT, checked_directory
 from lowkey_studies.move_plan import MovePlan
 from lowkey_studies.notebook import select_entry
@@ -76,6 +77,61 @@ def inspect_move(repository_root: Path, plan: MovePlan) -> MoveImpact:
     checked_directory(root / destination.parent)
     if (root / destination).exists() or (root / destination).is_symlink():
         raise FileExistsError(root / destination)
+    urls, references = _inspect(root, ((source, destination),))
+    return MoveImpact(
+        urls,
+        references,
+        _metadata(root, root / source),
+        _metadata(root, root / destination),
+    )
+
+
+@dataclass(frozen=True)
+class MetadataChange:
+    move: MovePlan
+    before: tuple[Path, ...]
+    after: tuple[Path, ...]
+
+
+@dataclass(frozen=True)
+class BatchMoveImpact:
+    urls: tuple[UrlChange, ...]
+    references: tuple[ReferenceHint, ...]
+    metadata: tuple[MetadataChange, ...]
+    directories: tuple[Path, ...]
+
+
+def inspect_batch_move(repository_root: Path, plan: BatchMovePlan) -> BatchMoveImpact:
+    """Inspect the complete relocation mapping without creating directories."""
+    root = checked_directory(repository_root)
+    notebook = checked_directory(root / NOTEBOOK_ROOT)
+    selections = tuple(move.source for move in plan.moves) + plan.skipped
+    if plan_batch_move(notebook, selections, plan.parent) != plan:
+        raise ValueError("Batch relocation plan changed")
+    mapping = tuple(
+        (Path(NOTEBOOK_ROOT) / move.source, Path(NOTEBOOK_ROOT) / move.destination)
+        for move in plan.moves
+    )
+    urls, references = _inspect(root, mapping) if mapping else ((), ())
+    metadata = tuple(
+        MetadataChange(
+            move, _metadata(root, root / source), _metadata(root, root / destination)
+        )
+        for move, (source, destination) in zip(plan.moves, mapping, strict=True)
+    )
+    return BatchMoveImpact(urls, references, metadata, plan.directories)
+
+
+def _relocated(path: Path, mapping: tuple[tuple[Path, Path], ...]) -> Path:
+    for source, destination in mapping:
+        if path.is_relative_to(source):
+            return destination / path.relative_to(source)
+    return path
+
+
+def _inspect(
+    root: Path, mapping: tuple[tuple[Path, Path], ...]
+) -> tuple[tuple[UrlChange, ...], tuple[ReferenceHint, ...]]:
     urls: list[UrlChange] = []
     references: list[ReferenceHint] = []
     for directory, subdirs, files in root.walk(follow_symlinks=False):
@@ -95,8 +151,8 @@ def inspect_move(repository_root: Path, plan: MovePlan) -> MoveImpact:
             ):
                 continue
             relative = file.relative_to(root)
-            inside = relative.is_relative_to(source)
-            moved = destination / relative.relative_to(source) if inside else relative
+            moved = _relocated(relative, mapping)
+            inside = moved != relative
             if inside and name == "index.qmd":
                 urls.append(
                     UrlChange(
@@ -112,23 +168,17 @@ def inspect_move(repository_root: Path, plan: MovePlan) -> MoveImpact:
                     target = _target(relative, value)
                     if target is None:
                         continue
-                    if not inside and target.is_relative_to(source):
+                    if not inside and _relocated(target, mapping) != target:
                         references.append(
                             ReferenceHint(relative, number, value, "incoming")
                         )
                     elif inside:
-                        expected = (
-                            destination / target.relative_to(source)
-                            if target.is_relative_to(source)
-                            else target
-                        )
+                        expected = _relocated(target, mapping)
                         if _target(moved, value) != expected:
                             references.append(
                                 ReferenceHint(relative, number, value, "outgoing")
                             )
-    return MoveImpact(
+    return (
         tuple(sorted(urls, key=lambda item: item.before)),
         tuple(references),
-        _metadata(root, root / source),
-        _metadata(root, root / destination),
     )

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import click
 
+from lowkey_studies.batch_move_apply import BatchMoveError, apply_batch_move
+from lowkey_studies.batch_move_plan import plan_batch_move
 from lowkey_studies.categories import list_categories
 from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
@@ -15,8 +17,8 @@ from lowkey_studies.initialization import initialize_studies
 from lowkey_studies.inspection import inspect_project
 from lowkey_studies.listing_cache import clear_listing, load_listing, save_listing
 from lowkey_studies.move_apply import apply_move
-from lowkey_studies.move_impact import inspect_move
-from lowkey_studies.move_plan import plan_move, plan_rename
+from lowkey_studies.move_impact import inspect_batch_move, inspect_move
+from lowkey_studies.move_plan import plan_rename
 from lowkey_studies.notebook import query_entries
 from lowkey_studies.numeric_selection import select_ids
 from lowkey_studies.prompting import prompt_note
@@ -99,12 +101,14 @@ def cli(
             )
         try:
             selected = select_ids(repository_root, ids)
-            if move is not None or rename is not None:
+            if move is not None:
+                _batch_relocate(
+                    repository_root, tuple(item.path for item in selected), move, apply
+                )
+            elif rename is not None:
                 if len(selected) != 1:
-                    raise click.UsageError(
-                        "Relocation currently requires exactly one entry."
-                    )
-                _relocate(repository_root, selected[0].path, move, rename, apply)
+                    raise click.UsageError("Rename requires exactly one entry.")
+                _relocate(repository_root, selected[0].path, rename, apply)
             else:
                 listing = load_listing(repository_root)
                 if listing is None:
@@ -120,21 +124,35 @@ def cli(
     relocation = entry is not None or move is not None
     if relocation:
         if (
-            entry is None
+            (entry is None and not expressions)
             or (move is None) == (rename is None)
             or categories is not None
-            or expressions
+            or (entry is not None and expressions)
+            or (expressions and rename is not None)
             or new_name is not None
             or merge is not None
             or remove
             or ctx.invoked_subcommand is not None
         ):
             raise click.UsageError(
-                "Entry relocation requires --entry and exactly one of --move or "
-                "--rename, without other selection or capture options."
+                "Select entries with --entry or --filter for --move; "
+                "--rename requires one explicit entry."
             )
         try:
-            _relocate(repository_root, entry, move, rename, apply)
+            if move is not None:
+                paths = (
+                    (entry,)
+                    if entry is not None
+                    else tuple(
+                        item.path
+                        for item in query_entries(
+                            repository_root / NOTEBOOK_ROOT, *expressions
+                        )
+                    )
+                )
+                _batch_relocate(repository_root, paths, move, apply)
+            elif entry is not None:
+                _relocate(repository_root, entry, rename, apply)
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         return
@@ -226,14 +244,11 @@ def cli(
 def _relocate(
     repository_root: Path,
     entry: Path,
-    move: Path | None,
     rename: str | None,
     apply: bool,
 ) -> None:
     root = repository_root / NOTEBOOK_ROOT
-    if move is not None:
-        plan = plan_move(root, entry, move)
-    elif rename is not None:
+    if rename is not None:
         plan = plan_rename(root, entry, rename)
     else:
         raise ValueError("Missing relocation action")
@@ -258,6 +273,53 @@ def _relocate(
         clear_listing(repository_root)
         apply_move(root, plan)
     click.echo(f"Folders moved: {int(apply)}")
+
+
+def _batch_relocate(
+    repository_root: Path, paths: tuple[Path, ...], parent: Path, apply: bool
+) -> None:
+    root = repository_root / NOTEBOOK_ROOT
+    plan = plan_batch_move(root, paths, parent)
+    impact = inspect_batch_move(repository_root, plan)
+    for directory in impact.directories:
+        click.echo(f"Create directory: {directory}")
+    for move in plan.moves:
+        click.echo(f"Source: {move.source}")
+        click.echo(f"Destination: {move.destination}")
+    for path in plan.skipped:
+        click.echo(f"Already at destination: {path}")
+    for change in impact.urls:
+        click.echo(f"URL: {change.before} -> {change.after}")
+    for reference in impact.references:
+        click.echo(
+            f"Potential {reference.kind} reference: "
+            f"{reference.path}:{reference.line}: {reference.target}"
+        )
+    for metadata in impact.metadata:
+        click.echo(f"Inherited metadata before: {metadata.move.source}")
+        for path in metadata.before:
+            click.echo(f"  {path}")
+        click.echo(f"Inherited metadata after: {metadata.move.destination}")
+        for path in metadata.after:
+            click.echo(f"  {path}")
+    click.echo("Review reference hints and inherited presentation manually.")
+    click.echo(f"Folders planned: {len(plan.moves)}")
+    if not apply or not plan.moves:
+        click.echo("Folders moved: 0")
+        return
+    clear_listing(repository_root)
+    try:
+        result = apply_batch_move(root, plan)
+    except BatchMoveError as exc:
+        for directory in exc.result.directories:
+            click.echo(f"Created directory: {directory}")
+        for move in exc.result.completed:
+            click.echo(f"Completed: {move.source} -> {move.destination}")
+        for move in exc.pending:
+            click.echo(f"Pending: {move.source} -> {move.destination}")
+        click.echo(f"Folders moved: {len(exc.result.completed)}")
+        raise
+    click.echo(f"Folders moved: {len(result.completed)}")
 
 
 @cli.command("import-projects")

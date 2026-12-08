@@ -69,7 +69,7 @@ def test_relocation(
 @pytest.mark.parametrize(
     "options",
     [
-        ["1-2", "--move", "studies", "--apply"],
+        ["1-2", "--rename", "new", "--apply"],
         ["1", "--filter", "title=a"],
         ["1", "--entry", "notes/a"],
         ["1", "--categories"],

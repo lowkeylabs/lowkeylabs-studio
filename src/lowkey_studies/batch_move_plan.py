@@ -15,6 +15,7 @@ class BatchMovePlan:
     parent: Path
     moves: tuple[MovePlan, ...]
     skipped: tuple[Path, ...]
+    directories: tuple[Path, ...] = ()
 
 
 def plan_batch_move(
@@ -22,8 +23,8 @@ def plan_batch_move(
 ) -> BatchMovePlan:
     """Validate the entire batch without modifying the filesystem.
 
-    The destination parent must already exist. Empty selections and entries
-    already in that parent produce no moves. Paths are not identity snapshots.
+    Missing destination directories are recorded, never created here.
+    Paths are not identity snapshots.
     """
     root = checked_directory(notebook_root)
     if parent.is_absolute() or ".." in parent.parts:
@@ -40,7 +41,7 @@ def plan_batch_move(
             raise ValueError(f"Overlapping selected entry: {source}")
         if parent.is_relative_to(source):
             raise ValueError(f"Destination is inside selected entry: {source}")
-    checked_directory(root / parent)
+    directories = _missing_directories(root, parent)
     destinations: set[Path] = set()
     for source in sources:
         destination = parent / source.name
@@ -53,5 +54,42 @@ def plan_batch_move(
         if source.parent == parent:
             skipped.append(source)
         else:
-            moves.append(plan_move(root, source, parent))
-    return BatchMovePlan(parent, tuple(moves), tuple(skipped))
+            moves.append(
+                MovePlan(source, parent / source.name)
+                if directories
+                else plan_move(root, source, parent)
+            )
+    return BatchMovePlan(
+        parent, tuple(moves), tuple(skipped), directories if moves else ()
+    )
+
+
+def _missing_directories(root: Path, parent: Path) -> tuple[Path, ...]:
+    missing: list[Path] = []
+    relative = Path(".")
+    for component in parent.parts:
+        relative /= component
+        directory = root / relative
+        if directory.is_symlink():
+            raise ValueError(f"Symbolic link is not supported: {directory}")
+        if directory.exists():
+            checked_directory(directory)
+        else:
+            missing.append(relative)
+    return tuple(missing)
+
+
+def create_destination(notebook_root: Path, plan: BatchMovePlan) -> tuple[Path, ...]:
+    """Explicitly create planned parents after revalidating the complete batch.
+
+    Does not move entries. Requires exclusive filesystem access by the caller;
+    a failed mkdir may leave previously created empty directories.
+    """
+    root = checked_directory(notebook_root)
+    selections = tuple(move.source for move in plan.moves) + plan.skipped
+    if plan_batch_move(root, selections, plan.parent) != plan:
+        raise ValueError("Batch relocation plan changed")
+    for directory in plan.directories:
+        checked_directory(root / directory.parent)
+        (root / directory).mkdir()
+    return plan.directories

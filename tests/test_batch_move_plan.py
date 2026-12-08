@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from lowkey_studies.batch_move_plan import plan_batch_move
+from lowkey_studies.batch_move_plan import create_destination, plan_batch_move
 from lowkey_studies.move_plan import MovePlan
 
 
@@ -88,8 +88,8 @@ def test_unsafe_parent(notebook: Path, parent: str) -> None:
 
 
 def test_missing_parent(notebook: Path) -> None:
-    with pytest.raises(FileNotFoundError):
-        plan_batch_move(notebook, (Path("notes/a"),), Path("missing"))
+    plan = plan_batch_move(notebook, (Path("notes/a"),), Path("missing"))
+    assert plan.directories == (Path("missing"),)
     assert not (notebook / "missing").exists()
 
 
@@ -121,3 +121,55 @@ def test_stale_source(notebook: Path) -> None:
         plan_batch_move(
             notebook, (Path("notes/a"), Path("notes/missing")), Path("products")
         )
+
+
+def test_nested_creation(notebook: Path) -> None:
+    plan = plan_batch_move(
+        notebook, (Path("notes/a"), Path("examples/b")), Path("products/new/deep")
+    )
+    assert plan.directories == (Path("products/new"), Path("products/new/deep"))
+    assert not (notebook / "products/new").exists()
+    assert create_destination(notebook, plan) == plan.directories
+    assert (notebook / plan.parent).is_dir()
+    assert (notebook / "notes/a/index.qmd").is_file()
+    assert not (notebook / plan.parent / "a").exists()
+
+
+def test_empty_missing(notebook: Path) -> None:
+    plan = plan_batch_move(notebook, (), Path("new/deep"))
+    assert plan.directories == ()
+    assert create_destination(notebook, plan) == ()
+    assert not (notebook / "new").exists()
+
+
+@pytest.mark.parametrize("kind", ["file", "symlink"])
+def test_blocked_ancestor(notebook: Path, kind: str) -> None:
+    blocked = notebook / "blocked"
+    if kind == "file":
+        blocked.write_bytes(b"file")
+    else:
+        blocked.symlink_to(notebook / "missing")
+    with pytest.raises((ValueError, NotADirectoryError)):
+        plan_batch_move(notebook, (Path("notes/a"),), Path("blocked/deep"))
+
+
+def test_stale_creation(notebook: Path) -> None:
+    plan = plan_batch_move(notebook, (Path("notes/a"),), Path("new/deep"))
+    (notebook / "new").mkdir()
+    with pytest.raises(ValueError, match="changed"):
+        create_destination(notebook, plan)
+    assert not (notebook / "new/deep").exists()
+
+
+def test_duplicate_missing(notebook: Path) -> None:
+    add_entry(notebook, "examples/a")
+    with pytest.raises(ValueError, match="Duplicate"):
+        plan_batch_move(
+            notebook, (Path("notes/a"), Path("examples/a")), Path("new/deep")
+        )
+    assert not (notebook / "new").exists()
+
+
+def test_existing_creation(notebook: Path) -> None:
+    plan = plan_batch_move(notebook, (Path("notes/a"),), Path("products"))
+    assert create_destination(notebook, plan) == ()

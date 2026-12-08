@@ -16,7 +16,7 @@ def _checked_path(path: Path) -> Path:
     return absolute.resolve(strict=True)
 
 
-def _directory(path: Path) -> Path:
+def checked_directory(path: Path) -> Path:
     resolved = _checked_path(path)
     if not resolved.is_dir():
         raise NotADirectoryError(resolved)
@@ -35,7 +35,7 @@ def _xs_files(directory: Path) -> tuple[Path, ...]:
 
 def discover_studies(studies_root: Path) -> tuple[Path, ...]:
     """Return entry directories exactly two levels below the Notebook root."""
-    root = _directory(studies_root)
+    root = checked_directory(studies_root)
     entries: list[Path] = []
     for name in NOTEBOOK_GROUPS:
         group = root / name
@@ -45,7 +45,7 @@ def discover_studies(studies_root: Path) -> tuple[Path, ...]:
             continue
         entries.extend(
             path
-            for path in _directory(group).iterdir()
+            for path in checked_directory(group).iterdir()
             if not path.is_symlink() and path.is_dir()
         )
     return tuple(sorted(entries))
@@ -59,7 +59,7 @@ def discover_intake_projects(
     Relative explicit sources are interpreted relative to repository_root.
     No other workspace is searched. Missing explicit sources raise an error.
     """
-    root = _directory(repository_root)
+    root = checked_directory(repository_root)
     selected = root / "local-projects" if source is None else root / source
     try:
         selected = _checked_path(selected)
@@ -76,7 +76,7 @@ def discover_intake_projects(
 
 def discover_study_projects(study: Path) -> tuple[Path, ...]:
     """Return immediate regular XS files in a study, without parsing them."""
-    return _xs_files(_directory(study))
+    return _xs_files(checked_directory(study))
 
 
 def discover_uninitialized_studies(studies_root: Path) -> tuple[Path, ...]:

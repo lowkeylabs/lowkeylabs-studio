@@ -32,7 +32,7 @@ SSH access assumed; HTTPS is an alternative. Existing environment: Python 3.14, 
 
 ## Capture first, curate later
 
-Target layout:
+Example layout (folders and nesting are unrestricted):
 
 ```text
 notebook/
@@ -46,9 +46,9 @@ notebook/
 
 Notes are the default for new content. Equipment describes infrastructure; examples document interesting external work; fabrications hold locally made work and native files; studies contain progressively elaborated inquiry. Groups are organizational locations, not document types. Keep categories independent of location.
 
-**Migration status:** GitHub HEAD `94ad6950dadf5bd0e91a14666d6a2d4c48c2e15d` still has flat `equipment-*`, `study-copper` and `investigation-uv-laser` entries and nested examples. The Notebook listing excludes Equipment. Existing Python import/initialization target the old `studies/` directory. The grouped migration, CLI changes and optional Python templates are pending. See CHANGEPLAN. Do not run legacy import/initialization against the migrated collection until corrected.
+**Migration status:** N1–N2 are present at reviewed HEAD `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`. Legacy maintenance uses grouped paths. N3.1 lists regular `index.qmd` files recursively below `notebook/`, excluding the root landing page and symbolic links.
 
-After migration, create a note manually (future LKS creation will simplify this):
+Create a note manually (future LKS creation will simplify this):
 
 ```bash
 mkdir -p notebook/notes/copper-pendant
@@ -105,7 +105,7 @@ The template may use native Quarto shortcodes and, after a small proof of concep
 ```text
 _quarto.yml             # website configuration
 index.qmd               # home
-research.qmd            # investigations
+capabilities/research.qmd # investigations
 capabilities/           # curated capabilities
 custom.scss
 styles.css
@@ -133,10 +133,10 @@ docs/                  # generated website
 | `make preview` | Local Quarto preview |
 | `make render` | Render to docs/ |
 | `make inspect-project SOURCE=path LEVEL=summary FORMAT=text` | Read-only XS inspection (summary/detail/raw, text/json) |
-| `make import-projects SOURCE=path` | Legacy explicit import; path migration pending |
-| `make init-studies` | Legacy missing-QMD initialization; path migration pending |
+| `make import-projects SOURCE=path` | Legacy explicit import |
+| `make init-studies` | Legacy missing-QMD initialization |
 
-`uv run --locked lks --help` shows actual available commands. New note/list/move operations are planned, not implemented. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
+`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering, interactive creation and moving remain planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
 
 ## Publication
 

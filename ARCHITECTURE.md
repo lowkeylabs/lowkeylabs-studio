@@ -19,7 +19,7 @@ ARCHITECTURE.md governs design; DEFINITIONS.md terminology; CHANGEPLAN.md implem
 
 ## Notebook organization
 
-The target layout is `notebook/<group>/<entry>/index.qmd`. Five groups are sufficient:
+Entries may reside at any depth below `notebook/`. Five convenient, optional organizational folders are:
 
 | Group | Purpose |
 | --- | --- |
@@ -31,9 +31,9 @@ The target layout is `notebook/<group>/<entry>/index.qmd`. Five groups are suffi
 
 Groups are locations, not document classes, lifecycle states or a taxonomy. Categories describe content independently. An entry owns its QMD and optional colocated images, videos, native projects, measurements and roadmaps. No mandatory asset hierarchy. Create a note with a title and optional narrative; move the entire folder when a more appropriate location emerges. Preserve authored bytes and local assets; reject destination collisions and review changed URLs, inbound links and inherited configuration. Never infer categories or evidence claims from a move.
 
-The complete Notebook catalog should discover `*/*/index.qmd` relative to the Notebook root, excluding landing pages and including equipment. Prefer native Quarto metadata-driven listings for relationships; precise authored links remain appropriate. Group landing pages are optional.
+The complete Notebook catalog should discover `**/index.qmd` relative to the Notebook root, excluding only the root landing page and symbolic links, and including equipment. Prefer native Quarto metadata-driven listings for relationships; precise authored links remain appropriate. Group landing pages are optional.
 
-At reviewed HEAD `94ad6950dadf5bd0e91a14666d6a2d4c48c2e15d`, the GitHub tree still contains flat equipment and study folders and nested examples. Group migration is pending; Python import and initialization still target `studies/`. Preserve existing content and repair links when migrating. Do not assume local unpublished changes match GitHub.
+At reviewed HEAD `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`, N1–N2 grouped migration and legacy path correction are present. N3.1 introduces independent recursive catalog discovery; legacy maintenance retains its grouped scope pending separate review.
 
 ## Authoring and presentation
 
@@ -53,7 +53,7 @@ Quarto owns publication, navigation, search, RSS and layout. CSS/SCSS owns visua
 
 Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; exact syntax remains to be tested. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
 
-Keep native import, initialization, inspection, synchronization and validation independent of capture. Intake is explicit and optional; `local-projects/` is conventionally Git-ignored and may be external. Do not scan private workspaces during render or routine maintenance. Copy selected native bytes unchanged; never silently overwrite. Exact hashes establish identical copies; embedded IDs and filenames are clues, not stable identity. Report ambiguity, changes and collisions. Existing legacy commands require grouped-path correction before use.
+Keep native import, initialization, inspection, synchronization and validation independent of capture. Intake is explicit and optional; `local-projects/` is conventionally Git-ignored and may be external. Do not scan private workspaces during render or routine maintenance. Copy selected native bytes unchanged; never silently overwrite. Exact hashes establish identical copies; embedded IDs and filenames are clues, not stable identity. Report ambiguity, changes and collisions. Legacy maintenance retains its grouped discovery scope.
 
 `lowkey_xs` owns read-only native extraction; `lowkey_studies` owns maintenance and optional presentation helpers. Colocated XS files establish saved configurations, not actual execution. External references are independently managed and do not feed derived fabrication metadata. Preserve active device/mode, artwork, visibility, exclusions, profile overrides, material/technology/operation relationships and unknowns; do not infer Cartesian combinations. Preserve native fixtures and extraction regression coverage.
 

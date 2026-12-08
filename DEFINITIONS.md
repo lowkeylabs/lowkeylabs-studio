@@ -6,9 +6,9 @@
 
 **Notebook:** the evolving collection of independent entries and its public Quarto catalog at `notebook/index.qmd`.
 
-**Notebook entry:** `notebook/<group>/<entry>/index.qmd` and its optional colocated resources. Landing pages and templates are not entries. Flat legacy entries remain pending migration.
+**Notebook entry:** A regular `index.qmd` at any depth below `notebook/` and its optional colocated resources. The root landing page and templates are excluded; symbolic links are not followed.
 
-**Group:** an organizational folder: `notes` (default capture), `equipment` (infrastructure), `examples` (external work), `fabrications` (local work), or `studies` (inquiry). Not a schema, lifecycle or evidence status.
+**Group:** an optional organizational folder, for example: `notes` (default capture), `equipment` (infrastructure), `examples` (external work), `fabrications` (local work), or `studies` (inquiry). Not a schema, lifecycle or evidence status.
 
 **Capture:** create a minimal entry in notes, without requiring assets or classification.
 

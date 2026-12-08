@@ -4,15 +4,21 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `94ad6950dadf5bd0e91a14666d6a2d4c48c2e15d`. GitHub still has flat legacy equipment/study entries and nested examples. Python maintenance still targets the former `studies/` root. The five-group layout is an agreed target, not an implemented migration.
+Reviewed HEAD: `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`. N1–N2 migration and path correction are present; user reported 132 tests, Ruff and Pyright passing. Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
-- [ ] N0 Review and accept the five revised foundational documents together.
-- [ ] N1 Migrate existing authorized entries to `notebook/{notes,equipment,examples,fabrications,studies}/<entry>/`. Preserve assets and native files; distinguish external examples from local fabrications using actual evidence. Repair links and render/resource rules. Use native listings with explicit entry depth; complete Notebook catalog includes equipment. Verify landing pages/templates are not entries.
-- [ ] N2 Correct legacy Python root and entry-depth assumptions in import, matching and initialization; retain package and CLI names and read-only inspection. Audit tests and run `make verify`.
-- [ ] N3 Add minimal LKS listing and note creation. A title is sufficient; default to notes, create only a new folder and QMD, reject collisions. No mandatory assets, date, template or taxonomy. Prefer object-first/action-last interaction; establish exact CLI grammar with a small test. Paths are canonical; defer numeric selection until safe semantics are demonstrated.
-- [ ] N4 Add explicit whole-folder curation between groups. Preserve bytes, reject collisions, report link/URL and inherited-template implications. Manual moves remain supported.
+- [x] N0 Review and accept the five revised foundational documents together.
+- [x] N1 Migrate existing authorized entries to `notebook/{notes,equipment,examples,fabrications,studies}/<entry>/`. Preserve assets and native files; distinguish external examples from local fabrications using actual evidence. Repair links and render/resource rules. Use native listings with explicit entry depth; complete Notebook catalog includes equipment. Verify landing pages/templates are not entries.
+- [x] N2 Correct legacy Python root and entry-depth assumptions in import, matching and initialization; retain package and CLI names and read-only inspection. Audit tests and run `make verify`.
+- [ ] N3 Add LKS listing, filtering and template-driven capture. Paths are canonical; numeric IDs are display-only until safe selection is implemented.
+  - [ ] N3.1 Recursive read-only listing of regular index.qmd files at any depth, excluding root landing page and symlinks. Implemented in delivery; full local verification pending.
+  - [ ] N3.2 Case-insensitive metadata filters with AND semantics.
+  - [ ] N3.3 Dynamic category discovery and counts.
+  - [ ] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions.
+  - [ ] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry.
+  - [ ] N3.6 CLI integration and documentation.
+- [ ] N4 Add explicit whole-folder curation between arbitrary directories. Preserve bytes, reject collisions, report link/URL and inherited-template implications. Manual moves remain supported.
 - [ ] N5 Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
 
 Acceptance: ordinary note capture and curation work without XS, Python document execution or a template. Existing entries render and assets remain intact. No implicit private workspace scans or publication. Document actual commands and verification.
@@ -21,7 +27,7 @@ Acceptance: ordinary note capture and curation work without XS, Python document 
 
 Retain prior completed work: S0 foundational/site alignment; S1 native theme, home, canonical URL and navigation; S2.0.1–3 initial Notebook rename, Quarto path changes and foundational alignment. Prior checks are historical, not verification of the new migration. The N work above supersedes the immediate S2.0.4 path correction scope. Do not reopen the entire website design.
 
-- [ ] S2.0.4 Complete N1–N2 and verify default paths and zero-XS entries.
+- [x] S2.0.4 Complete N1–N2 and verify default paths and zero-XS entries.
 - [ ] S2.0.5 Review legacy URLs/feed, CNAME, fixture visibility, clean render and live deployment when authorized.
 - [ ] S2.1–2.3 Review existing equipment profiles and equipment capabilities listing against actual inventory and grouped paths.
 - [ ] S2.4–2.6 Develop useful materials/processes/effects views, cross-links and collaboration guidance from actual content; add About when warranted.

@@ -1,10 +1,14 @@
 """Command-line entry points for explicit study maintenance."""
 
+import csv
+from difflib import unified_diff
 from pathlib import Path
 
 import click
 
 from lowkey_studies.categories import list_categories
+from lowkey_studies.category_apply import apply_categories
+from lowkey_studies.category_preview import preview_categories
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
@@ -18,7 +22,17 @@ from lowkey_studies.prompting import prompt_note
 @click.option(
     "--filter", "expressions", multiple=True, help="Metadata selector (repeatable)."
 )
-@click.option("--categories", is_flag=True, help="List categories and usage counts.")
+@click.option(
+    "--categories",
+    is_flag=False,
+    flag_value="",
+    default=None,
+    help="List categories or select names for maintenance.",
+)
+@click.option("--rename", type=str, default=None)
+@click.option("--merge", type=str, default=None)
+@click.option("--remove", is_flag=True)
+@click.option("--apply", is_flag=True, help="Apply proposed category changes.")
 @click.option(
     "--new",
     "new_name",
@@ -32,17 +46,30 @@ def cli(
     ctx: click.Context,
     repository_root: Path,
     expressions: tuple[str, ...],
-    categories: bool,
+    categories: str | None,
+    rename: str | None,
+    merge: str | None,
+    remove: bool,
+    apply: bool,
     new_name: str | None,
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    actions = sum((rename is not None, merge is not None, remove))
+    maintenance = actions > 0 or apply or bool(categories)
+    if maintenance and (
+        actions != 1 or not categories or expressions or new_name is not None
+    ):
+        raise click.UsageError(
+            "Category maintenance requires selected categories and one action; "
+            "--filter and --new are not supported."
+        )
     if ctx.invoked_subcommand is not None:
         if expressions:
             raise click.UsageError("--filter is only supported for Notebook listing.")
-        if categories or new_name is not None:
+        if categories is not None or new_name is not None or maintenance:
             raise click.UsageError("Capture options cannot be used with subcommands.")
         return
-    if new_name is not None and (categories or expressions):
+    if new_name is not None and (categories is not None or expressions):
         raise click.UsageError(
             "--new cannot be combined with --categories or --filter."
         )
@@ -52,7 +79,38 @@ def cli(
             document = prompt_note(root, new_name or None)
             click.echo(f"created: {document}")
             return
-        if categories:
+        if maintenance and categories is not None:
+            try:
+                sources = tuple(next(csv.reader([categories], strict=True)))
+            except csv.Error as exc:
+                raise ValueError(f"Invalid category selection: {exc}") from exc
+            if rename is not None and len(sources) != 1:
+                raise ValueError("--rename requires exactly one source category")
+            target = rename if rename is not None else merge
+            plan = preview_categories(repository_root, sources, target)
+            for change in plan.changes:
+                click.echo(str(change.path))
+                click.echo(
+                    "\n".join(
+                        unified_diff(
+                            change.before.decode("utf-8").splitlines(),
+                            change.after.decode("utf-8").splitlines(),
+                            fromfile="before",
+                            tofile="after",
+                            lineterm="",
+                        )
+                    )
+                )
+            for reference in plan.references:
+                click.echo(
+                    f"Potential reference: {reference.path}:{reference.line}: "
+                    f"{reference.text.strip()}"
+                )
+            click.echo(f"Documents affected: {len(plan.changes)}")
+            count = apply_categories(repository_root, plan) if apply else 0
+            click.echo(f"Documents modified: {count}")
+            return
+        if categories is not None:
             inventory = list_categories(root, *expressions)
             if not inventory:
                 click.echo("No categories found.")

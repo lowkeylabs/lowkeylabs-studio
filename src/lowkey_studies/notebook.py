@@ -57,3 +57,17 @@ def query_entries(notebook_root: Path, *expressions: str) -> tuple[NotebookEntry
         if all(selector.matches(metadata) for selector in selectors):
             matches.append(entry)
     return tuple(matches)
+
+
+def select_entry(notebook_root: Path, selection: Path) -> NotebookEntry:
+    """Select one exact Notebook-relative entry directory without writing."""
+    if selection.is_absolute() or not selection.parts or ".." in selection.parts:
+        raise ValueError(f"Expected a Notebook-relative entry path: {selection}")
+    root = checked_directory(notebook_root)
+    folder = checked_directory(root / selection)
+    if folder == root or not folder.is_relative_to(root):
+        raise ValueError(f"Outside Notebook entries: {selection}")
+    document = folder / "index.qmd"
+    if document.is_symlink() or not document.is_file():
+        raise ValueError(f"Expected a regular Notebook document: {document}")
+    return NotebookEntry(folder.relative_to(root), read_frontmatter(document))

@@ -46,6 +46,16 @@
 
 **Supporting resource:** local native project, artwork, model, image, video, measurement, roadmap or reference. No mandatory asset hierarchy.
 
+**Resource acquisition:** explicit graphical selection, safe local copying and additive association with one host QMD; distinct from legacy native import and from resource curation.
+
+**Resource collection:** author-owned YAML sequence of resource mappings, provisionally `resources` (subject to Quarto compatibility proof). Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
+
+**Resource ID:** positive sequential entry-local integer, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
+
+**Resource source:** named configured directory, XDG user directory or explicit filesystem path. **Studio configuration:** project-root local `studio.toml`, distinct from Quarto metadata. **Resource type:** descriptive classification inferred from extension, not proof of content or browser display capability.
+
+**Scalar association:** a single filename in a supported scalar property (initially Quarto `image`); replacing a populated value requires explicit overwrite authorization. **Resource curation:** deliberate author editing of associations and metadata, distinct from acquisition and physical file deletion.
+
 **Working collection:** selected Notebook root, possibly external. **Publication collection:** explicitly authorized public entries and resources. A public repository is not private storage.
 
 **Fabrication workspace:** independently managed native projects, conventionally `local-projects/`, possibly external.

@@ -201,6 +201,48 @@ lks --entry fabrications/copper-pendant --rename mopa-copper-pendant --apply
 
 Use numeric IDs from the last entry listing, one exact Notebook-relative path, or metadata filters for moves. Rename requires one explicit path or one numeric entry. Missing destination parents are created only on apply; `--move .` targets the Notebook root. Preview reports potential URL, link and inheritance changes. Apply replans; filters may match different entries if metadata changes. Nonempty application invalidates the listing cache before writes. Refresh with `lks` before selecting IDs again. Avoid concurrent sessions and filesystem changes. Batches stop on failure without rollback. Review links and render separately. See [CURATION.md](CURATION.md).
 
+## Planned resource acquisition (N4.10)
+
+The following commands are the agreed design, not currently implemented:
+
+```bash
+lks 3 --source=camera
+lks 3 --source=projects
+lks 3 --source=downloads
+lks 3 --source=camera --select=image
+lks 3 --source=camera --select=image --overwrite
+```
+
+A project-root local `studio.toml` will define source aliases, for example:
+
+```toml
+[sources.camera]
+path = "/mnt/c/Users/example/Pictures"
+
+[sources.projects]
+path = "/mnt/l/local-projects"
+
+[sources.downloads]
+xdg = "DOWNLOAD"
+```
+
+The native Windows Open File dialog selects files; cancellation changes nothing. Successful selection copies original files beside index.qmd and appends resource objects. No --append or --apply is needed. Only scalar replacement requires --overwrite; physical files are never silently overwritten. The provisional YAML collection name is subject to a Quarto compatibility proof:
+
+```yaml
+resources:
+  - id: 1
+    id-name: portrait
+    filename: portrait.jpg
+    title: Original portrait
+    type: image
+  - id: 2
+    filename: engraving.xs
+    title: Engraving
+    type: project
+```
+
+LKS assigns numeric IDs and default titles/types; authors may add id-name, descriptions and arbitrary additional metadata manually. IDs are not list positions. Direct Markdown references remain valid; optional Python blocks can read and query the host YAML after the execution-context proof. No custom shortcode is required. Deletion and metadata curation remain manual or future separate operations. Only authorized resources belong in the public repository. See ARCHITECTURE.md and CHANGEPLAN.md for the planned contract and verification sequence.
+
 ## Software acceptance
 
 Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories; manual checks remain appropriate for rendering, physical fabrication and external integrations.

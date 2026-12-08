@@ -51,13 +51,28 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.8.4 Application and partial failure reporting (472 tests).
     - [x] N4.8.5 CLI integration and automated acceptance.
   - [ ] N4.9 Documentation reconciliation delivered for review; no code changes.
-- [ ] N5 Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
+  - [ ] N4.10 Additive resource acquisition (next priority; no implementation yet).
+    - [ ] N4.10.0 Reconcile foundational documentation and acceptance criteria; review and accept this plan.
+    - [ ] N4.10.1 Isolated Quarto proof: resolve `resources` naming conflict, load originating local YAML from Python, retrieve by numeric ID and optional ID-name, emit Markdown, verify linked images, video and native downloads in output; no source rewrites. Record actual environment and chosen metadata key.
+    - [ ] N4.10.2 Native Windows OpenFileDialog proof from WSL: initial directories, single/multiple selection, Unicode/spaces, Windows/WSL conversion, OneDrive/network paths, cancellation versus errors.
+    - [ ] N4.10.3 Project-root studio.toml, tracked example and ignore policy; explicit paths, configured aliases and XDG resolution; configurable extension classification. Test absent/malformed configuration and unavailable sources.
+    - [ ] N4.10.4 Resource metadata and identity: list of mappings, sequential entry-local IDs, optional unique ID-name, filename-derived title and type; validate existing structures without rewriting authored objects.
+    - [ ] N4.10.5 Safe local acquisition planning and copying: original bytes, identical reuse, collision and path validation, no source mutation, reserved destination protection.
+    - [ ] N4.10.6 Round-trip additive YAML association and scalar image replacement; duplicate no-op, incompatible types rejected, preserve comments/body/unknown fields.
+    - [ ] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
+    - [ ] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
+    - [ ] N4.10.9 Acquisition during new entry creation; gather selection before creating entry, cancellation leaves no entry.
+    - [ ] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation, collisions, malformed metadata, concurrent edits and failure recovery. Manual Windows integration remains installation-specific.
+    - [ ] N4.10.11 Reconcile documentation and closeout after verification and acceptance.
+- [ ] N5 (deferred until N4.10; reuse its compatibility proof) Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
   - [ ] N5.1 Minimal native include proof of concept.
   - [ ] N5.2 Verify Python execution context and originating document identification.
   - [ ] N5.3 Read local YAML and emit Markdown.
   - [ ] N5.4 Reuse Notebook queries for optional related-entry sections.
   - [ ] N5.5 Verify narrative, structured and hybrid rendering, links, headings, TOC, listings and source immutability.
   - [ ] N5.6 Document verified authoring workflow and close N5.
+
+N4.10 acceptance: one simple command selects and adds resources without explicit apply, preserves authored content and source bytes, never silently replaces files, and supports direct Markdown and proven Python consumption. No custom shortcode, resource deletion editor, cross-entry management, URL capture or XS extraction required.
 
 Acceptance: ordinary note capture and curation work without XS, Python document execution or a template. Existing entries render and assets remain intact. No implicit private workspace scans or publication. Document actual commands and verification.
 

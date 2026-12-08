@@ -6,16 +6,40 @@
     ]
   },
   {
+    "listing": "/notebook/equipment/video-production/index.html",
+    "items": [
+      "/notebook/equipment/airbrush-station/index.html",
+      "/notebook/equipment/computing-systems/index.html",
+      "/notebook/equipment/prusa-xl5/index.html",
+      "/notebook/equipment/photo-station/index.html",
+      "/notebook/equipment/woodworking-station/index.html",
+      "/notebook/equipment/xtool-m2/index.html",
+      "/notebook/equipment/xtool-x1/index.html"
+    ]
+  },
+  {
     "listing": "/capabilities/equipment.html",
     "items": [
-      "/notebook/equipment-airbrush-station/index.html",
-      "/notebook/equipment-computing-systems/index.html",
-      "/notebook/equipment-prusa-xl5/index.html",
-      "/notebook/equipment-photo-station/index.html",
-      "/notebook/equipment-video-production/index.html",
-      "/notebook/equipment-woodworking-station/index.html",
-      "/notebook/equipment-xtool-m2/index.html",
-      "/notebook/equipment-xtool-x1/index.html"
+      "/notebook/equipment/airbrush-station/index.html",
+      "/notebook/equipment/computing-systems/index.html",
+      "/notebook/equipment/prusa-xl5/index.html",
+      "/notebook/equipment/photo-station/index.html",
+      "/notebook/equipment/video-production/index.html",
+      "/notebook/equipment/woodworking-station/index.html",
+      "/notebook/equipment/xtool-m2/index.html",
+      "/notebook/equipment/xtool-x1/index.html"
+    ]
+  },
+  {
+    "listing": "/notebook/equipment/computing-systems/index.html",
+    "items": [
+      "/notebook/equipment/airbrush-station/index.html",
+      "/notebook/equipment/prusa-xl5/index.html",
+      "/notebook/equipment/photo-station/index.html",
+      "/notebook/equipment/video-production/index.html",
+      "/notebook/equipment/woodworking-station/index.html",
+      "/notebook/equipment/xtool-m2/index.html",
+      "/notebook/equipment/xtool-x1/index.html"
     ]
   },
   {

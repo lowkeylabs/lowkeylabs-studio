@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="lowkeylabs">
-<meta name="dcterms.date" content="2026-11-18">
-<meta name="description" content="A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.">
+<meta name="dcterms.date" content="2026-12-07">
+<meta name="description" content="An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.">
 
-<title>xTool X1 – STUDIO</title>
+<title>Computing and Systems Engineering – STUDIO</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -32,24 +32,26 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
-<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-df55205d767bc0620bc8a90040e666d1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-listing/list.min.js"></script>
+<script src="../../../site_libs/quarto-listing/quarto-listing.js"></script>
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-df55205d767bc0620bc8a90040e666d1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,9 +79,61 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-equipment-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
 
-<link rel="stylesheet" href="../../styles.css">
+    const options = {
+      valueNames: ['listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-equipment-list'] = new List('listing-equipment-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -89,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">STUDIO</span>
     </a>
   </div>
@@ -99,19 +153,19 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../capabilities/index.html"> 
+    <a class="nav-link" href="../../../capabilities/index.html"> 
 <span class="menu-text">Capabilities</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../capabilities/equipment.html"> 
+    <a class="nav-link" href="../../../capabilities/equipment.html"> 
 <span class="menu-text">Equipment</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../notebook/index.html"> 
+    <a class="nav-link" href="../../../notebook/index.html"> 
 <span class="menu-text">Notebook</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../research.html"> 
+    <a class="nav-link" href="../../../research.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
 </ul>
@@ -145,18 +199,18 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#studio-configuration" id="toc-studio-configuration" class="nav-link" data-scroll-target="#studio-configuration">Studio configuration</a>
   <ul class="collapse">
-  <li><a href="#w-diode-laser" id="toc-w-diode-laser" class="nav-link" data-scroll-target="#w-diode-laser">20 W diode laser</a></li>
-  <li><a href="#w-co₂-laser" id="toc-w-co₂-laser" class="nav-link" data-scroll-target="#w-co₂-laser">55 W CO₂ laser</a></li>
-  <li><a href="#w-mopa-fiber-laser" id="toc-w-mopa-fiber-laser" class="nav-link" data-scroll-target="#w-mopa-fiber-laser">60 W MOPA fiber laser</a></li>
-  <li><a href="#w-uv-laser" id="toc-w-uv-laser" class="nav-link" data-scroll-target="#w-uv-laser">5 W UV laser</a></li>
+  <li><a href="#digital-infrastructure" id="toc-digital-infrastructure" class="nav-link" data-scroll-target="#digital-infrastructure">Digital infrastructure</a></li>
+  <li><a href="#computational-resources" id="toc-computational-resources" class="nav-link" data-scroll-target="#computational-resources">Computational resources</a></li>
+  <li><a href="#software-design-and-engineering" id="toc-software-design-and-engineering" class="nav-link" data-scroll-target="#software-design-and-engineering">Software design and engineering</a></li>
+  <li><a href="#embedded-systems-and-physical-computing" id="toc-embedded-systems-and-physical-computing" class="nav-link" data-scroll-target="#embedded-systems-and-physical-computing">Embedded systems and physical computing</a></li>
+  <li><a href="#small-scale-and-distributed-computing" id="toc-small-scale-and-distributed-computing" class="nav-link" data-scroll-target="#small-scale-and-distributed-computing">Small-scale and distributed computing</a></li>
   </ul></li>
-  <li><a href="#materials" id="toc-materials" class="nav-link" data-scroll-target="#materials">Materials</a></li>
   <li><a href="#processes" id="toc-processes" class="nav-link" data-scroll-target="#processes">Processes</a></li>
-  <li><a href="#effects" id="toc-effects" class="nav-link" data-scroll-target="#effects">Effects</a></li>
-  <li><a href="#studio-experience" id="toc-studio-experience" class="nav-link" data-scroll-target="#studio-experience">Studio experience</a></li>
-  <li><a href="#research-opportunities" id="toc-research-opportunities" class="nav-link" data-scroll-target="#research-opportunities">Research opportunities</a></li>
-  <li><a href="#limitations-and-safety" id="toc-limitations-and-safety" class="nav-link" data-scroll-target="#limitations-and-safety">Limitations and safety</a></li>
-  <li><a href="#related-notebook-entries" id="toc-related-notebook-entries" class="nav-link" data-scroll-target="#related-notebook-entries">Related Notebook entries</a></li>
+  <li><a href="#materials-and-effects" id="toc-materials-and-effects" class="nav-link" data-scroll-target="#materials-and-effects">Materials and effects</a></li>
+  <li><a href="#studio-applications" id="toc-studio-applications" class="nav-link" data-scroll-target="#studio-applications">Studio applications</a></li>
+  <li><a href="#research-and-educational-opportunities" id="toc-research-and-educational-opportunities" class="nav-link" data-scroll-target="#research-and-educational-opportunities">Research and educational opportunities</a></li>
+  <li><a href="#limitations-and-responsible-development" id="toc-limitations-and-responsible-development" class="nav-link" data-scroll-target="#limitations-and-responsible-development">Limitations and responsible development</a></li>
+  <li><a href="#related-studio-equipment" id="toc-related-studio-equipment" class="nav-link" data-scroll-target="#related-studio-equipment">Related Studio equipment</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -166,21 +220,23 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">xTool X1</h1>
+<h1 class="title">Computing and Systems Engineering</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Equipment</div>
-    <div class="quarto-category">Digital Fabrication</div>
-    <div class="quarto-category">Laser</div>
-    <div class="quarto-category">Diode</div>
-    <div class="quarto-category">CO2</div>
-    <div class="quarto-category">MOPA</div>
-    <div class="quarto-category">UV</div>
+    <div class="quarto-category">Computing</div>
+    <div class="quarto-category">Digital Infrastructure</div>
+    <div class="quarto-category">Software Engineering</div>
+    <div class="quarto-category">Embedded Systems</div>
+    <div class="quarto-category">Physical Computing</div>
+    <div class="quarto-category">Computational Design</div>
+    <div class="quarto-category">Electronics</div>
+    <div class="quarto-category">Networking</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.
+    An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.
   </div>
 </div>
 
@@ -197,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 18, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -211,146 +267,48 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="xtool-x1-local.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Xtool X1 on casters in the studio"></p>
-<p>The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.</p>
-<p>Rather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects.</p>
+<p><img src="computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></p>
+<p>The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.</p>
+<p>High-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.</p>
+<p>Embedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.</p>
+<p>Together, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art.</p>
 </section>
 <section id="studio-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tool</th>
-<th>Technology</th>
-<th>Candidate applications</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>20 W diode</td>
-<td>Visible-light laser</td>
-<td>Engraving, cutting and selective ablation</td>
-</tr>
-<tr class="even">
-<td>55 W CO₂</td>
-<td>Infrared gas laser</td>
-<td>Cutting, engraving and glass frosting</td>
-</tr>
-<tr class="odd">
-<td>60 W MOPA</td>
-<td>Pulsed fiber laser</td>
-<td>Metal marking, coloration and material removal</td>
-</tr>
-<tr class="even">
-<td>5 W UV</td>
-<td>Ultraviolet laser</td>
-<td>Fine marking, selective modification and subsurface engraving</td>
-</tr>
-</tbody>
-</table>
-<p>The machine is operated using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photographs, computational designs or three-dimensional data where supported by the selected processing mode.</p>
-<p>The powers above describe the Studio’s installed configuration. Working areas, pulse characteristics, wavelength specifications and supported accessories should be checked against the documentation for the individual modules before use.</p>
-<section id="w-diode-laser" class="level3">
-<h3 class="anchored" data-anchor-id="w-diode-laser">20 W diode laser</h3>
-<p>The diode module delivers visible-light energy to a material surface. Absorption and thermal response influence whether the result is coloration, material removal or cutting.</p>
-<p>Candidate applications include wood and cork engraving, cutting compatible thin materials, selective removal of coatings and tonal imagery on prepared surfaces. The diode module also provides a basis for comparison with the Studio’s earlier diode fabrication experience.</p>
+<section id="digital-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="digital-infrastructure">Digital infrastructure</h3>
+<p>A dedicated half-height equipment rack houses a QNAP network-attached storage (NAS) system and networking equipment. This infrastructure provides centralized storage and foundational network services supporting Studio activities, including the management of design files, software, experimental records, photographs and video recordings.</p>
 </section>
-<section id="w-co₂-laser" class="level3">
-<h3 class="anchored" data-anchor-id="w-co₂-laser">55 W CO₂ laser</h3>
-<p>The CO₂ module provides a complementary infrared source for processing compatible nonmetallic materials. Its interaction with materials differs substantially from that of visible-light diode and near-infrared fiber sources.</p>
-<p>Candidate applications include cutting compatible acrylic and wood, engraving organic materials, surface frosting of glass and crystal, and selective ablation of suitable coatings. Glass processing requires particular attention to thermal stress and surface damage.</p>
+<section id="computational-resources" class="level3">
+<h3 class="anchored" data-anchor-id="computational-resources">Computational resources</h3>
+<p>Workstation computing resources support digital design, computational modeling, image processing, media production and software development. These resources connect digital representations of objects with the Studio’s laser processing and additive manufacturing equipment.</p>
 </section>
-<section id="w-mopa-fiber-laser" class="level3">
-<h3 class="anchored" data-anchor-id="w-mopa-fiber-laser">60 W MOPA fiber laser</h3>
-<p>The master oscillator power amplifier (MOPA) fiber module provides pulsed laser energy for marking and removing material from compatible metals. Pulse duration, repetition frequency, scanning speed and other settings influence energy delivery and the resulting surface.</p>
-<p>Candidate applications include fine lettering, metal surface contrast, decorative coloration on suitable alloys, recessed engraving and relief. Color and depth depend on material composition, finish and processing conditions; neither is guaranteed by the laser type alone.</p>
+<section id="software-design-and-engineering" class="level3">
+<h3 class="anchored" data-anchor-id="software-design-and-engineering">Software design and engineering</h3>
+<p>The Studio supports software development ranging from small utilities and experimental prototypes to larger applications and integrated systems. Areas of emphasis include:</p>
+<ul>
+<li>Software architecture, design, implementation and testing.</li>
+<li>Computational geometry, parametric design and generative design.</li>
+<li>Automated preparation of raster, vector and three-dimensional fabrication assets.</li>
+<li>Workflow automation and integration of software tools.</li>
+<li>Version control, technical documentation and reproducible research.</li>
+</ul>
+<p>The development environment includes Python, Windows Subsystem for Linux (WSL), Git, GitHub and Quarto. The <a href="https://github.com/lowkeylabs/lowkey-artifact-builder">lowkey Artifact Builder</a> illustrates the application of software engineering to digital fabrication.</p>
 </section>
-<section id="w-uv-laser" class="level3">
-<h3 class="anchored" data-anchor-id="w-uv-laser">5 W UV laser</h3>
-<p>The ultraviolet module provides a shorter-wavelength source for exploring fine surface modification and precision marking. Material absorption and the balance between thermal and other interactions differ from the longer-wavelength sources.</p>
-<p>Candidate applications include fine marking of compatible metals and polymers, selective coating removal, precision fabrication and subsurface modification of suitable optical crystal using supported internal engraving modes.</p>
-<p>UV processing is not inherently free of heat or material damage. Transparent materials may transmit the beam rather than absorb it at the intended surface. Material identity, focus and processing mode are essential considerations.</p>
+<section id="embedded-systems-and-physical-computing" class="level3">
+<h3 class="anchored" data-anchor-id="embedded-systems-and-physical-computing">Embedded systems and physical computing</h3>
+<p>Arduino and ESP32 development platforms support the exploration of programmable physical systems. Potential applications include sensor integration, actuator control, programmable illumination, wireless communication and interactive objects.</p>
+<p>These platforms provide opportunities to integrate electronics with laser-processed materials, additively manufactured components and other fabricated structures.</p>
 </section>
+<section id="small-scale-and-distributed-computing" class="level3">
+<h3 class="anchored" data-anchor-id="small-scale-and-distributed-computing">Small-scale and distributed computing</h3>
+<p>Raspberry Pi single-board computers provide a platform for developing small servers, dedicated computing devices and network-connected systems. Potential applications include local data collection, experimental monitoring, multimedia installations, device coordination and edge computing.</p>
+<p>The combination of microcontrollers, single-board computers and workstation resources allows systems to be designed at different scales, from individual embedded devices to larger software and networked systems.</p>
 </section>
-<section id="materials" class="level2">
-<h2 class="anchored" data-anchor-id="materials">Materials</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Material</th>
-<th>Candidate tools</th>
-<th>Potential processes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Wood and cork</td>
-<td>Diode, CO₂</td>
-<td>Engraving, cutting, coloration</td>
-</tr>
-<tr class="even">
-<td>Compatible acrylic</td>
-<td>CO₂, diode where optically suitable</td>
-<td>Cutting, engraving</td>
-</tr>
-<tr class="odd">
-<td>Glass and optical crystal</td>
-<td>CO₂, UV where suitable</td>
-<td>Surface frosting, subsurface modification</td>
-</tr>
-<tr class="even">
-<td>Anodized aluminum</td>
-<td>MOPA, UV, diode where suitable</td>
-<td>Marking, coating modification</td>
-</tr>
-<tr class="odd">
-<td>Stainless steel</td>
-<td>MOPA, UV</td>
-<td>Marking, coloration, engraving</td>
-</tr>
-<tr class="even">
-<td>Brass and other compatible metals</td>
-<td>MOPA, UV</td>
-<td>Marking, material removal</td>
-</tr>
-<tr class="odd">
-<td>Prepared canvas</td>
-<td>Diode, CO₂ where suitable</td>
-<td>Selective ablation</td>
-</tr>
-<tr class="even">
-<td>Verified compatible polymers</td>
-<td>UV or other suitable source</td>
-<td>Surface marking, selective modification</td>
-</tr>
-</tbody>
-</table>
-<p>These associations are starting points for investigation, not a compatibility certification or validated operating procedure. Composition, coatings, optical absorption, dimensions and manufacturer guidance must be considered.</p>
 </section>
 <section id="processes" class="level2">
 <h2 class="anchored" data-anchor-id="processes">Processes</h2>
-<p>The four sources support investigation of several families of material transformation:</p>
-<ul>
-<li><strong>Surface marking:</strong> intentional changes in appearance or surface composition.</li>
-<li><strong>Engraving and relief:</strong> controlled removal of material to create recessed features or texture.</li>
-<li><strong>Cutting:</strong> separation of compatible materials along designed geometry.</li>
-<li><strong>Selective ablation:</strong> removal of a coating or surface layer to reveal underlying material.</li>
-<li><strong>Subsurface modification:</strong> localized changes within suitable transparent material using supported internal engraving modes.</li>
-<li><strong>Hybrid fabrication:</strong> combining laser processing with coating, color filling, additive manufacturing or assembly in separately evaluated workflows.</li>
-</ul>
-</section>
-<section id="effects" class="level2">
-<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<p>The computing and systems engineering environment supports several complementary processes:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -358,87 +316,197 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Effect</th>
-<th>Candidate approach</th>
+<th>Process</th>
+<th>Application</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Line and fine detail</td>
-<td>Vector marking or precision engraving</td>
+<td>Computational design</td>
+<td>Parametric geometry, generative patterns and digital models</td>
 </tr>
 <tr class="even">
-<td>Tone and contrast</td>
-<td>Raster marking, ablation or surface modification</td>
+<td>Software engineering</td>
+<td>Applications, libraries, automation and integrated systems</td>
 </tr>
 <tr class="odd">
-<td>Color</td>
-<td>Material-dependent MOPA coloration or subsequent finishing</td>
+<td>Embedded programming</td>
+<td>Device-level logic, sensing and control</td>
 </tr>
 <tr class="even">
-<td>Frosting and translucency</td>
-<td>CO₂ surface modification of suitable glass or crystal</td>
+<td>Systems integration</td>
+<td>Connecting software, electronics and fabricated components</td>
 </tr>
 <tr class="odd">
-<td>Texture and relief</td>
-<td>Controlled engraving and material removal</td>
+<td>Data acquisition and analysis</td>
+<td>Experimental measurements, processing and visualization</td>
 </tr>
 <tr class="even">
-<td>Geometry</td>
-<td>Cutting compatible materials</td>
+<td>Digital asset management</td>
+<td>Organization and preservation of Studio resources</td>
 </tr>
 <tr class="odd">
-<td>Internal imagery</td>
-<td>UV subsurface modification of suitable optical crystal</td>
+<td>Technical publishing</td>
+<td>Research documentation, educational resources and software documentation</td>
 </tr>
 </tbody>
 </table>
-<p>Effects are artistic intentions or observed outcomes, not guaranteed machine capabilities.</p>
 </section>
-<section id="studio-experience" class="level2">
-<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
-<p>Initial Studio work includes the following observations, drawn from workshop trials and pending fuller documentation in independent Notebook entries:</p>
+<section id="materials-and-effects" class="level2">
+<h2 class="anchored" data-anchor-id="materials-and-effects">Materials and effects</h2>
+<p>Unlike fabrication equipment that directly transforms materials, computing resources primarily operate on information, digital representations and control signals. Their physical effects emerge through integration with fabrication equipment, electronic components and other systems.</p>
+<p>Potential outcomes include generative geometry, programmable illumination, responsive surfaces, kinetic structures, interactive installations and instrumented experimental apparatus. Laser-processed wood, acrylic, glass and metal, together with additively manufactured polymer components, offer candidate materials for integrated systems, subject to application-specific evaluation.</p>
+</section>
+<section id="studio-applications" class="level2">
+<h2 class="anchored" data-anchor-id="studio-applications">Studio applications</h2>
+<p>Potential applications of computing and systems engineering include:</p>
 <ul>
-<li>CO₂ surface engraving of K5 crystal has produced clean frosted markings in an initial trial.</li>
-<li>UV surface trials on K5 crystal demonstrated that the beam can pass through the material and mark an underlying support instead of the intended surface. Apparent transferred markings were removable.</li>
-<li>UV marking of a metal business card succeeded in an initial equipment test.</li>
-<li>UV internal engraving trials have produced detailed but very dim imagery in optical crystal; improving contrast remains an open investigation.</li>
+<li>Computationally generated artwork and fabrication-ready designs.</li>
+<li>Interactive sculpture and programmable illuminated objects.</li>
+<li>Custom fixtures, enclosures and mechanisms integrating electronics.</li>
+<li>Environmental sensing and experimental instrumentation.</li>
+<li>Automated fabrication preparation and documentation workflows.</li>
+<li>Dedicated multimedia devices and digital exhibitions.</li>
+<li>Software tools for artists, makers, researchers and educators.</li>
 </ul>
-<p>These observations are not validated recipes or evidence of repeatability. Preserve the associated native projects, material identification, settings and photographs in separate entries as they become available.</p>
+<p>These examples identify opportunities for development rather than a catalog of completed or validated systems.</p>
 </section>
-<section id="research-opportunities" class="level2">
-<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
-<ul>
-<li>Compare material response across the four wavelengths and energy delivery modes.</li>
-<li>Characterize the relationship between MOPA pulse parameters, metal surface color and relief.</li>
-<li>Investigate the optical and tactile qualities of CO₂-frosted glass and crystal.</li>
-<li>Improve contrast and spatial fidelity in UV subsurface engraving.</li>
-<li>Explore selective removal of coatings and layered materials.</li>
-<li>Develop repeatable methods for combining laser processing with finishing and additive fabrication.</li>
-</ul>
-<p>These questions connect material characterization with artistic practice and educational inquiry.</p>
+<section id="research-and-educational-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-and-educational-opportunities">Research and educational opportunities</h2>
+<p>Computing provides a means of connecting artistic intentions, physical processes and systematic inquiry. Embedded devices can be used to investigate how objects respond to their surroundings, while software can generate forms, analyze observations and document experimental methods.</p>
+<p>The Studio is interested in exploring how computational methods and physical computing can make digital fabrication more accessible to artists, makers and educators. Potential educational activities include introductory microcontroller projects, computational design exercises, experimental data collection and the development of reproducible fabrication workflows.</p>
 </section>
-<section id="limitations-and-safety" class="level2">
-<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
-<p>Each module has its own processing envelope, focus requirements and material limitations. Verify the selected mode, material identity, manufacturer guidance, extraction requirements and equipment safeguards before processing.</p>
-<p>Do not process unknown plastics, coatings or composites without establishing compatibility. Consider optical exposure, fire, fumes, reflective materials, thermal stress and transmitted beams. Use manufacturer-approved workholding and protective arrangements; do not bypass safeguards.</p>
-<p>This profile describes Studio resources and research opportunities. It is not an operating or safety manual and does not imply public or unsupervised access.</p>
+<section id="limitations-and-responsible-development" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-responsible-development">Limitations and responsible development</h2>
+<p>Computing performance, storage capacity, device compatibility and instrumentation accuracy depend on the specific configuration and application. Experimental systems require appropriate testing before they can be considered reliable or suitable for deployment.</p>
+<p>Electronic prototypes require attention to electrical safety, power requirements, thermal management and mechanical integration. Experimental controllers must not replace or bypass the safety systems of fabrication equipment.</p>
+<p>Network administration, access controls, credentials and detailed infrastructure configurations are maintained separately from public Studio documentation. Centralized storage alone does not constitute a complete backup or disaster recovery strategy.</p>
 </section>
-<section id="related-notebook-entries" class="level2">
-<h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
-<p>The Studio’s investigation, <em>Exploring the Capabilities of the UV Laser</em>, provides a framework for sustained UV research. Additional experimental evidence and equipment profiles will be connected as the Notebook develops.</p>
+<section id="related-studio-equipment" class="level2">
+<h2 class="anchored" data-anchor-id="related-studio-equipment">Related Studio equipment</h2>
+<div id="listing-equipment-list" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2glMkNTdXJmYWNlJTIwUHJlcGFyYXRpb24lMkNDb2F0aW5nJTJDRmluaXNoaW5nJTJDSHlicmlkJTIwRmFicmljYXRpb24=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796656329572" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">Airbrush Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
+<p>A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDRGlnaXRhbCUyMEZhYnJpY2F0aW9uJTJDQWRkaXRpdmUlMjBNYW51ZmFjdHVyaW5nJTJDM0QlMjBQcmludGluZyUyQ011bHRpLW1hdGVyaWFs" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796676057925" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">Original Prusa XL</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
+<p>A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHklMkNEaWdpdGFsJTIwSW1hZ2luZyUyQ0RpZ2l0YWwlMjBGYWJyaWNhdGlvbiUyQ0RvY3VtZW50YXRpb24=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796654269763" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">Photo Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">
+<p>A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDVmlkZW8lMjBQcm9kdWN0aW9uJTJDRGlnaXRhbCUyMEltYWdpbmclMkNNdWx0aW1lZGlhJTJDRWR1Y2F0aW9uJTJDRG9jdW1lbnRhdGlvbg==" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796738785515" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">Video Production Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">
+<p>An integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmclMkNNZWNoYW5pY2FsJTIwRmFicmljYXRpb24lMkNNYXRlcmlhbCUyMFByZXBhcmF0aW9uJTJDSHlicmlkJTIwRmFicmljYXRpb24=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796654717468" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">Woodworking Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
+<p>Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDRGlnaXRhbCUyMEZhYnJpY2F0aW9uJTJDTGFzZXIlMkNEaW9kZSUyQ0luZnJhcmVkJTJDSW5ramV0" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796680039748" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">xTool M2</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
+<p>A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDRGlnaXRhbCUyMEZhYnJpY2F0aW9uJTJDTGFzZXIlMkNEaW9kZSUyQ0NPMiUyQ01PUEElMkNVVg==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796655267634" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">xTool X1</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
+<p>A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li><a href="https://www.xtool.com/">xTool</a> — manufacturer product information.</li>
-<li><a href="https://support.xtool.com/">xTool Support</a> — manufacturer operating and safety documentation.</li>
-<li><a href="https://www.atomm.com/">ATOMM</a> — community fabrication projects and material processing references; community settings require local evaluation.</li>
+<li><a href="https://www.qnap.com/">QNAP</a> — network-attached storage and related technologies.</li>
+<li><a href="https://www.arduino.cc/">Arduino</a> — microcontroller development platforms and resources.</li>
+<li><a href="https://www.espressif.com/">Espressif</a> — ESP32 embedded computing platforms.</li>
+<li><a href="https://www.raspberrypi.com/">Raspberry Pi</a> — single-board computing platforms.</li>
+<li><a href="https://www.python.org/">Python</a> — programming language and development ecosystem.</li>
+<li><a href="https://quarto.org/">Quarto</a> — technical publishing and reproducible documentation.</li>
+<li><a href="https://github.com/lowkeylabs/lowkey-artifact-builder">lowkey Artifact Builder</a> — Studio software development initiative.</li>
 </ul>
-<!-- Photography plan: add overview.webp, diode-module.webp, co2-module.webp,
-     mopa-module.webp and uv-module.webp using actual authorized Studio photographs.
-     Add image: overview.webp to front matter only after the file exists.
-     Add descriptive captions and alternative text when inserting photographs. -->
+
 
 
 </section>

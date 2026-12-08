@@ -1,117 +1,70 @@
 # Architecture
 
-## Purpose and site boundary
+## Purpose and boundaries
 
-lowkeylabs Studio is an open studio laboratory for digital fabrication, materials research, artistic practice and education in Richmond, Virginia. It materializes and memorializes inquiry: turning questions into physical artifacts and preserving processes, observations, evidence and discoveries. It serves artists, makers, collaborators, researchers, students and educators, including supervised secondary and university learning.
+lowkeylabs Studio is an open studio laboratory for digital fabrication, materials research, artistic practice and education in Richmond, Virginia. We materialize and memorialize inquiry. Fabrication, research, art and design reinforce one another; education draws on all three.
 
-The Studio website is https://studio.lowkeylabs.com/ and its repository is https://github.com/lowkeylabs/lowkeylabs-studio. The separate LLC website at https://lowkeylabs.com/ serves commercial audiences, products, services and transactions. The Studio is an initiative of lowkeylabs LLC, not a separate legal entity. Neither website depends on the other's build or publishing platform. Use explicit cross-domain links identifying the destination; do not integrate commerce into the Studio.
-
-Fabrication (products and customer realizations), research (material operations and recipes), and art and design (intentional effects) reinforce one another. Education and knowledge sharing draw on all three. The public Studio must explain what can be done, show what is being done, and document what is being learned.
+Studio: https://studio.lowkeylabs.com/; repository: https://github.com/lowkeylabs/lowkeylabs-studio. The separate LLC site, https://lowkeylabs.com/, serves commercial customers. Studio is an initiative of lowkeylabs LLC, not a separate legal entity. Preserve independent builds and explicit cross-domain links.
 
 ## Principles
 
-- Inquiry first: software supports studio work rather than prescribing it.
-- Progressive elaboration: capture a brief note or import a project now; elaborate it when useful.
-- Study independence: directory names do not constrain content, titles or native filenames.
-- Single authoritative source for each fact: study-owned native files establish saved configurations; authored narrative owns observations and interpretation. Synchronized metadata is a derived copy. External projects remain independently managed.
-- Preserve evidence, including failures, uncertainty and changed hypotheses.
-- Human-directed collaboration: decisions and publication remain human responsibilities.
-- Multiple perspectives: material, technology, operation, context and educational purpose are views, not storage hierarchies.
-- Open formats, deterministic processing, incremental automation and extensibility. No runtime database, service or LLM is required.
+- Capture first, curate later. A brief note is a useful contribution.
+- Keep content independent of presentation where useful, without imposing structured authoring.
+- Prefer native Quarto and ordinary files over frameworks, databases and registries.
+- Preserve evidence, uncertainty, failures, provenance and human authorship.
+- Automate repetitive work only when it becomes a demonstrated burden.
+- Publication and evidence review remain human decisions; no LLM is required to build the site.
 
-## Governance
+ARCHITECTURE.md governs design; DEFINITIONS.md terminology; CHANGEPLAN.md implementation; PROMPTS.md collaboration; README.md practical use. Read all five at current HEAD before repository work.
 
-ARCHITECTURE.md governs design; DEFINITIONS.md governs terminology and conventions; CHANGEPLAN.md governs implementation and acceptance; PROMPTS.md governs collaboration; README.md governs practical use. Read all five at current HEAD before repository work. Earlier conversations are not authoritative substitutes. LLM proposals are not evidence.
+## Notebook organization
 
-## Website architecture and identity
+The target layout is `notebook/<group>/<entry>/index.qmd`. Five groups are sufficient:
 
-Quarto is the sole website presentation and rendering system. Use native QMD, YAML, navigation, listings, search, RSS and Bootstrap themes with custom SCSS/CSS. Python may prepare data at build time but remains independent of Quarto. Avoid a second CMS, frontend framework, runtime API or database. Render locally to `docs/`; intended GitHub Pages source is `main:/docs`, subject to verification. Preserve the custom domain CNAME through rendering; verify its source and generated location before changing deployment. Correct canonical URLs, sitemap, feeds and repository references. Review legacy Studio `/studies/`, `/notebook.html` and `/notebook.xml` URLs and redirects separately; older LLC-hosted URLs require coordination with the LLC site owner.
+| Group | Purpose |
+| --- | --- |
+| notes | Default capture location for new entries |
+| equipment | Machines, stations and infrastructure |
+| examples | Interesting work and references found elsewhere |
+| fabrications | Locally designed or fabricated work and its native files |
+| studies | Sustained or progressively elaborated inquiry |
 
-The visual identity must clearly distinguish Studio from LLC: lowercase lowkeylabs with the terse STUDIO navbar brand linking home (no duplicate Home item), explicit LLC Site link, distinct background, navigation, typography and accents. Initial design direction is Dark Workshop: charcoal (#151d24), slate surfaces (#24313a), warm brass (#d6a76b), light text (#edf0eb), muted blue-gray (#91a7a6). These are proposed starting tokens, not immutable brand standards. Validate contrast, keyboard focus, mobile navigation, search, code blocks, tables, listings and long-form reading. Use actual studio photographs with descriptive alternatives; do not present stock images as studio evidence. Prefer a coherent theme; light reading surfaces or alternate modes may be evaluated later.
+Groups are locations, not document classes, lifecycle states or a taxonomy. Categories describe content independently. An entry owns its QMD and optional colocated images, videos, native projects, measurements and roadmaps. No mandatory asset hierarchy. Create a note with a title and optional narrative; move the entire folder when a more appropriate location emerges. Preserve authored bytes and local assets; reject destination collisions and review changed URLs, inbound links and inherited configuration. Never infer categories or evidence claims from a move.
 
-### Public information architecture
+The complete Notebook catalog should discover `*/*/index.qmd` relative to the Notebook root, excluding landing pages and including equipment. Prefer native Quarto metadata-driven listings for relationships; precise authored links remain appropriate. Group landing pages are optional.
 
-- Home: studio purpose, representative work, routes to capabilities and notebook.
-- Capabilities: intention- and effect-first introduction at `capabilities/index.qmd`, with Effects, Processes, Materials and Equipment supporting pages. Use native section navigation and thematic listings.
-- Projects: curated visual examples of creative and fabrication work, linked to underlying studies when available.
-- Notebook: shared knowledge collection at `notebook/`, with chronological, searchable/filterable landing page `notebook/index.qmd`, including profiles, references and unsuccessful results.
-- Research: sustained investigations and roadmaps linked to independent studies.
-- About: philosophy, location, collaboration expectations and explicit link to LLC. Do not imply public walk-in access, equipment rental or unsupervised use.
+At reviewed HEAD `94ad6950dadf5bd0e91a14666d6a2d4c48c2e15d`, the GitHub tree still contains flat equipment and study folders and nested examples. Group migration is pending; Python import and initialization still target `studies/`. Preserve existing content and repair links when migrating. Do not assume local unpublished changes match GitHub.
 
-Learning and reference views may emerge from actual content. Notebook profiles own stable equipment, material, process and effect descriptions; separate entries own experimental evidence. Capabilities pages own curated contextual guidance and discovery, not duplicate profiles. Projects and research views link to studies rather than duplicate their narrative. Native listings are preferred; curated links are acceptable until metadata supports reliable filtering. No mandatory new study types or registries. Exclude technical fixtures from visitor-facing curated views without deleting regression evidence; exclusion from rendering is not privacy.
+## Authoring and presentation
 
-Distinguish installed equipment, tested processes and exploratory possibilities. Initial equipment scope includes xTool X1 (55 W CO2, 20 W diode, 60 W MOPA, 5 W UV), M2 (20 W diode, 3 W IR, inkjet print head), Prusa XL five-toolhead printer, airbrush station, photobooth, imaging, filtration and computational design. Verify inventory and specifications before publication. Material descriptions must not imply universal compatibility. Collaboration is human-directed and subject to material, safety, scheduling, intellectual property and publication agreements.
+Ordinary QMD remains the canonical document. Three approaches coexist without formal document classes:
 
-## Repository architecture
+- Narrative: YAML front matter and ordinary Markdown.
+- Structured: authored data in YAML, with an optional `{{< include ../_template.qmd >}}` in the body.
+- Hybrid: structured data, optional include and custom Markdown sections.
 
-```mermaid
-flowchart TD
- A[xTool Studio] --> B[Independent fabrication workspace]
- B --> C[Explicit import or manual copy/move]
- C --> D[Working studies: independent folders]
- B -. Optional references .-> D
- E[Manual authoring] --> D
- D --> F[Initialize missing QMD]
- F --> G[Synchronize derived YAML]
- G --> D
- D --> H[Read-only validation and generation]
- H --> P[Explicitly selected publication collection]
- P --> I[Quarto render]
- J[Authored studio pages and theme] --> I
- I --> K[docs: static website]
- K --> L[GitHub Pages]
-```
+A group may provide `_metadata.yml` for native inherited Quarto configuration and `_template.qmd` for reusable presentation. Authors can append custom sections or expand the template source into their own QMD. Moving an entry may change the parent template; verify compatibility, preserve or localize presentation if needed. Expansion must preserve relative paths and nested include meaning. Neither operation requires a custom engine.
 
-`local-projects/` is a conventional optional fabrication workspace, not a mandatory intake queue. It may reside within the repository (Git-ignored), elsewhere locally or on shared storage. Intake is explicitly selected. Maintenance selects one study root, defaulting to `notebook/`; external roots are planned. Working studies may be private. Repository `notebook/` contains only resources authorized for public access and may coincide with the working collection. Transfer to publication is explicit and initially manual. A fresh clone must not require external storage. Public Git history is public regardless of Quarto exclusions.
+Prefer native metadata shortcodes, includes, conditional content and listings. For repeated structured lists and tables, prototype Python in an included QMD cell with `echo: false` and `output: asis`. Read the originating document's local YAML using existing ruamel.yaml; verify the execution directory and document path rather than assuming an environment variable exists. Local front matter is not effective inherited Quarto metadata. Emit Markdown, not a parallel HTML document. Rendering must not rewrite sources or import assets. Start with simple functions for optional sections, bullet lists and tables only when repetition warrants them. Verify Python environment, heading/TOC integration, listings and render performance. Narrative QMD must work without Python execution.
 
-### Notebook entry folders
+Quarto owns publication, navigation, search, RSS and layout. CSS/SCSS owns visual styling; EJS may format native listings. No mandatory Jinja2, JavaScript framework, Lua extension, preprocessing pipeline or generated source copies.
 
-A Notebook entry is an independently named directory immediately under the selected collection root, with `index.qmd` and zero or more supporting resources. An uninitialized folder may temporarily lack QMD. Resources may include XS, SVG, PNG, 3MF, photographs, videos, CSV measurements, references and optional roadmaps. Use local relative links. No mandatory sections, types, asset hierarchy or lifecycle. An entry may document an equipment or station profile, material, effect, process, customer project, method, artistic work, investigation, tutorial or informal idea. Multiple projects may coexist. Colocated XS files establish authoritative saved configurations; preserve historical observations. External XS references are optional context, independently managed, and do not contribute automatically to derived metadata. Copy or move a project into a study when its configuration should become study-owned. Renames may require incoming link and URL repair. Descriptive context-subject names are useful but not required. Artifact Builder identifiers may be shared; systems remain independent.
+## LKS and maintenance
 
-Start with one profile per meaningful machine or station; describe component tools within it. Separate tool investigations only when warranted. Use local photographs and native categories; no mandatory taxonomy. The Notebook landing page is not an entry.
+Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; exact syntax remains to be tested. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
 
-The repository root migration is implemented in Quarto at the reviewed HEAD; Python import and initialization still hardcode the former root. Correct those paths and regression tests before using maintenance commands. Retain package and CLI names.
+Keep native import, initialization, inspection, synchronization and validation independent of capture. Intake is explicit and optional; `local-projects/` is conventionally Git-ignored and may be external. Do not scan private workspaces during render or routine maintenance. Copy selected native bytes unchanged; never silently overwrite. Exact hashes establish identical copies; embedded IDs and filenames are clues, not stable identity. Report ambiguity, changes and collisions. Existing legacy commands require grouped-path correction before use.
 
-## Maintenance workflows
+`lowkey_xs` owns read-only native extraction; `lowkey_studies` owns maintenance and optional presentation helpers. Colocated XS files establish saved configurations, not actual execution. External references are independently managed and do not feed derived fabrication metadata. Preserve active device/mode, artwork, visibility, exclusions, profile overrides, material/technology/operation relationships and unknowns; do not infer Cartesian combinations. Preserve native fixtures and extraction regression coverage.
 
-### Import projects
+Future synchronization may maintain an explicitly software-owned `fabrication` YAML namespace from zero or more colocated native files. Preserve authored fields and narrative, report failures without erasing valid metadata, and make unchanged reruns no-ops. Distinguish external project drift, metadata drift and evidence applicability; synchronization is not evidence review. Validation is read-only. Defer advanced schemas and comparisons until needed.
 
-On explicit import, discover XS files in `local-projects/` or an explicitly supplied file or directory, ignoring unrelated files and Windows download metadata. Report absent default intake without creating it; report invalid explicit source. Never implicitly scan private workspaces. Determine whether sources are represented anywhere in the collection, independent of folder names. Identical content establishes an existing copy; embedded IDs and filenames are clues only. IDs may change on ordinary saves; absence of matching ID does not establish unrelatedness. Report ambiguity. Current matching is subject to Phase 9 review. For genuinely new sources create safely normalized stem folders and copy original files unchanged. Never silently overwrite, delete or relocate curated files. Report collisions and changed sources. Import does not initialize QMD; one folder per new source is an initialization convention only.
+## Website and publication
 
-### Initialize studies
+Use native Quarto website rendering to `docs/`, intended Pages source `main:/docs` subject to verification. Preserve CNAME, canonical URL, sitemap, RSS, search and links. STUDIO navbar brand, explicit LLC link and Dark Workshop palette distinguish the sites. Review accessibility, mobile and desktop presentation. Capabilities introduces effects, processes, materials and equipment; Notebook catalogs evidence; Research organizes investigations; Projects may curate local work. Link authoritative entries rather than duplicate them. Distinguish installed equipment, tested processes and exploratory possibilities. Do not imply public walk-in access or guaranteed feasibility.
 
-Create minimal `index.qmd` only where absent, including zero-native-file folders. Supply editable title and ordinary Quarto metadata; do not invent observations or experimental dates. Existing documents remain unchanged.
+Working collections may be external; only explicitly authorized resources enter the public repository. Public Git history is public even if Quarto excludes a page. No private customer designs, student data, credentials or unauthorized assets. Render does not publish by itself; review changes before authorized publication. Licensing remains undecided.
 
-### Synchronize metadata
+## Research and education
 
-Discover zero or more study-owned XS files per study. Do not follow external references. Extract and normalize using shared code. Reconcile designated software-owned YAML, provisionally `fabrication`, with per-file facts and appropriate aggregates. Preserve authored fields, comments where feasible and narrative bytes. Remove stale entries only after successful discovery/extraction; never erase valid metadata on failure. Report errors and avoid misleading partial updates. Deterministic ordering and serialization make unchanged reruns no-ops. Report changes before replacement; provide read-only check mode. Never modify native sources.
-
-### Validate, generate and render
-
-Validation is read-only: source references, metadata consistency, collisions, extraction errors and drift. Generation creates reproducible summaries, cover derivatives and catalogs without overwriting authored resources. Quarto renders the curated collection; rendering does not import or rewrite QMD. Composite maintenance may initialize and synchronize; ingestion remains explicit. Routine validation and rendering must not scan or require private fabrication workspaces. Optional external-reference checks may report unavailable resources without treating them as study-owned failures. Verify publication exclusions, links and assets; review diffs before committing.
-
-## Native fabrication extraction
-
-`lowkey_xs` owns read-only extraction, parameter semantics and within-canvas comparison. `lowkey_studies` owns presentation support and maintenance. Unknowns remain unknown. XS is a portable saved configuration, not proof of execution. Characterize actual archive versions and optional fields before formalizing schemas. Preserve project identity, name, description, notes, reminder flags, cover, equipment, canvases, layers, groups, artwork relationships and effective processing settings where supported. My Space tags may not be portable.
-
-Resolve active device/mode, current artwork IDs, visibility/exclusions, profile bindings and overrides before reporting effective operations. Ignore obsolete bindings for current configurations; preserve diagnostics. Layers may contain multiple technologies; groups may express manufacturing relationships such as sticker source and cutting geometry. Distinguish technology, operation and workflow. One material per XS is a convention, not a guarantee. Unknown codes, units and settings remain unknown. Never infer Cartesian material/technology combinations. Extract comprehensively, present selectively. Preserve M2, X1 and mixed-technology regression fixtures.
-
-Material operations preserve actual material–technology–operation associations. Distinguish configured from physical material, intended from observed effect, and saved settings from evidence-supported recipes. Product and customer studies combine native files, photographs and narrative; reusable product links optional. Material/effect investigations may span projects. ATOMM Materials Lab is an optional destination for selected recipes, not authoritative evidence; no submission integration implied.
-
-## Metadata ownership and drift
-
-Authored title, description, date, categories, material assertions, narrative and observations remain human-owned. Extractable facts belong to native files; synchronized YAML is a cache. Validate comparable assertions; unknown is not contradiction. Preserve authored metadata for zero-file notes. Distinguish optional external-to-study comparisons, study-to-YAML drift and changes affecting evidence applicability. Independently managed external projects need not remain synchronized. SHA-256 detects byte changes; normalized semantic comparisons may identify meaningful changes independent of ZIP timestamps or obsolete bindings. Exact normalization and reviewed baseline representation deferred. Synchronization must not silently acknowledge evidence review. Retain evidence-linked configurations or revision references.
-
-## Research, art, education and safety
-
-Roadmaps express intentions, not completion. Prefer lightweight `roadmap.yaml` with title and desired technologies/materials; preserve detailed UV `roadmap.yml` until explicit migration. Derive coverage from actual associations; distinguish references, attempts, outcomes and repeatability. Missing documentation is not incompatibility. No placeholder per topic.
-
-Research is iterative: questions, references, experiments, observations, interpretation, consolidation and communication. External resources are hypotheses or inspiration, not locally validated recipes. Link and attribute sources. Record physical composition, form, preparation, equipment, focus, settings, evaluation and uncertainty. Characterize processing envelopes and repeatability.
-
-Artistic inquiry includes line, tone, color, texture, form, light, typography, pattern, composition, scale and permanence. Educational resources distinguish general principles, technology-specific concepts and machine-specific procedures; adapt to audience and prerequisites. Require material compatibility, optical safeguards, extraction, fire precautions and appropriate supervision/institutional approval. Exploratory settings are not validated procedures. Support multiple authors; distinguish intellectual authorship from Git commits. Do not expose customer or collaborator designs, embedded notes, private photos, credentials or student information without authorization. Licensing remains undecided.
-
-## Formats and deferred decisions
-
-QMD for narrative/front matter; YAML for roadmaps and structured knowledge; TOML for tooling; CSV for measurements; XS and other native files for fabrication; SVG, PNG, WebP and 3MF for assets; Git for provenance. WSL, Python/uv, pytest, Ruff and Pyright support development. Quarto 1.11.9 is the initial verified rendering version. Pin versions as needed.
-
-Exact external-root configuration, external-reference syntax, YAML schema, registries, identity matching, semantic fingerprints, reviewed baselines, recursive asset discovery, downloadable native files, redirects, evidence grading, CI, licensing and advanced views remain open until justified. The Huffmyer open laboratory notebook remains a design precedent, not a dependency.
+Preserve observations, actual dates, settings, units, physical materials, preparation, equipment, outcomes and uncertainty. Distinguish external inspiration from local evidence and saved configuration from successful fabrication. Optional roadmaps express intentions, not completion; retain the existing detailed UV roadmap. Missing evidence is not incompatibility. Recipes require evidence and limitations; ATOMM Materials Lab is an optional destination. Verify material compatibility, extraction, optical safeguards, fire precautions and appropriate supervision. Support artistic inquiry and educational resources without mandatory schemas or invented results.

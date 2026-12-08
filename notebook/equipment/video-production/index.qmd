@@ -12,6 +12,21 @@ categories:
   - Multimedia
   - Education
   - Documentation
+
+listing:
+  id: equipment-list
+  contents: "../**/index.qmd"
+  include:
+    categories: Equipment
+  sort: "title asc"
+  type: default
+  fields: [title, description]
+  image-height: 150px
+  image-align: right
+  categories: false
+  sort-ui: false
+  filter-ui: false
+
 ---
 
 ## Overview
@@ -122,14 +137,22 @@ Publication should respect privacy, consent, copyright and licensing requirement
 
 ## Related Notebook entries
 
-- [Photo Station](../equipment-photo-station/index.qmd) — still imaging and photographic documentation.
-- [xTool X1](../equipment-xtool-x1/index.qmd) — multi-wavelength laser fabrication.
-- [xTool M2](../equipment-xtool-m2/index.qmd) — laser processing and digital fabrication.
-- [Original Prusa XL](../equipment-prusa-xl5/index.qmd) — additive manufacturing and computational fabrication.
-- [Airbrush Station](../equipment-airbrush-station/index.qmd) — coating and surface finishing.
-- [Woodworking Station](../equipment-woodworking-station/index.qmd) — material preparation and hybrid fabrication.
+:::{#equipment-list}
+:::
+
 
 ## References
 
 - [Canon USA](https://www.usa.canon.com/) — camera product information and support.
 - [TechSmith Camtasia](https://www.techsmith.com/camtasia/) — screen recording and video editing software.
+
+
+## Tests
+
+Notebook: {{< meta studio-notebook >}}
+
+Notebok message: {{< meta studio-notebook-message >}}
+
+Group: {{< meta studio-group >}}
+
+Group message: {{< meta studio-group-message >}}

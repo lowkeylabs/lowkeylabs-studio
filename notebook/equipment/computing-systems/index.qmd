@@ -15,6 +15,21 @@ categories:
   - Computational Design
   - Electronics
   - Networking
+
+listing:
+  id: equipment-list
+  contents: "../**/index.qmd"
+  include:
+    categories: Equipment
+  sort: "title asc"
+  type: default
+  fields: [title, description]
+  image-height: 150px
+  image-align: right
+  categories: false
+  sort-ui: false
+  filter-ui: false
+
 ---
 
 ## Overview
@@ -113,13 +128,9 @@ Network administration, access controls, credentials and detailed infrastructure
 
 ## Related Studio equipment
 
-- [xTool X1](../equipment-xtool-x1/index.qmd) — laser processing and computationally prepared artwork.
-- [xTool M2](../equipment-xtool-m2/index.qmd) — laser fabrication and digital design workflows.
-- [Original Prusa XL](../equipment-prusa-xl5/index.qmd) — additive manufacturing of components, fixtures and enclosures.
-- [Woodworking Station](../equipment-woodworking-station/index.qmd) — physical structures and integrated fabrication.
-- [Airbrush Station](../equipment-airbrush-station/index.qmd) — surface preparation and finishing of fabricated objects.
-- [Photo Station](../equipment-photo-station/index.qmd) — digital imaging and experimental documentation.
-- [Video Production Station](../equipment-video-production/index.qmd) — multimedia production and educational communication.
+:::{#equipment-list}
+:::
+
 
 ## References
 

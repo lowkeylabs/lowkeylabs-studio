@@ -164,3 +164,67 @@ def test_short_circuit() -> None:
     assert not compile_selector("!a and b").matches(metadata)
     with pytest.raises(ValueError, match="Ambiguous"):
         compile_selector("a and b").matches(metadata)
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ("title contains (air,brush)", True),
+        ("title CONTAINSALL (AIR,brush)", True),
+        ("title contains (air,wood)", True),
+        ("title containsall (air,wood)", False),
+        ("title notcontains (wood,metal)", True),
+        ("title notcontains (air,wood)", False),
+        ("title=air", False),
+        ('title contains ("brush station")', True),
+        ("title contains ('air','brush') and not missing", True),
+        ("title contains (wood) or title contains (air)", True),
+        ("unicode contains (STRASSE)", True),
+        ("categories containsall (digital,laser)", True),
+        ("categories contains (42)", False),
+        ("count contains (42)", False),
+        ("missing notcontains (air)", True),
+        ("missing contains (air)", False),
+        ("title contains (air,air)", True),
+    ],
+)
+def test_substring(expression: str, expected: bool) -> None:
+    metadata: dict[str, object] = {
+        "title": "Airbrush Station",
+        "unicode": "Straße",
+        "categories": ["Digital Fabrication", "UV Laser", 42, None],
+        "count": 42,
+    }
+    assert compile_selector(expression).matches(metadata) is expected
+
+
+@pytest.mark.parametrize(
+    "value", [None, [], {}, [None, {}], True, 42, date(2026, 1, 1)]
+)
+def test_substring_nontext(value: object) -> None:
+    metadata = {"title": value}
+    assert not compile_selector("title contains (a)").matches(metadata)
+    assert not compile_selector("title containsall (a)").matches(metadata)
+    assert compile_selector("title notcontains (a)").matches(metadata)
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        'title contains ("")',
+        "title containsall (air,'')",
+        'title notcontains ("")',
+        "title contains (air, brush)",
+        "title contains (air ,brush)",
+        "title contains ( air)",
+        "title contains (air )",
+        "title contains ()",
+        "title contains (air,)",
+        "title contains(air)",
+        "title contains (air",
+        'title or title contains ("")',
+    ],
+)
+def test_invalid_substring(expression: str) -> None:
+    with pytest.raises(SelectorSyntaxError, match="column"):
+        compile_selector(expression)

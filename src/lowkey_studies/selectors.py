@@ -36,6 +36,14 @@ class Selector:
             return not keys
         value = metadata[keys[0]] if keys else None
         items = cast(list[object], value) if isinstance(value, list) else [value]
+        if self.operator in ("contains", "containsall", "notcontains"):
+            strings = [item.casefold() for item in items if isinstance(item, str)]
+            found = [any(term in item for item in strings) for term in self.values]
+            if self.operator == "containsall":
+                return all(found)
+            if self.operator == "notcontains":
+                return not any(found)
+            return any(found)
         actual = {text for item in items if (text := _scalar(item)) is not None}
         expected = set(self.values)
         if self.operator in ("=", "allin"):
@@ -161,14 +169,19 @@ class _Parser:
         for operator in ("!=", "="):
             if self.take(operator):
                 return Selector(field, operator, self.values())
-        keyword = self.pattern(r"(?i)\s+(allin|notin|in)\s+")
+        keyword = self.pattern(
+            r"(?i)\s+(allin|notin|in|containsall|notcontains|contains)\s+"
+        )
         if keyword is not None:
             if not self.take("("):
                 raise self.error("Expected opening parenthesis")
             values = self.values()
             if not self.take(")"):
                 raise self.error("Expected closing parenthesis")
-            return Selector(field, keyword.strip().casefold(), values)
+            operator = keyword.strip().casefold()
+            if operator in ("contains", "containsall", "notcontains") and "" in values:
+                raise self.error("Empty substring is not allowed")
+            return Selector(field, operator, values)
         return Selector(field, "exists")
 
 

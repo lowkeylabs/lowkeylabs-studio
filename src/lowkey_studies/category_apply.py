@@ -1,6 +1,8 @@
 """Explicit application of a previously calculated category plan."""
 
 from pathlib import Path
+from stat import S_IMODE
+from tempfile import NamedTemporaryFile
 
 from lowkey_studies.category_preview import CategoryPreview
 from lowkey_studies.discovery import NOTEBOOK_ROOT, checked_directory
@@ -24,5 +26,23 @@ def apply_categories(repository_root: Path, plan: CategoryPreview) -> int:
     for path, before, after in pending:
         if path.is_symlink() or path.read_bytes() != before:
             raise ValueError(f"Document changed since preview: {path}")
-        path.write_bytes(after)
+        _replace_document(path, before, after)
     return len(pending)
+
+
+def _replace_document(path: Path, before: bytes, after: bytes) -> None:
+    """Stage complete bytes beside the original before atomic replacement."""
+    mode = S_IMODE(path.stat().st_mode)
+    temporary: Path | None = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, prefix=".lks-", delete=False) as file:
+            temporary = Path(file.name)
+            file.write(after)
+        temporary.chmod(mode)
+        checked_directory(path.parent)
+        if path.is_symlink() or not path.is_file() or path.read_bytes() != before:
+            raise ValueError(f"Document changed since preview: {path}")
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)

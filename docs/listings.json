@@ -2,6 +2,8 @@
   {
     "listing": "/notebook/index.html",
     "items": [
+      "/notebook/notes/cli-acceptance-test-2/index.html",
+      "/notebook/notes/cli-accptance-test/index.html",
       "/notebook/examples/mopa-copper-coloration/index.html",
       "/notebook/examples/mopa-copper-deep-engrave/index.html",
       "/notebook/examples/mopa-copper-pendant/index.html",

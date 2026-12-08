@@ -1,0 +1,12 @@
+---
+title: CLI acceptance test
+author: lowkeylabs
+description: "description goes here"
+categories:
+- Engraving
+- Photography
+- Woodworking
+#image:
+---
+
+{{< include ../_template.qmd >}}

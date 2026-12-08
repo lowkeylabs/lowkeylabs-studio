@@ -136,7 +136,7 @@ docs/                  # generated website
 | `make import-projects SOURCE=path` | Legacy explicit import |
 | `make init-studies` | Legacy missing-QMD initialization |
 
-`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation and moving remain planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
+`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation and category inventory are available; moving remains planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
 
 ## Publication
 
@@ -158,3 +158,19 @@ lks --filter 'title contains (air,brush)' --filter group=equipment
 ```
 
 Python: `query_entries(Path("notebook"), "categories=UV", "group=examples")` from `lowkey_studies.notebook`. Multiple expressions combine with AND. The derived `group` is the first relative directory component and overrides authored group only for evaluation. Queries use local metadata, not inherited Quarto metadata.
+
+## Interactive capture and categories
+
+```bash
+uv run --locked lks --new
+uv run --locked lks --new "UV copper deep engrave"
+uv run --locked lks --categories
+uv run --locked lks --filter group=examples --categories
+```
+
+New notes use `notebook/notes/_index.qmd`. An optional name determines
+the slug and default title; otherwise a timestamp folder is used. Prompts
+resolve before creation. Select categories by comma-separated IDs or names;
+new names are accepted. Ctrl+C or EOF aborts without creating an entry.
+Creation cannot be combined with filters or category inventory. Category IDs
+are temporary display identifiers. Category maintenance remains planned.

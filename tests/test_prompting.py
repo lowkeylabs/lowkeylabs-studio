@@ -15,7 +15,7 @@ def test_prompt_note(tmp_path: Path) -> None:
     template = notes / "_index.qmd"
     source = (
         b"---\ntitle: prompt # keep\nauthor: lowkeylabs\n"
-        b"categories: [prompt]\noverview: prompt\n---\n\nBody\r\n"
+        b"categories: [prompt]\ndescription: prompt\n---\n\nBody\r\n"
     )
     template.write_bytes(source)
     answers = iter(["", "UV, Copper", ""])
@@ -25,8 +25,12 @@ def test_prompt_note(tmp_path: Path) -> None:
         "title": "New Note",
         "author": "lowkeylabs",
         "categories": ["UV", "Copper"],
-        "overview": None,
+        "description": None,
     }
+    assert b'title: "New Note"' in document.read_bytes()
+    assert b"author: lowkeylabs" in document.read_bytes()
+    assert b'"UV"' in document.read_bytes()
+    assert b'"Copper"' in document.read_bytes()
     assert b"# keep" in document.read_bytes()
     assert document.read_bytes().endswith(b"\n\nBody\r\n")
     assert template.read_bytes() == source
@@ -55,3 +59,17 @@ def test_category_selection(tmp_path: Path) -> None:
     document = prompt_note(tmp_path, "New", ask=lambda _: next(answers))
     assert read_frontmatter(document)["categories"] == ["UV", "Copper", "New"]
     assert document.parent.name == "new"
+
+
+@pytest.mark.parametrize("answer", ["true", "2026-12-08", "a: b", 'He said "yes"'])
+def test_prompted_strings_are_double_quoted(tmp_path: Path, answer: str) -> None:
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    (notes / "_index.qmd").write_text(
+        '---\ntitle: "prompt"\ndescription: prompt\n# image: "image.png"\n---\n'
+    )
+    answers = iter(["", answer])
+    document = prompt_note(tmp_path, "Example", ask=lambda _: next(answers))
+    assert read_frontmatter(document)["description"] == answer
+    assert 'description: "' in document.read_text()
+    assert '# image: "image.png"' in document.read_text()

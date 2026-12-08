@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import cast
 
 from ruamel.yaml import YAML
+from ruamel.yaml.scalarstring import DoubleQuotedScalarString
 
 from lowkey_studies.categories import list_categories
 from lowkey_studies.creation import create_note
@@ -38,7 +39,7 @@ def prompt_note(
                 answer = ask(f"{label}{suffix}: ").strip() or default
                 if key == "title" and not answer:
                     raise ValueError("Title is required")
-                metadata[key] = answer
+                metadata[key] = DoubleQuotedScalarString(answer) if answer else None
             elif value == ["prompt"]:
                 categories = (
                     list_categories(notebook_root) if key == "categories" else ()
@@ -63,7 +64,9 @@ def prompt_note(
                     selected.setdefault(
                         item.casefold(), known.get(item.casefold(), item)
                     )
-                metadata[key] = list(selected.values())
+                metadata[key] = [
+                    DoubleQuotedScalarString(item) for item in selected.values()
+                ]
         title = metadata.get("title")
         if not isinstance(title, str) or not title.strip():
             raise ValueError("Title is required")

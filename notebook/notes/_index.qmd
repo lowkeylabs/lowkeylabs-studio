@@ -3,8 +3,7 @@ title: prompt
 author: lowkeylabs
 description: prompt
 categories: [prompt]
-overview: prompt
-image:
+#image:
 ---
 
 {{< include ../_template.qmd >}}

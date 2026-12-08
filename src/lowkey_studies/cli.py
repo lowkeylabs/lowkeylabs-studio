@@ -4,11 +4,13 @@ from pathlib import Path
 
 import click
 
+from lowkey_studies.categories import list_categories
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
 from lowkey_studies.inspection import inspect_project
 from lowkey_studies.notebook import query_entries
+from lowkey_studies.prompting import prompt_note
 
 
 @click.group(invoke_without_command=True)
@@ -16,17 +18,53 @@ from lowkey_studies.notebook import query_entries
 @click.option(
     "--filter", "expressions", multiple=True, help="Metadata selector (repeatable)."
 )
+@click.option("--categories", is_flag=True, help="List categories and usage counts.")
+@click.option(
+    "--new",
+    "new_name",
+    is_flag=False,
+    flag_value="",
+    default=None,
+    help="Create a note, optionally supplying a name.",
+)
 @click.pass_context
 def cli(
-    ctx: click.Context, repository_root: Path, expressions: tuple[str, ...]
+    ctx: click.Context,
+    repository_root: Path,
+    expressions: tuple[str, ...],
+    categories: bool,
+    new_name: str | None,
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
     if ctx.invoked_subcommand is not None:
         if expressions:
             raise click.UsageError("--filter is only supported for Notebook listing.")
+        if categories or new_name is not None:
+            raise click.UsageError("Capture options cannot be used with subcommands.")
         return
+    if new_name is not None and (categories or expressions):
+        raise click.UsageError(
+            "--new cannot be combined with --categories or --filter."
+        )
+    root = repository_root / NOTEBOOK_ROOT
     try:
-        entries = query_entries(repository_root / NOTEBOOK_ROOT, *expressions)
+        if new_name is not None:
+            document = prompt_note(root, new_name or None)
+            click.echo(f"created: {document}")
+            return
+        if categories:
+            inventory = list_categories(root, *expressions)
+            if not inventory:
+                click.echo("No categories found.")
+                return
+            width = max(8, *(len(item.name) for item in inventory))
+            click.echo(f"{'ID':>3}  {'CATEGORY':<{width}}  COUNT")
+            for number, item in enumerate(inventory, 1):
+                click.echo(f"{number:>3}  {item.name:<{width}}  {item.count:>5}")
+            return
+        entries = query_entries(root, *expressions)
+    except (EOFError, KeyboardInterrupt) as exc:
+        raise click.Abort() from exc
     except (OSError, ValueError) as exc:
         raise click.ClickException(str(exc)) from exc
     if not entries:

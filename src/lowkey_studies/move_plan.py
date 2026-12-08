@@ -15,7 +15,9 @@ class MovePlan:
     destination: Path
 
 
-def _plan(notebook_root: Path, selection: Path, destination: Path) -> MovePlan:
+def plan_relocation(
+    notebook_root: Path, selection: Path, destination: Path
+) -> MovePlan:
     root = checked_directory(notebook_root)
     source = select_entry(root, selection).path
     if destination.is_absolute() or not destination.parts or ".." in destination.parts:
@@ -35,11 +37,11 @@ def _plan(notebook_root: Path, selection: Path, destination: Path) -> MovePlan:
 
 def plan_move(notebook_root: Path, selection: Path, parent: Path) -> MovePlan:
     """Plan relocation into an existing directory, retaining the folder name."""
-    return _plan(notebook_root, selection, parent / selection.name)
+    return plan_relocation(notebook_root, selection, parent / selection.name)
 
 
 def plan_rename(notebook_root: Path, selection: Path, name: str) -> MovePlan:
     """Plan a literal folder rename within the current parent directory."""
     if not name.strip() or name in (".", "..") or "/" in name or "\\" in name:
         raise ValueError(f"Expected a single folder name: {name}")
-    return _plan(notebook_root, selection, selection.parent / name)
+    return plan_relocation(notebook_root, selection, selection.parent / name)

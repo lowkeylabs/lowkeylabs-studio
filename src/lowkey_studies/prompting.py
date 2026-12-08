@@ -3,15 +3,13 @@
 import csv
 from collections.abc import Callable
 from datetime import datetime
-from io import StringIO
 from pathlib import Path
-from typing import cast
 
-from ruamel.yaml import YAML
 from ruamel.yaml.scalarstring import DoubleQuotedScalarString
 
 from lowkey_studies.categories import list_categories
 from lowkey_studies.creation import create_note
+from lowkey_studies.frontmatter import edit_frontmatter
 
 
 def prompt_note(
@@ -24,13 +22,7 @@ def prompt_note(
 ) -> Path:
     """Resolve top-level prompt markers in template order before writing."""
 
-    def populate(source: bytes) -> bytes:
-        lines = source.splitlines(keepends=True)
-        end = next(i for i in range(1, len(lines)) if lines[i].rstrip() == b"---")
-        yaml = YAML()
-        yaml.preserve_quotes = True
-        loaded: object = yaml.load(b"".join(lines[1:end]).decode("utf-8"))  # pyright: ignore[reportUnknownMemberType]
-        metadata = cast(dict[str, object], loaded)
+    def edit(metadata: dict[str, object]) -> None:
         for key, value in metadata.items():
             label = key.replace("-", " ").replace("_", " ").capitalize()
             if value == "prompt":
@@ -70,11 +62,8 @@ def prompt_note(
         title = metadata.get("title")
         if not isinstance(title, str) or not title.strip():
             raise ValueError("Title is required")
-        output = StringIO()
-        yaml.dump(metadata, output)  # pyright: ignore[reportUnknownMemberType]
-        header = output.getvalue().encode("utf-8")
-        if lines[0].endswith(b"\r\n"):
-            header = header.replace(b"\n", b"\r\n")
-        return lines[0] + header + b"".join(lines[end:])
+
+    def populate(source: bytes) -> bytes:
+        return edit_frontmatter(source, edit)
 
     return create_note(notebook_root, name, now=now, populate=populate)

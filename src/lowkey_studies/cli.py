@@ -13,6 +13,9 @@ from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
 from lowkey_studies.inspection import inspect_project
+from lowkey_studies.move_apply import apply_move
+from lowkey_studies.move_impact import inspect_move
+from lowkey_studies.move_plan import plan_move, plan_rename
 from lowkey_studies.notebook import query_entries
 from lowkey_studies.prompting import prompt_note
 
@@ -29,10 +32,12 @@ from lowkey_studies.prompting import prompt_note
     default=None,
     help="List categories or select names for maintenance.",
 )
+@click.option("--entry", type=click.Path(path_type=Path), default=None)
+@click.option("--move", type=click.Path(path_type=Path), default=None)
 @click.option("--rename", type=str, default=None)
 @click.option("--merge", type=str, default=None)
 @click.option("--remove", is_flag=True)
-@click.option("--apply", is_flag=True, help="Apply proposed category changes.")
+@click.option("--apply", is_flag=True, help="Apply proposed maintenance changes.")
 @click.option(
     "--new",
     "new_name",
@@ -47,6 +52,8 @@ def cli(
     repository_root: Path,
     expressions: tuple[str, ...],
     categories: str | None,
+    entry: Path | None,
+    move: Path | None,
     rename: str | None,
     merge: str | None,
     remove: bool,
@@ -54,6 +61,27 @@ def cli(
     new_name: str | None,
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    relocation = entry is not None or move is not None
+    if relocation:
+        if (
+            entry is None
+            or (move is None) == (rename is None)
+            or categories is not None
+            or expressions
+            or new_name is not None
+            or merge is not None
+            or remove
+            or ctx.invoked_subcommand is not None
+        ):
+            raise click.UsageError(
+                "Entry relocation requires --entry and exactly one of --move or "
+                "--rename, without other selection or capture options."
+            )
+        try:
+            _relocate(repository_root, entry, move, rename, apply)
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        return
     actions = sum((rename is not None, merge is not None, remove))
     maintenance = actions > 0 or apply or bool(categories)
     if maintenance and (
@@ -70,9 +98,7 @@ def cli(
             raise click.UsageError("Capture options cannot be used with subcommands.")
         return
     if new_name is not None and (categories is not None or expressions):
-        raise click.UsageError(
-            "--new cannot be combined with --categories or --filter."
-        )
+        raise click.UsageError("--new cannot be used with --categories or --filter.")
     root = repository_root / NOTEBOOK_ROOT
     try:
         if new_name is not None:
@@ -134,8 +160,44 @@ def cli(
         return
     width = max(4, *(len(entry.path.as_posix()) for entry in entries))
     click.echo(f"{'ID':>3}  {'PATH':<{width}}  TITLE")
-    for number, entry in enumerate(entries, start=1):
-        click.echo(f"{number:>3}  {entry.path.as_posix():<{width}}  {entry.title}")
+    for number, item in enumerate(entries, start=1):
+        click.echo(f"{number:>3}  {item.path.as_posix():<{width}}  {item.title}")
+
+
+def _relocate(
+    repository_root: Path,
+    entry: Path,
+    move: Path | None,
+    rename: str | None,
+    apply: bool,
+) -> None:
+    root = repository_root / NOTEBOOK_ROOT
+    if move is not None:
+        plan = plan_move(root, entry, move)
+    elif rename is not None:
+        plan = plan_rename(root, entry, rename)
+    else:
+        raise ValueError("Missing relocation action")
+    impact = inspect_move(repository_root, plan)
+    click.echo(f"Source: {plan.source}")
+    click.echo(f"Destination: {plan.destination}")
+    for change in impact.urls:
+        click.echo(f"URL: {change.before} -> {change.after}")
+    for reference in impact.references:
+        click.echo(
+            f"Potential {reference.kind} reference: "
+            f"{reference.path}:{reference.line}: {reference.target}"
+        )
+    click.echo("Inherited metadata before:")
+    for metadata in impact.metadata_before:
+        click.echo(f"  {metadata}")
+    click.echo("Inherited metadata after:")
+    for metadata in impact.metadata_after:
+        click.echo(f"  {metadata}")
+    click.echo("Review reference hints and inherited presentation manually.")
+    if apply:
+        apply_move(root, plan)
+    click.echo(f"Folders moved: {int(apply)}")
 
 
 @cli.command("import-projects")

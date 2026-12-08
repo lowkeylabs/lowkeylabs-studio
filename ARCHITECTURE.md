@@ -51,7 +51,7 @@ Quarto owns publication, navigation, search, RSS and layout. CSS/SCSS owns visua
 
 ## LKS and maintenance
 
-Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; listing, capture and category maintenance are implemented; folder moves remain planned. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
+Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; listing, capture, category maintenance and whole-folder relocation are implemented. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
 
 Keep native import, initialization, inspection, synchronization and validation independent of capture. Intake is explicit and optional; `local-projects/` is conventionally Git-ignored and may be external. Do not scan private workspaces during render or routine maintenance. Copy selected native bytes unchanged; never silently overwrite. Exact hashes establish identical copies; embedded IDs and filenames are clues, not stable identity. Report ambiguity, changes and collisions. Legacy maintenance retains its grouped discovery scope.
 
@@ -81,4 +81,8 @@ The independent selector engine in `lowkey_studies.selectors` is specified in [S
 
 `notebook.py` discovers and queries entries using `selectors.py`; `categories.py` derives inventory. `creation.py` copies `notes/_index.qmd`; `prompting.py` resolves top-level prompt markers before creation. The creation template differs from the optional render-time `_template.qmd`.
 
-`frontmatter.py` provides read-only parsing and in-memory round-trip editing. `category_edit.py` transforms values; `category_preview.py` computes exact before/after bytes and conservative reference hints; `category_apply.py` checks paths and original bytes before writing. `cli.py` orchestrates these APIs. Preview is default; application is explicit. No reference is rewritten automatically. Writes are currently non-atomic and batches are not transactional; N3.8.2 will harden individual writes.
+`frontmatter.py` provides read-only parsing and in-memory round-trip editing. `category_edit.py` transforms values; `category_preview.py` computes exact before/after bytes and conservative reference hints; `category_apply.py` checks paths and original bytes before writing. `cli.py` orchestrates these APIs. Preview is default; application is explicit. No reference is rewritten automatically. Replacement is atomic per document using a temporary sibling file with preserved permission bits; batches are not transactional.
+
+## Implemented whole-folder curation
+
+`notebook.select_entry` selects exact Notebook-relative paths. `move_plan.py` validates relocation, `move_impact.py` reports conventional URLs, simple reference hints and ancestor metadata files, and `move_apply.py` revalidates and renames the complete directory. The CLI uses `--entry PATH --move PARENT` or `--entry PATH --rename NAME`, previewing by default; append `--apply` to execute. No content rewriting, implicit directory creation, copy/delete fallback or rendering. Plans are path-based, not snapshots. Native rename assumes no concurrent filesystem changes; advisory impact reporting is not exhaustive. See [CURATION.md](CURATION.md).

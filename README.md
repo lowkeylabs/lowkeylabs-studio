@@ -136,7 +136,7 @@ docs/                  # generated website
 | `make import-projects SOURCE=path` | Legacy explicit import |
 | `make init-studies` | Legacy missing-QMD initialization |
 
-`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation and category inventory are available; moving remains planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
+`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation, category inventory and whole-folder relocation are available. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
 
 ## Publication
 
@@ -184,4 +184,15 @@ lks --categories Obsolete --remove
 lks --categories UV --rename "UV Laser" --apply
 ```
 
-Preview is default. Append `--apply` to write; each invocation replans. Use names, not IDs. Filters and creation cannot accompany maintenance. Review reference hints manually, review Git diffs and render separately. Current writes are non-atomic and batches may partially succeed. See [CATEGORIES.md](CATEGORIES.md). User verified 327 tests, Ruff, Pyright and manual acceptance through N3.7.4.
+Preview is default. Append `--apply` to write; each invocation replans. Use names, not IDs. Filters and creation cannot accompany maintenance. Review reference hints manually, review Git diffs and render separately. Replacement is atomic per document; batches may partially succeed. See [CATEGORIES.md](CATEGORIES.md). Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 tests, Ruff, Pyright and manual acceptance passing through N4.5 (Python 3.14.6). Groups are optional conventions.
+
+## Entry curation
+
+```bash
+lks --entry notes/copper-pendant --move fabrications
+lks --entry notes/copper-pendant --move fabrications --apply
+lks --entry fabrications/copper-pendant --rename mopa-copper-pendant
+lks --entry fabrications/copper-pendant --rename mopa-copper-pendant --apply
+```
+
+Use exact Notebook-relative paths from the listing, not numeric IDs. The destination parent must exist; `--move .` targets the Notebook root. Preview reports potential URL, link and inheritance changes. Apply replans and moves the whole directory without editing its contents. Avoid concurrent changes; review links and render separately. See [CURATION.md](CURATION.md).

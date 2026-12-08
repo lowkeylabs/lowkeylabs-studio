@@ -51,6 +51,6 @@ Be concise and practical. Avoid premature scaffolding. Ask only materially neces
 
 Reuse the shared selector grammar in SELECTORS.md and Notebook query API for CLI and future QMD listings. Do not implement parallel filtering semantics in presentation code.
 
-## N3 closeout baseline
+## N3/N4 closeout baseline
 
-At reviewed HEAD `5eea2d4dc8e2ca5b3c0410dfaf3fdb2c715dc207`, the user reports 327 tests, Ruff, Pyright and manual acceptance passing through N3.7.4. Consult current HEAD on each resume. Category maintenance previews by default and requires explicit apply; never rewrite references implicitly. Preserve body bytes and unrelated metadata. Report non-atomic writes and partial batch risks until hardened. Complete N3.8.2 before N4.
+Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 tests, Ruff, Pyright and manual acceptance passing through N4.5 (Python 3.14.6). Groups are optional conventions. Consult current HEAD on each resume. Category maintenance and entry relocation preview by default and require explicit apply. Category replacement is atomic per document, not transactional across a batch. Relocation uses native directory rename and assumes no concurrent filesystem changes. Review advisory references manually; never rewrite them implicitly. See CATEGORIES.md and CURATION.md. N4.6 documentation acceptance precedes N5.

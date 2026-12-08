@@ -14,6 +14,8 @@
 
 **Curation:** explicitly move a complete entry folder, preserving authored content and local assets. Review collisions, URLs, inbound links and inherited presentation.
 
+**Canonical entry selection:** exact Notebook-relative entry directory, not a display ID. **Relocation plan:** validated source and destination paths, not a content snapshot. **Relocation impact:** advisory report of conventional URL changes, potential references and external ancestor metadata paths. **Relocation application:** explicit revalidation and native whole-directory rename.
+
 **Category:** authored semantic metadata independent of group location.
 
 **Category inventory:** case-insensitive counts of distinct entries. **Category transformation:** explicit rename, merge, removal or capitalization normalization. **Category preview:** proposed document bytes and potential reference hints, without writes. **Application:** explicitly authorized writes after checking paths and original bytes.

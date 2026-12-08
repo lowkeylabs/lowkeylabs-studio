@@ -4,14 +4,14 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `5eea2d4dc8e2ca5b3c0410dfaf3fdb2c715dc207`. User reported 327 tests, Ruff, Pyright and manual acceptance passing through N3.7.4. Groups are optional conventions.
+Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 tests, Ruff, Pyright and manual acceptance passing through N4.5 (Python 3.14.6). Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
 - [x] N0 Review and accept the five revised foundational documents together.
 - [x] N1 Migrate existing authorized entries to `notebook/{notes,equipment,examples,fabrications,studies}/<entry>/`. Preserve assets and native files; distinguish external examples from local fabrications using actual evidence. Repair links and render/resource rules. Use native listings with explicit entry depth; complete Notebook catalog includes equipment. Verify landing pages/templates are not entries.
 - [x] N2 Correct legacy Python root and entry-depth assumptions in import, matching and initialization; retain package and CLI names and read-only inspection. Audit tests and run `make verify`.
-- [ ] N3 Add LKS listing, filtering and template-driven capture. Paths are canonical; numeric IDs are display-only until safe selection is implemented.
+- [x] N3 Add LKS listing, filtering and template-driven capture. Paths are canonical; numeric IDs are display-only until safe selection is implemented.
   - [x] N3.1 Recursive read-only listing of regular index.qmd files at any depth, excluding root landing page and symlinks. Verified locally.
   - [x] N3.2 Reusable metadata selectors and Notebook queries.
     - [x] N3.2.1 Predicate grammar.
@@ -28,11 +28,23 @@ Reviewed HEAD: `5eea2d4dc8e2ca5b3c0410dfaf3fdb2c715dc207`. User reported 327 tes
     - [x] N3.7.2 Rename, merge and remove categories with case-insensitive matching and deduplication.
     - [x] N3.7.3 Preview changes and report references in listings and selectors; no implicit rewrites.
     - [x] N3.7.4 CLI integration, explicit apply and acceptance tests.
-  - [ ] N3.8 Closeout before N4.
-    - [ ] N3.8.1 Documentation reconciliation; acceptance pending.
-    - [ ] N3.8.2 Atomic per-document replacement, permissions, cleanup and failure tests.
+  - [x] N3.8 Implementation closeout; documentation reconciled in N4.6.
+    - [x] N3.8.1 Initial documentation reconciliation; superseded by N4.6.
+    - [x] N3.8.2 Atomic per-document replacement, permissions, cleanup and failure tests.
 - [ ] N4 Add explicit whole-folder curation between arbitrary directories. Preserve bytes, reject collisions, report link/URL and inherited-template implications. Manual moves remain supported.
+  - [x] N4.1 Canonical entry selection (338 tests).
+  - [x] N4.2 Move and rename planning (354 tests).
+  - [x] N4.3 Advisory impact reporting (359 tests).
+  - [x] N4.4 Explicit application (368 tests).
+  - [x] N4.5 CLI integration (379 tests).
+  - [ ] N4.6 Combined N3/N4 documentation closeout; acceptance pending.
 - [ ] N5 Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
+  - [ ] N5.1 Minimal native include proof of concept.
+  - [ ] N5.2 Verify Python execution context and originating document identification.
+  - [ ] N5.3 Read local YAML and emit Markdown.
+  - [ ] N5.4 Reuse Notebook queries for optional related-entry sections.
+  - [ ] N5.5 Verify narrative, structured and hybrid rendering, links, headings, TOC, listings and source immutability.
+  - [ ] N5.6 Document verified authoring workflow and close N5.
 
 Acceptance: ordinary note capture and curation work without XS, Python document execution or a template. Existing entries render and assets remain intact. No implicit private workspace scans or publication. Document actual commands and verification.
 

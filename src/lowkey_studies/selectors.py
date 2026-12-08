@@ -4,7 +4,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
-from typing import cast
+from typing import Protocol, cast
 
 
 class SelectorSyntaxError(ValueError):
@@ -45,6 +45,27 @@ class Selector:
         if self.operator in ("!=", "notin"):
             return not bool(expected & actual)
         raise ValueError(f"Unknown selector operator: {self.operator}")
+
+
+class CompiledSelector(Protocol):
+    """Public evaluation interface for predicates and Boolean expressions."""
+
+    def matches(self, metadata: Mapping[str, object]) -> bool:
+        """Evaluate against metadata."""
+        ...
+
+
+@dataclass(frozen=True)
+class _Boolean:
+    operator: str
+    operands: tuple[CompiledSelector, ...]
+
+    def matches(self, metadata: Mapping[str, object]) -> bool:
+        if self.operator == "not":
+            return not self.operands[0].matches(metadata)
+        if self.operator == "and":
+            return all(operand.matches(metadata) for operand in self.operands)
+        return any(operand.matches(metadata) for operand in self.operands)
 
 
 class _Parser:
@@ -103,12 +124,38 @@ class _Parser:
             values.append(self.value())
         return tuple(values)
 
+    def disjunction(self) -> CompiledSelector:
+        operands = [self.conjunction()]
+        while self.pattern(r"(?i)\s+or\s+") is not None:
+            operands.append(self.conjunction())
+        return operands[0] if len(operands) == 1 else _Boolean("or", tuple(operands))
+
+    def conjunction(self) -> CompiledSelector:
+        operands = [self.unary()]
+        while self.pattern(r"(?i)\s+and\s+") is not None:
+            operands.append(self.unary())
+        return operands[0] if len(operands) == 1 else _Boolean("and", tuple(operands))
+
+    def unary(self) -> CompiledSelector:
+        if self.pattern(r"(?i)not\s+") is not None:
+            return _Boolean("not", (self.unary(),))
+        if self.take("("):
+            self.pattern(r"\s+")
+            selector = self.disjunction()
+            self.pattern(r"\s+")
+            if not self.take(")"):
+                raise self.error("Expected closing parenthesis")
+            return selector
+        return self.predicate()
+
     def predicate(self) -> Selector:
         absent = self.take("!")
         field = self.pattern(r"[^\s,()=!\"'\\]+")
         if field is None:
             raise self.error("Expected a field name")
         field = field.casefold()
+        if field in ("and", "or", "not"):
+            raise self.error("Reserved Boolean keyword cannot be a field")
         if absent:
             return Selector(field, "absent")
         for operator in ("!=", "="):
@@ -125,10 +172,13 @@ class _Parser:
         return Selector(field, "exists")
 
 
-def compile_selector(expression: str) -> Selector:
-    """Compile a single predicate; reject unconsumed input."""
+def compile_selector(expression: str) -> CompiledSelector:
+    """Compile a Boolean expression; reject unconsumed input."""
     parser = _Parser(expression)
-    selector = parser.predicate()
+    try:
+        selector = parser.disjunction()
+    except RecursionError as exc:
+        raise parser.error("Selector nesting too deep") from exc
     if parser.position != len(expression):
         raise parser.error("Unexpected input")
     return selector

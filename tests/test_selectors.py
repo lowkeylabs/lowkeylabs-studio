@@ -86,7 +86,6 @@ def test_ambiguous_key() -> None:
         "tools =UV",
         "tools= UV",
         "tools !=UV",
-        "tools=UV or tools=MOPA",
         "!tools=UV",
         "tools==UV",
     ],
@@ -102,3 +101,66 @@ def test_quoted_literals() -> None:
     )
     assert compile_selector("tools in ('and','a(b)')").matches({"tools": "a(b)"})
     assert compile_selector(r'author="A\"B"').matches({"author": 'A"B'})
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ("a or b and c", True),
+        ("(a or b) and c", False),
+        ("not a and b", False),
+        ("not (a and b)", True),
+        ("not not a", True),
+        ("a AND NOT b", True),
+        ("((a))", True),
+        ("a or b or c", True),
+        ("a and a and !b", True),
+        ("tools in (UV,MOPA) and a", True),
+        ("tools=UV,MOPA or b", False),
+        ('label="a and b" and a', True),
+        ("( a )", True),
+        ("a or (b and (c or a))", True),
+        ("tools=or", False),
+        ("not tools!=UV", True),
+    ],
+)
+def test_boolean(expression: str, expected: bool) -> None:
+    metadata: dict[str, object] = {
+        "a": True,
+        "tools": ["UV"],
+        "label": "a and b",
+    }
+    assert compile_selector(expression).matches(metadata) is expected
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "a and",
+        "a or ",
+        "not",
+        "not ",
+        "a and or b",
+        "(a",
+        "a)",
+        "()",
+        "a and(b)",
+        "(a)or b",
+        "a or tools=UV, MOPA",
+        "a or tools in (UV, MOPA)",
+        " a",
+        "a ",
+        "a or b garbage",
+    ],
+)
+def test_invalid_boolean(expression: str) -> None:
+    with pytest.raises(SelectorSyntaxError, match="column"):
+        compile_selector(expression)
+
+
+def test_short_circuit() -> None:
+    metadata = {"a": True, "B": "x", "b": "y"}
+    assert compile_selector("a or b").matches(metadata)
+    assert not compile_selector("!a and b").matches(metadata)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        compile_selector("a and b").matches(metadata)

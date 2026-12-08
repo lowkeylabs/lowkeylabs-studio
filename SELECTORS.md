@@ -1,4 +1,4 @@
-# Metadata selectors — N3.2.1
+# Metadata selectors — N3.2.2
 
 The independent `lowkey_studies.selectors` module exposes `compile_selector(expression)` and a compiled selector with `matches(metadata)`. It requires no CLI, filesystem or Quarto dependency. The mapping is not modified.
 
@@ -23,4 +23,26 @@ selector = compile_selector('tools="UV Laser",MOPA')
 assert selector.matches({"tools": ["UV Laser", "MOPA"]})
 ```
 
-N3.2.2 will add Boolean composition and grouping. N3.2.3 will integrate Notebook queries and CLI options. This slice does not change the CLI or native Quarto listings. Local full verification is pending; do not mark N3.2 complete yet.
+## Boolean composition
+
+Precedence is `not`, then `and`, then `or`. Parentheses override precedence.
+Keywords are case-insensitive and require whitespace between operands; `not`
+requires following whitespace. Whitespace immediately inside Boolean grouping
+parentheses is optional, unlike set parentheses. `and`, `or`, and `not` are
+reserved field names but remain valid predicate values. Evaluation short-circuits
+from left to right; ambiguous keys in unevaluated branches do not raise errors.
+The entire expression is parsed before evaluation, including skipped branches.
+
+```python
+selector = compile_selector(
+    "(tools=UV or tools=MOPA) and not categories=Equipment"
+)
+assert selector.matches({"tools": ["UV"]})
+```
+
+The public return interface is `CompiledSelector`, with `matches(metadata)`.
+Single predicates still use the existing immutable `Selector` implementation.
+N3.2.1 was verified locally by the user (184 repository tests, Ruff and Pyright).
+N3.2.3 will integrate Notebook queries and CLI options. This slice does not
+change the CLI or native Quarto listings. Full local verification of N3.2.2
+is pending; do not mark N3.2 complete yet.

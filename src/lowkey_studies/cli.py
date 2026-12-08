@@ -13,14 +13,34 @@ from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
 from lowkey_studies.inspection import inspect_project
+from lowkey_studies.listing_cache import clear_listing, load_listing, save_listing
 from lowkey_studies.move_apply import apply_move
 from lowkey_studies.move_impact import inspect_move
 from lowkey_studies.move_plan import plan_move, plan_rename
 from lowkey_studies.notebook import query_entries
+from lowkey_studies.numeric_selection import select_ids
 from lowkey_studies.prompting import prompt_note
 
 
-@click.group(invoke_without_command=True)
+class NotebookGroup(click.Group):
+    """Translate a leading numeric selector into a root option."""
+
+    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+        # Probe using the normal group parser, without invoking any callbacks.
+        probe = click.Context(self, resilient_parsing=True)
+        click.Command.parse_args(self, probe, list(args))
+        remaining = probe.args
+        if remaining and remaining[0][:1].isdigit():
+            offset = len(args) - len(remaining)
+            prefix = args[:offset]
+            if prefix and prefix[-1] == "--":
+                prefix = prefix[:-1]
+            args = [*prefix, "--ids", remaining[0], *remaining[1:]]
+        return super().parse_args(ctx, args)
+
+
+@click.group(cls=NotebookGroup, invoke_without_command=True)
+@click.option("--ids", hidden=True)
 @click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
 @click.option(
     "--filter", "expressions", multiple=True, help="Metadata selector (repeatable)."
@@ -50,6 +70,7 @@ from lowkey_studies.prompting import prompt_note
 def cli(
     ctx: click.Context,
     repository_root: Path,
+    ids: str | None,
     expressions: tuple[str, ...],
     categories: str | None,
     entry: Path | None,
@@ -61,6 +82,41 @@ def cli(
     new_name: str | None,
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if ids is not None:
+        if (
+            entry is not None
+            or expressions
+            or categories is not None
+            or new_name is not None
+            or merge is not None
+            or remove
+            or ctx.invoked_subcommand is not None
+            or (apply and move is None and rename is None)
+            or (move is not None and rename is not None)
+        ):
+            raise click.UsageError(
+                "Numeric selection cannot be combined with these options."
+            )
+        try:
+            selected = select_ids(repository_root, ids)
+            if move is not None or rename is not None:
+                if len(selected) != 1:
+                    raise click.UsageError(
+                        "Relocation currently requires exactly one entry."
+                    )
+                _relocate(repository_root, selected[0].path, move, rename, apply)
+            else:
+                listing = load_listing(repository_root)
+                if listing is None:
+                    raise ValueError("No saved listing; run lks again")
+                for item in selected:
+                    click.echo(
+                        f"{listing.index(item.path) + 1:>3}  "
+                        f"{item.path.as_posix()}  {item.title}"
+                    )
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        return
     relocation = entry is not None or move is not None
     if relocation:
         if (
@@ -98,7 +154,9 @@ def cli(
             raise click.UsageError("Capture options cannot be used with subcommands.")
         return
     if new_name is not None and (categories is not None or expressions):
-        raise click.UsageError("--new cannot be used with --categories or --filter.")
+        raise click.UsageError(
+            "--new cannot be combined with --categories or --filter."
+        )
     root = repository_root / NOTEBOOK_ROOT
     try:
         if new_name is not None:
@@ -147,6 +205,7 @@ def cli(
                 click.echo(f"{number:>3}  {item.name:<{width}}  {item.count:>5}")
             return
         entries = query_entries(root, *expressions)
+        save_listing(repository_root, tuple(item.path for item in entries))
     except (EOFError, KeyboardInterrupt) as exc:
         raise click.Abort() from exc
     except (OSError, ValueError) as exc:
@@ -196,6 +255,7 @@ def _relocate(
         click.echo(f"  {metadata}")
     click.echo("Review reference hints and inherited presentation manually.")
     if apply:
+        clear_listing(repository_root)
         apply_move(root, plan)
     click.echo(f"Folders moved: {int(apply)}")
 

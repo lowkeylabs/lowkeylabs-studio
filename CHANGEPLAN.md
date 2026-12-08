@@ -4,7 +4,7 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `299e6e32184a5428a7ee28a482fcf3bfcd2afe74`. User reported 284 tests, Ruff, Pyright and manual prompting passing through N3.5. Groups are optional conventions.
+Reviewed HEAD: `5eea2d4dc8e2ca5b3c0410dfaf3fdb2c715dc207`. User reported 327 tests, Ruff, Pyright and manual acceptance passing through N3.7.4. Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
@@ -21,12 +21,16 @@ Reviewed HEAD: `299e6e32184a5428a7ee28a482fcf3bfcd2afe74`. User reported 284 tes
   - [x] N3.3 Dynamic category discovery and counts; verified locally.
   - [x] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions; verified locally.
   - [x] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry; verified locally.
-  - [ ] N3.6 CLI integration and documentation; implemented, local verification pending.
-  - [ ] N3.7 Category maintenance before N4 and N5.
-    - [ ] N3.7.1 Reusable round-trip YAML editing, preserving document body.
-    - [ ] N3.7.2 Rename, merge and remove categories with case-insensitive matching and deduplication.
-    - [ ] N3.7.3 Preview changes and report references in listings and selectors; no implicit rewrites.
-    - [ ] N3.7.4 CLI integration, explicit apply and acceptance tests.
+  - [x] N3.6 CLI integration; verified locally.
+  - [x] N3.6.1 YAML quoting and Quarto compatibility; verified locally.
+  - [x] N3.7 Category maintenance before N4 and N5.
+    - [x] N3.7.1 Reusable round-trip YAML editing, preserving document body.
+    - [x] N3.7.2 Rename, merge and remove categories with case-insensitive matching and deduplication.
+    - [x] N3.7.3 Preview changes and report references in listings and selectors; no implicit rewrites.
+    - [x] N3.7.4 CLI integration, explicit apply and acceptance tests.
+  - [ ] N3.8 Closeout before N4.
+    - [ ] N3.8.1 Documentation reconciliation; acceptance pending.
+    - [ ] N3.8.2 Atomic per-document replacement, permissions, cleanup and failure tests.
 - [ ] N4 Add explicit whole-folder curation between arbitrary directories. Preserve bytes, reject collisions, report link/URL and inherited-template implications. Manual moves remain supported.
 - [ ] N5 Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
 

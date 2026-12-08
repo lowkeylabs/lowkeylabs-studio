@@ -16,6 +16,10 @@
 
 **Category:** authored semantic metadata independent of group location.
 
+**Category inventory:** case-insensitive counts of distinct entries. **Category transformation:** explicit rename, merge, removal or capitalization normalization. **Category preview:** proposed document bytes and potential reference hints, without writes. **Application:** explicitly authorized writes after checking paths and original bytes.
+
+**Creation template:** `notebook/notes/_index.qmd`, copied once by LKS; top-level `prompt` and `[prompt]` markers resolve before writing. Distinct from a presentation template.
+
 **Study:** deliberate inquiry; also a historical generic software term for Notebook entries. Retain existing package and CLI identifiers.
 
 **Profile:** reference entry describing equipment, station, material, process or effect.

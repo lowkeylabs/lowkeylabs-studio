@@ -48,7 +48,7 @@ Notes are the default for new content. Equipment describes infrastructure; examp
 
 **Migration status:** N1–N2 are present at reviewed HEAD `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`. Legacy maintenance uses grouped paths. N3.1 lists regular `index.qmd` files recursively below `notebook/`, excluding the root landing page and symbolic links.
 
-Create a note manually (future LKS creation will simplify this):
+Create a note manually, or use LKS interactive capture:
 
 ```bash
 mkdir -p notebook/notes/copper-pendant
@@ -173,4 +173,15 @@ the slug and default title; otherwise a timestamp folder is used. Prompts
 resolve before creation. Select categories by comma-separated IDs or names;
 new names are accepted. Ctrl+C or EOF aborts without creating an entry.
 Creation cannot be combined with filters or category inventory. Category IDs
-are temporary display identifiers. Category maintenance remains planned.
+are temporary display identifiers. Category maintenance is implemented.
+
+## Category maintenance
+
+```bash
+lks --categories UV --rename "UV Laser"
+lks --categories 'UV,"UV Laser"' --merge "UV Laser"
+lks --categories Obsolete --remove
+lks --categories UV --rename "UV Laser" --apply
+```
+
+Preview is default. Append `--apply` to write; each invocation replans. Use names, not IDs. Filters and creation cannot accompany maintenance. Review reference hints manually, review Git diffs and render separately. Current writes are non-atomic and batches may partially succeed. See [CATEGORIES.md](CATEGORIES.md). User verified 327 tests, Ruff, Pyright and manual acceptance through N3.7.4.

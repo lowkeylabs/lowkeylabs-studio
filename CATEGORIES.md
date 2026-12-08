@@ -1,4 +1,4 @@
-# Category inventory — N3.3
+# Category inventory and maintenance
 
 `lowkey_studies.categories.list_categories(notebook_root, *expressions)` returns
 an immutable tuple of `CategoryCount(name, count)` records. Optional expressions
@@ -22,4 +22,18 @@ for category in list_categories(Path("notebook")):
     print(category.name, category.count)
 ```
 
-Interactive selection and creation remain later slices. No CLI changes here.
+Interactive capture accepts category IDs or names and new names. Inventory is available through `lks --categories`, optionally with repeatable filters.
+
+## Maintenance (N3.7)
+
+```bash
+lks --categories UV --rename "UV Laser"
+lks --categories 'UV,"UV Laser"' --merge "UV Laser"
+lks --categories Obsolete --remove
+```
+
+Append `--apply` to write. Source selections use CSV names, not IDs; rename requires one source. Matching uses casefolding. Affected categories are deduplicated at their first applicable position; unrelated duplicates and non-string values remain untouched. Removing the last category leaves an empty list. Missing matches are no-ops. Maintenance is Notebook-wide, without filters.
+
+Python APIs: `category_edit.edit_categories(source, sources, target)` returns bytes; `category_preview.preview_categories(repository_root, sources, target)` returns changes and references; `category_apply.apply_categories(repository_root, plan)` returns the number written. None target means removal. Plan paths are repository-relative. Body bytes are preserved; YAML whitespace and quoting may change and removed item comments may be lost.
+
+Reference hints use case-insensitive substring matching in authored QMD, YAML and EJS files, excluding generated output, hidden directories, tests, source, assets and local intake. They may include prose and category declarations; they are not exhaustive or confirmed dependencies. Review manually. Each CLI invocation replans. Application checks original bytes and paths, but writes are currently non-atomic and batches may partially succeed. Review Git diffs and render separately.

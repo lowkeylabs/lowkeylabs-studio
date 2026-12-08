@@ -54,11 +54,8 @@ assert selector.matches({"tools": ["UV"]})
 
 The public return interface is `CompiledSelector`, with `matches(metadata)`.
 Single predicates still use the existing immutable `Selector` implementation.
-N3.2.1 was verified locally by the user (184 repository tests, Ruff and Pyright).
-N3.2.3 will integrate Notebook queries and CLI options. This slice does not
-change the CLI or native Quarto listings. N3.2.2 was verified locally by the user (215 repository tests, Ruff and Pyright).
-Full local verification of N3.2.2a is pending; do not mark N3.2 complete yet.
+N3.2.1 through N3.2.3 were verified locally by the user. Native Quarto listings remain unchanged.
 
 ## Notebook integration (N3.2.3)
 
-`query_entries(notebook_root, *expressions)` returns entries in catalog order. No expressions returns the complete catalog. All expressions are compiled before discovery; multiple expressions combine with AND. The derived `group` replaces case-equivalent authored group keys in an evaluation-only copy. Other fields are local authored metadata. `lks --filter` is repeatable and cannot be combined with maintenance subcommands. Local integration verification pending.
+`query_entries(notebook_root, *expressions)` returns entries in catalog order. No expressions returns the complete catalog. All expressions are compiled before discovery; multiple expressions combine with AND. The derived `group` replaces case-equivalent authored group keys in an evaluation-only copy. Other fields are local authored metadata. `lks --filter` is repeatable and cannot be combined with maintenance subcommands. Integration verified locally; N3.7.4 baseline is 327 tests.

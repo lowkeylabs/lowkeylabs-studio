@@ -51,7 +51,7 @@ Quarto owns publication, navigation, search, RSS and layout. CSS/SCSS owns visua
 
 ## LKS and maintenance
 
-Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; exact syntax remains to be tested. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
+Retain `lowkey-studies`, `lowkey_studies`, `lowkey_xs` and `lks`. LKS is a convenience for files, not a CMS. First support listing entries, creating minimal notes and explicitly moving complete folders. Prefer object-first, action-last CLI interaction; listing, capture and category maintenance are implemented; folder moves remain planned. Paths are canonical; numeric selections must not silently retarget when listings change. Manual editing and moving remain valid.
 
 Keep native import, initialization, inspection, synchronization and validation independent of capture. Intake is explicit and optional; `local-projects/` is conventionally Git-ignored and may be external. Do not scan private workspaces during render or routine maintenance. Copy selected native bytes unchanged; never silently overwrite. Exact hashes establish identical copies; embedded IDs and filenames are clues, not stable identity. Report ambiguity, changes and collisions. Legacy maintenance retains its grouped discovery scope.
 
@@ -76,3 +76,9 @@ Preserve observations, actual dates, settings, units, physical materials, prepar
 ## Shared selectors
 
 The independent selector engine in `lowkey_studies.selectors` is specified in [SELECTORS.md](SELECTORS.md). `lowkey_studies.notebook.query_entries` compiles expressions before discovery and evaluates local metadata plus a reserved filesystem-derived `group` field. Multiple expressions combine with AND. CLI and future QMD consumers share this API; native Quarto listings are unchanged.
+
+## Implemented capture and category maintenance
+
+`notebook.py` discovers and queries entries using `selectors.py`; `categories.py` derives inventory. `creation.py` copies `notes/_index.qmd`; `prompting.py` resolves top-level prompt markers before creation. The creation template differs from the optional render-time `_template.qmd`.
+
+`frontmatter.py` provides read-only parsing and in-memory round-trip editing. `category_edit.py` transforms values; `category_preview.py` computes exact before/after bytes and conservative reference hints; `category_apply.py` checks paths and original bytes before writing. `cli.py` orchestrates these APIs. Preview is default; application is explicit. No reference is rewritten automatically. Writes are currently non-atomic and batches are not transactional; N3.8.2 will harden individual writes.

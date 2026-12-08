@@ -59,6 +59,10 @@ Keep native import, initialization, inspection, synchronization and validation i
 
 Future synchronization may maintain an explicitly software-owned `fabrication` YAML namespace from zero or more colocated native files. Preserve authored fields and narrative, report failures without erasing valid metadata, and make unchanged reruns no-ops. Distinguish external project drift, metadata drift and evidence applicability; synchronization is not evidence review. Validation is read-only. Defer advanced schemas and comparisons until needed.
 
+## Test isolation
+
+Automated tests must be independent of authored Notebook content, generated website output, local project intake and external workspaces. Store required persistent fixtures under `tests/assets/`, version-controlled and authorized for publication. Resolve fixture paths relative to the test module or a shared test fixture directory, never the current working directory. Use pytest `tmp_path` for simulated repositories and all filesystem operations that create or modify data; copy persistent fixtures into temporary directories before modifying them. Never modify the original fixtures. Notebook curation must not invalidate regression tests. Missing required fixtures are errors, not reasons to skip tests or weaken assertions.
+
 ## Website and publication
 
 Use native Quarto website rendering to `docs/`, intended Pages source `main:/docs` subject to verification. Preserve CNAME, canonical URL, sitemap, RSS, search and links. STUDIO navbar brand, explicit LLC link and Dark Workshop palette distinguish the sites. Review accessibility, mobile and desktop presentation. Capabilities introduces effects, processes, materials and equipment; Notebook catalogs evidence; Research organizes investigations; Projects may curate local work. Link authoritative entries rather than duplicate them. Distinguish installed equipment, tested processes and exploratory possibilities. Do not imply public walk-in access or guaranteed feasibility.

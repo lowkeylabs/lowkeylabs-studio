@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 from lowkey_studies.discovery import (
+    NOTEBOOK_ROOT,
     discover_intake_projects,
     discover_studies,
     discover_study_projects,
@@ -22,7 +23,7 @@ def match_projects(
         return {}
 
     index: dict[str, list[Path]] = {}
-    for study in discover_studies(repository_root / "studies"):
+    for study in discover_studies(repository_root / NOTEBOOK_ROOT):
         for project in discover_study_projects(study):
             index.setdefault(file_fingerprint(project), []).append(project)
 
@@ -48,7 +49,7 @@ def classify_projects(
         return {}
     curated = tuple(
         project
-        for study in discover_studies(repository_root / "studies")
+        for study in discover_studies(repository_root / NOTEBOOK_ROOT)
         for project in discover_study_projects(study)
     )
     identities = (

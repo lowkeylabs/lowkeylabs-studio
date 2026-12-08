@@ -1,6 +1,10 @@
-"""Read-only, nonrecursive discovery of studies and native XS files."""
+"""Read-only discovery of grouped Notebook entries and native XS files."""
 
 from pathlib import Path
+
+NOTEBOOK_GROUPS = ("notes", "equipment", "examples", "fabrications", "studies")
+NOTEBOOK_ROOT = "notebook"
+DEFAULT_GROUP = "notes"
 
 
 def _checked_path(path: Path) -> Path:
@@ -30,14 +34,21 @@ def _xs_files(directory: Path) -> tuple[Path, ...]:
 
 
 def discover_studies(studies_root: Path) -> tuple[Path, ...]:
-    """Return immediate real directories in deterministic name order."""
-    return tuple(
-        sorted(
+    """Return entry directories exactly two levels below the Notebook root."""
+    root = _directory(studies_root)
+    entries: list[Path] = []
+    for name in NOTEBOOK_GROUPS:
+        group = root / name
+        if group.is_symlink():
+            raise ValueError(f"Symbolic link is not supported: {group}")
+        if not group.exists():
+            continue
+        entries.extend(
             path
-            for path in _directory(studies_root).iterdir()
+            for path in _directory(group).iterdir()
             if not path.is_symlink() and path.is_dir()
         )
-    )
+    return tuple(sorted(entries))
 
 
 def discover_intake_projects(

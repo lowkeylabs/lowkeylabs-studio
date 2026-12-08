@@ -17,9 +17,9 @@ def test_init_help() -> None:
 
 
 def test_init_and_repeat(tmp_path: Path) -> None:
-    study = tmp_path / "studies/manual"
+    study = tmp_path / "notebook/notes/manual"
     study.mkdir(parents=True)
-    existing = tmp_path / "studies/existing/index.qmd"
+    existing = tmp_path / "notebook/notes/existing/index.qmd"
     existing.parent.mkdir()
     existing.write_bytes(b"Original\r\n")
     intake = tmp_path / "local-projects/private.xs"
@@ -39,12 +39,12 @@ def test_init_and_repeat(tmp_path: Path) -> None:
     assert document.read_bytes() == original
     assert existing.read_bytes() == b"Original\r\n"
     assert intake.read_bytes() == b"not an archive"
-    assert not (tmp_path / "studies/private").exists()
+    assert not (tmp_path / "notebook/notes/private").exists()
 
 
 def test_init_default_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    study = tmp_path / "studies" / "sample"
+    study = tmp_path / "notebook/notes" / "sample"
     study.mkdir(parents=True)
 
     result = CliRunner().invoke(cli, ["init-studies"])
@@ -59,14 +59,14 @@ def test_init_missing_collection(tmp_path: Path) -> None:
     )
     assert result.exit_code == 1
     assert "Error:" in result.output
-    assert "studies" in result.output
-    assert not (tmp_path / "studies").exists()
+    assert "notebook" in result.output
+    assert not (tmp_path / "notebook").exists()
 
 
 def test_init_invalid_document(tmp_path: Path) -> None:
-    missing = tmp_path / "studies/a"
+    missing = tmp_path / "notebook/notes/a"
     missing.mkdir(parents=True)
-    invalid = tmp_path / "studies/z/index.qmd"
+    invalid = tmp_path / "notebook/notes/z/index.qmd"
     invalid.mkdir(parents=True)
     result = CliRunner().invoke(
         cli, ["init-studies", "--repository-root", str(tmp_path)]

@@ -13,33 +13,33 @@ def _file(path: Path, content: bytes) -> Path:
 
 def test_matches_across_names_and_studies(tmp_path: Path) -> None:
     source = _file(tmp_path / "local-projects" / "original.xs", b"same")
-    first = _file(tmp_path / "studies" / "renamed" / "other.xs", b"same")
-    second = _file(tmp_path / "studies" / "another" / "copy.xs", b"same")
+    first = _file(tmp_path / "notebook/notes" / "renamed" / "other.xs", b"same")
+    second = _file(tmp_path / "notebook/notes" / "another" / "copy.xs", b"same")
     _file(first.parent / "unrelated.xs", b"different")
     assert match_projects(tmp_path) == {source: (second, first)}
 
 
 def test_same_name_different_bytes(tmp_path: Path) -> None:
     source = _file(tmp_path / "local-projects" / "sample.xs", b"new")
-    _file(tmp_path / "studies" / "sample" / "sample.xs", b"old")
+    _file(tmp_path / "notebook/notes" / "sample" / "sample.xs", b"old")
     assert match_projects(tmp_path) == {source: ()}
 
 
 def test_empty_collection(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     source = _file(tmp_path / "local-projects" / "sample.xs", b"new")
     assert match_projects(tmp_path) == {source: ()}
 
 
 def test_absent_intake(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     assert match_projects(tmp_path) == {}
     assert not (tmp_path / "local-projects").exists()
 
 
 def test_explicit_source_and_read_only(tmp_path: Path) -> None:
     root = tmp_path / "repo"
-    curated = _file(root / "studies" / "sample" / "a.xs", b"same")
+    curated = _file(root / "notebook/notes" / "sample" / "a.xs", b"same")
     source = _file(tmp_path / "external" / "a.XS", b"same")
     other = _file(source.parent / "z.xs", b"different")
     _file(source.parent / "ignored.txt", b"same")

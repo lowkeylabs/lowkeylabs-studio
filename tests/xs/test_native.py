@@ -6,49 +6,49 @@ import pytest
 
 from lowkey_xs import extract_project
 
-ROOT = Path(__file__).resolve().parents[2]
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
 @pytest.mark.parametrize(
     ("relative", "counts", "excluded", "configs", "technologies"),
     [
         (
-            "studies/diode-cork-coasters/Baird-calavera.xs",
+            "Baird-calavera.xs",
             (24, 30),
             (0, 0),
             (1, 1),
             {"diode"},
         ),
         (
-            "studies/sample-created_by/created_by.xs",
+            "created_by.xs",
             (45,),
             (0,),
             (2,),
             {"inkjet", "diode"},
         ),
         (
-            "studies/sample-provenance/Provenance.xs",
+            "Provenance.xs",
             (38,),
             (0,),
             (2,),
             {"inkjet", "diode"},
         ),
         (
-            "tests/assets/test-x1-multi.xs",
+            "test-x1-multi.xs",
             (38, 18, 38),
             (0, 0, 0),
             (26, 10, 2),
             {"infrared", "uv", "mopa"},
         ),
         (
-            "tests/assets/test-x1-operations.xs",
+            "test-x1-operations.xs",
             (4, 4, 4, 4),
             (0, 0, 0, 0),
             (3, 3, 3, 3),
             {"co2", "diode", "mopa", "uv"},
         ),
         (
-            "tests/assets/test-x1-operations-v2.xs",
+            "test-x1-operations-v2.xs",
             (4, 4, 4, 4, 4, 1),
             (0, 0, 2, 1, 4, 0),
             (4, 4, 2, 2, 0, 1),
@@ -63,7 +63,7 @@ def test_native(
     configs: tuple[int, ...],
     technologies: set[str],
 ) -> None:
-    path = ROOT / relative
+    path = ASSETS / relative
     before = path.read_bytes()
     project = extract_project(path)
     assert tuple(len(c.artwork) for c in project.canvases) == counts
@@ -80,7 +80,7 @@ def test_native(
 
 
 def test_x1_details() -> None:
-    assets = ROOT / "tests/assets"
+    assets = ASSETS
     v1 = extract_project(assets / "test-x1-operations.xs")
     v2 = extract_project(assets / "test-x1-operations-v2.xs")
     assert v1.metadata.raw["projectId"] == v2.metadata.raw["projectId"]

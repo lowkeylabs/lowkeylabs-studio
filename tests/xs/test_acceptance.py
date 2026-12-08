@@ -8,7 +8,7 @@ from lowkey_xs import extract_project
 from lowkey_xs.diagnostics import diagnostic_severity
 from lowkey_xs.records import record, sequence, string
 
-ROOT = Path(__file__).resolve().parents[2]
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
 def rewrite(path: Path, member: str, value: object) -> None:
@@ -89,7 +89,7 @@ def test_diagnostics() -> None:
 
 
 def test_sticker_relationships() -> None:
-    path = ROOT / "studies/sample-created_by/created_by.xs"
+    path = ASSETS / "created_by.xs"
     canvas = extract_project(path).canvases[0]
     technology = {i: c.technology for c in canvas.configurations for i in c.display_ids}
     groups = record(canvas.raw["groupData"])

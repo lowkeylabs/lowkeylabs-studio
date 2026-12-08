@@ -23,14 +23,14 @@ def test_help_is_read_only() -> None:
 
 
 def test_default_import_and_repeat(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     source = _xs(tmp_path / "local-projects/Sample.xs", "a")
     args = ["import-projects", "--repository-root", str(tmp_path)]
     runner = CliRunner()
     result = runner.invoke(cli, args)
     assert result.exit_code == 0, result.output
     assert "imported" in result.output.lower()
-    destination = tmp_path / "studies/sample/Sample.xs"
+    destination = tmp_path / "notebook/notes/sample/Sample.xs"
     assert destination.read_bytes() == source.read_bytes()
     assert not (destination.parent / "index.qmd").exists()
     result = runner.invoke(cli, args)
@@ -39,7 +39,7 @@ def test_default_import_and_repeat(tmp_path: Path) -> None:
 
 
 def test_missing_default_intake(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     result = CliRunner().invoke(
         cli, ["import-projects", "--repository-root", str(tmp_path)]
     )
@@ -50,7 +50,7 @@ def test_missing_default_intake(tmp_path: Path) -> None:
 
 def test_explicit_source(tmp_path: Path) -> None:
     root = tmp_path / "repo"
-    (root / "studies").mkdir(parents=True)
+    (root / "notebook/notes").mkdir(parents=True)
     source = _xs(tmp_path / "external files/Selected.xs", "a")
     _xs(root / "local-projects/Other.xs", "b")
     result = CliRunner().invoke(
@@ -58,12 +58,14 @@ def test_explicit_source(tmp_path: Path) -> None:
         ["import-projects", "--repository-root", str(root), "--source", str(source)],
     )
     assert result.exit_code == 0, result.output
-    assert (root / "studies/selected/Selected.xs").read_bytes() == source.read_bytes()
-    assert not (root / "studies/other").exists()
+    assert (
+        root / "notebook/notes/selected/Selected.xs"
+    ).read_bytes() == source.read_bytes()
+    assert not (root / "notebook/notes/other").exists()
 
 
 def test_missing_explicit_source(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     result = CliRunner().invoke(
         cli,
         [
@@ -80,7 +82,7 @@ def test_missing_explicit_source(tmp_path: Path) -> None:
 
 
 def test_conflict_reported(tmp_path: Path) -> None:
-    (tmp_path / "studies/sample").mkdir(parents=True)
+    (tmp_path / "notebook/notes/sample").mkdir(parents=True)
     _xs(tmp_path / "local-projects/Sample.xs", "a")
     result = CliRunner().invoke(
         cli, ["import-projects", "--repository-root", str(tmp_path)]
@@ -88,11 +90,11 @@ def test_conflict_reported(tmp_path: Path) -> None:
     assert result.exit_code == 1
     assert "collision" in result.output.lower()
     assert "Sample.xs" in result.output
-    assert not tuple((tmp_path / "studies/sample").iterdir())
+    assert not tuple((tmp_path / "notebook/notes/sample").iterdir())
 
 
 def test_malformed_source_reported(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     source = tmp_path / "bad.xs"
     source.write_bytes(b"invalid")
     result = CliRunner().invoke(
@@ -108,4 +110,4 @@ def test_malformed_source_reported(tmp_path: Path) -> None:
     assert result.exit_code == 1
     assert "Error:" in result.output
     assert "bad.xs" in result.output
-    assert not tuple((tmp_path / "studies").iterdir())
+    assert not tuple((tmp_path / "notebook/notes").iterdir())

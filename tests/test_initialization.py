@@ -9,7 +9,7 @@ from lowkey_studies.initialization import initialize_studies
 
 
 def test_initialize_empty_study(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "note-crystal_focusing"
+    study = tmp_path / "notebook/notes" / "note-crystal_focusing"
     study.mkdir(parents=True)
     document = study / "index.qmd"
     assert initialize_studies(tmp_path) == (document,)
@@ -23,7 +23,7 @@ def test_initialize_empty_study(tmp_path: Path) -> None:
 
 
 def test_initialize_native_study_without_extracting(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "sample-provenance"
+    study = tmp_path / "notebook/notes" / "sample-provenance"
     study.mkdir(parents=True)
     native = study / "Provenance.xs"
     native.write_bytes(b"opaque native source")
@@ -33,7 +33,7 @@ def test_initialize_native_study_without_extracting(tmp_path: Path) -> None:
 
 
 def test_existing_document_preserved_byte_for_byte(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "existing"
+    study = tmp_path / "notebook/notes" / "existing"
     study.mkdir(parents=True)
     document = study / "index.qmd"
     original = b"\xef\xbb\xbf---\r\ntitle: Original # comment\r\n---\r\n\r\nBody\r\n"
@@ -43,7 +43,7 @@ def test_existing_document_preserved_byte_for_byte(tmp_path: Path) -> None:
 
 
 def test_existing_empty_document_preserved(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "empty-document"
+    study = tmp_path / "notebook/notes" / "empty-document"
     study.mkdir(parents=True)
     document = study / "index.qmd"
     document.touch()
@@ -52,7 +52,7 @@ def test_existing_empty_document_preserved(tmp_path: Path) -> None:
 
 
 def test_multiple_studies_and_idempotence(tmp_path: Path) -> None:
-    root = tmp_path / "studies"
+    root = tmp_path / "notebook/notes"
     for name in ("z-last", "a-first", "existing"):
         (root / name).mkdir(parents=True)
     existing = root / "existing" / "index.qmd"
@@ -68,7 +68,7 @@ def test_multiple_studies_and_idempotence(tmp_path: Path) -> None:
 
 
 def test_title_with_yaml_special_characters(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "notes: # glass"
+    study = tmp_path / "notebook/notes" / "notes: # glass"
     study.mkdir(parents=True)
     document = study / "index.qmd"
     assert initialize_studies(tmp_path) == (document,)
@@ -76,18 +76,18 @@ def test_title_with_yaml_special_characters(tmp_path: Path) -> None:
 
 
 def test_empty_collection(tmp_path: Path) -> None:
-    (tmp_path / "studies").mkdir()
+    (tmp_path / "notebook/notes").mkdir(parents=True)
     assert initialize_studies(tmp_path) == ()
 
 
 def test_missing_collection(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         initialize_studies(tmp_path)
-    assert not (tmp_path / "studies").exists()
+    assert not (tmp_path / "notebook").exists()
 
 
 def test_invalid_document_preflight(tmp_path: Path) -> None:
-    root = tmp_path / "studies"
+    root = tmp_path / "notebook/notes"
     (root / "a-new").mkdir(parents=True)
     (root / "z-invalid/index.qmd").mkdir(parents=True)
     with pytest.raises(ValueError):
@@ -96,7 +96,7 @@ def test_invalid_document_preflight(tmp_path: Path) -> None:
 
 
 def test_symlink_document_rejected(tmp_path: Path) -> None:
-    study = tmp_path / "studies" / "linked"
+    study = tmp_path / "notebook/notes" / "linked"
     study.mkdir(parents=True)
     target = tmp_path / "outside.qmd"
     target.write_bytes(b"Outside")

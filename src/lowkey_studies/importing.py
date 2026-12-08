@@ -7,6 +7,7 @@ from pathlib import Path
 from shutil import copyfileobj
 from typing import Literal
 
+from lowkey_studies.discovery import DEFAULT_GROUP, NOTEBOOK_ROOT
 from lowkey_studies.fingerprints import file_fingerprint
 from lowkey_studies.matching import classify_projects
 from lowkey_studies.project_identity import read_project_id
@@ -32,8 +33,12 @@ def import_projects(
     classified = classify_projects(repository_root, source)
     if not classified:
         return {}
-    studies = repository_root.resolve() / "studies"
-    occupied = {path.name.casefold() for path in studies.iterdir()}
+    notes = repository_root.resolve() / NOTEBOOK_ROOT / DEFAULT_GROUP
+    occupied: set[str] = set()
+
+    if notes.exists():
+        occupied.update(entry.name.casefold() for entry in notes.iterdir())
+
     results: dict[Path, ImportResult] = {}
     digests: dict[Path, str] = {}
     identities: dict[str, set[str]] = defaultdict(set)
@@ -71,7 +76,8 @@ def import_projects(
         if digest in imported:
             results[project] = ImportResult("identical", matches=(imported[digest],))
             continue
-        folder = studies / _folder_name(project)
+        notes.mkdir(exist_ok=True)
+        folder = notes / _folder_name(project)
         destination = folder / project.name
         try:
             folder.mkdir()

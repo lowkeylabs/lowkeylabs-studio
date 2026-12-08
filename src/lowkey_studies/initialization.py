@@ -4,12 +4,12 @@ import json
 import re
 from pathlib import Path
 
-from lowkey_studies.discovery import discover_uninitialized_studies
+from lowkey_studies.discovery import NOTEBOOK_ROOT, discover_uninitialized_studies
 
 
 def initialize_studies(repository_root: Path) -> tuple[Path, ...]:
     """Create minimal QMD documents in deterministic order."""
-    studies = discover_uninitialized_studies(repository_root / "studies")
+    studies = discover_uninitialized_studies(repository_root / NOTEBOOK_ROOT)
     created: list[Path] = []
     for study in studies:
         title = re.sub(r"[-_]+", " ", study.name).strip().title() or study.name

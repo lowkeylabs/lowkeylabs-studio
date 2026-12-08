@@ -16,6 +16,12 @@
 
 **Canonical entry selection:** exact Notebook-relative entry directory, not a display ID. **Relocation plan:** validated source and destination paths, not a content snapshot. **Relocation impact:** advisory report of conventional URL changes, potential references and external ancestor metadata paths. **Relocation application:** explicit revalidation and native whole-directory rename.
 
+**Numeric entry selector:** one-based ID, comma-separated list or inclusive range resolved against the last saved CLI entry listing. Not persistent identity.
+
+**Listing cache:** repository-local ordered snapshot of canonical entry paths; distinct from a native Quarto listing and from category inventory.
+
+**Batch relocation plan:** validated common destination parent, ordered moves, skipped entries and required new directories. **Batch application result:** completed moves, skipped entries and created directories; failures also identify pending moves. No transactional rollback.
+
 **Category:** authored semantic metadata independent of group location.
 
 **Category inventory:** case-insensitive counts of distinct entries. **Category transformation:** explicit rename, merge, removal or capitalization normalization. **Category preview:** proposed document bytes and potential reference hints, without writes. **Application:** explicitly authorized writes after checking paths and original bytes.

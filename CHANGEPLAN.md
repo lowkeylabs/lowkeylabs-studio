@@ -4,7 +4,7 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 tests, Ruff, Pyright and manual acceptance passing through N4.5 (Python 3.14.6). Groups are optional conventions.
+Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User reports all tests passing through N4.8.5 (expected 476 tests); Pyright and Ruff explicitly passed at N4.8.4 (472 tests). Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
@@ -37,7 +37,20 @@ Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 test
   - [x] N4.3 Advisory impact reporting (359 tests).
   - [x] N4.4 Explicit application (368 tests).
   - [x] N4.5 CLI integration (379 tests).
-  - [ ] N4.6 Combined N3/N4 documentation closeout; acceptance pending.
+  - [x] N4.6 Initial combined N3/N4 documentation reconciliation; superseded by N4.9.
+  - [x] N4.7 Unified entry selection.
+    - [x] N4.7.1 Reusable selection API.
+    - [x] N4.7.2 Repository-local listing cache.
+    - [x] N4.7.3 Numeric IDs, lists and ranges (422 tests).
+    - [x] N4.7.4 Positional CLI selection.
+    - [x] N4.7.5 Automated CLI acceptance (439 tests).
+  - [x] N4.8 Batch relocation.
+    - [x] N4.8.1 Batch planning.
+    - [x] N4.8.2 Missing destination directory planning and creation.
+    - [x] N4.8.3 Batch-aware impact reporting.
+    - [x] N4.8.4 Application and partial failure reporting (472 tests).
+    - [x] N4.8.5 CLI integration and automated acceptance.
+  - [ ] N4.9 Documentation reconciliation delivered for review; no code changes.
 - [ ] N5 Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
   - [ ] N5.1 Minimal native include proof of concept.
   - [ ] N5.2 Verify Python execution context and originating document identification.

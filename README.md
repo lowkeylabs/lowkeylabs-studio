@@ -136,7 +136,7 @@ docs/                  # generated website
 | `make import-projects SOURCE=path` | Legacy explicit import |
 | `make init-studies` | Legacy missing-QMD initialization |
 
-`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation, category inventory and whole-folder relocation are available. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
+`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. Numeric IDs select entries from the most recent full or filtered entry listing. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation, category inventory and whole-folder relocation are available. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
 
 ## Publication
 
@@ -184,15 +184,25 @@ lks --categories Obsolete --remove
 lks --categories UV --rename "UV Laser" --apply
 ```
 
-Preview is default. Append `--apply` to write; each invocation replans. Use names, not IDs. Filters and creation cannot accompany maintenance. Review reference hints manually, review Git diffs and render separately. Replacement is atomic per document; batches may partially succeed. See [CATEGORIES.md](CATEGORIES.md). Reviewed HEAD: `9638424afe8db5abbbdfe5f322e4d0cf364d573c`. User reports 379 tests, Ruff, Pyright and manual acceptance passing through N4.5 (Python 3.14.6). Groups are optional conventions.
+Preview is default. Append `--apply` to write; each invocation replans. Use names, not IDs. Filters and creation cannot accompany maintenance. Review reference hints manually, review Git diffs and render separately. Replacement is atomic per document; batches may partially succeed. See [CATEGORIES.md](CATEGORIES.md).
 
 ## Entry curation
 
 ```bash
+lks
+lks 2,4-7
+lks 2,4-7 --move products
+lks 2,4-7 --move products --apply
+lks --filter categories=UV --move products/ornaments
+lks --filter categories=UV --move products/ornaments --apply
 lks --entry notes/copper-pendant --move fabrications
-lks --entry notes/copper-pendant --move fabrications --apply
-lks --entry fabrications/copper-pendant --rename mopa-copper-pendant
 lks --entry fabrications/copper-pendant --rename mopa-copper-pendant --apply
 ```
 
-Use exact Notebook-relative paths from the listing, not numeric IDs. The destination parent must exist; `--move .` targets the Notebook root. Preview reports potential URL, link and inheritance changes. Apply replans and moves the whole directory without editing its contents. Avoid concurrent changes; review links and render separately. See [CURATION.md](CURATION.md).
+Use numeric IDs from the last entry listing, one exact Notebook-relative path, or metadata filters for moves. Rename requires one explicit path or one numeric entry. Missing destination parents are created only on apply; `--move .` targets the Notebook root. Preview reports potential URL, link and inheritance changes. Apply replans; filters may match different entries if metadata changes. Nonempty application invalidates the listing cache before writes. Refresh with `lks` before selecting IDs again. Avoid concurrent sessions and filesystem changes. Batches stop on failure without rollback. Review links and render separately. See [CURATION.md](CURATION.md).
+
+## Software acceptance
+
+Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories; manual checks remain appropriate for rendering, physical fabrication and external integrations.
+
+Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User reports all tests passing through N4.8.5 (expected 476 tests); Pyright and Ruff explicitly passed at N4.8.4 (472 tests).

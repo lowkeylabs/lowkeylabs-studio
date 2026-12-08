@@ -83,3 +83,5 @@ Current import distinguishes imported, identical, changed, ambiguous and collisi
 ## Conventions
 
 Use ordinary Quarto fields and optional structured data. Missing values are unknown or not applicable, not automatically errors. Reject duplicate YAML keys; preserve unknown fields. Never invent experimental dates or infer material from filenames. Prefer descriptive folder names, local asset links and authorized images. Use `roadmap.yaml` for new lightweight roadmaps if needed; preserve existing `roadmap.yml` until explicit migration.
+
+**Selector:** compiled metadata expression using the grammar in [SELECTORS.md](SELECTORS.md). **Notebook query:** read-only discovery and selection using local metadata and a derived group (first relative directory component).

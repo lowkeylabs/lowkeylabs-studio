@@ -72,3 +72,7 @@ Working collections may be external; only explicitly authorized resources enter 
 ## Research and education
 
 Preserve observations, actual dates, settings, units, physical materials, preparation, equipment, outcomes and uncertainty. Distinguish external inspiration from local evidence and saved configuration from successful fabrication. Optional roadmaps express intentions, not completion; retain the existing detailed UV roadmap. Missing evidence is not incompatibility. Recipes require evidence and limitations; ATOMM Materials Lab is an optional destination. Verify material compatibility, extraction, optical safeguards, fire precautions and appropriate supervision. Support artistic inquiry and educational resources without mandatory schemas or invented results.
+
+## Shared selectors
+
+The independent selector engine in `lowkey_studies.selectors` is specified in [SELECTORS.md](SELECTORS.md). `lowkey_studies.notebook.query_entries` compiles expressions before discovery and evaluates local metadata plus a reserved filesystem-derived `group` field. Multiple expressions combine with AND. CLI and future QMD consumers share this API; native Quarto listings are unchanged.

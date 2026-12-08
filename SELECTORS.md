@@ -58,3 +58,7 @@ N3.2.1 was verified locally by the user (184 repository tests, Ruff and Pyright)
 N3.2.3 will integrate Notebook queries and CLI options. This slice does not
 change the CLI or native Quarto listings. N3.2.2 was verified locally by the user (215 repository tests, Ruff and Pyright).
 Full local verification of N3.2.2a is pending; do not mark N3.2 complete yet.
+
+## Notebook integration (N3.2.3)
+
+`query_entries(notebook_root, *expressions)` returns entries in catalog order. No expressions returns the complete catalog. All expressions are compiled before discovery; multiple expressions combine with AND. The derived `group` replaces case-equivalent authored group keys in an evaluation-only copy. Other fields are local authored metadata. `lks --filter` is repeatable and cannot be combined with maintenance subcommands. Local integration verification pending.

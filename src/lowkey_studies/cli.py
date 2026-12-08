@@ -8,22 +8,33 @@ from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
 from lowkey_studies.inspection import inspect_project
-from lowkey_studies.notebook import list_entries
+from lowkey_studies.notebook import query_entries
 
 
 @click.group(invoke_without_command=True)
 @click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
+@click.option(
+    "--filter", "expressions", multiple=True, help="Metadata selector (repeatable)."
+)
 @click.pass_context
-def cli(ctx: click.Context, repository_root: Path) -> None:
+def cli(
+    ctx: click.Context, repository_root: Path, expressions: tuple[str, ...]
+) -> None:
     """List Notebook entries or run explicit maintenance commands."""
     if ctx.invoked_subcommand is not None:
+        if expressions:
+            raise click.UsageError("--filter is only supported for Notebook listing.")
         return
     try:
-        entries = list_entries(repository_root / NOTEBOOK_ROOT)
+        entries = query_entries(repository_root / NOTEBOOK_ROOT, *expressions)
     except (OSError, ValueError) as exc:
         raise click.ClickException(str(exc)) from exc
     if not entries:
-        click.echo("No Notebook entries found.")
+        click.echo(
+            "No Notebook entries match."
+            if expressions
+            else "No Notebook entries found."
+        )
         return
     width = max(4, *(len(entry.path.as_posix()) for entry in entries))
     click.echo(f"{'ID':>3}  {'PATH':<{width}}  TITLE")

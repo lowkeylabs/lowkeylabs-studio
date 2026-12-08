@@ -5,6 +5,7 @@ from pathlib import Path
 
 from lowkey_studies.discovery import checked_directory
 from lowkey_studies.frontmatter import read_frontmatter
+from lowkey_studies.selectors import compile_selector
 
 
 @dataclass(frozen=True)
@@ -37,3 +38,22 @@ def list_entries(notebook_root: Path) -> tuple[NotebookEntry, ...]:
                 NotebookEntry(directory.relative_to(root), read_frontmatter(document))
             )
     return tuple(sorted(entries, key=lambda entry: entry.path.as_posix()))
+
+
+def query_entries(notebook_root: Path, *expressions: str) -> tuple[NotebookEntry, ...]:
+    """Discover entries matching every expression, without modifying metadata."""
+    selectors = tuple(compile_selector(expression) for expression in expressions)
+    entries = list_entries(notebook_root)
+    if not selectors:
+        return entries
+    matches: list[NotebookEntry] = []
+    for entry in entries:
+        metadata = {
+            key: value
+            for key, value in entry.metadata.items()
+            if key.casefold() != "group"
+        }
+        metadata["group"] = entry.path.parts[0]
+        if all(selector.matches(metadata) for selector in selectors):
+            matches.append(entry)
+    return tuple(matches)

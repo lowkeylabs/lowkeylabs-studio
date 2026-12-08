@@ -4,7 +4,7 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed HEAD: `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`. N1–N2 migration and path correction are present; user reported 132 tests, Ruff and Pyright passing. Groups are optional conventions.
+Reviewed HEAD: `672411e46dfdaaad4e9a078302a2f4c8d8c91d17`. User reported 251 tests, Ruff and Pyright passing through N3.2.2a. Groups are optional conventions.
 
 ## Immediate priority — Notebook capture and curation
 
@@ -12,8 +12,12 @@ Reviewed HEAD: `0a4946fd2fd6a63eb8527e2882941dc9aa1022c5`. N1–N2 migration and
 - [x] N1 Migrate existing authorized entries to `notebook/{notes,equipment,examples,fabrications,studies}/<entry>/`. Preserve assets and native files; distinguish external examples from local fabrications using actual evidence. Repair links and render/resource rules. Use native listings with explicit entry depth; complete Notebook catalog includes equipment. Verify landing pages/templates are not entries.
 - [x] N2 Correct legacy Python root and entry-depth assumptions in import, matching and initialization; retain package and CLI names and read-only inspection. Audit tests and run `make verify`.
 - [ ] N3 Add LKS listing, filtering and template-driven capture. Paths are canonical; numeric IDs are display-only until safe selection is implemented.
-  - [ ] N3.1 Recursive read-only listing of regular index.qmd files at any depth, excluding root landing page and symlinks. Implemented in delivery; full local verification pending.
-  - [ ] N3.2 Case-insensitive metadata filters with AND semantics.
+  - [x] N3.1 Recursive read-only listing of regular index.qmd files at any depth, excluding root landing page and symlinks. Verified locally.
+  - [ ] N3.2 Reusable metadata selectors and Notebook queries.
+    - [x] N3.2.1 Predicate grammar.
+    - [x] N3.2.2 Boolean composition.
+    - [x] N3.2.2a Substring matching.
+    - [ ] N3.2.3 Notebook query API and CLI integration; local verification pending.
   - [ ] N3.3 Dynamic category discovery and counts.
   - [ ] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions.
   - [ ] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry.

@@ -48,3 +48,5 @@ Verify material compatibility, extraction, optical safeguards, fire precautions 
 - Plan: propose a focused safe experiment with variables, controls, measurements and evaluation criteria.
 
 Be concise and practical. Avoid premature scaffolding. Ask only materially necessary questions. End implementation reports with verification, limitations and next useful step.
+
+Reuse the shared selector grammar in SELECTORS.md and Notebook query API for CLI and future QMD listings. Do not implement parallel filtering semantics in presentation code.

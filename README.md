@@ -136,7 +136,7 @@ docs/                  # generated website
 | `make import-projects SOURCE=path` | Legacy explicit import |
 | `make init-studies` | Legacy missing-QMD initialization |
 
-`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering, interactive creation and moving remain planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
+`uv run --locked lks --help` shows actual available commands. Run `uv run --locked lks` from the repository root to list entries by relative directory path and title. IDs are display-only. Filtering uses the shared [selector grammar](SELECTORS.md). Interactive creation and moving remain planned. Optional external working roots and sync/validate commands are also planned. Manual copying of selected native files remains valid; do not overwrite originals. External references are independent; colocated XS establishes saved configuration, not proof of fabrication. Preserve actual observations and failures.
 
 ## Publication
 
@@ -149,3 +149,12 @@ git diff
 ```
 
 Review authorized resources and generated output before committing. No implicit publication or private workspace scans. Verify material compatibility, extraction, optical safeguards, fire precautions and appropriate supervision. Do not publish private customer/collaborator material, student information, credentials or unauthorized assets. Licensing remains undecided; public access does not grant reuse permission.
+
+## Notebook queries
+
+```bash
+lks --filter categories=UV,Copper
+lks --filter 'title contains (air,brush)' --filter group=equipment
+```
+
+Python: `query_entries(Path("notebook"), "categories=UV", "group=examples")` from `lowkey_studies.notebook`. Multiple expressions combine with AND. The derived `group` is the first relative directory component and overrides authored group only for evaluation. Queries use local metadata, not inherited Quarto metadata.

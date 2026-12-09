@@ -250,8 +250,33 @@ LKS assigns numeric IDs and default titles/types; authors may add id-name, descr
 
 Acquisition assumes exclusive workspace access and destination hard-link support for temporary-file publication (not links to source files). Failures attempt cleanup of newly copied files and report incomplete recovery; there is no crash recovery or filesystem locking. Unicode filename handling remains manually unverified. No implicit render, commit or publication. See ARCHITECTURE.md and CHANGEPLAN.md for the implemented contract and limitations.
 
+## Planned URL acquisition (N4.11; not implemented)
+
+The next workstream generalizes resources to require only id and type, permitting inline notes and measurements as well as local filenames and external URLs. Existing local commands remain unchanged. Target commands:
+
+```bash
+lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
+lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA" --select=references
+lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA" --property title="Plate preparation" --property note="Investigate laser alternatives"
+lks --new "Intaglio Plate Preparation" --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
+```
+
+Planned configuration in local studio.toml:
+
+```toml
+[resource.required]
+default = ["title"]
+[resource.required.provider]
+youtube = ["url", "title", "note"]
+instagram = ["url", "title"]
+[resource.required.type]
+webpage = ["url", "title"]
+```
+
+Provider requirements take precedence over type and default. Missing required author properties prompt in order; explicit values suppress corresponding prompts. Original URLs are retained, provider identity is derived offline where possible, and duplicate acquisition preserves existing metadata. No network retrieval or embedding during acquisition. N5 will implement optional consumption and presentation; see ARCHITECTURE.md for the proposed contract. These examples are not available commands yet.
+
 ## Software acceptance
 
 Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories and mock native dialog interaction; an autouse safeguard blocks real dialog subprocesses; manual checks remain appropriate for rendering, physical fabrication and external integrations.
 
-Accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4 remains open for an additional feature discussion before N5.
+Accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4.10.11 documentation committed at HEAD `321af20ccc66f49e2921075eac14da8e806cc6a0`. N4 remains open for N4.11; N5 is deferred.

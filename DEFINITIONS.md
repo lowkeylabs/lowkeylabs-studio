@@ -46,9 +46,11 @@
 
 **Supporting resource:** local native project, artwork, model, image, video, measurement, roadmap or reference. No mandatory asset hierarchy.
 
-**Resource acquisition:** explicit graphical selection, safe local copying and additive association with one host QMD; distinct from legacy native import and from resource curation.
+**Resource acquisition:** explicit additive association with one host QMD. N4.10 implements graphical selection and safe local copying; N4.11 plans offline URL parsing and configurable author prompting. Distinct from legacy native import and resource curation.
 
-**Resource collection:** author-owned YAML sequence of resource mappings, defaulting to `studio-resources`; explicitly selected custom collections are supported. Native Quarto `resources` is reserved. Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
+**Resource collection:** author-owned YAML sequence of resource mappings, defaulting to `studio-resources`; explicitly selected custom collections are supported. Native Quarto `resources` is reserved. N4.10 local acquisition supplies `id`, `filename`, `title` and `type`. N4.11 generalizes the model as described below; existing implementation remains unchanged until accepted.
+
+**Resource (N4.11 target):** independently addressable author-owned YAML mapping requiring only `id` and `type`; optional `filename`, `url`, `title`, `id-name` and arbitrary inline data. Local and external locators may coexist. **Acquisition requirements:** ordered configured properties collected during explicit URL acquisition, not universal validation rules. **Provider identity:** offline-derived provider and provider-specific identifier, with subtype where needed; used for duplicate detection, not a replacement for the original URL.
 
 **Resource ID:** positive sequential entry-local integer unique across recognized resource collections, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
 

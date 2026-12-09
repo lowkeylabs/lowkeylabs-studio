@@ -77,7 +77,34 @@ Implementation boundaries: `config_loader.py` resolves sources and classifies ex
 
 Custom collections are recognized by records containing both id and filename; selected and default collections are always validated. Names and filenames are case-sensitive. Copies publish independent temporary bytes using destination hard links, requiring filesystem support. Recovery checks reported new files against expected fingerprints before removal. Exclusive workspace access is assumed; no locking, crash recovery or comprehensive concurrency guarantees. YAML formatting may normalize; unchanged documents and narrative bytes are preserved. Unicode filename handling remains manually unverified.
 
-Defer resource deletion/reordering tools, cross-entry references and promotion, external URL acquisition, XS-specific extraction during capture and reusable presentation to later work. Manual QMD editing remains valid. Existing category and relocation preview/apply semantics are unchanged.
+Defer resource deletion/reordering tools, cross-entry references and promotion, XS-specific extraction during capture and reusable presentation to later work. Manual QMD editing remains valid. Existing category and relocation preview/apply semantics are unchanged.
+
+## Planned generalized resources and URL acquisition (N4.11)
+
+N4.11 extends the accepted local acquisition workflow without changing its commands or copying behavior. A resource is an author-owned YAML mapping with a positive entry-local `id` and nonempty string `type`. `title`, `filename`, `url`, `id-name` and arbitrary additional data are optional. Validate known fields when present; inline notes, observations and measurements need no locator. A mapping may contain both a local filename and an external reference; acquisition itself supplies only its own locator. Preserve existing objects and entry-wide IDs. Recognize the default and explicitly selected collections, and other nonreserved top-level sequences containing resource-shaped mappings with `id` and `type` (also retain legacy `id` and `filename` recognition). Validate the entire recognized collection; unrelated sequences without these markers are not resources. This structural convention can recognize unrelated mappings with the same markers; authors should avoid ambiguous structures. No registry or migration.
+
+URL acquisition uses one HTTP(S) URL per invocation: `lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"`, optionally `--select=references`, or `lks --new "Intaglio" --url=...`. Preserve the original URL; derive type, provider and provider-id where reliably parseable using standard-library URL parsing. Recognize common YouTube watch/share/embed/shorts, Instagram post/reel and locally parseable Facebook post/video/reel forms. Unknown or unresolved sharing URLs remain usable generic links; default type is webpage. Validate host boundaries and identifiers; reject malformed URLs, credentials and non-HTTP(S) schemes. No HTTP requests, redirect resolution, metadata harvesting, downloads or new dependencies. Do not store embed-url or generated HTML. N5 reconstructs presentation from stored metadata and supplies fallback links; browser playback may require network access.
+
+Repeatable `--property key=value` supplies string metadata, including arbitrary nonrequired fields; split at the first equals sign, reject empty keys and repeated keys. Protect `id`, `filename`, `url`, `provider` and `provider-id` from overrides; permit an explicit nonempty type and validate optional id-name uniqueness. Required acquisition properties are configured separately from general resource validity:
+
+```toml
+[resource.required]
+default = ["title"]
+
+[resource.required.provider]
+youtube = ["url", "title", "note"]
+instagram = ["url", "title"]
+facebook = ["url", "title"]
+
+[resource.required.type]
+webpage = ["url", "title"]
+```
+
+Use provider-specific requirements if present, otherwise effective type-specific requirements, otherwise default; no merging. Missing configuration defaults to title for URL acquisition. An explicit empty list means no additional requirements. Validate configuration and reject requirements for unavailable protected fields rather than prompting for invented identities. Derived and explicit nonblank values satisfy requirements; prompt for missing author-supplied values in configured order, reprompt or reject blank required values. Configuration changes do not invalidate existing resources. Keep local acquisition behavior unchanged; reusable preparation may support it later.
+
+Validate entry and collection, parse URL and check duplicates before prompting. Within the selected collection, compare provider identity (including subtype where necessary) or exact URL; preserve authored metadata on reacquisition, report existing ID and do not mutate. Local identity remains filename; inline data has no automatic content deduplication. Allocate IDs across recognized collections. Collect all prompts before persistent mutation; cancellation, invalid input and duplicate acquisition leave existing bytes and listing cache unchanged. Reuse round-trip YAML editing, intervening-edit detection, atomic replacement and staged new-entry publication. URL acquisition performs no file copying. Reject combinations with --source, --overwrite, scalar image selection or unrelated maintenance options; --property is initially URL-only. Preserve exclusive workspace assumptions. No implicit render, Git operation or publication; URLs and authored notes must be authorized for public storage.
+
+Test offline parsing, malformed configuration, property precedence, prompts, duplicate aliases, mixed collections, ID uniqueness, cancellation, atomic failures, new-entry staging and local regression behavior using temporary repositories and real CLI acceptance. Actual embed compatibility and reusable presentation belong to N5; remote metadata enrichment is deferred.
 
 ## Test isolation
 

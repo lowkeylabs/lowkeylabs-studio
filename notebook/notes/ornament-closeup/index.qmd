@@ -1,0 +1,28 @@
+---
+title: "Ornament"
+author: lowkeylabs
+description: "A closeup of a K5 crystal ornament engraved using a diode laser."
+
+date: 11-05-2026
+
+categories:
+- "Creation"
+- "Engraving"
+- "Laser: Diode"
+- "Mat: K5 Crystal"
+
+image: 2026-12-09_13-10-59.webp
+
+studio-resources:
+- id: 1
+  filename: 20261105_090503.mp4
+  title: '20261105_090503'
+  type: video
+
+---
+
+{{< include ../_template.qmd >}}
+
+
+{{< video "20261105_090503.mp4" height="600" >}}
+

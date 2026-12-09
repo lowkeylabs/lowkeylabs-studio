@@ -1,0 +1,36 @@
+---
+title: "Ornament and box"
+author: lowkeylabs
+description: "Ornament for the FDA with box packaging and labels."
+
+date: 2026-11-05
+
+categories:
+- "Creation"
+- "Engraving"
+- "Laser: Diode"
+- "Mat: K5 Crystal"
+
+
+image: "20261105_090425.jpg"
+
+studio-resources:
+- id: 1
+  filename: 20261105_090503.mp4
+  title: '20261105_090503'
+  type: video
+- id: 2
+  filename: 20261105_090025.jpg
+  title: '20261105_090025'
+  type: image
+- id: 3
+  filename: 20261105_085940.jpg
+  title: '20261105_085940'
+  type: image
+- id: 4
+  filename: 20261103_192109.mp4
+  title: '20261103_192109'
+  type: video
+---
+
+{{< include ../_template.qmd >}}

@@ -20,5 +20,5 @@ toc: false
 This electronic notebook captures ideas, examples, studies, observations,
 artifacts, and just about anything else that I encounter on this journey.
 
-Play with the order, filter by word, or select by category!
+
 

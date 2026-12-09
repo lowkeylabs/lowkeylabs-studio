@@ -37,7 +37,7 @@ listing:
   contents:
   - "../../examples/**/index.qmd"
   include:
-    categories: Copper
+    categories: "Mat: Copper"
   type: grid
   grid-columns: 3
   sort: "title asc"

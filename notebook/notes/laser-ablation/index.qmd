@@ -1,0 +1,14 @@
+---
+title: "Laser ablation"
+author: lowkeylabs
+description: "Laser engraving on canvas, 11x17"
+categories:
+- "Engraving"
+- "Laser: Diode"
+- "Print making"
+- "Creation"
+#image:
+image: "gmail_images20261101_223822.png"
+---
+
+{{< include ../_template.qmd >}}

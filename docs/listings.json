@@ -47,6 +47,10 @@
   {
     "listing": "/notebook/index.html",
     "items": [
+      "/notebook/notes/cork-coasters/index.html",
+      "/notebook/notes/laser-ablation/index.html",
+      "/notebook/notes/note-20261209-152118/index.html",
+      "/notebook/notes/note-20261209-152225/index.html",
       "/notebook/notes/print-making-and-lasers/index.html",
       "/notebook/equipment/computing-systems/index.html",
       "/notebook/equipment/video-production/index.html",
@@ -71,6 +75,10 @@
   },
   {
     "listing": "/notebook/studies/copper/index.html",
-    "items": []
+    "items": [
+      "/notebook/examples/mopa-copper-coloration/index.html",
+      "/notebook/examples/mopa-copper-deep-engrave/index.html",
+      "/notebook/examples/mopa-copper-pendant/index.html"
+    ]
   }
 ]

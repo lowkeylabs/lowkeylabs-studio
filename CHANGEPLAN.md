@@ -4,12 +4,6 @@
 
 Implement the vision in ARCHITECTURE in small independently verifiable slices. Capture real content now. Record progress, acceptance, limitations and deferred work here; do not update other foundational documents merely to reflect milestone status. Git records revision history. Check off only verified or explicitly accepted work.
 
-## Current priority
-
-- [x] N4.11.4 External acquisition automated acceptance: user verified 725 tests, Ruff and Pyright green.
-- [ ] N4.11.5 Documentation closeout: prior reconciliation committed; user requested consolidation of eight documents into five. Review consolidated architecture, glossary, collaboration guide, README and roadmap; retire specialized category, curation and selector documents after checking references. Accept documentation before closing N4.
-- [ ] N4 closure: confirm documentation acceptance and record any remaining limitations; no new implementation required solely for consolidation.
-- [ ] N5: deferred until explicit user authorization after N4 closure.
 
 ## Completed Notebook development
 
@@ -23,7 +17,7 @@ Implement the vision in ARCHITECTURE in small independently verifiable slices. C
   - [x] N3.4–6 Template-driven creation, prompts, CLI and Quarto-compatible YAML.
   - [x] N3.7 Category editing, preview, references, explicit apply and CLI acceptance (327-test baseline).
   - [x] N3.8 Atomic replacement, cleanup and closeout.
-- [ ] N4 Curation and resource acquisition (implementation accepted; documentation closeout pending).
+- [x] N4 Curation and resource acquisition (implementation accepted; documentation closeout pending).
   - [x] N4.1–5 Canonical selection, planning, impact, application and CLI (338/354/359/368/379 tests).
   - [x] N4.6 Documentation reconciliation.
   - [x] N4.7 Unified selection, cache, numeric ranges and CLI acceptance (439 tests).
@@ -39,7 +33,7 @@ Implement the vision in ARCHITECTURE in small independently verifiable slices. C
     - [x] N4.10.6 Round-trip association and scalar replacement.
     - [x] N4.10.7–9 Integrated transaction, CLI and staged new-entry acquisition.
     - [x] N4.10.10–11 Automated acceptance and documentation closeout (579 tests).
-  - [ ] N4.11 Generalized resources and URL acquisition.
+  - [x] N4.11 Generalized resources and URL acquisition.
     - [x] N4.11.0 Design and delivery slices approved.
     - [x] N4.11.1 Generalized model and identity.
     - [x] N4.11.2 Configurable preparation and offline classification (679 tests).

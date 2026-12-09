@@ -1,3 +1,4 @@
+
 # Definitions
 
 ## Collection and authoring
@@ -44,21 +45,103 @@
 
 **Listing:** native Quarto view of selected entries. EJS can format listings; CSS/SCSS controls visual styling.
 
-**Supporting resource:** local native project, artwork, model, image, video, measurement, roadmap or reference. No mandatory asset hierarchy.
+## Resources and acquisition
 
-**Resource acquisition:** explicit additive association with one host QMD. N4.10 implements graphical selection and safe local copying; N4.11 plans offline URL parsing and configurable author prompting. Distinct from legacy native import and resource curation.
+**Supporting resource:** local native project, artwork, model, image, video, measurement, roadmap, external reference or inline authored information supporting a Notebook entry. No mandatory asset hierarchy.
 
-**Resource collection:** author-owned YAML sequence of resource mappings, defaulting to `studio-resources`; explicitly selected custom collections are supported. Native Quarto `resources` is reserved. N4.10 local acquisition supplies `id`, `filename`, `title` and `type`. N4.11 generalizes the model as described below; existing implementation remains unchanged until accepted.
+**Resource:** independently addressable, author-owned YAML mapping requiring only a positive entry-local integer `id` and a nonempty string `type`. Optional properties include `filename`, `url`, `title`, `id-name`, `provider`, `provider-id` and arbitrary additional authored data. A resource need not have a locator. Local and external locators may coexist.
 
-**Resource (N4.11 target):** independently addressable author-owned YAML mapping requiring only `id` and `type`; optional `filename`, `url`, `title`, `id-name` and arbitrary inline data. Local and external locators may coexist. **Acquisition requirements:** ordered configured properties collected during explicit URL acquisition, not universal validation rules. **Provider identity:** offline-derived provider and provider-specific identifier, with subtype where needed; used for duplicate detection, not a replacement for the original URL.
+**Local resource:** resource associated with a filename relative to its host entry. Local acquisition copies original file bytes into the entry directory.
 
-**Resource ID:** positive sequential entry-local integer unique across recognized resource collections, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
+**External resource:** resource associated with an original external URL. May include locally derived provider information and author-supplied metadata. An external resource need not have a corresponding local file.
 
-**Resource source:** named configured directory, XDG user directory or explicit filesystem path. **Studio configuration:** project-root local `studio.toml`, distinct from Quarto metadata. **Resource type:** descriptive classification inferred from extension, not proof of content or browser display capability.
+**Inline resource:** resource containing authored information directly in its YAML mapping, such as a note, observation, measurement or structured record. Neither a local filename nor an external URL is required. Inline resources may be authored manually; no dedicated inline acquisition command is required.
 
-**Scalar association:** a single filename in a supported scalar property (initially Quarto `image`); replacing a populated value requires explicit overwrite authorization. **Resource curation:** deliberate author editing of associations and metadata, distinct from acquisition and physical file deletion.
+**Combined-locator resource:** resource containing both a local filename and an external URL. Direct remote image acquisition produces this form, preserving the original URL alongside the acquired local filename.
 
-**Acquisition transaction:** validated copying and atomic QMD association, with best-effort cleanup of reported newly created files on failure under exclusive workspace access. Not a crash-recoverable transaction. **Staged note creation:** prepare the QMD and selected resources in a temporary entry before publishing the complete folder by rename.
+These resource forms are descriptive conventions, not mutually exclusive document classes or mandatory schemas.
+
+**Resource collection:** author-owned YAML sequence of resource mappings, defaulting to `studio-resources`. Explicitly selected custom collections are supported. Native Quarto `resources` is reserved for its own file-path semantics.
+
+**Recognized resource collection:** the default collection, an explicitly selected collection, or a nonreserved top-level YAML sequence containing resource-shaped mappings with `id` and `type`. Legacy recognition of mappings containing `id` and `filename` is retained. Validate the complete recognized collection. Unrelated sequences without these structural markers are not automatically resource collections. No separate collection registry is required.
+
+**Resource ID:** positive entry-local integer unique across recognized resource collections, not a list position or numeric entry selector. Acquisition allocates IDs sequentially above the current maximum. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID.
+
+**Resource ID-name:** optional author-defined unique nonnumeric word identifier within the entry, providing an alternative to numeric resource lookup.
+
+**Resource locator:** information identifying the location of associated content, such as a document-relative filename or an external URL. Locators are optional resource properties, not resource identities in every context.
+
+**Resource type:** nonempty descriptive string classifying a resource. Local acquisition infers a default from the filename extension using configurable classifications. URL acquisition derives a default from offline URL classification and permits an explicit type override. A type is not proof of content, material compatibility, successful decoding or browser display capability.
+
+**Resource identity:** the basis for recognizing an existing association within a selected resource collection. Local resource identity uses filename; external resource identity uses exact URL or supported provider identity. Inline resources have no automatic content-based deduplication. Resource identity for acquisition is distinct from the entry-wide numeric resource ID.
+
+**Resource acquisition:** explicit additive association with one host QMD. N4.10 implements graphical selection and safe local copying. N4.11 implements configurable URL acquisition, offline provider classification and direct remote raster image acquisition. Distinct from legacy native import, resource curation and resource presentation.
+
+**Local acquisition:** explicit selection of local files, validation of their destinations, copying of original bytes where necessary and additive metadata association. Successful acquisition requires no separate apply operation. Local acquisition supplies `id`, `filename`, `title` and `type` for new collection records.
+
+**URL acquisition:** explicit association of one supplied HTTP(S) URL with an existing or newly created Notebook entry. Derive supported classification and provider properties offline, collect configured author properties and persist the resulting resource. Direct raster image acquisition is the explicit network-access exception.
+
+**URL classification:** offline interpretation of a supplied URL to determine a default resource type, supported provider identity or direct raster image candidate. Classification does not retrieve remote metadata, resolve sharing links over the network or establish actual content availability.
+
+**Original URL:** the URL supplied by the author during acquisition, retained in the resource's `url` property. Preserve it independently of derived provider identity, redirects and any acquired local filename.
+
+**Provider:** recognized external service, such as YouTube, Instagram or Facebook, identified from supported URL forms.
+
+**Provider ID:** provider-specific identifier derived from a supported URL form and stored in `provider-id`. Do not invent an identifier for unresolved or unsupported URLs.
+
+**Provider identity:** offline-derived provider and provider-specific identifier, including resource subtype where needed to distinguish identities. Used for duplicate detection within the selected collection, not as a replacement for the original URL.
+
+**Acquisition requirements:** ordered configured properties required during explicit URL acquisition, not universal resource validation rules. Requirements may be satisfied by derived values, explicit author properties or interactive author prompting. Configuration changes do not retroactively invalidate existing resources.
+
+**Requirement precedence:** provider-specific requirements take precedence over effective resource-type requirements, which take precedence over default requirements. Use the first applicable list without merging. An explicitly empty list means no additional requirements. Missing requirements configuration defaults to requiring title.
+
+**Acquisition property:** string-valued metadata supplied explicitly through a repeatable `--property key=value` argument or collected through configured author prompting. Property arguments split at the first equals sign. Values are not implicitly interpreted as arbitrary YAML or JSON.
+
+**Protected property:** acquisition-controlled property that cannot be overridden through `--property`: `id`, `filename`, `url`, `provider` or `provider-id`. Reject requirements for unavailable protected properties rather than prompting for invented values. Resource type may be explicitly overridden with a nonempty value.
+
+**Prepared resource:** validated URL acquisition candidate containing the classified locator and collected properties before entry association and persistent mutation. Preparation itself does not perform network access or allocate a persistent resource ID.
+
+**Resource source:** named configured directory, XDG user directory or explicit filesystem path used for local acquisition.
+
+**Studio configuration:** project-root local `studio.toml`, distinct from Quarto metadata. Contains workstation-specific source locations, extension classifications and optional URL acquisition requirements. The local configuration is Git-ignored; a tracked example documents supported configuration.
+
+**Direct raster image candidate:** URL whose path identifies a supported raster image extension independently of query parameters and fragments. Supported formats are PNG, JPEG, GIF, WebP, TIFF and BMP. Candidate recognition is offline and does not establish that the response contains a valid image.
+
+**Direct remote image acquisition:** explicit URL acquisition that downloads original raster image bytes, validates the response, associates the local filename and preserves the original URL. This is the implemented exception to otherwise offline URL acquisition. Ordinary webpages and social media posts are not scraped for images. SVG and video downloading are not included.
+
+**Image response validation:** checks on the downloaded response, including supported MIME type, image signature and permitted byte size. Validation does not constitute complete image decoding or guarantee that every image is renderable.
+
+**Download limit:** maximum permitted downloaded image size, currently 25 MiB. Oversized responses are rejected.
+
+**Download timeout:** socket-operation timeout, currently 20 seconds. Not a guaranteed total elapsed-time deadline for the entire acquisition.
+
+**Redirect validation:** validation of redirect destination URLs during explicit remote image downloading. The original supplied URL remains the authored resource locator.
+
+**Identical-file reuse:** reuse of an existing destination file when its bytes match the acquired source bytes. No unnecessary replacement or additional copy is required.
+
+**Filename collision:** destination filename already associated with different file content, or another incompatible destination condition. Acquisition rejects the collision rather than silently overwriting the destination.
+
+**Duplicate acquisition:** attempted association of an already recognized resource within the selected collection. A valid duplicate association is a no-op preserving the existing resource ID, authored metadata, document bytes and listing cache. External duplicate detection occurs before author prompting and image downloading.
+
+**Scalar association:** a single filename in a supported scalar property, currently Quarto `image`. Local acquisition supports this mode; replacing a populated value requires explicit overwrite authorization. Scalar replacement retains the old physical file. URL acquisition does not support scalar image selection.
+
+**Resource curation:** deliberate author editing of associations and metadata, distinct from acquisition and physical file deletion. Manual QMD editing remains valid.
+
+**Acquisition transaction:** coordinated validation, optional original-byte copying or downloading, additive resource association and atomic QMD replacement. Includes intervening-document checks and best-effort cleanup of newly created files on failure under exclusive workspace access. Not a crash-recoverable transaction or comprehensive concurrent-access mechanism.
+
+**Staged note creation:** prepare the QMD and acquired resources in a temporary entry before publishing the complete folder by rename. Cancellation or acquisition failure prevents publication of the incomplete entry.
+
+**Resource presentation:** consumption of stored resource metadata to produce links, images, video, downloads, tables or other document content. Independent of acquisition. Ordinary Markdown and direct file references remain valid; optional reusable Quarto/Python presentation is deferred to N5.
+
+**Provider embedding:** presentation of external provider content using a provider-supported embed mechanism. Distinct from URL classification and acquisition. Actual provider compatibility must be verified separately. Acquisition does not generate embed HTML or redundant embed URLs.
+
+**Fallback link:** ordinary link to an original external URL when embedded presentation is unavailable, unsupported or unnecessary.
+
+**Remote metadata enrichment:** retrieval of additional information from an external service, such as titles, descriptions, thumbnails or provider metadata. Not part of the implemented N4.11 acquisition workflow.
+
+**Acquisition authorization:** explicit user action permitting association of a resource and, where applicable, copying or downloading its bytes. Does not establish copyright permission or authorization to publish the resource.
+
+## Working collections and publication
 
 **Working collection:** selected Notebook root, possibly external. **Publication collection:** explicitly authorized public entries and resources. A public repository is not private storage.
 
@@ -106,8 +189,29 @@
 
 Current import distinguishes imported, identical, changed, ambiguous and collision results; exact byte matches take precedence. Batch import is not an all-or-nothing transaction. Do not assume native IDs persist across saves.
 
+## Verification and acceptance
+
+**Unit test:** automated verification of focused behavior under controlled inputs and conditions.
+
+**Integration test:** automated verification of cooperating production components, including metadata association, file operations and transaction behavior.
+
+**CLI acceptance test:** automated exercise of actual CLI commands using Click's `CliRunner`, isolated temporary repositories and controlled external boundaries.
+
+**External boundary:** interaction with a system outside the production application, such as a native Windows file dialog or HTTP transport. Automated tests may substitute these boundaries while retaining actual production acquisition and validation behavior.
+
+**Test isolation:** independence of automated tests from authored Notebook content, generated website output, private workspaces, live workstation configuration and internet resources. Persistent authorized fixtures reside under `tests/assets/`; mutable test data and simulated repositories use temporary directories.
+
+**Software verification:** execution of the repository's automated tests, lint, formatting and type-checking requirements through the established development workflow.
+
+**Software acceptance:** verified implementation behavior and explicit acceptance where required by the change plan. Automated software acceptance does not establish physical fabrication success, live provider compatibility or correct visual presentation.
+
+**Accepted implementation baseline:** identified repository revision and recorded verification results accepted by the user. Historical baselines remain evidence of earlier verification, not proof that a later revision has been tested.
+
+**Documentation reconciliation:** update foundational documents to reflect accepted implementation behavior, actual commands, verification evidence, known limitations and deferred work without silently expanding implementation scope.
+
 ## Conventions
 
 Use ordinary Quarto fields and optional structured data. Missing values are unknown or not applicable, not automatically errors. Reject duplicate YAML keys; preserve unknown fields. Never invent experimental dates or infer material from filenames. Prefer descriptive folder names, local asset links and authorized images. Use `roadmap.yaml` for new lightweight roadmaps if needed; preserve existing `roadmap.yml` until explicit migration.
 
 **Selector:** compiled metadata expression using the grammar in [SELECTORS.md](SELECTORS.md). **Notebook query:** read-only discovery and selection using local metadata and a derived group (first relative directory component).
+

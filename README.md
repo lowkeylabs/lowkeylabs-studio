@@ -250,9 +250,11 @@ LKS assigns numeric IDs and default titles/types; authors may add id-name, descr
 
 Acquisition assumes exclusive workspace access and destination hard-link support for temporary-file publication (not links to source files). Failures attempt cleanup of newly copied files and report incomplete recovery; there is no crash recovery or filesystem locking. Unicode filename handling remains manually unverified. No implicit render, commit or publication. See ARCHITECTURE.md and CHANGEPLAN.md for the implemented contract and limitations.
 
-## Planned URL acquisition (N4.11; not implemented)
+## Generalized resources and URL acquisition (N4.11)
 
-The next workstream generalizes resources to require only id and type, permitting inline notes and measurements as well as local filenames and external URLs. Existing local commands remain unchanged. Target commands:
+Resources require only a positive entry-local integer `id` and a nonempty string `type`. Local filenames, external URLs, inline observations and combined locators may coexist. Existing local acquisition commands remain unchanged. Inline resources may be authored manually in YAML.
+
+Run `lks` to obtain the current numeric entry IDs, then use one URL per invocation:
 
 ```bash
 lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
@@ -261,22 +263,83 @@ lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA" --property title="Plat
 lks --new "Intaglio Plate Preparation" --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
 ```
 
-Planned configuration in local studio.toml:
+The default collection is `studio-resources`. Use `--select` for a custom collection, not the scalar `image`. URL acquisition cannot be combined with `--source`, `--overwrite` or unrelated maintenance operations. Repeat `--property key=value` to supply string metadata without corresponding prompts. Values are split at the first equals sign; duplicate keys and overrides of `id`, `filename`, `url`, `provider` and `provider-id` are rejected. An explicit nonempty `type` override is supported. With `--new`, the entry title is distinct from the resource title.
+
+### Configuring acquisition requirements
+
+For example, add the following to local `studio.toml`:
 
 ```toml
 [resource.required]
 default = ["title"]
+
 [resource.required.provider]
 youtube = ["url", "title", "note"]
 instagram = ["url", "title"]
+facebook = ["url", "title"]
+
 [resource.required.type]
 webpage = ["url", "title"]
+image = ["url", "title", "note"]
 ```
 
-Provider requirements take precedence over type and default. Missing required author properties prompt in order; explicit values suppress corresponding prompts. Original URLs are retained, provider identity is derived offline where possible, and duplicate acquisition preserves existing metadata. No network retrieval or embedding during acquisition. N5 will implement optional consumption and presentation; see ARCHITECTURE.md for the proposed contract. These examples are not available commands yet.
+These are illustrative requirements, not mandatory defaults. Provider requirements take precedence over effective type requirements, which take precedence over defaults, without merging. An explicit empty list disables additional requirements for that selection. Without configuration, URL acquisition requires title. Missing author-supplied properties prompt in configured order; explicit nonblank values suppress corresponding prompts. Unavailable protected properties are rejected rather than prompted for. Requirements apply only during acquisition and do not invalidate existing resources when changed.
+
+Original URLs are retained, and provider identity is derived offline where possible. Supported YouTube, Instagram and Facebook forms are recognized; unresolved sharing URLs remain generic references. Duplicate acquisition within the selected collection preserves existing metadata and avoids additional prompts or downloads. Entry-wide resource IDs are independent of numeric CLI entry IDs. Ordinary URL acquisition does not retrieve remote metadata or generate embeds.
+
+Example mixed collection:
+
+```yaml
+studio-resources:
+  - id: 1
+    type: image
+    filename: portrait.jpg
+    title: Original portrait
+  - id: 2
+    type: video
+    provider: youtube
+    provider-id: oAnziJrQTBA
+    url: https://www.youtube.com/watch?v=oAnziJrQTBA
+    title: Plate preparation
+    note: Investigate laser alternatives
+  - id: 3
+    type: observation
+    note: Compare surface texture after engraving.
+```
+
+### Direct remote image acquisition
+
+Explicit acquisition of a supported raster image URL downloads its original bytes beside the host QMD. For example (replace the illustrative URL with an authorized image URL):
+
+```bash
+lks 3 --url="https://example.com/plate.png" --property title="Plate photograph" --property note="Reference image"
+```
+
+Supported URL path extensions are PNG, JPG/JPEG, GIF, WebP, TIF/TIFF and BMP. Query parameters and fragments do not determine the filename. The acquired resource records both the original URL and local filename. Image downloads validate HTTP(S) redirects, safe filenames, response MIME type and image signatures. The maximum download size is 25 MiB and the socket timeout is 20 seconds; this is not a guaranteed total download deadline. Signature checks are not full image decoding.
+
+Prompts and entry-aware validation precede downloading. Identical local bytes may be reused; different-content filename collisions are rejected. Cancellation and failed acquisition preserve existing authored content and the listing cache, subject to the documented transaction recovery limitations. New entries are staged before final publication to the Notebook. No implicit rendering, Git commit or website publication occurs.
+
+Direct raster acquisition is the exception to offline URL classification. No webpage or social media image scraping, SVG downloading, video downloading or remote metadata enrichment is implemented. Permission to download does not establish permission to publish. Only authorized resources belong in the public repository.
+
+### Resource presentation
+
+Direct Markdown links and local image references remain valid. Optional Python consumption can read local YAML as demonstrated in N4.10.1. Provider-specific embedding, shared include execution and reusable presentation remain N5 work. No generated embed HTML is stored during acquisition; browser playback may require network access. N5 requires explicit authorization after N4 closeout.
 
 ## Software acceptance
 
-Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories and mock native dialog interaction; an autouse safeguard blocks real dialog subprocesses; manual checks remain appropriate for rendering, physical fabrication and external integrations.
+Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories, substitute native dialog and HTTP transport boundaries, and do not depend on live `studio.toml`, the tracked configuration example or live internet resources. An autouse safeguard blocks real dialog subprocesses. Manual checks remain appropriate for rendering, physical fabrication and external integrations.
 
-Accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4.10.11 documentation committed at HEAD `321af20ccc66f49e2921075eac14da8e806cc6a0`. N4 remains open for N4.11; N5 is deferred.
+N4.10 accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4.10.11 documentation committed at HEAD `321af20ccc66f49e2921075eac14da8e806cc6a0`.
+
+N4.11 accepted implementation milestones:
+
+| Slice | Passing tests | Implementation HEAD |
+| --- | ---: | --- |
+| N4.11.2 | 679 | `b8ffcffb349dd91361e32e7e79d27db88` |
+| N4.11.3 | 717 | `7647887c912f3f752de4fafa1bfef885ac504c24` |
+| N4.11.4 | 725 | `af45d2252863896a0f92dc1230ccce033b0a8c16` |
+
+The user accepted these milestones with Ruff and Pyright green. N4.11.4 exercises real CLI workflows with substituted HTTP transport, including mixed resources, duplicate no-ops, image acquisition, cancellation, invalid responses, collisions and identical-byte reuse. Dedicated end-to-end coverage of redirects, intervening edits, document replacement failure recovery and custom collection CLI acquisition remains desirable. Live provider embedding and HTTP compatibility are not established by these tests.
+
+N4.11.5 is documentation reconciliation, pending acceptance. N4 remains open until that acceptance; N5 is deferred pending explicit user authorization. The expected verification baseline remains 725 passing tests, Ruff and Pyright green.
+

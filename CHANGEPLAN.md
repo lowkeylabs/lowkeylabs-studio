@@ -59,7 +59,7 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.10.4 Resource metadata and identity: list of mappings, sequential entry-local IDs, optional unique ID-name, filename-derived title and type; validate existing structures without rewriting authored objects.
     - [x] N4.10.5 Safe local acquisition planning and copying: original bytes, identical reuse, collision and path validation, no source mutation, reserved destination protection.
     - [x] N4.10.6 Round-trip additive YAML association and scalar image replacement; duplicate no-op, incompatible types rejected, preserve comments/body/unknown fields.
-    - [ ] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
+    - [x] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
     - [ ] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
     - [ ] N4.10.9 Acquisition during new entry creation; gather selection before creating entry, cancellation leaves no entry.
     - [ ] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation, collisions, malformed metadata, concurrent edits and failure recovery. Manual Windows integration remains installation-specific.
@@ -78,7 +78,7 @@ Acceptance: ordinary note capture and curation work without XS, Python document 
 
 N4.10.1: user verified Quarto 1.11.9 with Python 3.14.6; `resources` rejected mappings, `studio-resources` passed rendering, lookup and asset checks. N4.10.2: user verified `pwsh.exe` 7.6.11, network and OneDrive paths, single/multiple selection, cancellation, invalid directory rejection, and sorting persistence across WSL shutdown. Unicode filenames remain unverified. N4.10.3 accepted by user: 490 tests, Ruff and Pyright green at HEAD `dacca8ef4b642c619c2fa696880dcf0f2214dfeb`. N4.10.4 accepted: 524 tests, Ruff and Pyright green at HEAD `72fb465f3c3734ff03c6868315fae30c5a9ad079`. Custom collections are recognized by records containing both id and filename; the selected and default collections are always validated. Names and filenames are case-sensitive; titles default to the filename stem. N4.10.5 accepted: 539 tests, Ruff and Pyright green at HEAD `a29955e1a5f846a2e4d8a627af584e97512aae15`. Copies stage independent bytes in the destination directory and publish via a temporary-file hard link, then remove the temporary name. No source hard links. Requires destination hard-link support and exclusive workspace access; partial completion is reported for later recovery. N4.10.6 accepted by user: tests, Ruff and Pyright green at HEAD `9fd98c3202521207ae64f530c0eb36765db790b6`. Image selection requires one image-classified filename and explicit overwrite for a populated scalar. YAML formatting may normalize; unchanged documents and narrative bytes are preserved.
 
-N4.10.7 coordinates copying and atomic QMD replacement; local acceptance pending. Recovery removes only reported newly created files whose fingerprints still match, under exclusive workspace access. Changed or unremovable files are reported. No crash recovery or filesystem locking.
+N4.10.7 accepted: 560 tests, Ruff and Pyright green at HEAD `21b574905b95b2cdba47a2d7386e5b958c98d492`. Recovery removes only reported newly created files whose fingerprints still match, under exclusive workspace access. Changed or unremovable files are reported. No crash recovery or filesystem locking.
 
 ## Studio website workstream (S0–S4)
 
@@ -136,3 +136,5 @@ Acceptance: deterministic, non-destructive maintenance; no inferred evidence or 
 - [ ] 13.4 Resolve licensing and contribution policy before broad reuse.
 
 Defer registries, advanced schemas, generalized templating, redirects automation, native format adapters and evidence grading until actual use justifies them.
+
+N4.10.8 connects numeric entry selection to the native Windows dialog and integrated acquisition. Local acceptance pending; new-entry acquisition remains deferred.

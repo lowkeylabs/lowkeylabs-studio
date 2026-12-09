@@ -10,38 +10,44 @@ date-modified: last-modified
 
 image: copper-mopa-deep-engrave.webp
 image-alt: "Copper mopa deep engrave"
-image-source: https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/
+image-source: 
+  https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/
 
 categories:
-  - Example
-  - MOPA Laser
-  - Copper
-  - Deep Engraving
+- Example
+- MOPA Laser
+- Copper
+- Deep Engraving
 
 entry-type: example
 
 technologies:
-  - laser-fabrication
+- laser-fabrication
 
 tools:
-  - mopa-laser
+- mopa-laser
 
 materials:
-  - copper
+- copper
 
 processes:
-  - deep-engraving
-  - material-ablation
+- deep-engraving
+- material-ablation
 
 applications:
-  - metal-art
-  - relief-engraving
-  - printmaking
+- metal-art
+- relief-engraving
+- printmaking
 
 sources: []
 
 status: exploratory
 draft: false
+studio-resources:
+- id: 1
+  filename: 20261208_215013.jpg
+  title: '20261208_215013'
+  type: image
 ---
 
 ![](copper-mopa-deep-engrave.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Copper MOPA deep engrave"}

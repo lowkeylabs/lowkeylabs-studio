@@ -11,6 +11,7 @@ from lowkey_studies.batch_move_plan import plan_batch_move
 from lowkey_studies.categories import list_categories
 from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
+from lowkey_studies.config_loader import load_config, resolve_source
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
@@ -22,6 +23,9 @@ from lowkey_studies.move_plan import plan_rename
 from lowkey_studies.notebook import query_entries
 from lowkey_studies.numeric_selection import select_ids
 from lowkey_studies.prompting import prompt_note
+from lowkey_studies.resource_metadata import DEFAULT_COLLECTION
+from lowkey_studies.resource_transaction import acquire_resources
+from lowkey_studies.windows_dialog import select_files
 
 
 class NotebookGroup(click.Group):
@@ -68,6 +72,9 @@ class NotebookGroup(click.Group):
     default=None,
     help="Create a note, optionally supplying a name.",
 )
+@click.option("--source", help="Select resources from a configured source or path.")
+@click.option("--select", "collection", help="Resource collection or image property.")
+@click.option("--overwrite", is_flag=True, help="Replace a populated image property.")
 @click.pass_context
 def cli(
     ctx: click.Context,
@@ -82,8 +89,57 @@ def cli(
     remove: bool,
     apply: bool,
     new_name: str | None,
+    source: str | None,
+    collection: str | None,
+    overwrite: bool,
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if source is not None or collection is not None or overwrite:
+        if (
+            source is None
+            or ids is None
+            or entry is not None
+            or expressions
+            or categories is not None
+            or new_name is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or apply
+            or ctx.invoked_subcommand is not None
+            or (overwrite and collection != "image")
+        ):
+            raise click.UsageError(
+                "Resource acquisition requires one numeric entry and --source; "
+                "--overwrite is supported only for image."
+            )
+        try:
+            selected = select_ids(repository_root, ids)
+            if len(selected) != 1:
+                raise click.UsageError("Acquisition requires exactly one entry.")
+            config = load_config(repository_root)
+            directory = resolve_source(config, source)
+            target = DEFAULT_COLLECTION if collection is None else collection
+            paths = select_files(directory, multiple=target != "image")
+            if not paths:
+                click.echo("Resource selection cancelled.")
+                return
+            result = acquire_resources(
+                config.root / NOTEBOOK_ROOT / selected[0].path,
+                paths,
+                config,
+                collection=target,
+                overwrite=overwrite,
+            )
+            for path in result.created:
+                click.echo(f"Copied: {path.name}")
+            for path in result.reused:
+                click.echo(f"Reused: {path.name}")
+            click.echo(f"Document changed: {result.document_changed}")
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        return
     if ids is not None:
         if (
             entry is not None

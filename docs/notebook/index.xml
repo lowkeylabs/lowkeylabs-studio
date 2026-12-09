@@ -267,7 +267,7 @@ MOPA Laser Coloration of Copper
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796676035202" data-listing-date-modified-sort="1796676035000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
+<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796813878605" data-listing-date-modified-sort="1796813878000" data-listing-reading-time-sort="1" data-listing-word-count-sort="9">
 <a href="../../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -762,6 +762,29 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>Digital Fabrication</category>
   <guid>https://studio.lowkeylabs.com/notebook/studies/uv/</guid>
   <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Resource acquisition test</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/notes/resource-acquisition-test/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>test of resource acquisition system.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Woodworking</category>
+  <category>Finishing</category>
+  <guid>https://studio.lowkeylabs.com/notebook/notes/resource-acquisition-test/</guid>
+  <pubDate>Wed, 09 Dec 2026 11:02:42 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/resource-acquisition-test/20261208_215013.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 </channel>
 </rss>

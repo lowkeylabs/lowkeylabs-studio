@@ -4,6 +4,7 @@ import re
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import cast
 
 from ruamel.yaml import YAML
@@ -30,6 +31,7 @@ def create_note(
     *,
     now: datetime | None = None,
     populate: Callable[[bytes], bytes] | None = None,
+    prepare_entry: Callable[[Path], None] | None = None,
 ) -> Path:
     """Create from a validated template, optionally populating it before writing."""
     notes = checked_directory(checked_directory(notebook_root) / "notes")
@@ -62,6 +64,17 @@ def create_note(
         raise FileExistsError(destination)
     if populate is not None:
         source = populate(source)
+    if prepare_entry is not None:
+        # Stage privately beside the final entry; publish only after validation.
+        with TemporaryDirectory(dir=notes, prefix=".lks-new-") as temporary:
+            staged = Path(temporary) / "entry"
+            staged.mkdir()
+            (staged / "index.qmd").write_bytes(source)
+            prepare_entry(staged)
+            if destination.exists() or destination.is_symlink():
+                raise FileExistsError(destination)
+            staged.rename(destination)
+        return destination / "index.qmd"
     destination.mkdir()
     document = destination / "index.qmd"
     try:

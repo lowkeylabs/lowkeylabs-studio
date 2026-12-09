@@ -36,7 +36,7 @@ def test_dialog_protocol(
         payload = base64.b64encode(json.dumps(names).encode())
         return subprocess.CompletedProcess(args, 0, payload, b"")
 
-    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr(windows_dialog.subprocess, "run", run)
     assert windows_dialog.select_files(tmp_path, multiple=True) == tuple(
         tmp_path / name for name in names
     )

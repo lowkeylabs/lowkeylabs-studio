@@ -60,7 +60,7 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.10.5 Safe local acquisition planning and copying: original bytes, identical reuse, collision and path validation, no source mutation, reserved destination protection.
     - [x] N4.10.6 Round-trip additive YAML association and scalar image replacement; duplicate no-op, incompatible types rejected, preserve comments/body/unknown fields.
     - [x] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
-    - [ ] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
+    - [x] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
     - [ ] N4.10.9 Acquisition during new entry creation; gather selection before creating entry, cancellation leaves no entry.
     - [ ] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation, collisions, malformed metadata, concurrent edits and failure recovery. Manual Windows integration remains installation-specific.
     - [ ] N4.10.11 Reconcile documentation and closeout after verification and acceptance.
@@ -138,3 +138,5 @@ Acceptance: deterministic, non-destructive maintenance; no inferred evidence or 
 Defer registries, advanced schemas, generalized templating, redirects automation, native format adapters and evidence grading until actual use justifies them.
 
 N4.10.8 connects numeric entry selection to the native Windows dialog and integrated acquisition. Local acceptance pending; new-entry acquisition remains deferred.
+
+N4.10.8 accepted: 572 tests, Pyright, Ruff and manual Windows acquisition green at HEAD `85e2fc3adea7211f94ab102ebbd64ff077a8b113`. N4.10.9 stages new entries in a hidden temporary directory and publishes only after successful acquisition; exclusive workspace access remains required. Local acceptance pending.

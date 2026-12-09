@@ -19,6 +19,7 @@ def prompt_note(
     now: datetime | None = None,
     ask: Callable[[str], str] = input,
     show: Callable[[str], None] = print,
+    prepare_entry: Callable[[Path], None] | None = None,
 ) -> Path:
     """Resolve top-level prompt markers in template order before writing."""
 
@@ -66,4 +67,6 @@ def prompt_note(
     def populate(source: bytes) -> bytes:
         return edit_frontmatter(source, edit)
 
-    return create_note(notebook_root, name, now=now, populate=populate)
+    return create_note(
+        notebook_root, name, now=now, populate=populate, prepare_entry=prepare_entry
+    )

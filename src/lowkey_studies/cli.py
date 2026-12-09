@@ -97,11 +97,10 @@ def cli(
     if source is not None or collection is not None or overwrite:
         if (
             source is None
-            or ids is None
+            or (ids is None) == (new_name is None)
             or entry is not None
             or expressions
             or categories is not None
-            or new_name is not None
             or move is not None
             or rename is not None
             or merge is not None
@@ -111,12 +110,13 @@ def cli(
             or (overwrite and collection != "image")
         ):
             raise click.UsageError(
-                "Resource acquisition requires one numeric entry and --source; "
+                "Resource acquisition requires one "
+                "numeric entry or --new and --source; "
                 "--overwrite is supported only for image."
             )
         try:
-            selected = select_ids(repository_root, ids)
-            if len(selected) != 1:
+            selected = select_ids(repository_root, ids) if ids is not None else ()
+            if ids is not None and len(selected) != 1:
                 raise click.UsageError("Acquisition requires exactly one entry.")
             config = load_config(repository_root)
             directory = resolve_source(config, source)
@@ -125,6 +125,20 @@ def cli(
             if not paths:
                 click.echo("Resource selection cancelled.")
                 return
+            if new_name is not None:
+
+                def prepare(staged: Path) -> None:
+                    acquire_resources(
+                        staged, paths, config, collection=target, overwrite=overwrite
+                    )
+
+                document = prompt_note(
+                    config.root / NOTEBOOK_ROOT, new_name or None, prepare_entry=prepare
+                )
+                click.echo(f"created: {document}")
+                return
+            if len(selected) != 1:
+                raise click.UsageError("Acquisition requires exactly one entry.")
             result = acquire_resources(
                 config.root / NOTEBOOK_ROOT / selected[0].path,
                 paths,
@@ -137,6 +151,8 @@ def cli(
             for path in result.reused:
                 click.echo(f"Reused: {path.name}")
             click.echo(f"Document changed: {result.document_changed}")
+        except (EOFError, KeyboardInterrupt) as exc:
+            raise click.Abort() from exc
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         return

@@ -72,10 +72,16 @@ def test_cancel(repository: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         ["1", "--source=camera", "--apply"],
         ["1", "--source=camera", "--overwrite"],
         ["1", "--source=camera", "--move=notes"],
-        ["--new", "--source=camera"],
+        ["1", "--new", "another", "--source=camera"],
     ],
 )
-def test_invalid(repository: Path, options: list[str]) -> None:
+def test_invalid(
+    repository: Path, options: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def unexpected_dialog(directory: Path, *, multiple: bool) -> tuple[Path, ...]:
+        pytest.fail(f"Invalid command opened dialog: {directory}, {multiple}")
+
+    monkeypatch.setattr(cli_module, "select_files", unexpected_dialog)
     runner = CliRunner()
     args = ["--repository-root", str(repository)]
     assert runner.invoke(cli_module.cli, args).exit_code == 0

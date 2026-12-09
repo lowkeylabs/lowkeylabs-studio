@@ -2,98 +2,71 @@
 
 ## Approach
 
-Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
+Implement the vision in ARCHITECTURE in small independently verifiable slices. Capture real content now. Record progress, acceptance, limitations and deferred work here; do not update other foundational documents merely to reflect milestone status. Git records revision history. Check off only verified or explicitly accepted work.
 
-Last reviewed implementation HEAD: `af45d2252863896a0f92dc1230ccce033b0a8c16`. User accepted N4.11.4 with 725 tests, Ruff and Pyright green. N4.11.5 documentation reconciliation is pending acceptance. Groups are optional conventions.
+## Current priority
 
-## Immediate priority — Notebook capture and curation
+- [x] N4.11.4 External acquisition automated acceptance: user verified 725 tests, Ruff and Pyright green.
+- [ ] N4.11.5 Documentation closeout: prior reconciliation committed; user requested consolidation of eight documents into five. Review consolidated architecture, glossary, collaboration guide, README and roadmap; retire specialized category, curation and selector documents after checking references. Accept documentation before closing N4.
+- [ ] N4 closure: confirm documentation acceptance and record any remaining limitations; no new implementation required solely for consolidation.
+- [ ] N5: deferred until explicit user authorization after N4 closure.
 
-- [x] N0 Review and accept the five revised foundational documents together.
-- [x] N1 Migrate existing authorized entries to `notebook/{notes,equipment,examples,fabrications,studies}/<entry>/`. Preserve assets and native files; distinguish external examples from local fabrications using actual evidence. Repair links and render/resource rules. Use native listings with explicit entry depth; complete Notebook catalog includes equipment. Verify landing pages/templates are not entries.
-- [x] N2 Correct legacy Python root and entry-depth assumptions in import, matching and initialization; retain package and CLI names and read-only inspection. Audit tests and run `make verify`.
-- [x] N3 Add LKS listing, filtering and template-driven capture. Paths are canonical; numeric IDs are display-only until safe selection is implemented.
-  - [x] N3.1 Recursive read-only listing of regular index.qmd files at any depth, excluding root landing page and symlinks. Verified locally.
-  - [x] N3.2 Reusable metadata selectors and Notebook queries.
-    - [x] N3.2.1 Predicate grammar.
-    - [x] N3.2.2 Boolean composition.
-    - [x] N3.2.2a Substring matching.
-    - [x] N3.2.3 Notebook query API and CLI integration; verified locally.
-  - [x] N3.3 Dynamic category discovery and counts; verified locally.
-  - [x] N3.4 Copy notes/_index.qmd, using a timestamp folder or slug of the optional --new argument; preserve body and defaults, reject collisions; verified locally.
-  - [x] N3.5 Prompt scalar `prompt` and list `[prompt]` fields in YAML order; optional argument defaults title; allow existing and new categories; cancellation leaves no entry; verified locally.
-  - [x] N3.6 CLI integration; verified locally.
-  - [x] N3.6.1 YAML quoting and Quarto compatibility; verified locally.
-  - [x] N3.7 Category maintenance before N4 and N5.
-    - [x] N3.7.1 Reusable round-trip YAML editing, preserving document body.
-    - [x] N3.7.2 Rename, merge and remove categories with case-insensitive matching and deduplication.
-    - [x] N3.7.3 Preview changes and report references in listings and selectors; no implicit rewrites.
-    - [x] N3.7.4 CLI integration, explicit apply and acceptance tests.
-  - [x] N3.8 Implementation closeout; documentation reconciled in N4.6.
-    - [x] N3.8.1 Initial documentation reconciliation; superseded by N4.6.
-    - [x] N3.8.2 Atomic per-document replacement, permissions, cleanup and failure tests.
-- [ ] N4 Add explicit whole-folder curation between arbitrary directories. Preserve bytes, reject collisions, report link/URL and inherited-template implications. Manual moves remain supported.
-  - [x] N4.1 Canonical entry selection (338 tests).
-  - [x] N4.2 Move and rename planning (354 tests).
-  - [x] N4.3 Advisory impact reporting (359 tests).
-  - [x] N4.4 Explicit application (368 tests).
-  - [x] N4.5 CLI integration (379 tests).
-  - [x] N4.6 Initial combined N3/N4 documentation reconciliation; superseded by N4.9.
-  - [x] N4.7 Unified entry selection.
-    - [x] N4.7.1 Reusable selection API.
-    - [x] N4.7.2 Repository-local listing cache.
-    - [x] N4.7.3 Numeric IDs, lists and ranges (422 tests).
-    - [x] N4.7.4 Positional CLI selection.
-    - [x] N4.7.5 Automated CLI acceptance (439 tests).
-  - [x] N4.8 Batch relocation.
-    - [x] N4.8.1 Batch planning.
-    - [x] N4.8.2 Missing destination directory planning and creation.
-    - [x] N4.8.3 Batch-aware impact reporting.
-    - [x] N4.8.4 Application and partial failure reporting (472 tests).
-    - [x] N4.8.5 CLI integration and automated acceptance.
-  - [x] N4.9 Documentation reconciliation accepted; superseded by N4.10.11.
-  - [x] N4.10 Additive local resource acquisition (accepted).
-    - [x] N4.10.0 Reconcile foundational documentation and acceptance criteria; review and accept this plan.
-    - [x] N4.10.1 Isolated Quarto proof: resolve `resources` naming conflict, load originating local YAML from Python, retrieve by numeric ID and optional ID-name, emit Markdown, verify linked images, video and native downloads in output; no source rewrites. Record actual environment and chosen metadata key.
-    - [x] N4.10.2 Native Windows OpenFileDialog proof from WSL: initial directories, single/multiple selection, Unicode/spaces, Windows/WSL conversion, OneDrive/network paths, cancellation versus errors.
-    - [x] N4.10.3 Project-root studio.toml, tracked example and ignore policy; explicit paths, configured aliases and XDG resolution; configurable extension classification. Test absent/malformed configuration and unavailable sources.
-    - [x] N4.10.4 Resource metadata and identity: list of mappings, sequential entry-local IDs, optional unique ID-name, filename-derived title and type; validate existing structures without rewriting authored objects.
-    - [x] N4.10.5 Safe local acquisition planning and copying: original bytes, identical reuse, collision and path validation, no source mutation, reserved destination protection.
-    - [x] N4.10.6 Round-trip additive YAML association and scalar image replacement; duplicate no-op, incompatible types rejected, preserve comments/body/unknown fields.
-    - [x] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
-    - [x] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
-    - [x] N4.10.9 Acquisition during new entry creation; gather selection before creating entry, cancellation leaves no entry.
-    - [x] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation, collisions, malformed metadata, concurrent edits and failure recovery. Manual Windows integration remains installation-specific.
-    - [x] N4.10.11 Reconcile documentation and closeout after verification and acceptance.
-  - [ ] N4.11 Generalized resources and configurable URL acquisition (active).
-    - [x] N4.11.0 Generalized resource model and configurable URL acquisition architecture; six delivery slices approved.
-    - [x] N4.11.1 Generalized resource model, collection recognition, identity and validation. Require only id and type; allow local, external, inline and combined locators; preserve local acquisition behavior and entry-wide identity. User accepted all tests green.
-    - [x] N4.11.2 Configurable acquisition preparation: ordered provider/type/default requirements, offline URL classification, raster image candidate recognition, repeatable string key=value properties, protected fields and prompting. Produce a validated candidate without persistent mutation or network access. Tests use isolated temporary studio.toml files, never live configuration or the tracked example. Accepted: 679 tests, Ruff and Pyright green.
-    - [x] N4.11.3 Integrated acquisition: entry-aware validation and duplicate detection before prompting, ID allocation, additive association, atomic persistence, existing and staged new-entry CLI integration. Load source/type configuration and acquisition requirements separately. Support one --url per invocation, repeatable --property and optional --select; reject incompatible local-source and scalar-image modes. Explicit direct raster image acquisition downloads validated original bytes into the entry directory, preserves the supplied URL and records the local filename. Bound download size and use a socket timeout, validate redirects and filenames, reuse identical bytes, reject collisions, and recover from failures without changing authored content or cache. Accepted: 717 tests, Ruff and Pyright green.
-    - [x] N4.11.4 Automated end-to-end acceptance using real CLI and temporary repositories. Verify mixed video/image acquisition, provider aliases, explicit properties, duplicate no-ops, listing cache preservation, new-entry image acquisition and cancellation, invalid MIME/signature, collisions and identical-file reuse. Substitute HTTP transport; no live network or workstation configuration dependencies. Accepted: 725 tests, Ruff and Pyright green.
-    - [ ] N4.11.5 Reconcile foundational documentation, actual commands and verification; close N4 only after acceptance. N5 requires explicit user authorization. Documentation replacement supplied for review; acceptance pending.
-- [ ] N5 (deferred until N4 closure and user authorization; reuse N4.10 compatibility proof) Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
-  - [ ] N5.1 Minimal native include proof of concept.
-  - [ ] N5.2 Verify Python execution context and originating document identification.
-  - [ ] N5.3 Read local YAML and emit Markdown.
-  - [ ] N5.4 Reuse Notebook queries for optional related-entry sections.
-  - [ ] N5.5 Verify narrative, structured and hybrid rendering, links, headings, TOC, listings and source immutability.
-  - [ ] N5.6 Document verified authoring workflow and close N5.
+## Completed Notebook development
 
-N4.10 acceptance: one simple command selects and adds resources without explicit apply, preserves authored content and source bytes, never silently replaces files, and supports direct Markdown and proven Python consumption. No custom shortcode, resource deletion editor, cross-entry management, URL capture or XS extraction required.
+- [x] N0 Foundational design review.
+- [x] N1 Grouped Notebook migration, authorized assets, links and listings.
+- [x] N2 Legacy root/depth corrections; retain package and extraction interfaces.
+- [x] N3 Discovery, selectors, capture and category management.
+  - [x] N3.1 Recursive catalog.
+  - [x] N3.2 Predicate grammar, Boolean composition, substring matching and query integration.
+  - [x] N3.3 Category inventory.
+  - [x] N3.4–6 Template-driven creation, prompts, CLI and Quarto-compatible YAML.
+  - [x] N3.7 Category editing, preview, references, explicit apply and CLI acceptance (327-test baseline).
+  - [x] N3.8 Atomic replacement, cleanup and closeout.
+- [ ] N4 Curation and resource acquisition (implementation accepted; documentation closeout pending).
+  - [x] N4.1–5 Canonical selection, planning, impact, application and CLI (338/354/359/368/379 tests).
+  - [x] N4.6 Documentation reconciliation.
+  - [x] N4.7 Unified selection, cache, numeric ranges and CLI acceptance (439 tests).
+  - [x] N4.8 Batch planning, directory creation, impact, partial failure and CLI acceptance (472-test application baseline).
+  - [x] N4.9 Documentation reconciliation.
+  - [x] N4.10 Local resource acquisition.
+    - [x] N4.10.0 Design and acceptance plan.
+    - [x] N4.10.1 Quarto metadata and Python consumption proof.
+    - [x] N4.10.2 Windows dialog proof.
+    - [x] N4.10.3 Local configuration and extension classification (490 tests).
+    - [x] N4.10.4 Resource identity and validation (524 tests).
+    - [x] N4.10.5 Safe original-byte copying (539 tests).
+    - [x] N4.10.6 Round-trip association and scalar replacement.
+    - [x] N4.10.7–9 Integrated transaction, CLI and staged new-entry acquisition.
+    - [x] N4.10.10–11 Automated acceptance and documentation closeout (579 tests).
+  - [ ] N4.11 Generalized resources and URL acquisition.
+    - [x] N4.11.0 Design and delivery slices approved.
+    - [x] N4.11.1 Generalized model and identity.
+    - [x] N4.11.2 Configurable preparation and offline classification (679 tests).
+    - [x] N4.11.3 Integrated URL and direct image acquisition (717 tests).
+    - [x] N4.11.4 Real CLI acceptance with substituted HTTP transport (725 tests).
+    - [ ] N4.11.5 Documentation closeout (see current priority).
 
-Acceptance: ordinary note capture and curation work without XS, Python document execution or a template. Existing entries render and assets remain intact. No implicit private workspace scans or publication. Document actual commands and verification.
+## Acceptance evidence and outstanding limitations
 
-N4.10.1: user verified Quarto 1.11.9 with Python 3.14.6; `resources` rejected mappings, `studio-resources` passed rendering, lookup and asset checks. N4.10.2: user verified `pwsh.exe` 7.6.11, network and OneDrive paths, single/multiple selection, cancellation, invalid directory rejection, and sorting persistence across WSL shutdown. Unicode filenames remain unverified. N4.10.3 accepted by user: 490 tests, Ruff and Pyright green at HEAD `dacca8ef4b642c619c2fa696880dcf0f2214dfeb`. N4.10.4 accepted: 524 tests, Ruff and Pyright green at HEAD `72fb465f3c3734ff03c6868315fae30c5a9ad079`. Custom collections are recognized by records containing both id and filename; the selected and default collections are always validated. Names and filenames are case-sensitive; titles default to the filename stem. N4.10.5 accepted: 539 tests, Ruff and Pyright green at HEAD `a29955e1a5f846a2e4d8a627af584e97512aae15`. Copies stage independent bytes in the destination directory and publish via a temporary-file hard link, then remove the temporary name. No source hard links. Requires destination hard-link support and exclusive workspace access; partial completion is reported for later recovery. N4.10.6 associates document bytes in memory using round-trip YAML; accepted. Image selection requires one image-classified filename and explicit overwrite for a populated scalar. YAML formatting may normalize; unchanged documents and narrative bytes are preserved.
+User verified the recorded software baselines; Ruff and Pyright were green at the accepted acquisition baselines. N4.10.1 isolated proof used Quarto 1.11.9 and Python 3.14.6: native `resources` rejected mappings; `studio-resources` passed lookup and linked asset checks. N4.10.2 used PowerShell 7.6.11: network/OneDrive paths, single/multiple selection, cancellation, invalid directory rejection and sorting persistence across WSL shutdown verified. Unicode filenames remain manually unverified. N4.10.9 manual Windows acquisition and full site rendering with HTML review accepted.
 
-N4.10.7–11 accepted: integrated copying and atomic association, CLI integration, staged new-entry creation, automated acceptance and documentation closeout. User verified 579 tests, Ruff and Pyright at `a99e5c0195e96ec6792ef7e5cc24e62113970297`; manual Windows acquisition and complete site rendering were also accepted during N4.10.9. Documentation committed at `321af20ccc66f49e2921075eac14da8e806cc6a0`. Recovery assumes exclusive workspace access; no crash-recovery guarantee.
+N4.11.4 acceptance covers mixed video/image acquisition, explicit properties, provider aliases, duplicate no-ops, original URL/body/cache preservation, staged creation and cancellation, invalid MIME/signature, collisions and identical reuse. Configuration and HTTP tests are isolated. Dedicated external CLI acceptance coverage for custom collections, redirects, intervening document edits and replacement-failure recovery remains incomplete. Live HTTP and provider embedding are not established. Image checks are signature/MIME checks, not full decoding; socket timeout is not a total deadline. See architecture for transaction assumptions and protected requirements. Local copying uses destination hard-link support for independent temporary bytes, not links to sources.
 
-N4.11 acceptance: local acquisition remains regression-free; local, external and inline resources coexist. Provider requirements override type requirements, which override defaults without merging; explicit empty lists are valid. Requirements apply only at acquisition, not retroactively. Preserve original URLs and authored metadata. Recognize supported direct raster images offline from the URL path (PNG, JPEG, GIF, WebP, TIFF and BMP); actual network access is limited to explicit image acquisition. Validate response bytes, retain original URL across redirects and record filename only after successful acquisition. No SVG downloading, webpage image extraction, social media scraping, video downloading, remote metadata enrichment or embed generation in N4.11. Publication permission remains the author's responsibility. All configuration and HTTP tests are isolated from live configuration and internet resources. Run full pytest, Ruff and Pyright before acceptance.
+Curation impact scanning recognizes common inline Markdown links/images and simple includes; reference-style Markdown, HTML, YAML, absolute Studio URLs and dynamic listings are not comprehensively analyzed. Code examples may produce false positives. Excluded directory names (docs, local-projects, tests, src, assets), hidden paths and symlinks can omit references; ancestor metadata reporting is not per-nested-entry inheritance analysis. Category reference hints use conservative case-insensitive substring scanning in authored QMD/YAML/EJS, not confirmed dependencies. Category replacement preserves permission bits but not guaranteed ownership, ACLs, extended attributes or hard-link identity; abrupt termination can leave temporary files. These are known limitations, not new acceptance blockers unless explicitly prioritized.
 
-N4.11 verification history: N4.11.2 accepted at `b8ffcffb349dd91361e32e7c965de7e79d27db88` (679 tests); N4.11.3 accepted at `7647887c912f3f752de4fafa1bfef885ac504c24` (717 tests); N4.11.4 accepted at `af45d2252863896a0f92dc1230ccce033b0a8c16` (725 tests). Ruff and Pyright were green at each accepted baseline.
+## Next workstream — optional presentation (N5)
 
-N4.11 limitations: direct image acquisition checks MIME and file signatures, not full image decoding. The 25 MiB size limit and 20-second socket timeout do not establish a total download deadline. HTTP(S) redirects are validated; the original URL is retained. Configuration requirements for unavailable protected fields, including filename before image download, are rejected. Exclusive workspace access remains required; no crash recovery or filesystem locking. Additional external CLI acceptance coverage for custom collections, redirect handling, intervening document edits and recovery after document replacement failure remains unverified by the N4.11.4 acceptance file. These limitations do not negate the accepted implementation baseline. No live provider embedding or live HTTP integration is claimed.
+Deferred until N4 closure and explicit authorization. Reuse the isolated Quarto proof; follow the presentation contract in ARCHITECTURE.
 
-N5 will consume the stored resource metadata, including local images and external provider references, through optional native Quarto/Python presentation. Verify provider embedding separately; no render-time metadata harvesting.
+- [ ] N5.1 Minimal native `_template.qmd` include proof.
+- [ ] N5.2 Verify Python execution context and originating document identification.
+- [ ] N5.3 Read local YAML and emit Markdown; consume stored resource metadata, local images and external references, verify provider embedding and fallback links separately.
+- [ ] N5.4 Reuse Notebook queries for optional related-entry sections.
+- [ ] N5.5 Verify narrative, structured and hybrid rendering, headings, TOC, links, listings, assets and source immutability.
+- [ ] N5.6 Accept verified workflow; update README only if practical guidance materially changes.
+
+Acceptance: ordinary capture and narrative work without native projects, Python execution or templates. Optional presentation preserves sources and renders authorized assets; no generalized engine, mandatory shortcode or render-time metadata harvesting. Add reusable helpers only where repetition warrants them.
 
 ## Studio website workstream (S0–S4)
 

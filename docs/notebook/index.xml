@@ -10,7 +10,50 @@
 <atom:link href="https://studio.lowkeylabs.com/notebook/index.xml" rel="self" type="application/rss+xml"/>
 <description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Mon, 07 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Print making and lasers</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/</link>
+  <description><![CDATA[ 
+
+
+
+
+<!--
+
+
+-->
+<section id="description" class="level2">
+<h2 class="anchored" data-anchor-id="description">Description</h2>
+<p>A collection of videos using lasers to support printmaking.</p>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/DclfJUV8-I8" title="Laser engraved lino printing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/yKky7p6uBbE" title="Laser etched relief and intaglio printing plates." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/0w7wkyvdeLk" title="Laser engraving for printmaking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/sYeA0Uk3Feo" title="Woodcut Block Print using laser engraver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/gDtbgHMGzzo" title="Relief printmaking using a laser engraver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/21va0KMjGTc" title="Laser cutting for printmakers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/65uvYJD7V1A" title="Printmaking with lasers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<iframe width="600" height="338" src="https://www.youtube.com/embed/DXrtBs9qGRs" title="Screen printing using laser engraving" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+
+
+</section>
+
+ ]]></description>
+  <category>Study</category>
+  <category>Print making</category>
+  <guid>https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/</guid>
+  <pubDate>Wed, 09 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Computing and Systems Engineering</title>
   <dc:creator>lowkeylabs </dc:creator>

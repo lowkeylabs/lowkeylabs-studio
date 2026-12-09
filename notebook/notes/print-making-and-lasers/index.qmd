@@ -1,0 +1,152 @@
+---
+title: "Print making and lasers"
+author: lowkeylabs
+description: "A collection of videos using lasers to support printmaking."
+
+date: 2026-12-09
+
+categories:
+- "Study"
+- "Print making"
+
+image: https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
+studio-resources:
+- id: 1
+  url: https://www.youtube.com/watch?v=DclfJUV8-I8
+  type: video
+  provider: youtube
+  provider-id: DclfJUV8-I8
+  title: Laser engraved lino printing
+- id: 2
+  url: https://www.youtube.com/watch?v=yKky7p6uBbE
+  type: video
+  provider: youtube
+  provider-id: yKky7p6uBbE
+  title: Laser etched relief and intaglio printing plates.
+- id: 3
+  url: https://www.youtube.com/watch?v=0w7wkyvdeLk
+  type: video
+  provider: youtube
+  provider-id: 0w7wkyvdeLk
+  title: Laser engraving for printmaking
+- id: 4
+  url: https://www.youtube.com/watch?v=sYeA0Uk3Feo
+  type: video
+  provider: youtube
+  provider-id: sYeA0Uk3Feo
+  title: Woodcut Block Print using laser engraver
+- id: 5
+  url: https://www.youtube.com/watch?v=gDtbgHMGzzo
+  type: video
+  provider: youtube
+  provider-id: gDtbgHMGzzo
+  title: Relief printmaking using a laser engraver
+- id: 6
+  url: https://www.youtube.com/watch?v=21va0KMjGTc
+  type: video
+  provider: youtube
+  provider-id: 21va0KMjGTc
+  title: Laser cutting for printmakers
+- id: 7
+  url: https://www.youtube.com/watch?v=65uvYJD7V1A
+  type: video
+  provider: youtube
+  provider-id: 65uvYJD7V1A
+  title: Printmaking with lasers
+- id: 8
+  url: https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
+  type: image
+  title: Relief printmaking
+  filename: 8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
+- id: 9
+  url: https://www.youtube.com/watch?v=DXrtBs9qGRs
+  type: video
+  provider: youtube
+  provider-id: DXrtBs9qGRs
+  title: Screen printing using laser engraving
+---
+
+{{< include ../_template.qmd >}}
+
+
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/DclfJUV8-I8"
+    title="Laser engraved lino printing"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/yKky7p6uBbE"
+    title="Laser etched relief and intaglio printing plates."
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/0w7wkyvdeLk"
+    title="Laser engraving for printmaking"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/sYeA0Uk3Feo"
+    title="Woodcut Block Print using laser engraver"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/gDtbgHMGzzo"
+    title="Relief printmaking using a laser engraver"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/21va0KMjGTc"
+    title="Laser cutting for printmakers"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/65uvYJD7V1A"
+    title="Printmaking with lasers"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/DXrtBs9qGRs"
+    title="Screen printing using laser engraving"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+

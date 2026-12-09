@@ -21,10 +21,10 @@ website:
         text: Capabilities
       - href: capabilities/equipment.qmd
         text: Equipment
+      - href: capabilities/studies.qmd
+        text: Studies
       - href: notebook/index.qmd
         text: Notebook
-      - href: capabilities/research.qmd
-        text: Research
     right:
       - href: https://lowkeylabs.com/
         text: LLC Site

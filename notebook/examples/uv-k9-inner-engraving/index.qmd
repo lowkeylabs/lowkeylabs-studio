@@ -5,13 +5,15 @@ description: >
   two-dimensional and three-dimensional subsurface engravings
   within K9 optical crystal through localized material
   modification while preserving the exterior surfaces.
+
 author: "lowkeylabs Studio"
 date: 2026-12-07
 date-modified: last-modified
 
+draft: false
+
 image: uv-k9-inner-engraving.webp
 image-alt: "UV inner engraving on K9 Crystal"
-
 
 categories:
   - Example
@@ -21,42 +23,12 @@ categories:
   - Inner Engraving
   - 3D Engraving
 
-entry-type: example
-
-technologies:
-  - laser-fabrication
-  - computational-design
-  - 3d-modeling
-
-tools:
-  - uv-laser
-
-materials:
-  - k9-crystal
-  - glass
-
-processes:
-  - inner-engraving
-  - subsurface-engraving
-  - laser-induced-optical-breakdown
-  - material-modification
-  - point-cloud-engraving
-
-applications:
-  - crystal-art
-  - photographic-art
-  - portraiture
-  - commemorative-artifacts
-  - architectural-keepsakes
-  - product-personalization
-  - volumetric-art
-
-sources: []
-
-status: exploratory
-draft: false
+studio-resources:
+  - id: 1
+    type: video
+    filename: uv-k9-inner-engraving.mp4
+  
 ---
 
-# Video example
+{{< include ../_template.qmd >}}
 
-{{< video uv-k9-inner-engraving.mp4 width="450" height="600" >}}

@@ -1,5 +1,5 @@
 ---
-title: Research
+title: Studies
 toc: false
 
 listing:
@@ -20,9 +20,12 @@ listing:
     sort-ui: false
 ---
 
-Our investigations bring together technical research, artistic inquiry and education. Each larger study may have a roadmap of questions and planned work, with evidence preserved in independently maintained study documents.
+Our studies bring together technical research, 
+artistic inquiry and education. Each larger study
+may have a roadmap of questions and planned work, 
+with evidence preserved in independently maintained study documents.
 
-## Current investigations
+## Current studies
 
 :::{#current-studies}
 :::

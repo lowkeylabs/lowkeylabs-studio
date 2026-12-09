@@ -32,7 +32,7 @@ We explore the relationships among energy, materials, technology and art through
 
 [Explore Studio capabilities](capabilities/index.qmd){.btn .btn-primary .me-2 .mb-2}
 [Read the Studio Notebook](notebook/index.qmd){.btn .btn-outline-primary .me-2 .mb-2}
-[Discover our research](capabilities/research.qmd){.btn .btn-outline-primary .mb-2}
+[Discover our studies](capabilities/studies.qmd){.btn .btn-outline-primary .mb-2}
 
 :::
 
@@ -72,7 +72,7 @@ Connect digital representations with physical objects through laser processing, 
 
 Investigate material behavior, develop experimental methods, preserve observations and communicate discoveries through documentation, demonstrations and educational resources.
 
-[Explore Studio research](capabilities/research.qmd)
+[Explore our studies](capabilities/studies.qmd)
 :::
 
 :::

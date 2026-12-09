@@ -11,7 +11,7 @@ date-modified: last-modified
 
 image: beachy-smile.webp
 image-alt: "Beachy smile"
-image-source: "https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn"
+image-source: "https://cdn.shopify.com/s/files/1/0660/8342/2425/files/g3-ultra-sample-6.png"
 
 categories:
   - Example
@@ -19,33 +19,19 @@ categories:
   - Stainless Steel
   - Coloration
 
-entry-type: example
-
-technologies:
-  - laser-fabrication
-
-tools:
-  - mopa-laser
-
-materials:
-  - stainless-steel
-
-processes:
-  - coloration
-  - controlled-oxidation
-  - surface-modification
-
-applications:
-  - metal-art
-  - jewelry
-  - decorative-plaques
-  - commemorative-artifacts
-  - product-personalization
-
-sources: []
-
-status: exploratory
 draft: false
+
+studio-resources:
+  - id: 1
+    type: webpage
+    title: "MOPA Fiber Laser Color Engraving Parameters for Stainless Steel"
+    url: "https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel"
+    publisher: "Gweike"
+    note: >
+      A useful explanation of stainless steel coloration
+      using MOPA fiber lasers, with particular relevance
+      to engraving parameters.
+
 ---
 
 {{< include ../_template.qmd >}}

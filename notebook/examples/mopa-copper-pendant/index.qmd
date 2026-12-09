@@ -52,9 +52,4 @@ status: exploratory
 draft: false
 ---
 
-![](popeye-and-olive.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Popeye and Olive pendant"}
-
-
-# Source
-
-* <https://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/>
+{{< include ../_template.qmd >}}

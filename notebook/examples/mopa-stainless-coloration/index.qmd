@@ -48,8 +48,4 @@ status: exploratory
 draft: false
 ---
 
-![](beachy-smile.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Beachy Smile example"}
-
-# Source
-
-* <https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel?srsltid=AY6E960mcffe5wNxke9YkkIw5nZlOB6N4Y6rEPWL4heX7usCtCGoNmRn>
+{{< include ../_template.qmd >}}

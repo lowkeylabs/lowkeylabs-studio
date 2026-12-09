@@ -50,8 +50,5 @@ studio-resources:
   type: image
 ---
 
-![](copper-mopa-deep-engrave.webp){.float-end .ms-3 .mb-3 width="40%" fig-alt="Copper MOPA deep engrave"}
 
-# source
-
-* <https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/>
+{{< include ../_template.qmd >}} 

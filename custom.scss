@@ -23,3 +23,46 @@ $line-height-base: 1.65;
 $headings-font-weight: 600;
 
 /*-- scss:rules --*/
+
+
+/* Studio document title block */
+
+.studio-title-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.studio-title-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-title-image {
+  flex: 0 0 35%;
+  max-width: 300px;
+}
+
+.studio-title-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  object-position: top right;
+}
+
+/* Responsive title block */
+
+@media (max-width: 767px) {
+  .studio-title-layout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .studio-title-image {
+    flex: none;
+    width: 100%;
+    max-width: 300px;
+  }
+}

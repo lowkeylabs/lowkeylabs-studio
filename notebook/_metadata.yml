@@ -1,2 +1,7 @@
 studio-notebook: notebook
 studio-notebook-message: "Hello from notebook folder"
+
+format:
+  html:
+    template-partials:
+      - ../templates/title-block.html

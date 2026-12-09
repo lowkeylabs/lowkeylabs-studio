@@ -1,11 +1,13 @@
 /* Studio presentation; Quarto owns navigation, search and document layout. */
+
 :root {
-  --studio-bg: #151d24;
-  --studio-surface: #24313a;
-  --studio-text: #edf0eb;
-  --studio-accent: #d6a76b;
-  --studio-muted: #91a7a6;
+  --studio-bg: var(--bs-body-bg);
+  --studio-surface: var(--bs-tertiary-bg);
+  --studio-text: var(--bs-body-color);
+  --studio-accent: var(--bs-primary);
+  --studio-muted: var(--bs-secondary-color);
 }
+
 .navbar { border-bottom: 1px solid var(--studio-accent); }
 .navbar-brand { font-weight: 700; letter-spacing: .045em; }
 h1, h2, h3 { letter-spacing: -.025em; }

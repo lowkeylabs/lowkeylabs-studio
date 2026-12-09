@@ -7,7 +7,7 @@ listing:
     contents:
       - "../notebook/**/index.qmd"
     include:
-      categories: Studies
+      categories: Study
     type: default
     sort: "date desc"
     fields:

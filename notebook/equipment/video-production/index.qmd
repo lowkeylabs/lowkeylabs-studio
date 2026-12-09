@@ -7,11 +7,7 @@ image: video-production-station.webp
 image-alt: "Video production station"
 categories:
   - Equipment
-  - Video Production
-  - Digital Imaging
-  - Multimedia
-  - Education
-  - Documentation
+  - Video
 
 listing:
   id: equipment-list

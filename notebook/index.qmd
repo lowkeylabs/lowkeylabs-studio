@@ -3,8 +3,6 @@
 title: "Studio Notebook"
 listing:
   contents: "**/index.qmd"
-  exclude:
-    categories: Equipment
   sort: "date desc"
   type: default
   categories: true
@@ -14,9 +12,13 @@ listing:
   date-format: "YYYY-MM-DD"
   image-height: 120px
   feed: true
+
 page-layout: full
 toc: false
 ---
 
+This electronic notebook captures ideas, examples, studies, observations,
+artifacts, and just about anything else that I encounter on this journey.
 
-The evolving record of laboratory inquiry: investigations, observations, experiments, references and creative work. Browse by category or filter the collection.
+Play with the order, filter by word, or select by category!
+

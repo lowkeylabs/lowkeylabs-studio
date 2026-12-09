@@ -7,10 +7,7 @@ image: prusa-xl-plus.webp
 image-alt: "Prusa XL Plus - 5 heads with heated enclosure"
 categories:
   - Equipment
-  - Digital Fabrication
-  - Additive Manufacturing
   - 3D Printing
-  - Multi-material
 ---
 
 ## Overview

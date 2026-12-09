@@ -8,13 +8,6 @@ image-alt: "Computing and systems engineering infrastructure"
 categories:
   - Equipment
   - Computing
-  - Digital Infrastructure
-  - Software Engineering
-  - Embedded Systems
-  - Physical Computing
-  - Computational Design
-  - Electronics
-  - Networking
 
 listing:
   id: equipment-list

@@ -18,19 +18,19 @@ image-alt: "Coloration of copper plate"
 image-source: "https://www.instagram.com/reels/DYY7w1aoeL2/"
 
 categories:
-  - Example
-  - MOPA
-  - Copper
-  - Coloration
+- "Example"
+- "Laser: MOPA"
+- "Mat: Copper"
+- "Coloration"
 
 studio-resources:
-  - id: 1
-    type: reel
-    provider: instagram
-    provider-id: DYY7w1aoeL2
-    url: "https://www.instagram.com/reel/DYY7w1aoeL2/"
-    title: "MOPA Laser Coloration of Copper"
-    author: "HITEC Laser (@hitec_cnc)"
+- id: 1
+  type: reel
+  provider: instagram
+  provider-id: DYY7w1aoeL2
+  url: "https://www.instagram.com/reel/DYY7w1aoeL2/"
+  title: "MOPA Laser Coloration of Copper"
+  author: "HITEC Laser (@hitec_cnc)"
 
 ---
 

@@ -5,13 +5,10 @@ author: lowkeylabs
 date: 2026-11-05
 image: equipment-airbrush-station.webp
 image-alt: "Airbrush station"
+
 categories:
   - Equipment
   - Airbrush
-  - Surface Preparation
-  - Coating
-  - Finishing
-  - Hybrid Fabrication
 ---
 
 ## Overview

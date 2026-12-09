@@ -12,6 +12,586 @@
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Mon, 07 Dec 2026 05:00:00 GMT</lastBuildDate>
 <item>
+  <title>Computing and Systems Engineering</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/computing-systems/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><img src="https://studio.lowkeylabs.com/notebook/equipment/computing-systems/computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></p>
+<p>The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.</p>
+<p>High-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.</p>
+<p>Embedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.</p>
+<p>Together, these capabilities enable the creation of objects that are not only physically constructed but also computationally designed, instrumented, programmable and interactive. They provide a foundation for exploring relationships among energy, matter, computation and art.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<section id="digital-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="digital-infrastructure">Digital infrastructure</h3>
+<p>A dedicated half-height equipment rack houses a QNAP network-attached storage (NAS) system and networking equipment. This infrastructure provides centralized storage and foundational network services supporting Studio activities, including the management of design files, software, experimental records, photographs and video recordings.</p>
+</section>
+<section id="computational-resources" class="level3">
+<h3 class="anchored" data-anchor-id="computational-resources">Computational resources</h3>
+<p>Workstation computing resources support digital design, computational modeling, image processing, media production and software development. These resources connect digital representations of objects with the Studio’s laser processing and additive manufacturing equipment.</p>
+</section>
+<section id="software-design-and-engineering" class="level3">
+<h3 class="anchored" data-anchor-id="software-design-and-engineering">Software design and engineering</h3>
+<p>The Studio supports software development ranging from small utilities and experimental prototypes to larger applications and integrated systems. Areas of emphasis include:</p>
+<ul>
+<li>Software architecture, design, implementation and testing.</li>
+<li>Computational geometry, parametric design and generative design.</li>
+<li>Automated preparation of raster, vector and three-dimensional fabrication assets.</li>
+<li>Workflow automation and integration of software tools.</li>
+<li>Version control, technical documentation and reproducible research.</li>
+</ul>
+<p>The development environment includes Python, Windows Subsystem for Linux (WSL), Git, GitHub and Quarto. The <a href="https://github.com/lowkeylabs/lowkey-artifact-builder">lowkey Artifact Builder</a> illustrates the application of software engineering to digital fabrication.</p>
+</section>
+<section id="embedded-systems-and-physical-computing" class="level3">
+<h3 class="anchored" data-anchor-id="embedded-systems-and-physical-computing">Embedded systems and physical computing</h3>
+<p>Arduino and ESP32 development platforms support the exploration of programmable physical systems. Potential applications include sensor integration, actuator control, programmable illumination, wireless communication and interactive objects.</p>
+<p>These platforms provide opportunities to integrate electronics with laser-processed materials, additively manufactured components and other fabricated structures.</p>
+</section>
+<section id="small-scale-and-distributed-computing" class="level3">
+<h3 class="anchored" data-anchor-id="small-scale-and-distributed-computing">Small-scale and distributed computing</h3>
+<p>Raspberry Pi single-board computers provide a platform for developing small servers, dedicated computing devices and network-connected systems. Potential applications include local data collection, experimental monitoring, multimedia installations, device coordination and edge computing.</p>
+<p>The combination of microcontrollers, single-board computers and workstation resources allows systems to be designed at different scales, from individual embedded devices to larger software and networked systems.</p>
+</section>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<p>The computing and systems engineering environment supports several complementary processes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Process</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computational design</td>
+<td>Parametric geometry, generative patterns and digital models</td>
+</tr>
+<tr class="even">
+<td>Software engineering</td>
+<td>Applications, libraries, automation and integrated systems</td>
+</tr>
+<tr class="odd">
+<td>Embedded programming</td>
+<td>Device-level logic, sensing and control</td>
+</tr>
+<tr class="even">
+<td>Systems integration</td>
+<td>Connecting software, electronics and fabricated components</td>
+</tr>
+<tr class="odd">
+<td>Data acquisition and analysis</td>
+<td>Experimental measurements, processing and visualization</td>
+</tr>
+<tr class="even">
+<td>Digital asset management</td>
+<td>Organization and preservation of Studio resources</td>
+</tr>
+<tr class="odd">
+<td>Technical publishing</td>
+<td>Research documentation, educational resources and software documentation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="materials-and-effects" class="level2">
+<h2 class="anchored" data-anchor-id="materials-and-effects">Materials and effects</h2>
+<p>Unlike fabrication equipment that directly transforms materials, computing resources primarily operate on information, digital representations and control signals. Their physical effects emerge through integration with fabrication equipment, electronic components and other systems.</p>
+<p>Potential outcomes include generative geometry, programmable illumination, responsive surfaces, kinetic structures, interactive installations and instrumented experimental apparatus. Laser-processed wood, acrylic, glass and metal, together with additively manufactured polymer components, offer candidate materials for integrated systems, subject to application-specific evaluation.</p>
+</section>
+<section id="studio-applications" class="level2">
+<h2 class="anchored" data-anchor-id="studio-applications">Studio applications</h2>
+<p>Potential applications of computing and systems engineering include:</p>
+<ul>
+<li>Computationally generated artwork and fabrication-ready designs.</li>
+<li>Interactive sculpture and programmable illuminated objects.</li>
+<li>Custom fixtures, enclosures and mechanisms integrating electronics.</li>
+<li>Environmental sensing and experimental instrumentation.</li>
+<li>Automated fabrication preparation and documentation workflows.</li>
+<li>Dedicated multimedia devices and digital exhibitions.</li>
+<li>Software tools for artists, makers, researchers and educators.</li>
+</ul>
+<p>These examples identify opportunities for development rather than a catalog of completed or validated systems.</p>
+</section>
+<section id="research-and-educational-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-and-educational-opportunities">Research and educational opportunities</h2>
+<p>Computing provides a means of connecting artistic intentions, physical processes and systematic inquiry. Embedded devices can be used to investigate how objects respond to their surroundings, while software can generate forms, analyze observations and document experimental methods.</p>
+<p>The Studio is interested in exploring how computational methods and physical computing can make digital fabrication more accessible to artists, makers and educators. Potential educational activities include introductory microcontroller projects, computational design exercises, experimental data collection and the development of reproducible fabrication workflows.</p>
+</section>
+<section id="limitations-and-responsible-development" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-responsible-development">Limitations and responsible development</h2>
+<p>Computing performance, storage capacity, device compatibility and instrumentation accuracy depend on the specific configuration and application. Experimental systems require appropriate testing before they can be considered reliable or suitable for deployment.</p>
+<p>Electronic prototypes require attention to electrical safety, power requirements, thermal management and mechanical integration. Experimental controllers must not replace or bypass the safety systems of fabrication equipment.</p>
+<p>Network administration, access controls, credentials and detailed infrastructure configurations are maintained separately from public Studio documentation. Centralized storage alone does not constitute a complete backup or disaster recovery strategy.</p>
+</section>
+<section id="related-studio-equipment" class="level2">
+<h2 class="anchored" data-anchor-id="related-studio-equipment">Related Studio equipment</h2>
+<div id="listing-equipment-list" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796836340353" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">Airbrush Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
+<p>A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796836400411" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">Original Prusa XL</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
+<p>A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796836372777" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">Photo Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">
+<p>A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDVmlkZW8=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796836417698" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">Video Production Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">
+<p>An integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796836431313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">Woodworking Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
+<p>Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796836631470" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">xTool M2</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
+<p>A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796836295080" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">xTool X1</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
+<p>A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.qnap.com/">QNAP</a> — network-attached storage and related technologies.</li>
+<li><a href="https://www.arduino.cc/">Arduino</a> — microcontroller development platforms and resources.</li>
+<li><a href="https://www.espressif.com/">Espressif</a> — ESP32 embedded computing platforms.</li>
+<li><a href="https://www.raspberrypi.com/">Raspberry Pi</a> — single-board computing platforms.</li>
+<li><a href="https://www.python.org/">Python</a> — programming language and development ecosystem.</li>
+<li><a href="https://quarto.org/">Quarto</a> — technical publishing and reproducible documentation.</li>
+<li><a href="https://github.com/lowkeylabs/lowkey-artifact-builder">lowkey Artifact Builder</a> — Studio software development initiative.</li>
+</ul>
+
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Computing</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/computing-systems/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/computing-systems/computing-infrastructure.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Video Production Station</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/video-production/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><img src="https://studio.lowkeylabs.com/notebook/equipment/video-production/video-production-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Video production station"></p>
+<p>The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.</p>
+<p>The station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.</p>
+<p>Video production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Configuration or role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computing workstation</td>
+<td>High-performance workstation for multimedia production</td>
+</tr>
+<tr class="even">
+<td>Camera</td>
+<td>Canon EOS R10 mirrorless digital camera</td>
+</tr>
+<tr class="odd">
+<td>Video inputs</td>
+<td>Multiple video sources</td>
+</tr>
+<tr class="even">
+<td>Audio inputs</td>
+<td>Multiple audio sources</td>
+</tr>
+<tr class="odd">
+<td>Teleprompter</td>
+<td>Scripted presentation and narration support</td>
+</tr>
+<tr class="even">
+<td>Production software</td>
+<td>TechSmith Camtasia</td>
+</tr>
+</tbody>
+</table>
+<p>Specific workstation specifications, capture interfaces, microphones, lighting arrangements and recording configurations can be documented as appropriate for individual production workflows.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<section id="video-and-audio-acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="video-and-audio-acquisition">Video and audio acquisition</h3>
+<p>Multiple input sources provide opportunities to combine presenter footage, demonstrations, close-up views of materials and spoken explanations. Recording configurations should be selected according to the subject, available equipment and intended audience.</p>
+</section>
+<section id="screen-recording-and-software-demonstrations" class="level3">
+<h3 class="anchored" data-anchor-id="screen-recording-and-software-demonstrations">Screen recording and software demonstrations</h3>
+<p>Camtasia supports screen-based documentation of digital design, computational workflows, fabrication software and data analysis. Screen recordings can be combined with narration, annotations and camera footage to explain the relationship between digital instructions and physical outcomes.</p>
+</section>
+<section id="scripted-presentation" class="level3">
+<h3 class="anchored" data-anchor-id="scripted-presentation">Scripted presentation</h3>
+<p>The teleprompter supports prepared explanations, introductions and instructional segments while allowing the presenter to maintain visual engagement with the audience. Scripted material can be combined with unscripted demonstrations and observations.</p>
+</section>
+<section id="editing-and-post-production" class="level3">
+<h3 class="anchored" data-anchor-id="editing-and-post-production">Editing and post-production</h3>
+<p>Recorded material can be organized into coherent sequences using editing, transitions, annotations, captions, narration and supporting graphics. Post-production can emphasize important details, clarify procedural steps and make complex technical concepts more accessible.</p>
+</section>
+<section id="publication-and-educational-resources" class="level3">
+<h3 class="anchored" data-anchor-id="publication-and-educational-resources">Publication and educational resources</h3>
+<p>Finished videos can complement Notebook entries, equipment profiles, research investigations and project documentation. Short demonstrations, extended tutorials and interpretive presentations serve different audiences and learning objectives.</p>
+</section>
+</section>
+<section id="media-and-effects" class="level2">
+<h2 class="anchored" data-anchor-id="media-and-effects">Media and effects</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Medium or effect</th>
+<th>Candidate application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Presenter video</td>
+<td>Introductions, explanations and research summaries</td>
+</tr>
+<tr class="even">
+<td>Process footage</td>
+<td>Documentation of fabrication and finishing workflows</td>
+</tr>
+<tr class="odd">
+<td>Close-up video</td>
+<td>Material interactions, surface details and physical transformations</td>
+</tr>
+<tr class="even">
+<td>Screen recording</td>
+<td>Software tutorials and computational design demonstrations</td>
+</tr>
+<tr class="odd">
+<td>Narration</td>
+<td>Explanation of methods, decisions and observations</td>
+</tr>
+<tr class="even">
+<td>Annotations and graphics</td>
+<td>Identification of features, parameters and relationships</td>
+</tr>
+<tr class="odd">
+<td>Captions</td>
+<td>Accessibility and comprehension</td>
+</tr>
+<tr class="even">
+<td>Time compression</td>
+<td>Presentation of extended processes in shorter sequences</td>
+</tr>
+<tr class="odd">
+<td>Comparative sequences</td>
+<td>Examination of alternative methods and experimental outcomes</td>
+</tr>
+</tbody>
+</table>
+<p>These are potential production approaches rather than a verified inventory of completed video resources.</p>
+</section>
+<section id="studio-applications" class="level2">
+<h2 class="anchored" data-anchor-id="studio-applications">Studio applications</h2>
+<p>The Video Production Station provides opportunities to support several complementary activities:</p>
+<ul>
+<li>Documenting experiments and material transformations for the Studio Notebook.</li>
+<li>Producing tutorials on laser processing, additive manufacturing and computational design.</li>
+<li>Explaining equipment configurations, fabrication methods and experimental results.</li>
+<li>Developing educational resources for artists, makers, researchers and educators.</li>
+<li>Recording creative processes and the development of physical artifacts.</li>
+<li>Communicating research questions, unsuccessful experiments and emerging discoveries.</li>
+<li>Supporting presentations, collaborative discussions and public outreach.</li>
+</ul>
+</section>
+<section id="production-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="production-workflow">Production workflow</h2>
+<p>A typical production workflow may include:</p>
+<ol type="1">
+<li>Define the audience, purpose and intended learning outcomes.</li>
+<li>Prepare an outline, script or storyboard.</li>
+<li>Configure camera, audio and screen-recording sources.</li>
+<li>Record presentation segments and supporting demonstrations.</li>
+<li>Organize and edit the source material.</li>
+<li>Add annotations, captions and explanatory graphics as appropriate.</li>
+<li>Review technical accuracy, accessibility and publication permissions.</li>
+<li>Export the finished video and connect it to relevant Studio documentation.</li>
+</ol>
+<p>Original recordings and editable production projects should be retained separately from public website derivatives. Published videos should be linked to the relevant Notebook entries rather than duplicating the underlying experimental record.</p>
+</section>
+<section id="research-and-educational-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-and-educational-opportunities">Research and educational opportunities</h2>
+<ul>
+<li>How can video communicate material transformations that are difficult to convey through still photographs?</li>
+<li>Which combinations of narration, graphics and demonstrations best support understanding of fabrication processes?</li>
+<li>How can computational design and physical fabrication be presented as a continuous workflow?</li>
+<li>How can consistent recording practices improve the comparison of experimental outcomes?</li>
+<li>How can educational video help connect academic research with artistic and craft communities?</li>
+<li>How can documentation preserve unsuccessful experiments and uncertainty without obscuring their educational value?</li>
+</ul>
+</section>
+<section id="limitations-and-responsible-production" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-responsible-production">Limitations and responsible production</h2>
+<p>Camera exposure, white balance, lighting, compression and editing can influence the apparent color, texture and contrast of recorded materials. Video intended as experimental evidence should preserve relevant context and distinguish documentary footage from illustrative or creatively modified sequences.</p>
+<p>Recording must not interfere with equipment safeguards, ventilation or safe operation. Laser processes should only be filmed using arrangements consistent with manufacturer safety guidance.</p>
+<p>Publication should respect privacy, consent, copyright and licensing requirements. Captions and transcripts should be reviewed for accuracy, particularly when technical terminology is involved.</p>
+</section>
+<section id="related-notebook-entries" class="level2">
+<h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
+<div id="listing-equipment-list" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796836340353" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">Airbrush Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
+<p>A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDQ29tcHV0aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796836357772" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="847">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external-icon">Computing and Systems Engineering</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external-icon">
+<p>An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796836400411" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">Original Prusa XL</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
+<p>A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796836372777" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">Photo Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">
+<p>A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796836431313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">Woodworking Station</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
+<p>Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796836631470" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">xTool M2</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
+<p>A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796836295080" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">xTool X1</a>
+</h3>
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
+<p>A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.usa.canon.com/">Canon USA</a> — camera product information and support.</li>
+<li><a href="https://www.techsmith.com/camtasia/">TechSmith Camtasia</a> — screen recording and video editing software.</li>
+</ul>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<p>Notebook: notebook</p>
+<p>Notebok message: Hello from notebook folder</p>
+<p>Group: equipment</p>
+<p>Group message: this is an equipment message</p>
+
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Video</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/video-production/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/video-production/video-production-station.webp" medium="image" type="image/webp"/>
+</item>
+<item>
   <title>MOPA Laser Coloration of Copper</title>
   <dc:creator>lowkeylabs Studio</dc:creator>
   <link>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/</link>
@@ -43,8 +623,8 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
  ]]></description>
   <category>Example</category>
-  <category>MOPA</category>
-  <category>Copper</category>
+  <category>Laser: MOPA</category>
+  <category>Mat: Copper</category>
   <category>Coloration</category>
   <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/</guid>
   <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
@@ -72,8 +652,8 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
  ]]></description>
   <category>Example</category>
-  <category>MOPA Laser</category>
-  <category>Copper</category>
+  <category>Laser: MOPA</category>
+  <category>Mat: Copper</category>
   <category>Deep Engraving</category>
   <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/</guid>
   <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
@@ -101,8 +681,8 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
  ]]></description>
   <category>Example</category>
-  <category>MOPA Laser</category>
-  <category>Copper</category>
+  <category>Laser: MOPA</category>
+  <category>Mat: Copper</category>
   <category>Engraving</category>
   <category>Cutting</category>
   <category>Jewelry</category>
@@ -132,8 +712,8 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
  ]]></description>
   <category>Example</category>
-  <category>MOPA Laser</category>
-  <category>Stainless Steel</category>
+  <category>Laser: MOPA</category>
+  <category>Mat: Stainless Steel</category>
   <category>Coloration</category>
   <guid>https://studio.lowkeylabs.com/notebook/examples/mopa-stainless-coloration/</guid>
   <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
@@ -160,10 +740,10 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 </section>
 
  ]]></description>
-  <category>Example</category>
-  <category>UV Laser</category>
-  <category>K9 Crystal</category>
-  <category>Glass</category>
+  <category>Creation</category>
+  <category>Laser: UV</category>
+  <category>Mat: K9 Crystal</category>
+  <category>Mat: Glass</category>
   <category>Inner Engraving</category>
   <category>3D Engraving</category>
   <guid>https://studio.lowkeylabs.com/notebook/examples/uv-k9-inner-engraving/</guid>
@@ -184,91 +764,7 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 <h1 data-number="1"><span class="header-section-number">1</span> Artistic and fabrication examples</h1>
 <div id="listing-copper-examples" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="RXhhbXBsZSUyQ01PUEElMkNDb3BwZXIlMkNDb2xvcmF0aW9u" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796831019837" data-listing-date-modified-sort="1796831019000" data-listing-reading-time-sort="3" data-listing-word-count-sort="528">
-<a href="../../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Coloration of copper plate">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title" data-anchor-id="artistic-and-fabrication-examples">
-MOPA Laser Coloration of Copper
-</h5>
-<div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TU9QQQ=='); return false;">MOPA</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29sb3JhdGlvbg=='); return false;">Coloration</div>
-
-</div>
-<div class="card-text listing-description">
-<p>Exploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796832628379" data-listing-date-modified-sort="1796832628000" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
-<a href="../../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Copper mopa deep engrave">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-MOPA Laser Deep Engraving of Copper
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TU9QQSUyMExhc2Vy'); return false;">MOPA Laser</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGVlcCUyMEVuZ3JhdmluZw=='); return false;">Deep Engraving</div>
-
-</div>
-<div class="card-text listing-description">
-<p>Exploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="RXhhbXBsZSUyQ01PUEElMjBMYXNlciUyQ0NvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796832483692" data-listing-date-modified-sort="1796832483000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
-<a href="../../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Popeye and Olive Pendant">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-MOPA Laser Engraving and Cutting of a Copper Pendant
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXhhbXBsZQ=='); return false;">Example</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TU9QQSUyMExhc2Vy'); return false;">MOPA Laser</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29wcGVy'); return false;">Copper</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q3V0dGluZw=='); return false;">Cutting</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SmV3ZWxyeQ=='); return false;">Jewelry</div>
-
-</div>
-<div class="card-text listing-description">
-<p>Exploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material…</p>
-</div>
-</div>
-</div></a>
-</div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
@@ -654,10 +1150,8 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 </section>
 
  ]]></description>
-  <category>Studies</category>
-  <category>Materials</category>
-  <category>Copper</category>
-  <category>Laser Fabrication</category>
+  <category>Study</category>
+  <category>Mat: Copper</category>
   <guid>https://studio.lowkeylabs.com/notebook/studies/copper/</guid>
   <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
 </item>
@@ -701,11 +1195,1308 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 </section>
 
  ]]></description>
-  <category>UV</category>
-  <category>Investigation</category>
+  <category>Laser: UV</category>
+  <category>Study</category>
   <category>Digital Fabrication</category>
   <guid>https://studio.lowkeylabs.com/notebook/studies/uv/</guid>
   <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>xTool X1</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><img src="https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/xtool-x1-local.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Xtool X1 on casters in the studio"></p>
+<p>The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.</p>
+<p>Rather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Technology</th>
+<th>Candidate applications</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 W diode</td>
+<td>Visible-light laser</td>
+<td>Engraving, cutting and selective ablation</td>
+</tr>
+<tr class="even">
+<td>55 W CO₂</td>
+<td>Infrared gas laser</td>
+<td>Cutting, engraving and glass frosting</td>
+</tr>
+<tr class="odd">
+<td>60 W MOPA</td>
+<td>Pulsed fiber laser</td>
+<td>Metal marking, coloration and material removal</td>
+</tr>
+<tr class="even">
+<td>5 W UV</td>
+<td>Ultraviolet laser</td>
+<td>Fine marking, selective modification and subsurface engraving</td>
+</tr>
+</tbody>
+</table>
+<p>The machine is operated using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photographs, computational designs or three-dimensional data where supported by the selected processing mode.</p>
+<p>The powers above describe the Studio’s installed configuration. Working areas, pulse characteristics, wavelength specifications and supported accessories should be checked against the documentation for the individual modules before use.</p>
+<section id="w-diode-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-diode-laser">20 W diode laser</h3>
+<p>The diode module delivers visible-light energy to a material surface. Absorption and thermal response influence whether the result is coloration, material removal or cutting.</p>
+<p>Candidate applications include wood and cork engraving, cutting compatible thin materials, selective removal of coatings and tonal imagery on prepared surfaces. The diode module also provides a basis for comparison with the Studio’s earlier diode fabrication experience.</p>
+</section>
+<section id="w-co₂-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-co₂-laser">55 W CO₂ laser</h3>
+<p>The CO₂ module provides a complementary infrared source for processing compatible nonmetallic materials. Its interaction with materials differs substantially from that of visible-light diode and near-infrared fiber sources.</p>
+<p>Candidate applications include cutting compatible acrylic and wood, engraving organic materials, surface frosting of glass and crystal, and selective ablation of suitable coatings. Glass processing requires particular attention to thermal stress and surface damage.</p>
+</section>
+<section id="w-mopa-fiber-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-mopa-fiber-laser">60 W MOPA fiber laser</h3>
+<p>The master oscillator power amplifier (MOPA) fiber module provides pulsed laser energy for marking and removing material from compatible metals. Pulse duration, repetition frequency, scanning speed and other settings influence energy delivery and the resulting surface.</p>
+<p>Candidate applications include fine lettering, metal surface contrast, decorative coloration on suitable alloys, recessed engraving and relief. Color and depth depend on material composition, finish and processing conditions; neither is guaranteed by the laser type alone.</p>
+</section>
+<section id="w-uv-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-uv-laser">5 W UV laser</h3>
+<p>The ultraviolet module provides a shorter-wavelength source for exploring fine surface modification and precision marking. Material absorption and the balance between thermal and other interactions differ from the longer-wavelength sources.</p>
+<p>Candidate applications include fine marking of compatible metals and polymers, selective coating removal, precision fabrication and subsurface modification of suitable optical crystal using supported internal engraving modes.</p>
+<p>UV processing is not inherently free of heat or material damage. Transparent materials may transmit the beam rather than absorb it at the intended surface. Material identity, focus and processing mode are essential considerations.</p>
+</section>
+</section>
+<section id="materials" class="level2">
+<h2 class="anchored" data-anchor-id="materials">Materials</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Candidate tools</th>
+<th>Potential processes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wood and cork</td>
+<td>Diode, CO₂</td>
+<td>Engraving, cutting, coloration</td>
+</tr>
+<tr class="even">
+<td>Compatible acrylic</td>
+<td>CO₂, diode where optically suitable</td>
+<td>Cutting, engraving</td>
+</tr>
+<tr class="odd">
+<td>Glass and optical crystal</td>
+<td>CO₂, UV where suitable</td>
+<td>Surface frosting, subsurface modification</td>
+</tr>
+<tr class="even">
+<td>Anodized aluminum</td>
+<td>MOPA, UV, diode where suitable</td>
+<td>Marking, coating modification</td>
+</tr>
+<tr class="odd">
+<td>Stainless steel</td>
+<td>MOPA, UV</td>
+<td>Marking, coloration, engraving</td>
+</tr>
+<tr class="even">
+<td>Brass and other compatible metals</td>
+<td>MOPA, UV</td>
+<td>Marking, material removal</td>
+</tr>
+<tr class="odd">
+<td>Prepared canvas</td>
+<td>Diode, CO₂ where suitable</td>
+<td>Selective ablation</td>
+</tr>
+<tr class="even">
+<td>Verified compatible polymers</td>
+<td>UV or other suitable source</td>
+<td>Surface marking, selective modification</td>
+</tr>
+</tbody>
+</table>
+<p>These associations are starting points for investigation, not a compatibility certification or validated operating procedure. Composition, coatings, optical absorption, dimensions and manufacturer guidance must be considered.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<p>The four sources support investigation of several families of material transformation:</p>
+<ul>
+<li><strong>Surface marking:</strong> intentional changes in appearance or surface composition.</li>
+<li><strong>Engraving and relief:</strong> controlled removal of material to create recessed features or texture.</li>
+<li><strong>Cutting:</strong> separation of compatible materials along designed geometry.</li>
+<li><strong>Selective ablation:</strong> removal of a coating or surface layer to reveal underlying material.</li>
+<li><strong>Subsurface modification:</strong> localized changes within suitable transparent material using supported internal engraving modes.</li>
+<li><strong>Hybrid fabrication:</strong> combining laser processing with coating, color filling, additive manufacturing or assembly in separately evaluated workflows.</li>
+</ul>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect</th>
+<th>Candidate approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Line and fine detail</td>
+<td>Vector marking or precision engraving</td>
+</tr>
+<tr class="even">
+<td>Tone and contrast</td>
+<td>Raster marking, ablation or surface modification</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>Material-dependent MOPA coloration or subsequent finishing</td>
+</tr>
+<tr class="even">
+<td>Frosting and translucency</td>
+<td>CO₂ surface modification of suitable glass or crystal</td>
+</tr>
+<tr class="odd">
+<td>Texture and relief</td>
+<td>Controlled engraving and material removal</td>
+</tr>
+<tr class="even">
+<td>Geometry</td>
+<td>Cutting compatible materials</td>
+</tr>
+<tr class="odd">
+<td>Internal imagery</td>
+<td>UV subsurface modification of suitable optical crystal</td>
+</tr>
+</tbody>
+</table>
+<p>Effects are artistic intentions or observed outcomes, not guaranteed machine capabilities.</p>
+</section>
+<section id="studio-experience" class="level2">
+<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
+<p>Initial Studio work includes the following observations, drawn from workshop trials and pending fuller documentation in independent Notebook entries:</p>
+<ul>
+<li>CO₂ surface engraving of K5 crystal has produced clean frosted markings in an initial trial.</li>
+<li>UV surface trials on K5 crystal demonstrated that the beam can pass through the material and mark an underlying support instead of the intended surface. Apparent transferred markings were removable.</li>
+<li>UV marking of a metal business card succeeded in an initial equipment test.</li>
+<li>UV internal engraving trials have produced detailed but very dim imagery in optical crystal; improving contrast remains an open investigation.</li>
+</ul>
+<p>These observations are not validated recipes or evidence of repeatability. Preserve the associated native projects, material identification, settings and photographs in separate entries as they become available.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>Compare material response across the four wavelengths and energy delivery modes.</li>
+<li>Characterize the relationship between MOPA pulse parameters, metal surface color and relief.</li>
+<li>Investigate the optical and tactile qualities of CO₂-frosted glass and crystal.</li>
+<li>Improve contrast and spatial fidelity in UV subsurface engraving.</li>
+<li>Explore selective removal of coatings and layered materials.</li>
+<li>Develop repeatable methods for combining laser processing with finishing and additive fabrication.</li>
+</ul>
+<p>These questions connect material characterization with artistic practice and educational inquiry.</p>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>Each module has its own processing envelope, focus requirements and material limitations. Verify the selected mode, material identity, manufacturer guidance, extraction requirements and equipment safeguards before processing.</p>
+<p>Do not process unknown plastics, coatings or composites without establishing compatibility. Consider optical exposure, fire, fumes, reflective materials, thermal stress and transmitted beams. Use manufacturer-approved workholding and protective arrangements; do not bypass safeguards.</p>
+<p>This profile describes Studio resources and research opportunities. It is not an operating or safety manual and does not imply public or unsupervised access.</p>
+</section>
+<section id="related-notebook-entries" class="level2">
+<h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
+<p>The Studio’s investigation, <em>Exploring the Capabilities of the UV Laser</em>, provides a framework for sustained UV research. Additional experimental evidence and equipment profiles will be connected as the Notebook develops.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.xtool.com/">xTool</a> — manufacturer product information.</li>
+<li><a href="https://support.xtool.com/">xTool Support</a> — manufacturer operating and safety documentation.</li>
+<li><a href="https://www.atomm.com/">ATOMM</a> — community fabrication projects and material processing references; community settings require local evaluation.</li>
+</ul>
+<!-- Photography plan: add overview.webp, diode-module.webp, co2-module.webp,
+     mopa-module.webp and uv-module.webp using actual authorized Studio photographs.
+     Add image: overview.webp to front matter only after the file exists.
+     Add descriptive captions and alternative text when inserting photographs. -->
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Laser: CO2</category>
+  <category>Laser: MOPA</category>
+  <category>Laser: UV</category>
+  <category>Laser: Diode</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/</guid>
+  <pubDate>Wed, 18 Nov 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/xtool-x1-local.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Airbrush Station</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><img src="https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/equipment-airbrush-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Airbrush station"></p>
+<p>The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.</p>
+<p>The station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T TOGUSH portable spray booth</td>
+<td>Illuminated work area, overspray capture and workpiece positioning</td>
+</tr>
+<tr class="even">
+<td>California Air Tools 8010A compressor</td>
+<td>Compressed air supply</td>
+</tr>
+<tr class="odd">
+<td>Paasche TG-3AS Talon airbrush</td>
+<td>Gravity-feed, dual-action application of compatible coatings</td>
+</tr>
+<tr class="even">
+<td>Paasche A-191 quick disconnect and air hose</td>
+<td>Connection and interchange of airbrush equipment</td>
+</tr>
+</tbody>
+</table>
+<p>The compressor and airbrush models reflect the Studio’s reported configuration. Confirm the booth label and accessory specifications before treating this inventory as a technical specification.</p>
+<section id="spray-booth" class="level3">
+<h3 class="anchored" data-anchor-id="spray-booth">Spray booth</h3>
+<p>The booth provides a dedicated area for small workpieces. Lighting and a turntable assist inspection and access to multiple sides of an artifact. The supplied product reference identifies a T TOGUSH booth with these features. Overspray filtration and exhaust routing must be evaluated for each coating; a hobby booth is not automatically suitable for solvent vapors or hazardous aerosols.</p>
+</section>
+<section id="compressed-air-supply" class="level3">
+<h3 class="anchored" data-anchor-id="compressed-air-supply">Compressed air supply</h3>
+<p>The California Air Tools 8010A provides a tank-based air supply. Regulated pressure, suitable fittings and moisture management help maintain consistent atomization. Airbrush operating pressure must be selected for the coating and nozzle rather than inferred from compressor capacity.</p>
+</section>
+<section id="airbrush" class="level3">
+<h3 class="anchored" data-anchor-id="airbrush">Airbrush</h3>
+<p>The Paasche Talon is a dual-action gravity-feed airbrush. Independent control of air and paint delivery enables transitions between fine detail and broader coverage. Nozzle selection, coating viscosity, distance and motion influence the deposited film. Record the actual nozzle configuration in individual experiments.</p>
+</section>
+</section>
+<section id="materials" class="level2">
+<h2 class="anchored" data-anchor-id="materials">Materials</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Substrate</th>
+<th>Candidate application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canvas</td>
+<td>Opaque coatings for selective laser ablation; tonal artwork</td>
+</tr>
+<tr class="even">
+<td>Crystal and glass</td>
+<td>Temporary process coatings or decorative finishes</td>
+</tr>
+<tr class="odd">
+<td>Wood</td>
+<td>Color washes, opaque finishes and masked graphics</td>
+</tr>
+<tr class="even">
+<td>Compatible printed polymers</td>
+<td>Priming and decorative finishing</td>
+</tr>
+<tr class="odd">
+<td>Metal</td>
+<td>Decorative coatings and engraved recess color filling</td>
+</tr>
+<tr class="even">
+<td>Paper and cardstock</td>
+<td>Illustration, gradients and stencil work</td>
+</tr>
+</tbody>
+</table>
+<p>These are candidate applications, not validated coating systems. Adhesion, curing, substrate compatibility and subsequent laser safety depend on the specific formulation.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<ul>
+<li>Surface preparation and masking.</li>
+<li>Atomized coating deposition and layered color application.</li>
+<li>Stencil painting, gradients and controlled opacity.</li>
+<li>Preparation of sacrificial coatings for compatible laser processes.</li>
+<li>Decorative finishing and selective color filling.</li>
+<li>Drying, curing and inspection.</li>
+</ul>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect</th>
+<th>Candidate approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Color</td>
+<td>Pigment deposition</td>
+</tr>
+<tr class="even">
+<td>Tone</td>
+<td>Controlled coverage and layering</td>
+</tr>
+<tr class="odd">
+<td>Contrast</td>
+<td>Masking or selective removal of a coating</td>
+</tr>
+<tr class="even">
+<td>Gradient</td>
+<td>Variation in paint delivery and coverage</td>
+</tr>
+<tr class="odd">
+<td>Opacity</td>
+<td>Film thickness and pigment selection</td>
+</tr>
+<tr class="even">
+<td>Metallic appearance</td>
+<td>Compatible metallic-effect coating</td>
+</tr>
+<tr class="odd">
+<td>Surface uniformity</td>
+<td>Controlled spray pattern and overlapping coverage</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="studio-experience" class="level2">
+<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
+<p>The Studio has used applied coatings in crystal ornament fabrication and painted canvas laser ablation. The ornament workflow includes coating, drying, engraving, washing, drying and packaging. Canvas ablation uses selective removal of a dark coating to reveal a lighter underlying surface. These workflows motivate further characterization of coating consistency and drying capacity.</p>
+<p>Individual Notebook studies should record actual formulations, preparation, processing settings and outcomes. The equipment profile does not establish validated recipes.</p>
+</section>
+<section id="hybrid-fabrication" class="level2">
+<h2 class="anchored" data-anchor-id="hybrid-fabrication">Hybrid fabrication</h2>
+<p>The airbrush station complements the xTool M2 and X1 through coating preparation and finishing, and the Prusa XL through potential printed holders, masks and positioning fixtures. Printed tooling must be compatible with the coating and cleaning materials. Keep coating operations separate from laser processing until the material is dry or cured as required and its laser compatibility has been established.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>How do film thickness and uniformity influence laser ablation contrast?</li>
+<li>How do nozzle selection, viscosity and pressure influence coverage?</li>
+<li>Which coating systems adhere reliably to glass, metal and printed polymers?</li>
+<li>How do drying conditions affect repeatability and production throughput?</li>
+<li>Can reusable fixtures improve coating consistency across batches?</li>
+<li>How do masking and color filling affect edge definition and durability?</li>
+</ul>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>Review the safety data sheet and manufacturer guidance for each coating, reducer and cleaner. Even water-based coatings can produce inhalable aerosols. Provide appropriate extraction, ventilation and respiratory protection based on the material and exposure assessment. Do not use flammable or hazardous spray materials unless the entire installation is specifically rated and suitable for them. Particulate filters do not establish vapor protection.</p>
+<p>Maintain filters, hoses, regulators and the compressor according to manufacturer instructions. Use pressure-rated connections and observe airbrush pressure limits. Do not assume decorative coatings are food-contact safe. Before laser processing, verify the substrate and coating composition and suitability for the selected laser and extraction system.</p>
+<p>This profile describes Studio resources, not an operating or safety manual.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.amazon.com/dp/B07W4KRFF5">Spray booth — supplied product reference</a></li>
+<li><a href="https://www.amazon.com/dp/B07N528213">Supplied equipment reference B07N528213</a></li>
+<li><a href="https://www.amazon.com/dp/B08WHH9W7B">Supplied equipment reference B08WHH9W7B</a></li>
+<li><a href="https://www.californiaairtools.com/">California Air Tools</a></li>
+<li><a href="https://www.paascheairbrush.com/">Paasche Airbrush</a></li>
+</ul>
+<p>The identities associated with the latter two Amazon references have not been independently confirmed. Manufacturer operating instructions and coating safety documentation should accompany future process studies.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Airbrush</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/</guid>
+  <pubDate>Thu, 05 Nov 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/equipment-airbrush-station.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>xTool M2</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/xtool-m2/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The xTool M2 is an enclosed desktop fabrication platform with interchangeable processing modules. It brings together laser engraving, cutting, surface marking and digital color printing, providing opportunities to explore relationships between energy, matter and artistic expression. Hybrid workflows can combine imagery, color, texture and physical form in a single artifact.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<p>The Studio has three processing modules and operates the machine using xTool Studio (XTS). Artwork may originate from vector graphics, raster images, photography or computational design.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Technology</th>
+<th>Principal applications</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 W diode laser</td>
+<td>Visible blue light</td>
+<td>Engraving, cutting, selective ablation</td>
+</tr>
+<tr class="even">
+<td>3 W infrared laser</td>
+<td>Infrared light</td>
+<td>Surface marking and engraving</td>
+</tr>
+<tr class="odd">
+<td>CMYK inkjet head</td>
+<td>Digital color printing</td>
+<td>Graphics and decoration</td>
+</tr>
+</tbody>
+</table>
+<section id="technical-specifications" class="level3">
+<h3 class="anchored" data-anchor-id="technical-specifications">Technical specifications</h3>
+<p>Manufacturer nominal specifications, not independent Studio measurements:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Machine dimensions</td>
+<td>610 × 569 × 180 mm</td>
+</tr>
+<tr class="even">
+<td>Diode wavelength</td>
+<td>445 ± 15 nm</td>
+</tr>
+<tr class="odd">
+<td>Diode working area</td>
+<td>426 × 320 mm</td>
+</tr>
+<tr class="even">
+<td>Infrared wavelength</td>
+<td>1064 ± 10 nm</td>
+</tr>
+<tr class="odd">
+<td>Infrared working area</td>
+<td>412.5 × 310 mm</td>
+</tr>
+<tr class="even">
+<td>Inkjet working area</td>
+<td>300 × 284 mm with automatic capping; 370 × 284 mm without automatic capping</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <a href="https://support.xtool.com/article/3324">xTool M2 FAQ</a> and <a href="https://support.xtool.com/article/2778">M2 user guide</a>.</p>
+</section>
+<section id="w-diode-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-diode-laser">20 W diode laser</h3>
+<p>Visible-light energy can modify color, texture and geometry through absorption and heating. Candidate applications include engraving wood and cork, cutting compatible acrylic and thin wood, producing tonal imagery, selectively removing coatings and fabricating components for assembly. Results depend on optical absorption, thermal properties, preparation and processing conditions.</p>
+</section>
+<section id="w-infrared-laser" class="level3">
+<h3 class="anchored" data-anchor-id="w-infrared-laser">3 W infrared laser</h3>
+<p>The infrared wavelength interacts differently with materials than the diode laser. Candidate applications include marking compatible metals, engraving anodized surfaces, fine lettering and personalization. Material composition and surface finish influence contrast and detail.</p>
+</section>
+<section id="cmyk-inkjet-head" class="level3">
+<h3 class="anchored" data-anchor-id="cmyk-inkjet-head">CMYK inkjet head</h3>
+<p>The inkjet module deposits color rather than relying on laser-induced transformation. Candidate applications include illustrations, photographic imagery, surface decoration and print-then-cut workflows. Adhesion, preparation, color reproduction and durability warrant investigation.</p>
+</section>
+</section>
+<section id="materials" class="level2">
+<h2 class="anchored" data-anchor-id="materials">Materials</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Candidate tool</th>
+<th>Potential processes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wood</td>
+<td>Diode</td>
+<td>Engraving, cutting, coloration</td>
+</tr>
+<tr class="even">
+<td>Cork</td>
+<td>Diode</td>
+<td>Engraving, coloration</td>
+</tr>
+<tr class="odd">
+<td>Compatible acrylic</td>
+<td>Diode</td>
+<td>Cutting, engraving</td>
+</tr>
+<tr class="even">
+<td>Anodized aluminum</td>
+<td>Infrared, diode</td>
+<td>Marking, coating modification</td>
+</tr>
+<tr class="odd">
+<td>Compatible metals</td>
+<td>Infrared</td>
+<td>Marking</td>
+</tr>
+<tr class="even">
+<td>Coated canvas</td>
+<td>Diode</td>
+<td>Selective ablation</td>
+</tr>
+<tr class="odd">
+<td>Paper and cardstock</td>
+<td>Diode, inkjet</td>
+<td>Cutting, marking, printing</td>
+</tr>
+<tr class="even">
+<td>Compatible printable surfaces</td>
+<td>Inkjet</td>
+<td>Color printing</td>
+</tr>
+</tbody>
+</table>
+<p>These are candidate associations, not universal compatibility claims or validated procedures.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<ul>
+<li><strong>Subtractive:</strong> cutting, engraving, selective ablation and coating removal.</li>
+<li><strong>Surface modification:</strong> marking, thermal coloration and texturing.</li>
+<li><strong>Additive:</strong> inkjet printing and color deposition.</li>
+<li><strong>Hybrid:</strong> printed and cut objects, engraved objects with applied color, photographic imagery combined with vector engraving, and layered assemblies.</li>
+</ul>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Effect</th>
+<th>Candidate approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Line</td>
+<td>Vector engraving or printing</td>
+</tr>
+<tr class="even">
+<td>Tone</td>
+<td>Raster engraving or ablation</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>Inkjet or material coloration</td>
+</tr>
+<tr class="even">
+<td>Contrast</td>
+<td>Selective surface modification</td>
+</tr>
+<tr class="odd">
+<td>Texture</td>
+<td>Engraving and material removal</td>
+</tr>
+<tr class="even">
+<td>Relief</td>
+<td>Controlled material removal</td>
+</tr>
+<tr class="odd">
+<td>Geometry</td>
+<td>Cutting</td>
+</tr>
+<tr class="even">
+<td>Layering</td>
+<td>Combined fabrication and assembly</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="studio-experience" class="level2">
+<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
+<p>Previous Studio work includes engraved cork coasters, crystal ornaments with applied surface coatings, laser-ablated imagery on painted canvas, and cutting and engraving compatible acrylic. These are reported applications; individual evidence and processing configurations should be documented in separate entries. Inkjet performance remains to be characterized.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>Compare material response to visible and infrared wavelengths.</li>
+<li>Explore tonal and textural effects through controlled removal.</li>
+<li>Evaluate ink adhesion, preparation, color reproduction and durability.</li>
+<li>Develop repeatable printing, engraving and cutting workflows.</li>
+<li>Investigate computational artwork tailored to each tool.</li>
+</ul>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>Verify material identity, compatibility, extraction, optical safeguards and fire precautions. Do not process unknown plastics or coatings without evaluation. Follow manufacturer instructions, including restrictions on reflective materials. This profile is not an operating or safety manual.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.xtool.com/pages/xtool-m2-color-craft-laser-cutter-engraver">xTool M2 product page</a> — product overview and manufacturer reference photographs.</li>
+<li><a href="https://support.xtool.com/article/3324">xTool M2 FAQ</a> — specifications and compatibility.</li>
+<li><a href="https://support.xtool.com/product/93">xTool M2 support</a> — machine and module guides.</li>
+<li><a href="https://www.atomm.com/">ATOMM</a> — community projects and material references.</li>
+</ul>
+<!-- Add authorized Studio photographs: overview.webp, diode-module.webp,
+infrared-module.webp, inkjet-module.webp. Set image: overview.webp in front
+matter once available. Use descriptive captions and alternative text. -->
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Laser: Diode</category>
+  <category>Laser: IR</category>
+  <category>Inkjet</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/xtool-m2/</guid>
+  <pubDate>Sat, 10 Oct 2026 04:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/xtool-m2/xtool-m2.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Photo Station</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/photo-station/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The Photo Station supports the acquisition of visual information for artistic practice, digital fabrication, materials research and documentation. Its resources are used both within the Studio and in the field, rather than being confined to a permanent photographic workspace.</p>
+<p>Photography connects observation of the physical world with digital representation and the creation of new physical artifacts. An image may become the source for laser-ablated canvas art, engraved imagery, printed graphics or computational design. Photography also preserves evidence of the processes and outcomes of Studio inquiry.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canon EOS R5 Mark II</td>
+<td>Full-frame digital mirrorless camera for still images and video</td>
+</tr>
+<tr class="even">
+<td>Interchangeable lenses</td>
+<td>Selection of perspective, framing, working distance and detail</td>
+</tr>
+<tr class="odd">
+<td>Photographic lighting</td>
+<td>Controlled illumination for subjects, materials and artifacts</td>
+</tr>
+<tr class="even">
+<td>Digital image processing</td>
+<td>Preparation of images for publication, analysis and fabrication</td>
+</tr>
+</tbody>
+</table>
+<p>Lens models, lighting configurations and supporting accessories may be documented as their roles in Studio workflows become established.</p>
+</section>
+<section id="creative-image-acquisition" class="level2">
+<h2 class="anchored" data-anchor-id="creative-image-acquisition">Creative image acquisition</h2>
+<p>Field and Studio photography provide source material for original artistic work. Subjects may include architecture, streetscapes, landscapes, natural forms, manufactured objects and material textures.</p>
+<p>Photographic composition, perspective, illumination, tonal relationships and detail influence the possibilities for subsequent fabrication. Capture decisions should consider the intended physical artifact without unnecessarily limiting the original image.</p>
+<section id="photography-for-laser-ablation" class="level3">
+<h3 class="anchored" data-anchor-id="photography-for-laser-ablation">Photography for laser ablation</h3>
+<p>A photograph can be transformed into a tonal image suitable for selective removal of a surface coating. For example, a white canvas coated with black paint can be processed with a laser to reveal lighter underlying material in selected areas.</p>
+<p>The photographic source, digital tonal mapping, coating preparation and laser exposure all contribute to the final image. The camera records visual information; the fabrication process interprets that information through the response of a physical material.</p>
+<p>Preserve the original capture and document significant cropping, tonal adjustments, grayscale conversion, inversion and other transformations. Evaluate the prepared image using representative physical samples rather than assuming that screen appearance predicts the fabricated result.</p>
+</section>
+<section id="exterior-and-field-photography" class="level3">
+<h3 class="anchored" data-anchor-id="exterior-and-field-photography">Exterior and field photography</h3>
+<p>Outdoor photography supports architectural studies, neighborhood imagery, environmental observation and the collection of visual references. Natural light, weather, viewpoint and time of day offer opportunities for exploring line, shadow, texture and form.</p>
+<p>Respect property access, privacy, copyright and publication permissions when capturing or using imagery.</p>
+</section>
+</section>
+<section id="studio-documentation" class="level2">
+<h2 class="anchored" data-anchor-id="studio-documentation">Studio documentation</h2>
+<p>Photography provides a visual record of equipment configurations, procedures, materials, intermediate stages and finished artifacts.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subject</th>
+<th>Documentation purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equipment and stations</td>
+<td>Record installed resources and configurations</td>
+</tr>
+<tr class="even">
+<td>Material samples</td>
+<td>Preserve appearance before and after processing</td>
+</tr>
+<tr class="odd">
+<td>Experimental setups</td>
+<td>Document preparation, positioning and relevant conditions</td>
+</tr>
+<tr class="even">
+<td>Intermediate stages</td>
+<td>Show how a process develops over time</td>
+</tr>
+<tr class="odd">
+<td>Finished artifacts</td>
+<td>Record physical outcomes and artistic details</td>
+</tr>
+<tr class="even">
+<td>Unsuccessful trials</td>
+<td>Preserve evidence of defects, limitations and unexpected results</td>
+</tr>
+</tbody>
+</table>
+<p>Use consistent lighting, framing, exposure and white balance when comparing samples. Include a scale or color reference when relevant. Record capture conditions when they materially affect interpretation. Photographs alone do not establish quantitative measurements or repeatability.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<ul>
+<li>Still photography and video capture.</li>
+<li>Controlled illumination and composition.</li>
+<li>Close-up documentation of surfaces and artifacts.</li>
+<li>Digital image development and tonal adjustment.</li>
+<li>Image preparation for laser engraving, ablation and printing.</li>
+<li>Photographic documentation of experimental procedures.</li>
+</ul>
+</section>
+<section id="materials-and-subjects" class="level2">
+<h2 class="anchored" data-anchor-id="materials-and-subjects">Materials and subjects</h2>
+<p>The Photo Station observes materials rather than directly transforming them. Relevant subjects include wood, cork, glass, crystal, metal, painted canvas, printed polymers and coated surfaces.</p>
+<p>Reflective, transparent and textured materials require different illumination strategies. Diffuse lighting can reduce distracting reflections; directional lighting can reveal relief and texture. Transmitted or edge lighting may help visualize features within transparent artifacts. These approaches should be evaluated for each subject.</p>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Visual characteristic</th>
+<th>Photographic approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Line and geometry</td>
+<td>Viewpoint, composition and perspective</td>
+</tr>
+<tr class="even">
+<td>Tone and contrast</td>
+<td>Exposure, lighting and tonal development</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>Controlled illumination and color management</td>
+</tr>
+<tr class="even">
+<td>Texture and relief</td>
+<td>Directional or grazing illumination</td>
+</tr>
+<tr class="odd">
+<td>Transparency and translucency</td>
+<td>Background selection and transmitted illumination</td>
+</tr>
+<tr class="even">
+<td>Reflection</td>
+<td>Lighting geometry and reflection management</td>
+</tr>
+<tr class="odd">
+<td>Detail</td>
+<td>Appropriate lens, focus and working distance</td>
+</tr>
+</tbody>
+</table>
+<p>Distinguish effects created by photography from physical effects produced by fabrication. A photograph may reveal or conceal a material characteristic depending on capture conditions.</p>
+</section>
+<section id="image-workflow-and-provenance" class="level2">
+<h2 class="anchored" data-anchor-id="image-workflow-and-provenance">Image workflow and provenance</h2>
+<ol type="1">
+<li>Identify the artistic or documentary purpose of the capture.</li>
+<li>Select appropriate lens, lighting, framing and exposure.</li>
+<li>Preserve original captures, preferably RAW when appropriate.</li>
+<li>Develop separate working derivatives for fabrication or documentation.</li>
+<li>Record significant transformations and retain links to source imagery where practical.</li>
+<li>Export appropriately sized publication images, such as WebP, with descriptive captions and alternative text.</li>
+<li>Place authorized publication derivatives alongside the relevant Notebook entry.</li>
+</ol>
+<p>Original captures and private working files need not be committed to the public repository. Review image metadata, location information, identifiable people and private material before publication. Preserve documentary originals separately from creatively altered images. Disclose edits that materially affect interpretation of experimental evidence.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>How does photographic tonal mapping influence laser-ablated imagery?</li>
+<li>Which lighting arrangements best reveal frosting, subsurface engraving and surface relief?</li>
+<li>How can consistent image capture support comparison of material processing trials?</li>
+<li>How do resolution, contrast and image preparation influence fabricated detail?</li>
+<li>How can photography and computational design be combined to produce new artistic interpretations?</li>
+</ul>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>Photographic images depend on illumination, lens characteristics, exposure, focus, processing and display conditions. They are not inherently calibrated measurements of color, dimensions or surface properties.</p>
+<p>Keep photographic equipment clear of moving machinery, hot surfaces, airborne contaminants and active laser processing areas. Never bypass laser enclosures or optical safeguards to obtain photographs. Use appropriate access permissions and safe working practices in the field.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.usa.canon.com/">Canon USA</a> — camera and lens information, manuals and support.</li>
+</ul>
+<p>Related Notebook entries may be linked as documented photographic and fabrication workflows develop.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Photography</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/photo-station/</guid>
+  <pubDate>Sat, 06 Dec 2025 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/photo-station/canon-eos-r5-mark-ii-mirrorless_car5m2_5.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Original Prusa XL</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/prusa-xl5/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><img src="https://studio.lowkeylabs.com/notebook/equipment/prusa-xl5/prusa-xl-plus.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Prusa XL with five toolheads and enclosure"></p>
+<p>The Original Prusa XL is a large-format CoreXY fused-filament fabrication (FFF) printer. The Studio’s five-toolhead configuration enables independent extrusion tools to contribute to a single physical artifact.</p>
+<p>Additive manufacturing complements the Studio’s laser technologies. Rather than selectively removing or modifying existing material, the printer builds physical forms through controlled deposition of thermoplastic material. This provides opportunities to explore geometry, color, texture, structure and the relationship between digital design and physical objects.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Machine</td>
+<td>Original Prusa XL</td>
+</tr>
+<tr class="even">
+<td>Motion system</td>
+<td>CoreXY</td>
+</tr>
+<tr class="odd">
+<td>Fabrication technology</td>
+<td>Fused-filament fabrication (FFF)</td>
+</tr>
+<tr class="even">
+<td>Toolheads</td>
+<td>Five independent extrusion toolheads</td>
+</tr>
+<tr class="odd">
+<td>Nominal build volume</td>
+<td>360 × 360 × 360 mm</td>
+</tr>
+<tr class="even">
+<td>Build platform</td>
+<td>Segmented heated bed</td>
+</tr>
+<tr class="odd">
+<td>Slicing software</td>
+<td>PrusaSlicer</td>
+</tr>
+</tbody>
+</table>
+<p>The nominal build volume is a model specification, not a guarantee that every multi-tool design can use the entire volume. Nozzle diameters, installed build sheets, enclosure configuration and firmware version should be recorded as appropriate for individual investigations.</p>
+<section id="independent-toolheads" class="level3">
+<h3 class="anchored" data-anchor-id="independent-toolheads">Independent toolheads</h3>
+<p>The tool-changing architecture allows each toolhead to retain its own filament and extrusion path. Unlike systems that repeatedly exchange filament through a common nozzle, the XL changes complete extrusion tools. This can reduce material purging and facilitate combinations of compatible materials, although priming, ooze control and calibration remain important.</p>
+<p>The five toolheads need not be permanently assigned to particular colors or materials. Their configuration can be selected for each project.</p>
+</section>
+</section>
+<section id="materials" class="level2">
+<h2 class="anchored" data-anchor-id="materials">Materials</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Candidate applications</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PLA</td>
+<td>Concept models, decorative objects, prototypes</td>
+</tr>
+<tr class="even">
+<td>PETG</td>
+<td>Functional components, fixtures and positioning jigs</td>
+</tr>
+<tr class="odd">
+<td>TPU</td>
+<td>Flexible components, compliant interfaces and protective elements</td>
+</tr>
+<tr class="even">
+<td>ASA</td>
+<td>Candidate outdoor and temperature-resistant components</td>
+</tr>
+<tr class="odd">
+<td>Support materials</td>
+<td>Removable interfaces and complex geometry</td>
+</tr>
+<tr class="even">
+<td>Filled thermoplastics</td>
+<td>Specialized surface appearance or mechanical properties</td>
+</tr>
+</tbody>
+</table>
+<p>These are candidate materials, not a verified inventory or a validated compatibility matrix. Material selection depends on nozzle suitability, adhesion, temperature requirements, ventilation, dimensional stability and intended use. Abrasive filled filaments may require wear-resistant nozzles. Some materials require an enclosure or additional environmental controls.</p>
+<p>Multi-material combinations require compatible processing temperatures, interfacial adhesion and shrinkage behavior. A material suitable for independent printing is not necessarily suitable for combination with another polymer.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<section id="additive-fabrication" class="level3">
+<h3 class="anchored" data-anchor-id="additive-fabrication">Additive fabrication</h3>
+<p>Digital geometry is sliced into layers and translated into extrusion and motion instructions. Toolpaths, layer height, wall structure, infill and orientation influence surface quality, dimensional accuracy and mechanical behavior.</p>
+</section>
+<section id="multi-color-and-multi-material-fabrication" class="level3">
+<h3 class="anchored" data-anchor-id="multi-color-and-multi-material-fabrication">Multi-color and multi-material fabrication</h3>
+<p>Independent toolheads provide opportunities to combine colors, contrasting surfaces, flexible and rigid regions, and dedicated support interfaces. Color assignment can become part of the geometry and design process rather than a finishing operation alone.</p>
+</section>
+<section id="computational-and-parametric-design" class="level3">
+<h3 class="anchored" data-anchor-id="computational-and-parametric-design">Computational and parametric design</h3>
+<p>Parametric models and programmatically generated geometry allow dimensions, patterns and relationships to be varied systematically. The Studio’s Artifact Builder provides a complementary approach to producing digital fabrication assets, including 3MF models.</p>
+</section>
+<section id="tooling-and-hybrid-fabrication" class="level3">
+<h3 class="anchored" data-anchor-id="tooling-and-hybrid-fabrication">Tooling and hybrid fabrication</h3>
+<p>Printed components can support other Studio processes through:</p>
+<ul>
+<li>Positioning jigs and repeatable registration fixtures.</li>
+<li>Trays and holders for handling and organizing workpieces.</li>
+<li>Assembly aids and dimensional prototypes.</li>
+<li>Experimental stamps, dies and forming tools.</li>
+<li>Multi-part objects combining printed and laser-processed components.</li>
+</ul>
+<p>Printed tooling must be evaluated for mechanical loads, temperature, dimensional stability and compatibility with the process it supports. Keep polymer fixtures outside laser beam paths unless their use has been specifically evaluated for safety.</p>
+</section>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect</th>
+<th>Candidate approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Form and volume</td>
+<td>Layered deposition of digital geometry</td>
+</tr>
+<tr class="even">
+<td>Color</td>
+<td>Independent filament assignments</td>
+</tr>
+<tr class="odd">
+<td>Pattern</td>
+<td>Parametric geometry and multi-color regions</td>
+</tr>
+<tr class="even">
+<td>Texture</td>
+<td>Designed surface geometry and controlled toolpaths</td>
+</tr>
+<tr class="odd">
+<td>Relief</td>
+<td>Variable surface height and raised or recessed details</td>
+</tr>
+<tr class="even">
+<td>Transparency and translucency</td>
+<td>Compatible translucent materials and controlled wall geometry</td>
+</tr>
+<tr class="odd">
+<td>Flexibility</td>
+<td>Suitable elastomeric materials and structural design</td>
+</tr>
+<tr class="even">
+<td>Layering</td>
+<td>Multi-material fabrication and assembly</td>
+</tr>
+</tbody>
+</table>
+<p>These effects are starting points for artistic inquiry rather than guarantees of particular outcomes.</p>
+</section>
+<section id="studio-experience" class="level2">
+<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
+<p>The Studio maintains a five-toolhead Prusa XL and develops digital fabrication workflows that include SVG and 3MF assets. The Artifact Builder initiative explores computational generation of artifacts such as coasters, ornaments, charms and earrings.</p>
+<p>Successful model generation or import does not establish successful physical printing. Individual Notebook studies should record actual print configurations, photographs, measurements and observations when available.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>How do layer orientation and toolpath design influence visual texture and mechanical performance?</li>
+<li>How can color boundaries and material transitions become expressive design elements?</li>
+<li>Which material combinations provide useful interfacial adhesion or deliberately separable interfaces?</li>
+<li>How can parametric design improve repeatability in laser-processing fixtures?</li>
+<li>How do printed polymer stamps compare with metal tooling for selected low-load forming or marking applications?</li>
+<li>How can additive fabrication, laser processing and surface finishing be combined into coherent artistic workflows?</li>
+</ul>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>FFF printing produces anisotropic parts whose properties depend on material, geometry and processing conditions. Printed components should not be assumed suitable for structural, food-contact, high-temperature or safety-critical applications without appropriate evaluation.</p>
+<p>Hot nozzles, heated build surfaces, moving components and airborne emissions require appropriate safeguards. Follow manufacturer guidance for ventilation, material selection, maintenance and supervision. Evaluate the need for enclosure and extraction for the selected filament and environment.</p>
+<p>This profile describes Studio resources and research possibilities; it is not an operating or safety manual.</p>
+</section>
+<section id="related-notebook-entries" class="level2">
+<h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
+<p>Related equipment profiles and experimental studies can be linked as they become available. Relevant topics include computational design, laser-processing fixtures, material characterization and hybrid fabrication.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.prusa3d.com/category/original-prusa-xl/">Original Prusa XL</a> — manufacturer product information.</li>
+<li><a href="https://help.prusa3d.com/">Prusa Knowledge Base</a> — operating, maintenance and material guidance.</li>
+<li><a href="https://github.com/prusa3d/PrusaSlicer">PrusaSlicer</a> — slicing software and source repository.</li>
+<li><a href="https://github.com/lowkeylabs/lowkey-artifact-builder">lowkey Artifact Builder</a> — Studio computational fabrication initiative.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>3D Printing</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/prusa-xl5/</guid>
+  <pubDate>Wed, 24 Jul 2024 04:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/prusa-xl5/prusa-xl-plus.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Woodworking Station</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/equipment/woodworking-station/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The woodworking station complements the Studio’s digital fabrication resources with conventional mechanical methods for preparing, shaping and assembling wood. It connects digital design with physical construction, allowing laser-processed and additively manufactured components to become parts of larger artifacts.</p>
+<p>Woodworking also provides an independent medium for exploring grain, texture, geometry, joinery and material expression.</p>
+</section>
+<section id="studio-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="studio-configuration">Studio configuration</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Equipment</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Table saw</td>
+<td>Sizing stock, straight cuts and preparation of wooden blanks</td>
+</tr>
+<tr class="even">
+<td>Router</td>
+<td>Edge profiling, grooves, recesses and template-guided shaping</td>
+</tr>
+<tr class="odd">
+<td>Other saws</td>
+<td>Additional cutting operations appropriate to the installed tools</td>
+</tr>
+<tr class="even">
+<td>Supporting woodworking tools</td>
+<td>Preparation, fitting, assembly and finishing, as appropriate</td>
+</tr>
+</tbody>
+</table>
+<p>Individual models, accessories and working capacities remain to be documented.</p>
+</section>
+<section id="materials" class="level2">
+<h2 class="anchored" data-anchor-id="materials">Materials</h2>
+<p>Candidate materials include solid hardwoods and softwoods, plywood and other suitable engineered wood products. Selection depends on grain, dimensional stability, moisture, adhesive composition, surface quality and the intended fabrication process. Mechanical machinability does not establish laser compatibility; coatings and engineered materials require separate evaluation before laser processing.</p>
+</section>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Processes</h2>
+<ul>
+<li>Stock sizing and preparation of fabrication blanks.</li>
+<li>Straight cutting and dimensional shaping.</li>
+<li>Edge profiling and routing of grooves and recesses.</li>
+<li>Fitting and assembly of components.</li>
+<li>Surface preparation for engraving, coating or finishing.</li>
+</ul>
+<p>These are candidate workflows, not a verified inventory of every operation supported by the installed equipment.</p>
+</section>
+<section id="effects" class="level2">
+<h2 class="anchored" data-anchor-id="effects">Effects</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Effect</th>
+<th>Candidate approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Geometry</td>
+<td>Controlled cutting and shaping</td>
+</tr>
+<tr class="even">
+<td>Relief</td>
+<td>Routed recesses and assembled layers</td>
+</tr>
+<tr class="odd">
+<td>Edge detail</td>
+<td>Router profiles</td>
+</tr>
+<tr class="even">
+<td>Material contrast</td>
+<td>Combining woods with different grain and color</td>
+</tr>
+<tr class="odd">
+<td>Texture</td>
+<td>Grain selection and surface preparation</td>
+</tr>
+<tr class="even">
+<td>Depth</td>
+<td>Layered construction and recessed components</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hybrid-fabrication" class="level2">
+<h2 class="anchored" data-anchor-id="hybrid-fabrication">Hybrid fabrication</h2>
+<p>Conventional woodworking can extend the scale and structural possibilities of digital fabrication. Potential applications include preparing consistent blanks for laser engraving, constructing frames for laser-ablated artwork, routing recesses for engraved or printed inserts, and assembling layered wooden maps or decorative panels.</p>
+<p>The Studio’s 3D printer may support the development of positioning fixtures and assembly aids. Any tooling used near powered cutting equipment must be evaluated for mechanical strength, secure attachment and safe operation; printed parts are not automatically suitable as machine guards or load-bearing fixtures.</p>
+<p>The airbrush station offers complementary opportunities for color deposition, coating and finishing. Photographic documentation can record material preparation, construction and finished work.</p>
+</section>
+<section id="research-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="research-opportunities">Research opportunities</h2>
+<ul>
+<li>How do wood species, grain direction and surface preparation influence laser-generated tone and texture?</li>
+<li>How can mechanically prepared blanks improve fabrication repeatability?</li>
+<li>How can routed recesses and digitally fabricated inserts be combined into coherent artistic objects?</li>
+<li>How do coatings and finishing treatments influence the appearance and durability of hybrid artifacts?</li>
+<li>How can digital design support dimensional planning and assembly without replacing conventional craftsmanship?</li>
+</ul>
+</section>
+<section id="studio-experience" class="level2">
+<h2 class="anchored" data-anchor-id="studio-experience">Studio experience</h2>
+<p>The Studio has a table saw, router and additional woodworking saws and tools. Specific woodworking projects, configurations and experimental outcomes will be documented in independent Notebook entries as evidence becomes available.</p>
+</section>
+<section id="limitations-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safety">Limitations and safety</h2>
+<p>Mechanical woodworking introduces cutting, kickback, entanglement, noise and airborne dust hazards. Use appropriate manufacturer-specified guards, workholding, dust extraction, eye and hearing protection, and safe operating procedures. Do not bypass safeguards. Keep dust accumulation and ignition sources under control, especially in a shared fabrication environment. Laser filtration equipment is not automatically suitable for woodworking dust collection.</p>
+<p>Material preparation, coating and laser processing require separate compatibility and safety assessments. This profile describes Studio resources and possible applications; it is not an operating manual or an assertion of unrestricted equipment access.</p>
+</section>
+<section id="related-notebook-entries" class="level2">
+<h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
+<p>Related equipment profiles and documented woodworking projects may be linked as the Notebook develops.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Manufacturer documentation for the installed table saw, router and supporting equipment will be added after their models are recorded.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Equipment</category>
+  <category>Woodworking</category>
+  <guid>https://studio.lowkeylabs.com/notebook/equipment/woodworking-station/</guid>
+  <pubDate>Thu, 18 Aug 2016 04:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/equipment/woodworking-station/ryobi-router-table.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>

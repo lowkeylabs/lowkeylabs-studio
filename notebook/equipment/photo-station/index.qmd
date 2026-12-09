@@ -8,9 +8,6 @@ image-alt: "Canon R5 Mark 2"
 categories:
   - Equipment
   - Photography
-  - Digital Imaging
-  - Digital Fabrication
-  - Documentation
 ---
 
 ## Overview

@@ -5,7 +5,13 @@ author: lowkeylabs
 date: 2026-10-10
 image: xtool-m2.webp
 image-alt: "Xtool M2 laser station"
-categories: [Equipment, Digital Fabrication, Laser, Diode, Infrared, Inkjet]
+
+categories:
+    - Equipment
+    - "Laser: Diode"
+    - "Laser: IR"
+    - Inkjet
+
 ---
 
 ## Overview

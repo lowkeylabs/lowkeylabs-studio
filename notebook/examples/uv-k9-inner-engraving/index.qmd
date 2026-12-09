@@ -16,18 +16,18 @@ image: uv-k9-inner-engraving.webp
 image-alt: "UV inner engraving on K9 Crystal"
 
 categories:
-  - Example
-  - UV Laser
-  - K9 Crystal
-  - Glass
-  - Inner Engraving
-  - 3D Engraving
+- "Creation"
+- "Laser: UV"
+- "Mat: K9 Crystal"
+- "Mat: Glass"
+- "Inner Engraving"
+- "3D Engraving"
 
 studio-resources:
-  - id: 1
-    type: video
-    filename: uv-k9-inner-engraving.mp4
-  
+- id: 1
+  type: video
+  filename: uv-k9-inner-engraving.mp4
+
 ---
 
 {{< include ../_template.qmd >}}

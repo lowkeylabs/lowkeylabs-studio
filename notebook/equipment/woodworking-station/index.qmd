@@ -8,9 +8,6 @@ image-alt: "Router table"
 categories:
   - Equipment
   - Woodworking
-  - Mechanical Fabrication
-  - Material Preparation
-  - Hybrid Fabrication
 ---
 
 ## Overview

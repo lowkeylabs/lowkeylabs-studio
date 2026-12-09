@@ -18,26 +18,26 @@ image-alt: "Popeye and Olive Pendant"
 image-source: "https://scontent-iad3-1.xx.fbcdn.net/v/t39.99422-6/856010594_2029323421104147_8524770213176023251_n.png?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=p526x296&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=sZrAkKSBeqYQ7kNvwFeB16A&_nc_oc=AdrppqKAa0HmPygi1gWstVtDD1LokqCvwvGKVHIMP3r9b1JML1yupoEdpcB3r-L1nlk&_nc_zt=14&_nc_ht=scontent-iad3-1.xx&_nc_gid=50e6z3y7zELSPKL3pphX5g&_nc_ss=7b3a8&oh=00_AQWlJ7Is-UIE_HVMRUqGKkI02NtTyPlXGnEWklunwkw4UA&oe=6B1F6432"
 
 categories:
-  - Example
-  - MOPA Laser
-  - Copper
-  - Engraving
-  - Cutting
-  - Jewelry
+- "Example"
+- "Laser: MOPA"
+- "Mat: Copper"
+- "Engraving"
+- "Cutting"
+- "Jewelry"
 
 studio-resources:
-  - id: 1
-    type: post
-    provider: facebook
-    provider-id: "1445910997727381"
-    group: laserengravergroupforbeginner
-    url: "https://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/"
-    title: "MOPA Laser Fabrication of a Copper Pendant"
-    note: >
-      Facebook group post illustrating the engraving
-      and cutting of a decorative copper pendant.
-      The representative image of Popeye and Olive
-      was obtained from this post.
+- id: 1
+  type: post
+  provider: facebook
+  provider-id: "1445910997727381"
+  group: laserengravergroupforbeginner
+  url: "https://www.facebook.com/groups/laserengravergroupforbeginner/posts/1445910997727381/"
+  title: "MOPA Laser Fabrication of a Copper Pendant"
+  note: >
+    Facebook group post illustrating the engraving
+    and cutting of a decorative copper pendant.
+    The representative image of Popeye and Olive
+    was obtained from this post.
 
 ---
 

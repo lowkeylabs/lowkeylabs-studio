@@ -9,46 +9,14 @@ description: >
   artistic expression and digital fabrication.
 
 author: "lowkeylabs Studio"
-
 date: 2026-12-07
 date-modified: last-modified
 
-categories:
-  - Studies
-  - Materials
-  - Copper
-  - Laser Fabrication
-
-keywords:
-  - copper
-  - laser-material interactions
-  - optical absorption
-  - thermal diffusion
-  - oxidation
-  - ablation
-  - surface modification
-  - MOPA
-  - ultraviolet laser
-  - diode laser
-  - CO2 laser
-  - digital fabrication
-  - printmaking
-
-study:
-  id: CU
-  type: material
-  status: exploratory
-  material: copper
-  phase: opportunities
-  equipment:
-    - xTool X1
-  laser-sources:
-    - CO2 55W
-    - Diode 20W
-    - MOPA 60W
-    - UV 5W
-
 draft: false
+
+categories:
+- "Study"
+- "Mat: Copper"
 
 toc: true
 toc-depth: 3
@@ -65,22 +33,22 @@ format:
     lightbox: true
 
 listing:
-  - id: copper-examples
-    contents:
-      - "../../examples/**/index.qmd"
-    include:
-      categories: Copper
-    type: grid
-    grid-columns: 3
-    sort: "title asc"
-    fields:
-      - image
-      - title
-      - description
-      - categories
-    page-size: 12
-    filter-ui: false
-    sort-ui: false
+- id: copper-examples
+  contents:
+  - "../../examples/**/index.qmd"
+  include:
+    categories: Copper
+  type: grid
+  grid-columns: 3
+  sort: "title asc"
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+  filter-ui: false
+  sort-ui: false
 
 ---
 

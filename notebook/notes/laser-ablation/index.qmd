@@ -1,13 +1,16 @@
 ---
-title: "Laser ablation"
+title: "Laser engraving on canvas"
 author: lowkeylabs
-description: "Laser engraving on canvas, 11x17"
+description: "Laser engraving on canvas, 11x17.  This print is created by paint black acrylic on white canvas, letting it all dry, then using a laser to remove differing layers of paint."
+
+date: 2026-11-01
+
 categories:
 - "Engraving"
 - "Laser: Diode"
 - "Print making"
 - "Creation"
-#image:
+
 image: "gmail_images20261101_223822.png"
 ---
 

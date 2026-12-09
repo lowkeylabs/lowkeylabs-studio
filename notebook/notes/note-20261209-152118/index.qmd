@@ -2,6 +2,9 @@
 title: "Cork coasters using 20W diode laser"
 author: lowkeylabs
 description: "Cork coasters using 20W diode laser on the M2."
+
+date: 2026-10-20
+
 categories:
 - "Coaster"
 - "Creation"

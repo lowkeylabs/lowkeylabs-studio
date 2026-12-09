@@ -2,12 +2,16 @@
 title: "Cork coasters"
 author: lowkeylabs
 description: "Cork coasters using 20W diode laser."
+
+date: 2026-11-13
+
 categories:
 - "Coaster"
 - "Creation"
 - "Engraving"
 - "Laser: Diode"
 - "Mat: Cork"
+
 #image:
 image: "IMG_20261113_073137.jpg"
 ---

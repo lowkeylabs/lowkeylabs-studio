@@ -4,9 +4,10 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from stat import S_IMODE
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from lowkey_studies.config_loader import StudioConfig
+from lowkey_studies.frontmatter import read_frontmatter
 from lowkey_studies.resource_acquisition import (
     AcquisitionError,
     AcquisitionPlan,
@@ -15,7 +16,19 @@ from lowkey_studies.resource_acquisition import (
     plan_acquisition,
 )
 from lowkey_studies.resource_association import associate_resources
+from lowkey_studies.resource_download import download_image
+from lowkey_studies.resource_external import (
+    associate_external_resource,
+    is_duplicate,
+)
 from lowkey_studies.resource_metadata import DEFAULT_COLLECTION
+from lowkey_studies.resource_preparation import (
+    Prompt,
+    parse_properties,
+    prepare_url_resource,
+)
+from lowkey_studies.resource_requirements import ResourceRequirements
+from lowkey_studies.resource_url import classify_url
 
 
 @dataclass(frozen=True)
@@ -120,4 +133,121 @@ def acquire_resources(
         raise ResourceTransactionError(str(exc), remaining) from exc
     return ResourceTransactionResult(
         result.created, result.reused, proposed != original
+    )
+
+
+def acquire_external_resource(
+    entry: Path,
+    url: str,
+    arguments: tuple[str, ...],
+    config: StudioConfig,
+    requirements: ResourceRequirements,
+    prompt: Prompt,
+    *,
+    collection: str = DEFAULT_COLLECTION,
+) -> ResourceTransactionResult:
+    """Prepare and acquire one external resource transactionally."""
+    if collection == "image":
+        raise ValueError("URL acquisition does not support scalar image selection")
+
+    entry = entry.absolute()
+
+    if entry.resolve(strict=True) != entry or not entry.is_dir():
+        raise ValueError(f"Invalid Notebook entry: {entry}")
+
+    document = entry / "index.qmd"
+
+    if document.is_symlink() or not document.is_file():
+        raise ValueError(f"Invalid Notebook document: {document}")
+
+    original = document.read_bytes()
+    metadata = read_frontmatter(document)
+
+    locator = classify_url(url)
+
+    # Validate explicit arguments before checking for a duplicate.
+    candidate: dict[str, object] = dict(locator.properties())
+    candidate.update(parse_properties(arguments))
+
+    if is_duplicate(
+        metadata,
+        candidate,
+        config,
+        collection=collection,
+    ):
+        return ResourceTransactionResult((), (), False)
+
+    prepared = prepare_url_resource(
+        url,
+        arguments,
+        requirements,
+        prompt,
+    )
+
+    candidate = dict(prepared.properties)
+
+    _check_document(document, original)
+
+    if locator.image_filename is None:
+        proposed = associate_external_resource(
+            original,
+            candidate,
+            config,
+            collection=collection,
+        )
+
+        if proposed != original:
+            _replace_document(document, original, proposed)
+
+        return ResourceTransactionResult(
+            (),
+            (),
+            proposed != original,
+        )
+
+    candidate["filename"] = locator.image_filename
+
+    # Validate all proposed metadata before accessing the network.
+    proposed = associate_external_resource(
+        original,
+        candidate,
+        config,
+        collection=collection,
+    )
+
+    if proposed == original:
+        return ResourceTransactionResult((), (), False)
+
+    with TemporaryDirectory(prefix="lks-image-") as directory:
+        downloaded = Path(directory) / locator.image_filename
+
+        download_image(url, downloaded)
+
+        plan = plan_acquisition(entry, (downloaded,))
+
+        _check_document(document, original)
+
+        result = AcquisitionResult((), ())
+
+        try:
+            result = apply_acquisition(plan)
+            _check_document(document, original)
+            _replace_document(document, original, proposed)
+
+        except (OSError, ValueError) as exc:
+            created = (
+                exc.created if isinstance(exc, AcquisitionError) else result.created
+            )
+
+            remaining = _recover(plan, created)
+
+            raise ResourceTransactionError(
+                str(exc),
+                remaining,
+            ) from exc
+
+    return ResourceTransactionResult(
+        result.created,
+        result.reused,
+        True,
     )

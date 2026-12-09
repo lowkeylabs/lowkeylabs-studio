@@ -24,7 +24,11 @@ from lowkey_studies.notebook import query_entries
 from lowkey_studies.numeric_selection import select_ids
 from lowkey_studies.prompting import prompt_note
 from lowkey_studies.resource_metadata import DEFAULT_COLLECTION
-from lowkey_studies.resource_transaction import acquire_resources
+from lowkey_studies.resource_requirements import load_requirements
+from lowkey_studies.resource_transaction import (
+    acquire_external_resource,
+    acquire_resources,
+)
 from lowkey_studies.windows_dialog import select_files
 
 
@@ -75,6 +79,13 @@ class NotebookGroup(click.Group):
 @click.option("--source", help="Select resources from a configured source or path.")
 @click.option("--select", "collection", help="Resource collection or image property.")
 @click.option("--overwrite", is_flag=True, help="Replace a populated image property.")
+@click.option("--url", help="Acquire one external HTTP(S) resource.")
+@click.option(
+    "--property",
+    "properties",
+    multiple=True,
+    help="Resource property key=value (repeatable).",
+)
 @click.pass_context
 def cli(
     ctx: click.Context,
@@ -92,8 +103,94 @@ def cli(
     source: str | None,
     collection: str | None,
     overwrite: bool,
+    url: str | None,
+    properties: tuple[str, ...],
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if url is not None or properties:
+        if (
+            url is None
+            or source is not None
+            or (ids is None) == (new_name is None)
+            or entry is not None
+            or expressions
+            or categories is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or apply
+            or overwrite
+            or collection == "image"
+            or ctx.invoked_subcommand is not None
+        ):
+            raise click.UsageError(
+                "URL acquisition requires one numeric entry or --new; "
+                "--source, --overwrite and --select=image "
+                "are not supported."
+            )
+
+        try:
+            selected = select_ids(repository_root, ids) if ids is not None else ()
+
+            if ids is not None and len(selected) != 1:
+                raise click.UsageError("Acquisition requires exactly one entry.")
+
+            config = load_config(repository_root)
+            requirements = load_requirements(config.root)
+            target = DEFAULT_COLLECTION if collection is None else collection
+
+            def prompt_property(key: str) -> str:
+                return click.prompt(key, type=str)
+
+            if new_name is not None:
+
+                def prepare_external(staged: Path) -> None:
+                    acquire_external_resource(
+                        staged,
+                        url,
+                        properties,
+                        config,
+                        requirements,
+                        prompt_property,
+                        collection=target,
+                    )
+
+                document = prompt_note(
+                    config.root / NOTEBOOK_ROOT,
+                    new_name or None,
+                    prepare_entry=prepare_external,
+                )
+                click.echo(f"created: {document}")
+                return
+
+            if len(selected) != 1:
+                raise click.UsageError("Acquisition requires exactly one entry.")
+
+            result = acquire_external_resource(
+                config.root / NOTEBOOK_ROOT / selected[0].path,
+                url,
+                properties,
+                config,
+                requirements,
+                prompt_property,
+                collection=target,
+            )
+
+            for path in result.created:
+                click.echo(f"Copied: {path.name}")
+
+            for path in result.reused:
+                click.echo(f"Reused: {path.name}")
+
+            click.echo(f"Document changed: {result.document_changed}")
+
+        except (EOFError, KeyboardInterrupt) as exc:
+            raise click.Abort() from exc
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        return
+
     if source is not None or collection is not None or overwrite:
         if (
             source is None
@@ -156,6 +253,7 @@ def cli(
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         return
+
     if ids is not None:
         if (
             entry is not None
@@ -193,6 +291,7 @@ def cli(
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         return
+
     relocation = entry is not None or move is not None
     if relocation:
         if (
@@ -228,6 +327,7 @@ def cli(
         except (OSError, ValueError) as exc:
             raise click.ClickException(str(exc)) from exc
         return
+
     actions = sum((rename is not None, merge is not None, remove))
     maintenance = actions > 0 or apply or bool(categories)
     if maintenance and (
@@ -247,6 +347,7 @@ def cli(
         raise click.UsageError(
             "--new cannot be combined with --categories or --filter."
         )
+
     root = repository_root / NOTEBOOK_ROOT
     try:
         if new_name is not None:
@@ -300,6 +401,7 @@ def cli(
         raise click.Abort() from exc
     except (OSError, ValueError) as exc:
         raise click.ClickException(str(exc)) from exc
+
     if not entries:
         click.echo(
             "No Notebook entries match."

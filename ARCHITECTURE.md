@@ -106,6 +106,22 @@ Validate entry and collection, parse URL and check duplicates before prompting. 
 
 Test offline parsing, malformed configuration, property precedence, prompts, duplicate aliases, mixed collections, ID uniqueness, cancellation, atomic failures, new-entry staging and local regression behavior using temporary repositories and real CLI acceptance. Actual embed compatibility and reusable presentation belong to N5; remote metadata enrichment is deferred.
 
+Direct remote image acquisition is an explicit exception to
+offline URL acquisition. URL classification remains offline.
+Recognize supported raster image extensions from the URL path,
+independent of query parameters and fragments.
+
+During integrated acquisition, download the original image
+bytes into the host entry directory, validate the response,
+retain the original URL, and associate the acquired local
+filename. Apply bounded downloads, safe filenames, redirect
+validation, collision detection and transaction recovery.
+
+Do not scrape ordinary web pages or social media posts for
+images. Defer SVG acquisition pending active-content review.
+Automated tests substitute the HTTP transport boundary and
+never depend on live network resources.
+
 ## Test isolation
 
 Automated acquisition tests substitute the external dialog boundary. The autouse fixture in `tests/conftest.py` blocks native dialog subprocesses; protocol tests explicitly mock that boundary. No automated test may require manual selection.

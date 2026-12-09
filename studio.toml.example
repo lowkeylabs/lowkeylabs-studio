@@ -1,5 +1,6 @@
 # Copy to studio.toml and customize. Paths are relative to the repository root
 # unless absolute. Only the selected source must be available.
+
 [sources.camera]
 path = "/mnt/c/Users/example/Pictures"
 
@@ -10,8 +11,27 @@ path = "/mnt/l/local-projects"
 xdg = "DOWNLOAD"
 
 # Optional extension overrides; unspecified extensions retain defaults.
+
 [resource.types]
 image = [".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"]
 video = [".mp4", ".mov", ".webm"]
 project = [".xs", ".3mf"]
 artwork = [".svg"]
+
+# Required properties during URL acquisition.
+# Provider requirements take precedence over type requirements,
+# which take precedence over the default.
+# Explicit empty lists disable additional requirements.
+# These requirements do not invalidate existing resources.
+
+[resource.required]
+default = ["title"]
+
+[resource.required.provider]
+youtube = ["url", "title", "note"]
+instagram = ["url", "title"]
+facebook = ["url", "title"]
+
+[resource.required.type]
+webpage = ["url", "title"]
+image = ["url", "title"]

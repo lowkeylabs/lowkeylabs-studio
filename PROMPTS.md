@@ -40,6 +40,14 @@ Automate manual acceptance scenarios wherever practical. Preserve the autouse na
 
 Automated tests must be independent of authored Notebook content, generated website output, local project intake and external workspaces. Store required persistent fixtures under `tests/assets/`, version-controlled and authorized for publication. Resolve fixture paths relative to the test module or a shared test fixture directory, never the current working directory. Use pytest `tmp_path` for simulated repositories and all filesystem operations that create or modify data; copy persistent fixtures into temporary directories before modifying them. Never modify the original fixtures. Notebook curation must not invalidate regression tests. Missing required fixtures are errors, not reasons to skip tests or weaken assertions.
 
+Configuration tests must never depend on the live repository
+studio.toml or the contents of studio.toml.example. Construct
+isolated configuration files under pytest tmp_path and pass
+the temporary repository root explicitly. Test absent
+configuration, explicit requirements, precedence, malformed
+values and configuration changes independently of workstation
+configuration.
+
 ## Research, art and education
 
 Preserve actual observations, dates, authorship, material, equipment, preparation, settings, units, measurements, photographs, uncertainty and failures. Separate observation, interpretation, hypothesis and recommendation. Never invent results, citations, settings or specifications. Distinguish replication, characterization and exploration; favor screening then refinement and repeatability checks. External settings are hypotheses, not guarantees. Shared wavelength does not imply interchangeable settings. Native files establish saved configuration, not fabrication success.

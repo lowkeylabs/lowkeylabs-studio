@@ -1,0 +1,17 @@
+# Copy to studio.toml and customize. Paths are relative to the repository root
+# unless absolute. Only the selected source must be available.
+[sources.camera]
+path = "/mnt/c/Users/example/Pictures"
+
+[sources.projects]
+path = "/mnt/l/local-projects"
+
+[sources.downloads]
+xdg = "DOWNLOAD"
+
+# Optional extension overrides; unspecified extensions retain defaults.
+[resource.types]
+image = [".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"]
+video = [".mp4", ".mov", ".webm"]
+project = [".xs", ".3mf"]
+artwork = [".svg"]

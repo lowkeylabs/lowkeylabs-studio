@@ -48,7 +48,7 @@
 
 **Resource acquisition:** explicit graphical selection, safe local copying and additive association with one host QMD; distinct from legacy native import and from resource curation.
 
-**Resource collection:** author-owned YAML sequence of resource mappings, provisionally `resources` (subject to Quarto compatibility proof). Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
+**Resource collection:** author-owned YAML sequence of resource mappings, `studio-resources`. Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
 
 **Resource ID:** positive sequential entry-local integer, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
 

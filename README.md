@@ -213,7 +213,7 @@ lks 3 --source=camera --select=image
 lks 3 --source=camera --select=image --overwrite
 ```
 
-A project-root local `studio.toml` will define source aliases, for example:
+Copy `studio.toml.example` to `studio.toml` and customize it. The local file is Git-ignored. Relative paths resolve against the repository root; use `./` for explicit relative CLI paths. Configured aliases override built-in XDG aliases. XDG directories must be configured in Linux `user-dirs.dirs`; no directories are created. Extension overrides are additive and case-insensitive. Missing optional configuration uses defaults; malformed configuration fails explicitly. Sources are checked only when selected. For example:
 
 ```toml
 [sources.camera]
@@ -226,10 +226,10 @@ path = "/mnt/l/local-projects"
 xdg = "DOWNLOAD"
 ```
 
-The native Windows Open File dialog selects files; cancellation changes nothing. Successful selection copies original files beside index.qmd and appends resource objects. No --append or --apply is needed. Only scalar replacement requires --overwrite; physical files are never silently overwritten. The provisional YAML collection name is subject to a Quarto compatibility proof:
+The native Windows Open File dialog uses `pwsh.exe` (PowerShell 7). Right-click the file pane to set sorting; preferences survived WSL shutdown in the proof. The dialog selects files; cancellation changes nothing. Successful selection copies original files beside index.qmd and appends resource objects. No --append or --apply is needed. Only scalar replacement requires --overwrite; physical files are never silently overwritten. The verified YAML collection name is `studio-resources`:
 
 ```yaml
-resources:
+studio-resources:
   - id: 1
     id-name: portrait
     filename: portrait.jpg

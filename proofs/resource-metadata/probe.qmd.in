@@ -1,0 +1,43 @@
+---
+title: Resource metadata proof
+image: sample.png
+jupyter: python3
+RESOURCE_KEY:
+  - id: 1
+    id-name: portrait
+    filename: sample.png
+    title: Synthetic image
+    type: image
+  - id: 3
+    filename: sample.xs
+    title: Synthetic native download
+    type: project
+  - id: 4
+    filename: sample.mp4
+    title: Synthetic video
+    type: video
+---
+
+```{python}
+#| echo: false
+#| output: asis
+from pathlib import Path
+from lowkey_studies.frontmatter import read_frontmatter
+
+host = Path.cwd() / "index.qmd"
+metadata = read_frontmatter(host)
+resources = metadata["RESOURCE_KEY"]
+by_id = {r["id"]: r for r in resources}
+by_name = {r["id-name"]: r for r in resources if "id-name" in r}
+assert by_id[1] == by_name["portrait"]
+assert by_id[3]["filename"] == "sample.xs"
+assert len([r for r in resources if r["type"] == "image"]) == 1
+print("RESOURCE_LOOKUP_OK")
+print(f"\nExecution directory: `{Path.cwd()}`\n")
+r = by_name["portrait"]
+print(f"![{r['title']}]({r['filename']})\n")
+r = by_id[3]
+print(f"[{r['title']}]({r['filename']})\n")
+r = by_id[4]
+print(f'{{{{< video {r["filename"]} >}}}}')
+```

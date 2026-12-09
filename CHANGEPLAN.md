@@ -52,9 +52,9 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.8.5 CLI integration and automated acceptance.
   - [ ] N4.9 Documentation reconciliation delivered for review; no code changes.
   - [ ] N4.10 Additive resource acquisition (next priority; no implementation yet).
-    - [ ] N4.10.0 Reconcile foundational documentation and acceptance criteria; review and accept this plan.
-    - [ ] N4.10.1 Isolated Quarto proof: resolve `resources` naming conflict, load originating local YAML from Python, retrieve by numeric ID and optional ID-name, emit Markdown, verify linked images, video and native downloads in output; no source rewrites. Record actual environment and chosen metadata key.
-    - [ ] N4.10.2 Native Windows OpenFileDialog proof from WSL: initial directories, single/multiple selection, Unicode/spaces, Windows/WSL conversion, OneDrive/network paths, cancellation versus errors.
+    - [x] N4.10.0 Reconcile foundational documentation and acceptance criteria; review and accept this plan.
+    - [x] N4.10.1 Isolated Quarto proof: resolve `resources` naming conflict, load originating local YAML from Python, retrieve by numeric ID and optional ID-name, emit Markdown, verify linked images, video and native downloads in output; no source rewrites. Record actual environment and chosen metadata key.
+    - [x] N4.10.2 Native Windows OpenFileDialog proof from WSL: initial directories, single/multiple selection, Unicode/spaces, Windows/WSL conversion, OneDrive/network paths, cancellation versus errors.
     - [ ] N4.10.3 Project-root studio.toml, tracked example and ignore policy; explicit paths, configured aliases and XDG resolution; configurable extension classification. Test absent/malformed configuration and unavailable sources.
     - [ ] N4.10.4 Resource metadata and identity: list of mappings, sequential entry-local IDs, optional unique ID-name, filename-derived title and type; validate existing structures without rewriting authored objects.
     - [ ] N4.10.5 Safe local acquisition planning and copying: original bytes, identical reuse, collision and path validation, no source mutation, reserved destination protection.
@@ -75,6 +75,8 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
 N4.10 acceptance: one simple command selects and adds resources without explicit apply, preserves authored content and source bytes, never silently replaces files, and supports direct Markdown and proven Python consumption. No custom shortcode, resource deletion editor, cross-entry management, URL capture or XS extraction required.
 
 Acceptance: ordinary note capture and curation work without XS, Python document execution or a template. Existing entries render and assets remain intact. No implicit private workspace scans or publication. Document actual commands and verification.
+
+N4.10.1: user verified Quarto 1.11.9 with Python 3.14.6; `resources` rejected mappings, `studio-resources` passed rendering, lookup and asset checks. N4.10.2: user verified `pwsh.exe` 7.6.11, network and OneDrive paths, single/multiple selection, cancellation, invalid directory rejection, and sorting persistence across WSL shutdown. Unicode filenames remain unverified. N4.10.3 implementation awaits local make verify.
 
 ## Studio website workstream (S0–S4)
 

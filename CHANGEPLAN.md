@@ -45,7 +45,7 @@ Implement the vision in ARCHITECTURE in small independently verifiable slices. C
     - [x] N4.11.2 Configurable preparation and offline classification (679 tests).
     - [x] N4.11.3 Integrated URL and direct image acquisition (717 tests).
     - [x] N4.11.4 Real CLI acceptance with substituted HTTP transport (725 tests).
-    - [ ] N4.11.5 Documentation closeout (see current priority).
+    - [x] N4.11.5 Documentation closeout (see current priority).
 
 ## Acceptance evidence and outstanding limitations
 

@@ -48,13 +48,15 @@
 
 **Resource acquisition:** explicit graphical selection, safe local copying and additive association with one host QMD; distinct from legacy native import and from resource curation.
 
-**Resource collection:** author-owned YAML sequence of resource mappings, `studio-resources`. Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
+**Resource collection:** author-owned YAML sequence of resource mappings, defaulting to `studio-resources`; explicitly selected custom collections are supported. Native Quarto `resources` is reserved. Minimal acquired fields are `id`, `filename`, `title` and `type`; optional `id-name` and other authored fields are preserved.
 
-**Resource ID:** positive sequential entry-local integer, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
+**Resource ID:** positive sequential entry-local integer unique across recognized resource collections, not a list position or numeric entry selector. Surviving IDs are never renumbered; maximum-plus-one allocation may reuse a deleted highest ID. **Resource ID-name:** optional unique nonnumeric word reference within the entry.
 
 **Resource source:** named configured directory, XDG user directory or explicit filesystem path. **Studio configuration:** project-root local `studio.toml`, distinct from Quarto metadata. **Resource type:** descriptive classification inferred from extension, not proof of content or browser display capability.
 
 **Scalar association:** a single filename in a supported scalar property (initially Quarto `image`); replacing a populated value requires explicit overwrite authorization. **Resource curation:** deliberate author editing of associations and metadata, distinct from acquisition and physical file deletion.
+
+**Acquisition transaction:** validated copying and atomic QMD association, with best-effort cleanup of reported newly created files on failure under exclusive workspace access. Not a crash-recoverable transaction. **Staged note creation:** prepare the QMD and selected resources in a temporary entry before publishing the complete folder by rename.
 
 **Working collection:** selected Notebook root, possibly external. **Publication collection:** explicitly authorized public entries and resources. A public repository is not private storage.
 

@@ -4,7 +4,7 @@
 
 Capture real content now. Implement small independently verifiable slices; no mandatory templating, new CMS or schema. Preserve prior work and distinguish implemented behavior from plans. Check off only verified or explicitly accepted work.
 
-Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User reports all tests passing through N4.8.5 (expected 476 tests); Pyright and Ruff explicitly passed at N4.8.4 (472 tests). Groups are optional conventions.
+Accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4 remains open for an additional feature discussion before N5.
 
 ## Immediate priority — Notebook capture and curation
 
@@ -50,8 +50,8 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.8.3 Batch-aware impact reporting.
     - [x] N4.8.4 Application and partial failure reporting (472 tests).
     - [x] N4.8.5 CLI integration and automated acceptance.
-  - [ ] N4.9 Documentation reconciliation delivered for review; no code changes.
-  - [ ] N4.10 Additive resource acquisition (in progress).
+  - [ ] N4.9 Documentation reconciliation delivered for review; consolidated in N4.10.11, pending acceptance.
+  - [ ] N4.10 Additive resource acquisition (implementation accepted; documentation closure pending).
     - [x] N4.10.0 Reconcile foundational documentation and acceptance criteria; review and accept this plan.
     - [x] N4.10.1 Isolated Quarto proof: resolve `resources` naming conflict, load originating local YAML from Python, retrieve by numeric ID and optional ID-name, emit Markdown, verify linked images, video and native downloads in output; no source rewrites. Record actual environment and chosen metadata key.
     - [x] N4.10.2 Native Windows OpenFileDialog proof from WSL: initial directories, single/multiple selection, Unicode/spaces, Windows/WSL conversion, OneDrive/network paths, cancellation versus errors.
@@ -62,9 +62,9 @@ Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User r
     - [x] N4.10.7 Integrated acquisition, intervening-edit detection, atomic QMD replacement and safe failure cleanup; report incomplete recovery.
     - [x] N4.10.8 CLI integration: one entry, --source, optional --select and scalar-only --overwrite; implicit apply on successful selection, cancellation no-op. Preserve existing listing/cache and maintenance semantics.
     - [x] N4.10.9 Acquisition during new entry creation; gather selection before creating entry, cancellation leaves no entry.
-    - [ ] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation, collisions, malformed metadata, concurrent edits and failure recovery. Manual Windows integration remains installation-specific.
-    - [ ] N4.10.11 Reconcile documentation and closeout after verification and acceptance.
-- [ ] N5 (deferred until N4.10; reuse its compatibility proof) Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
+    - [x] N4.10.10 Automated end-to-end acceptance using real CLI and temporary repositories, substitute only external dialog boundary; verify repeated acquisition, scalar replacement, cancellation and collisions through CLI lifecycle tests; malformed metadata, intervening edits and failure recovery covered by earlier component tests, not exhaustive end-to-end failure injection. Manual Windows integration remains installation-specific.
+    - [ ] N4.10.11 Reconcile documentation and close N4.10 after acceptance; do not close N4.
+- [ ] N5 (deferred until N4 is complete and the user authorizes progression; reuse N4.10 compatibility proof) Prototype one optional `_template.qmd` with native Quarto include. Test narrative, structured and hybrid entries. If iteration is needed, use a small Python cell reading originating local YAML and emitting Markdown. Verify actual execution directory, environment, headings, TOC, listings and source immutability. Add reusable Python formatting helpers only when repetition warrants them. No generalized template engine or expansion command required.
   - [ ] N5.1 Minimal native include proof of concept.
   - [ ] N5.2 Verify Python execution context and originating document identification.
   - [ ] N5.3 Read local YAML and emit Markdown.
@@ -137,8 +137,6 @@ Acceptance: deterministic, non-destructive maintenance; no inferred evidence or 
 
 Defer registries, advanced schemas, generalized templating, redirects automation, native format adapters and evidence grading until actual use justifies them.
 
-N4.10.8 connects numeric entry selection to the native Windows dialog and integrated acquisition. Local acceptance pending; new-entry acquisition remains deferred.
+N4.10.8 accepted: 572 tests, Pyright, Ruff and manual Windows acquisition green at HEAD `85e2fc3adea7211f94ab102ebbd64ff077a8b113`. N4.10.9 stages new entries in a hidden temporary directory and publishes only after successful acquisition; exclusive workspace access remains required. 
 
-N4.10.8 accepted: 572 tests, Pyright, Ruff and manual Windows acquisition green at HEAD `85e2fc3adea7211f94ab102ebbd64ff077a8b113`. N4.10.9 stages new entries in a hidden temporary directory and publishes only after successful acquisition; exclusive workspace access remains required. Local acceptance pending.
-
-N4.10.9 accepted at HEAD `50b80ac9e3fa781110abcb9a80bf53f0dba52471`: 576 tests, Pyright, Ruff, manual acquisition and complete site render green. N4.10.10 adds CLI lifecycle regression coverage; acceptance pending.
+N4.10.9 accepted at HEAD `50b80ac9e3fa781110abcb9a80bf53f0dba52471`: 576 tests, Pyright, Ruff, manual acquisition and complete site render green. N4.10.10 accepted at HEAD `a99e5c0195e96ec6792ef7e5cc24e62113970297`: 579 tests, Pyright and Ruff green. N4.10.11 reconciles documentation; acceptance pending. N4 remains open by explicit user direction for an additional feature discussion. No feature scope or slice number is assigned until that discussion.

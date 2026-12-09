@@ -98,7 +98,7 @@ capabilities:
 {{< include ../_template.qmd >}}
 ```
 
-The template may use native Quarto shortcodes and, after a small proof of concept, Python cells that read local YAML and emit Markdown for repeated lists or tables. Add custom Markdown before or after the include, or copy the template source into the entry for custom ordering. Check relative paths and compatibility when moving entries. `_metadata.yml` controls inherited Quarto settings; EJS formats listings; CSS/SCSS styles output. No mandatory template framework. Python execution context and include behavior are not yet verified.
+The template may use native Quarto shortcodes and, after a small proof of concept, Python cells that read local YAML and emit Markdown for repeated lists or tables. Add custom Markdown before or after the include, or copy the template source into the entry for custom ordering. Check relative paths and compatibility when moving entries. `_metadata.yml` controls inherited Quarto settings; EJS formats listings; CSS/SCSS styles output. No mandatory template framework. Local YAML lookup and Markdown output were verified in the N4.10.1 isolated proof with Quarto 1.11.9 and Python 3.14.6. Shared include execution context and general presentation behavior remain N5 work.
 
 ## Repository layout
 
@@ -201,17 +201,22 @@ lks --entry fabrications/copper-pendant --rename mopa-copper-pendant --apply
 
 Use numeric IDs from the last entry listing, one exact Notebook-relative path, or metadata filters for moves. Rename requires one explicit path or one numeric entry. Missing destination parents are created only on apply; `--move .` targets the Notebook root. Preview reports potential URL, link and inheritance changes. Apply replans; filters may match different entries if metadata changes. Nonempty application invalidates the listing cache before writes. Refresh with `lks` before selecting IDs again. Avoid concurrent sessions and filesystem changes. Batches stop on failure without rollback. Review links and render separately. See [CURATION.md](CURATION.md).
 
-## Planned resource acquisition (N4.10)
+## Resource acquisition (N4.10)
 
-The following commands are the agreed design, not currently implemented:
+The following commands are implemented. Run from the repository root using an installed `lks` or prefix with `uv run --locked`.
 
 ```bash
+lks --new "Copper pendant" --source=camera
+lks --new "Crystal" --source=camera --select=image
 lks 3 --source=camera
+lks 3 --source=camera --select=photographs
 lks 3 --source=projects
 lks 3 --source=downloads
 lks 3 --source=camera --select=image
 lks 3 --source=camera --select=image --overwrite
 ```
+
+Run `lks` first to obtain numeric entry IDs. Acquisition preserves the saved listing; refresh it to see newly created notes. Use exactly one numeric entry or `--new`, not both. New notes are staged after selection and prompting, and published only after successful acquisition.
 
 Copy `studio.toml.example` to `studio.toml` and customize it. The local file is Git-ignored. Relative paths resolve against the repository root; use `./` for explicit relative CLI paths. Configured aliases override built-in XDG aliases. XDG directories must be configured in Linux `user-dirs.dirs`; no directories are created. Extension overrides are additive and case-insensitive. Missing optional configuration uses defaults; malformed configuration fails explicitly. Sources are checked only when selected. For example:
 
@@ -241,10 +246,12 @@ studio-resources:
     type: project
 ```
 
-LKS assigns numeric IDs and default titles/types; authors may add id-name, descriptions and arbitrary additional metadata manually. IDs are not list positions. Direct Markdown references remain valid; optional Python blocks can read and query the host YAML after the execution-context proof. No custom shortcode is required. Deletion and metadata curation remain manual or future separate operations. Only authorized resources belong in the public repository. See ARCHITECTURE.md and CHANGEPLAN.md for the planned contract and verification sequence.
+LKS assigns numeric IDs and default titles/types; authors may add id-name, descriptions and arbitrary additional metadata manually. IDs are not list positions. Direct Markdown references remain valid; optional Python blocks can read and query local YAML as demonstrated in N4.10.1. No custom shortcode is required. Deletion and metadata curation remain manual or future separate operations. Only authorized resources belong in the public repository. Custom collections use the same record format and entry-wide ID allocation. A repeated association is a no-op; identical files may be reused across collections. Image selection is single-file and image-classified; replacing the scalar retains the old physical file.
+
+Acquisition assumes exclusive workspace access and destination hard-link support for temporary-file publication (not links to source files). Failures attempt cleanup of newly copied files and report incomplete recovery; there is no crash recovery or filesystem locking. Unicode filename handling remains manually unverified. No implicit render, commit or publication. See ARCHITECTURE.md and CHANGEPLAN.md for the implemented contract and limitations.
 
 ## Software acceptance
 
-Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories; manual checks remain appropriate for rendering, physical fabrication and external integrations.
+Run `make verify` for automated unit, integration and CLI workflow tests, Ruff and Pyright. Tests use isolated temporary repositories and mock native dialog interaction; an autouse safeguard blocks real dialog subprocesses; manual checks remain appropriate for rendering, physical fabrication and external integrations.
 
-Reviewed implementation HEAD: `4947391e2320bdf0fc33051e30a348682d65c086`. User reports all tests passing through N4.8.5 (expected 476 tests); Pyright and Ruff explicitly passed at N4.8.4 (472 tests).
+Accepted implementation HEAD: `a99e5c0195e96ec6792ef7e5cc24e62113970297`. User verified 579 tests, Pyright and Ruff. N4.10.9 also passed manual Windows acquisition and complete site rendering with HTML review. N4 remains open for an additional feature discussion before N5.

@@ -52,6 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-22b974a7d087c79cb26df500fcbfe9df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -274,7 +277,7 @@ window.Quarto = {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></p>
+<p><a href="computing-infrastructure.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></a></p>
 <p>The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.</p>
 <p>High-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.</p>
 <p>Embedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.</p>
@@ -1009,6 +1012,38 @@ window.Quarto = {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

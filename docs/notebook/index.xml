@@ -65,7 +65,7 @@
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="https://studio.lowkeylabs.com/notebook/equipment/computing-systems/computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></p>
+<p><a href="computing-infrastructure.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://studio.lowkeylabs.com/notebook/equipment/computing-systems/computing-infrastructure.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Computing and systems engineering infratructure"></a></p>
 <p>The Studio maintains an integrated computing and systems engineering environment supporting digital fabrication, artistic practice, materials research, experimental instrumentation and education.</p>
 <p>High-performance computing resources, centralized network storage and foundational network services provide the digital infrastructure for Studio activities. Software design and engineering capabilities support the development of applications, computational models, automated workflows and reproducible research environments.</p>
 <p>Embedded systems development using Arduino and ESP32 platforms extends computation into the physical world through sensing, communication, interaction and control. Raspberry Pi platforms provide opportunities for dedicated computing services, experimental instrumentation and distributed systems.</p>
@@ -327,7 +327,7 @@
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="https://studio.lowkeylabs.com/notebook/equipment/video-production/video-production-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Video production station"></p>
+<p><a href="video-production-station.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://studio.lowkeylabs.com/notebook/equipment/video-production/video-production-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Video production station"></a></p>
 <p>The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.</p>
 <p>The station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.</p>
 <p>Video production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions.</p>
@@ -1427,7 +1427,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/xtool-x1-local.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Xtool X1 on casters in the studio"></p>
+<p><a href="xtool-x1-local.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://studio.lowkeylabs.com/notebook/equipment/xtool-x1/xtool-x1-local.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Xtool X1 on casters in the studio"></a></p>
 <p>The xTool X1 brings four complementary laser technologies into a common fabrication platform. Their different wavelengths, power levels and energy delivery characteristics provide opportunities to explore the relationships between energy, matter and artistic expression.</p>
 <p>Rather than treating laser processing as a single technique, the Studio uses this platform to investigate how different sources interact with materials and how those interactions can produce intentional visual, tactile and structural effects.</p>
 </section>
@@ -1710,7 +1710,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/equipment-airbrush-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Airbrush station"></p>
+<p><a href="equipment-airbrush-station.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/equipment-airbrush-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Airbrush station"></a></p>
 <p>The airbrush station brings controlled deposition of pigments and coatings into the Studio’s fabrication environment. Unlike laser processing, which transforms or removes material through concentrated energy, airbrushing uses compressed air to atomize a liquid and deposit it on a surface.</p>
 <p>The station supports independent artistic work as well as preparation and finishing of laser-processed and additively manufactured artifacts. Color, opacity, texture and the relationship between deposited and removed material are central to its role in the Studio.</p>
 </section>

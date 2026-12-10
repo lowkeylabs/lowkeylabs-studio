@@ -52,6 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-22b974a7d087c79cb26df500fcbfe9df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -276,7 +279,7 @@ window.Quarto = {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p><img src="video-production-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Video production station"></p>
+<p><a href="video-production-station.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="video-production-station.webp" class="float-end ms-3 mb-3 img-fluid" style="width:40.0%" alt="Video production station"></a></p>
 <p>The Video Production Station integrates a high-performance computing workstation, multiple video and audio inputs, a Canon EOS R10 camera, a teleprompter and Camtasia video production software.</p>
 <p>The station complements the Studio’s photographic and digital fabrication resources by supporting the communication of ideas, methods, observations and creative processes through moving images, narration and screen-based demonstrations. It provides a means of connecting physical experimentation with educational resources and public-facing documentation.</p>
 <p>Video production is both a documentary process and a creative medium. Choices about framing, sequencing, sound, pacing and visual explanation influence how viewers understand materials, technologies and artistic intentions.</p>
@@ -1067,6 +1070,38 @@ window.Quarto = {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

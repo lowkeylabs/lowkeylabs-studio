@@ -1,6 +1,16 @@
 studio-notebook: notebook
 studio-notebook-message: "Hello from notebook folder"
 
+studio-presentation:
+  mode: normal
+  sections:
+    supporting-images:
+      enabled: true
+    video-resources:
+      enabled: true
+    project-files:
+      enabled: true
+
 format:
   html:
     template-partials:

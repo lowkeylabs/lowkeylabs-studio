@@ -1,9 +1,13 @@
-<!--
+```{python}
+#| echo: false
+#| output: asis
+from pathlib import Path
+from lowkey_studies.presentation import Section, render_document
 
-
--->
-
-## Description
-
-{{< meta description >}}
-
+DOCUMENT_LAYOUT = [
+    Section("supporting-images", "Supporting images", "image"),
+    Section("video-resources", "Video resources", "video"),
+    Section("project-files", "Project files", "project"),
+]
+print(render_document(Path.cwd() / "index.qmd", DOCUMENT_LAYOUT))
+```

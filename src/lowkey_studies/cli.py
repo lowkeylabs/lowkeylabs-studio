@@ -11,6 +11,7 @@ from lowkey_studies.batch_move_plan import plan_batch_move
 from lowkey_studies.categories import list_categories
 from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
+from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.config_loader import load_config, resolve_source
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
@@ -20,8 +21,6 @@ from lowkey_studies.listing_cache import clear_listing, load_listing, save_listi
 from lowkey_studies.move_apply import apply_move
 from lowkey_studies.move_impact import inspect_batch_move, inspect_move
 from lowkey_studies.move_plan import plan_rename
-from lowkey_studies.notebook import query_entries
-from lowkey_studies.numeric_selection import select_ids
 from lowkey_studies.prompting import prompt_note
 from lowkey_studies.resource_metadata import DEFAULT_COLLECTION
 from lowkey_studies.resource_requirements import load_requirements
@@ -131,7 +130,9 @@ def cli(
             )
 
         try:
-            selected = select_ids(repository_root, ids) if ids is not None else ()
+            selected = (
+                resolve_selection(repository_root, ids=ids) if ids is not None else ()
+            )
 
             if ids is not None and len(selected) != 1:
                 raise click.UsageError("Acquisition requires exactly one entry.")
@@ -212,7 +213,9 @@ def cli(
                 "--overwrite is supported only for image."
             )
         try:
-            selected = select_ids(repository_root, ids) if ids is not None else ()
+            selected = (
+                resolve_selection(repository_root, ids=ids) if ids is not None else ()
+            )
             if ids is not None and len(selected) != 1:
                 raise click.UsageError("Acquisition requires exactly one entry.")
             config = load_config(repository_root)
@@ -270,7 +273,7 @@ def cli(
                 "Numeric selection cannot be combined with these options."
             )
         try:
-            selected = select_ids(repository_root, ids)
+            selected = resolve_selection(repository_root, ids=ids)
             if move is not None:
                 _batch_relocate(
                     repository_root, tuple(item.path for item in selected), move, apply
@@ -316,8 +319,8 @@ def cli(
                     if entry is not None
                     else tuple(
                         item.path
-                        for item in query_entries(
-                            repository_root / NOTEBOOK_ROOT, *expressions
+                        for item in resolve_selection(
+                            repository_root, expressions=expressions
                         )
                     )
                 )
@@ -395,7 +398,7 @@ def cli(
             for number, item in enumerate(inventory, 1):
                 click.echo(f"{number:>3}  {item.name:<{width}}  {item.count:>5}")
             return
-        entries = query_entries(root, *expressions)
+        entries = resolve_selection(repository_root, expressions=expressions)
         save_listing(repository_root, tuple(item.path for item in entries))
     except (EOFError, KeyboardInterrupt) as exc:
         raise click.Abort() from exc

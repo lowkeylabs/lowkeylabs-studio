@@ -11,6 +11,7 @@ from lowkey_studies.batch_move_plan import plan_batch_move
 from lowkey_studies.categories import list_categories
 from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
+from lowkey_studies.cli_audit import run_audit
 from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.config_loader import load_config, resolve_source
 from lowkey_studies.discovery import NOTEBOOK_ROOT
@@ -49,6 +50,7 @@ class NotebookGroup(click.Group):
 
 
 @click.group(cls=NotebookGroup, invoke_without_command=True)
+@click.option("--audit", is_flag=True, help="Audit selected metadata.")
 @click.option("--ids", hidden=True)
 @click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
 @click.option(
@@ -88,6 +90,7 @@ class NotebookGroup(click.Group):
 @click.pass_context
 def cli(
     ctx: click.Context,
+    audit: bool,
     repository_root: Path,
     ids: str | None,
     expressions: tuple[str, ...],
@@ -106,6 +109,25 @@ def cli(
     properties: tuple[str, ...],
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if audit:
+        if (
+            categories is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or apply
+            or new_name is not None
+            or source is not None
+            or collection is not None
+            or overwrite
+            or url is not None
+            or properties
+            or ctx.invoked_subcommand is not None
+        ):
+            raise click.UsageError("--audit cannot be combined with other actions.")
+        run_audit(repository_root, ids, entry, expressions)
+        return
     if url is not None or properties:
         if (
             url is None

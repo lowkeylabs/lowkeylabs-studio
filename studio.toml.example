@@ -35,3 +35,34 @@ facebook = ["url", "title"]
 [resource.required.type]
 webpage = ["url", "title"]
 image = ["url", "title"]
+
+# Editorial expectations do not prevent Quarto rendering.
+[metadata.default]
+required = ["title", "description", "author", "date", "categories"]
+recommended = ["image", "abstract"]
+
+[metadata.defaults]
+author = "lowkeylabs"
+
+[metadata.creation.defaults]
+date = "today"
+
+[metadata.category.Creation]
+named-images = ["before", "after"]
+
+[metadata.category.Equipment]
+recommended = ["image", "abstract"]
+
+[metadata.category.Study]
+recommended = ["abstract"]
+
+[metadata.normalization]
+field-order = [
+    "title", "subtitle", "description", "author", "date", "date-modified",
+    "categories", "image", "image-alt", "abstract-title", "abstract",
+    "studio-resources",
+]
+resource-field-order = [
+    "id", "id-name", "type", "filename", "url", "provider", "provider-id",
+    "title", "note",
+]

@@ -6,31 +6,31 @@ description: >
   surface oxidation and thin-film optical interference,
   without the addition of pigments or coatings.
 author: "lowkeylabs Studio"
-date: 2026-12-07
+date: "2026-12-07"
 date-modified: last-modified
+
+categories:
+  - "Example"
+  - "Laser: MOPA"
+  - "Mat: Stainless Steel"
+  - "Coloration"
 
 image: beachy-smile.webp
 image-alt: "Beachy smile"
+studio-resources:
+  - id: 1
+    type: webpage
+    url: "https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel"
+    title: "MOPA Fiber Laser Color Engraving Parameters for Stainless Steel"
+    note: >
+      A useful explanation of stainless steel coloration
+      using MOPA fiber lasers, with particular relevance
+      to engraving parameters.
+
+    publisher: "Gweike"
 image-source: "https://cdn.shopify.com/s/files/1/0660/8342/2425/files/g3-ultra-sample-6.png"
 
-categories:
-- "Example"
-- "Laser: MOPA"
-- "Mat: Stainless Steel"
-- "Coloration"
-
 draft: false
-
-studio-resources:
-- id: 1
-  type: webpage
-  title: "MOPA Fiber Laser Color Engraving Parameters for Stainless Steel"
-  url: "https://www.gweikecloud.com/blogs/news/mopa-fiber-laser-color-engraving-parameters-stainless-steel"
-  publisher: "Gweike"
-  note: >
-    A useful explanation of stainless steel coloration
-    using MOPA fiber lasers, with particular relevance
-    to engraving parameters.
 
 ---
 

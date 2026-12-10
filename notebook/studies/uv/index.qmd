@@ -1,14 +1,16 @@
 ---
 title: "Exploring the Capabilities of the UV Laser"
+description: "An exploratory investigation of UV laser material interactions, precision fabrication and creative applications."
+
 author: lowkeylabs
-date: 2026-11-28
-description: "An exploratory investigation of UV laser material interactions, precision
-  fabrication and creative applications."
-document-type: investigation
+date: "2026-11-28"
+categories:
+  - "Laser: UV"
+  - "Study"
+  - "Digital Fabrication"
+
 status: active
-technologies: [uv]
-equipment: [xtool-x1-uv-5w]
-categories: ["Laser: UV", "Study", "Digital Fabrication"]
+
 ---
 
 ## Purpose

@@ -6,35 +6,35 @@ description: >
   fabrication in copper.
 
 author: "lowkeylabs Studio"
-date: 2026-12-07
+date: "2026-12-07"
 date-modified: last-modified
 
-draft: false
+categories:
+  - "Example"
+  - "Laser: MOPA"
+  - "Mat: Copper"
+  - "Deep Engraving"
 
 image: copper-mopa-deep-engrave.webp
 image-alt: "Copper mopa deep engrave"
-image-source: "https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-6/486135522_1816175059162454_8978745108444184798_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=p526x296&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=K-2PTbWUETAQ7kNvwGrtjZm&_nc_oc=AdrXR0dMVI2HwapahKoV2EsLPUMJsVQb-i_UoFhe-V_m065tb6iqlLfdT4aNcpUjxyQ&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&_nc_gid=6bA1Hb1yVEcF5FddNwxrig&_nc_ss=7b3a8&oh=00_AQWELxndmQ9rj8YHftzXX63OS-qCdGj5CsKB8axqP4jnNw&oe=6B1F500D"
-
-categories:
-- "Example"
-- "Laser: MOPA"
-- "Mat: Copper"
-- "Deep Engraving"
-
 studio-resources:
-- id: 1
-  type: post
-  provider: facebook
-  provider-id: "27746421305001122"
-  group-id: "5440421919361046"
-  url: "https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/"
-  share-url: "https://www.facebook.com/share/p/1KcnUNA6xw/"
-  title: "MOPA Laser Deep Engraving of Copper"
-  note: >
-    Facebook group discussion concerning deep engraving
-    of copper using a MOPA fiber laser. The representative
-    image for this Notebook entry was obtained from
-    this discussion.
+  - id: 1
+    type: post
+    url: "https://www.facebook.com/groups/5440421919361046/posts/27746421305001122/"
+    provider: facebook
+    provider-id: "27746421305001122"
+    title: "MOPA Laser Deep Engraving of Copper"
+    note: >
+      Facebook group discussion concerning deep engraving
+      of copper using a MOPA fiber laser. The representative
+      image for this Notebook entry was obtained from
+      this discussion.
+
+    group-id: "5440421919361046"
+    share-url: "https://www.facebook.com/share/p/1KcnUNA6xw/"
+draft: false
+
+image-source: "https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-6/486135522_1816175059162454_8978745108444184798_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=p526x296&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=K-2PTbWUETAQ7kNvwGrtjZm&_nc_oc=AdrXR0dMVI2HwapahKoV2EsLPUMJsVQb-i_UoFhe-V_m065tb6iqlLfdT4aNcpUjxyQ&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&_nc_gid=6bA1Hb1yVEcF5FddNwxrig&_nc_ss=7b3a8&oh=00_AQWELxndmQ9rj8YHftzXX63OS-qCdGj5CsKB8axqP4jnNw&oe=6B1F500D"
 
 ---
 

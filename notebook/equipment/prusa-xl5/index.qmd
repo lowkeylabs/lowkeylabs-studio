@@ -1,13 +1,14 @@
 ---
 title: "Original Prusa XL"
-description: "A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling."
+description: "A five-toolhead additive manufacturing platform for multi-material fabrication,
+  artistic exploration, prototyping and studio tooling."
 author: lowkeylabs
-date: 2024-07-24
-image: prusa-xl-plus.webp
-image-alt: "Prusa XL Plus - 5 heads with heated enclosure"
+date: "2024-07-24"
 categories:
   - Equipment
   - 3D Printing
+image: prusa-xl-plus.webp
+image-alt: "Prusa XL Plus - 5 heads with heated enclosure"
 ---
 
 ## Overview

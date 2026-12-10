@@ -8,29 +8,29 @@ description: >
   of pigments or coatings.
 
 author: "lowkeylabs Studio"
-date: 2026-12-07
+date: "2026-12-07"
 date-modified: last-modified
 
-draft: false
+categories:
+  - "Example"
+  - "Laser: MOPA"
+  - "Mat: Copper"
+  - "Coloration"
 
 image: copper-coloration.webp
 image-alt: "Coloration of copper plate"
-image-source: "https://www.instagram.com/reels/DYY7w1aoeL2/"
-
-categories:
-- "Example"
-- "Laser: MOPA"
-- "Mat: Copper"
-- "Coloration"
-
 studio-resources:
-- id: 1
-  type: reel
-  provider: instagram
-  provider-id: DYY7w1aoeL2
-  url: "https://www.instagram.com/reel/DYY7w1aoeL2/"
-  title: "MOPA Laser Coloration of Copper"
-  author: "HITEC Laser (@hitec_cnc)"
+  - id: 1
+    type: reel
+    url: "https://www.instagram.com/reel/DYY7w1aoeL2/"
+    provider: instagram
+    provider-id: DYY7w1aoeL2
+    title: "MOPA Laser Coloration of Copper"
+    author: "HITEC Laser (@hitec_cnc)"
+
+draft: false
+
+image-source: "https://www.instagram.com/reels/DYY7w1aoeL2/"
 
 ---
 

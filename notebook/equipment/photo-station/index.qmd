@@ -1,13 +1,14 @@
 ---
 title: "Photo Station"
-description: "A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry."
+description: "A photographic imaging resource for artistic image acquisition, digital fabrication,
+  field photography and documentation of Studio inquiry."
 author: lowkeylabs
-date: 2025-12-06
-image: canon-eos-r5-mark-ii-mirrorless_car5m2_5.webp
-image-alt: "Canon R5 Mark 2"
+date: "2025-12-06"
 categories:
   - Equipment
   - Photography
+image: canon-eos-r5-mark-ii-mirrorless_car5m2_5.webp
+image-alt: "Canon R5 Mark 2"
 ---
 
 ## Overview

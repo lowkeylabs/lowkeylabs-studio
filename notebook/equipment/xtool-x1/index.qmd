@@ -1,20 +1,18 @@
 ---
 title: "xTool X1"
-description: "A multi-wavelength digital fabrication platform combining diode, CO₂,
-  MOPA fiber and ultraviolet lasers for material transformation, precision fabrication
-  and artistic inquiry."
-  
+description: "A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber
+  and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry."
 author: lowkeylabs
-date: 2026-11-18
+date: "2026-11-18"
+categories:
+  - "Equipment"
+  - "Laser: CO2"
+  - "Laser: MOPA"
+  - "Laser: UV"
+  - "Laser: Diode"
+
 image: xtool-x1-local.webp
 image-alt: "Xtool X1 laser station"
-
-categories:
-- "Equipment"
-- "Laser: CO2"
-- "Laser: MOPA"
-- "Laser: UV"
-- "Laser: Diode"
 
 ---
 

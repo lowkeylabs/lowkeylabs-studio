@@ -24,7 +24,9 @@ def read_frontmatter(path: Path) -> dict[str, object]:
     yaml = YAML(typ="safe")
     yaml.allow_duplicate_keys = False
     try:
-        metadata: object = yaml.load("\n".join(lines[1:end]))  # pyright: ignore[reportUnknownMemberType]
+        metadata: object = yaml.load(  # pyright: ignore[reportUnknownMemberType]
+            "\n".join(lines[1:end])
+        )
     except YAMLError as exc:
         raise ValueError(f"Invalid YAML front matter in {path}: {exc}") from exc
     if metadata is None:
@@ -40,7 +42,26 @@ def read_frontmatter(path: Path) -> dict[str, object]:
     return result
 
 
-def edit_frontmatter(source: bytes, edit: Callable[[dict[str, object]], None]) -> bytes:
+def _ordered_value(value: object) -> object:
+    """Represent YAML collections with mapping order retained."""
+    if isinstance(value, dict):
+        mapping = cast(dict[object, object], value)
+        return (
+            "mapping",
+            tuple((key, _ordered_value(item)) for key, item in mapping.items()),
+        )
+    if isinstance(value, list):
+        return (
+            "sequence",
+            tuple(_ordered_value(item) for item in cast(list[object], value)),
+        )
+    return ("scalar", type(value), value)
+
+
+def edit_frontmatter(
+    source: bytes,
+    edit: Callable[[dict[str, object]], None],
+) -> bytes:
     """Edit existing metadata in memory, retaining the original document body."""
     lines = source.splitlines(keepends=True)
     if not lines or lines[0].decode("utf-8-sig").rstrip() != "---":
@@ -50,22 +71,31 @@ def edit_frontmatter(source: bytes, edit: Callable[[dict[str, object]], None]) -
             break
     else:
         raise ValueError("Unterminated front matter")
+
     yaml = YAML()
     yaml.preserve_quotes = True
     yaml.allow_duplicate_keys = False
+    yaml.indent(mapping=2, sequence=4, offset=2)
+    yaml.width = 88
+
     try:
-        loaded: object = yaml.load(b"".join(lines[1:end]).decode("utf-8"))  # pyright: ignore[reportUnknownMemberType]
+        loaded: object = yaml.load(  # pyright: ignore[reportUnknownMemberType]
+            b"".join(lines[1:end]).decode("utf-8")
+        )
     except YAMLError as exc:
         raise ValueError(f"Invalid YAML front matter: {exc}") from exc
     if not isinstance(loaded, dict) or not all(
         isinstance(key, str) for key in cast(dict[object, object], loaded)
     ):
         raise ValueError("Front matter requires a mapping with string keys")
+
     metadata = cast(dict[str, object], loaded)
     before = deepcopy(metadata)
     edit(metadata)
-    if metadata == before:
+
+    if _ordered_value(metadata) == _ordered_value(before):
         return source
+
     for key, value in metadata.items():
         if key in before and value == before[key]:
             continue
@@ -76,9 +106,12 @@ def edit_frontmatter(source: bytes, edit: Callable[[dict[str, object]], None]) -
             for index, item in enumerate(items):
                 if type(item) is str:
                     items[index] = DoubleQuotedScalarString(item)
+
     output = StringIO()
     yaml.dump(metadata, output)  # pyright: ignore[reportUnknownMemberType]
     header = output.getvalue().encode("utf-8")
+
     if lines[0].endswith(b"\r\n"):
         header = header.replace(b"\n", b"\r\n")
+
     return lines[0] + header + b"".join(lines[end:])

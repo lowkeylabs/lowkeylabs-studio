@@ -1,13 +1,14 @@
 ---
 title: "Woodworking Station"
-description: "Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication."
+description: "Conventional woodworking and mechanical fabrication supporting material preparation,
+  artistic construction and hybrid digital fabrication."
 author: lowkeylabs
-date: 2016-08-18
-image: ryobi-router-table.webp
-image-alt: "Router table"
+date: "2016-08-18"
 categories:
   - Equipment
   - Woodworking
+image: ryobi-router-table.webp
+image-alt: "Router table"
 ---
 
 ## Overview

@@ -1,24 +1,24 @@
 ---
 title: "Cork coaster"
-author: lowkeylabs
 description: "Cork coaster engraved with diode laser on the M2."
 
-date: 2026-10-22
+author: lowkeylabs
+date: "2026-10-22"
 
 categories:
-- "Creation"
-- "Coaster"
-- "Engraving"
-- "Laser: Diode"
-- "Mat: Cork"
+  - "Creation"
+  - "Coaster"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Mat: Cork"
 
 image: 20261022_095927.jpg
 
 studio-resources:
-- id: 1
-  filename: 20261022_095927.jpg
-  title: '20261022_095927'
-  type: image
+  - id: 1
+    type: image
+    filename: 20261022_095927.jpg
+    title: '20261022_095927'
 ---
 
 {{< include ../_template.qmd >}}

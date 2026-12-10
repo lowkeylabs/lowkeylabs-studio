@@ -1,16 +1,16 @@
 ---
 title: "Cork coasters using 20W diode laser"
-author: lowkeylabs
 description: "Cork coasters using 20W diode laser on the M2."
 
-date: 2026-12-01
+author: lowkeylabs
+date: "2026-12-01"
 
 categories:
-- "Coaster"
-- "Creation"
-- "Engraving"
-- "Laser: Diode"
-- "Mat: Cork"
+  - "Coaster"
+  - "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Mat: Cork"
 #image:
 image: "97b9239d-cb68-45e8-82e9-c460b9868f24.jpg"
 ---

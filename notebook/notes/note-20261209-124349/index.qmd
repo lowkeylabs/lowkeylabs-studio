@@ -1,23 +1,23 @@
 ---
 title: "Ornaments"
-author: lowkeylabs
 description: "Ornaments prepared using CO2 laser and packaged in boxes."
 
-date: 2026-12-01
+author: lowkeylabs
+date: "2026-12-01"
 
 categories:
-- "Creation"
-- "Engraving"
-- "Laser: CO2"
-- "Mat: K5 Crystal"
+  - "Creation"
+  - "Engraving"
+  - "Laser: CO2"
+  - "Mat: K5 Crystal"
 
 image: 20261201_061813.jpg
 
 studio-resources:
-- id: 1
-  filename: 20261201_061813.jpg
-  title: '20261201_061813'
-  type: image
+  - id: 1
+    type: image
+    filename: 20261201_061813.jpg
+    title: '20261201_061813'
 ---
 
 {{< include ../_template.qmd >}}

@@ -1,15 +1,16 @@
 ---
 title: "Laser engraving on canvas"
-author: lowkeylabs
-description: "Laser engraving on canvas, 11x17.  This print is created by paint black acrylic on white canvas, letting it all dry, then using a laser to remove differing layers of paint."
+description: "Laser engraving on canvas, 11x17.  This print is created by paint black acrylic
+  on white canvas, letting it all dry, then using a laser to remove differing layers of paint."
 
-date: 2026-11-01
+author: lowkeylabs
+date: "2026-11-01"
 
 categories:
-- "Engraving"
-- "Laser: Diode"
-- "Print making"
-- "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Print making"
+  - "Creation"
 
 image: "gmail_images20261101_223822.png"
 ---

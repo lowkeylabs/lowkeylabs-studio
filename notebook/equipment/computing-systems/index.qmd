@@ -1,14 +1,15 @@
 ---
 title: "Computing and Systems Engineering"
-description: "An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation."
+description: "An integrated environment for computational design, software engineering, embedded
+  systems, physical computing, digital infrastructure and experimental instrumentation."
 author: lowkeylabs
-date: 2026-12-07
-image: computing-infrastructure.webp
-image-alt: "Computing and systems engineering infrastructure"
+date: "2026-12-07"
 categories:
   - Equipment
   - Computing
 
+image: computing-infrastructure.webp
+image-alt: "Computing and systems engineering infrastructure"
 listing:
   id: equipment-list
   contents: "../**/index.qmd"

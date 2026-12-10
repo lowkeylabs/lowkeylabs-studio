@@ -9,14 +9,14 @@ description: >
   artistic expression and digital fabrication.
 
 author: "lowkeylabs Studio"
-date: 2026-12-07
+date: "2026-12-07"
 date-modified: last-modified
 
-draft: false
-
 categories:
-- "Study"
-- "Mat: Copper"
+  - "Study"
+  - "Mat: Copper"
+
+draft: false
 
 toc: true
 toc-depth: 3
@@ -33,22 +33,22 @@ format:
     lightbox: true
 
 listing:
-- id: copper-examples
-  contents:
-  - "../../examples/**/index.qmd"
-  include:
-    categories: "Mat: Copper"
-  type: grid
-  grid-columns: 3
-  sort: "title asc"
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-  filter-ui: false
-  sort-ui: false
+  - id: copper-examples
+    contents:
+      - "../../examples/**/index.qmd"
+    include:
+      categories: "Mat: Copper"
+    type: grid
+    grid-columns: 3
+    sort: "title asc"
+    fields:
+      - image
+      - title
+      - description
+      - categories
+    page-size: 12
+    filter-ui: false
+    sort-ui: false
 
 ---
 

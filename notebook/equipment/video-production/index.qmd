@@ -1,14 +1,15 @@
 ---
 title: "Video Production Station"
-description: "An integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice."
+description: "An integrated workstation for video production, multimedia communication, instructional
+  content, screen recording and documentation of Studio research and creative practice."
 author: lowkeylabs
-date: 2026-12-07
-image: video-production-station.webp
-image-alt: "Video production station"
+date: "2026-12-07"
 categories:
   - Equipment
   - Video
 
+image: video-production-station.webp
+image-alt: "Video production station"
 listing:
   id: equipment-list
   contents: "../**/index.qmd"

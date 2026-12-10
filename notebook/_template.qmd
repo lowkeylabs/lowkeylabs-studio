@@ -5,9 +5,15 @@ from pathlib import Path
 from lowkey_studies.presentation import Section, render_document
 
 DOCUMENT_LAYOUT = [
+    Section(
+        "material-transformation",
+        "Material transformation",
+        "transformation",
+        categories=("Creation",),
+    ),
     Section("supporting-images", "Supporting images", "image"),
-    Section("video-resources", "Video resources", "video"),
     Section("project-files", "Project files", "project"),
+    Section("video-resources", "Video resources", "video"),
 ]
 print(render_document(Path.cwd() / "index.qmd", DOCUMENT_LAYOUT))
 ```

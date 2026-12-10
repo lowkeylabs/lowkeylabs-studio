@@ -831,6 +831,7 @@ source = { editable = "." }
 dependencies = [
     { name = "click" },
     { name = "jupyter" },
+    { name = "pyyaml" },
     { name = "ruamel-yaml" },
 ]
 
@@ -846,6 +847,7 @@ dev = [
 requires-dist = [
     { name = "click", specifier = ">=8.5.1" },
     { name = "jupyter", specifier = ">=1.1.1" },
+    { name = "pyyaml", specifier = ">=6.0.3,<7" },
     { name = "ruamel-yaml", specifier = ">=0.18,<0.20" },
 ]
 

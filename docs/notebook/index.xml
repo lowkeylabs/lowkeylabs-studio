@@ -20,13 +20,39 @@
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>A collection of videos using lasers to support printmaking.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: False; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 1; width: 600.</p>
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="8XnceYHTaT6X8x7S6bQF2Kvryg.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" alt="Relief printmaking" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+Relief printmaking
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 8; width: 600.</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=DclfJUV8-I8">Laser engraved lino printing</a></li>
+<li><a href="https://www.youtube.com/watch?v=yKky7p6uBbE">Laser etched relief and intaglio printing plates.</a></li>
+<li><a href="https://www.youtube.com/watch?v=0w7wkyvdeLk">Laser engraving for printmaking</a></li>
+<li><a href="https://www.youtube.com/watch?v=sYeA0Uk3Feo">Woodcut Block Print using laser engraver</a></li>
+<li><a href="https://www.youtube.com/watch?v=gDtbgHMGzzo">Relief printmaking using a laser engraver</a></li>
+<li><a href="https://www.youtube.com/watch?v=21va0KMjGTc">Laser cutting for printmakers</a></li>
+<li><a href="https://www.youtube.com/watch?v=65uvYJD7V1A">Printmaking with lasers</a></li>
+<li><a href="https://www.youtube.com/watch?v=DXrtBs9qGRs">Screen printing using laser engraving</a></li>
+</ul>
 <iframe width="600" height="338" src="https://www.youtube.com/embed/DclfJUV8-I8" title="Laser engraved lino printing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
 </iframe>
 <iframe width="600" height="338" src="https://www.youtube.com/embed/yKky7p6uBbE" title="Laser etched relief and intaglio printing plates." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
@@ -643,13 +669,21 @@
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Exploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface properties, without the addition of pigments or coatings.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: False; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 <!--
 
 
@@ -682,13 +716,21 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Exploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: False; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -711,13 +753,21 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Exploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material removal to fabricate personalized jewelry and artistic objects.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: False; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -742,13 +792,21 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Exploring the use of MOPA fiber lasers to produce controlled coloration on stainless steel through surface oxidation and thin-film optical interference, without the addition of pigments or coatings.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: False; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -771,13 +829,26 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Exploring the use of ultraviolet laser energy to create two-dimensional and three-dimensional subsurface engravings within K9 optical crystal through localized material modification while preserving the exterior surfaces.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 1; width: 600.</p>
+<ul>
+<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="uv-k9-inner-engraving.mp4">
+</video>
+<a href="uv-k9-inner-engraving.mp4">uv-k9-inner-engraving.mp4</a></li>
+</ul>
 
 
 </section>
@@ -1291,13 +1362,29 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Ornaments prepared using CO2 laser and packaged in boxes.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 1; width: 600.</p>
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261201_061813.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/20261201_061813.jpg" alt="20261201_061813" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261201_061813
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -1320,13 +1407,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Cork coasters using 20W diode laser on the M2.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -1350,13 +1445,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Ornament of K5 crystal prepared with 55W CO2 laser.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -1678,13 +1781,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Cork coasters using 20W diode laser.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -1914,13 +2025,43 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Ornament for the FDA with box packaging and labels.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 2; width: 600.</p>
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261105_090025.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090025.jpg" alt="20261105_090025" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261105_090025
+</figcaption>
+</figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261105_085940.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_085940.jpg" alt="20261105_085940" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261105_085940
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 2; width: 600.</p>
+<ul>
+<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
+</video>
+<a href="20261105_090503.mp4">20261105_090503</a></li>
+<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261103_192109.mp4">
+</video>
+<a href="20261103_192109.mp4">20261103_192109</a></li>
+</ul>
 
 
 </section>
@@ -1943,13 +2084,26 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>A closeup of a K5 crystal ornament engraved using a diode laser.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 1; width: 600.</p>
+<ul>
+<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
+</video>
+<a href="20261105_090503.mp4">20261105_090503</a></li>
+</ul>
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" height="600" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title=""><source src="20261105_090503.mp4"></video></div>
 
 
@@ -1973,13 +2127,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Laser engraving on canvas, 11x17. This print is created by paint black acrylic on white canvas, letting it all dry, then using a laser to remove differing layers of paint.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>
@@ -2002,13 +2164,29 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 
-<!--
-
-
--->
-<section id="description" class="level2">
-<h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Cork coaster engraved with diode laser on the M2.</p>
+<section id="material-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="material-transformation">Material transformation</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<p>Enabled: True; category eligible: True; available: 1; width: 600.</p>
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261022_095927.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/cork-coaster/20261022_095927.jpg" alt="20261022_095927" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261022_095927
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="project-files" class="level2">
+<h2 class="anchored" data-anchor-id="project-files">Project files</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
+</section>
+<section id="video-resources" class="level2">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p>Enabled: True; category eligible: True; available: 0; width: 600.</p>
 
 
 </section>

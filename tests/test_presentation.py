@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from lowkey_studies.presentation import Section, render_document
+from tests_presentation_support import render_template
 
 
 def test_cascade_and_visibility(tmp_path: Path) -> None:
@@ -17,19 +17,15 @@ def test_cascade_and_visibility(tmp_path: Path) -> None:
         "- id: 1\n  type: video\n  url: https://example.com/video\n---\nNarrative\n"
     )
     host.write_text(source)
-    sections = [
-        Section("projects", "Projects", "project"),
-        Section("videos", "Videos", "video"),
-    ]
-    result = render_document(host, sections)
-    assert "## Videos" in result
-    assert "## Projects" not in result
+    result = render_template(host)
+    assert "## Video resources" in result
+    assert "## Project files" not in result
     assert host.read_text() == source
     host.write_text(
         source.replace(
             "categories:", "studio-presentation: {mode: diagnostic}\ncategories:"
         )
     )
-    result = render_document(host, sections)
-    assert result.index("## Projects") < result.index("## Videos")
+    result = render_template(host)
+    assert result.index("## Project files") < result.index("## Video resources")
     assert "available: 0" in result

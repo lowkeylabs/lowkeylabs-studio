@@ -1,8 +1,7 @@
 from pathlib import Path
 
 import pytest
-
-from lowkey_studies.presentation import Section, render_document
+from tests_presentation_support import render_template
 
 
 @pytest.fixture
@@ -22,48 +21,61 @@ def host(tmp_path: Path) -> Path:
     return path
 
 
-def layout() -> list[Section]:
-    return [
-        Section("images", "Images", "image"),
-        Section("pair", "Transformation", "transformation", ("Creation",)),
-    ]
-
-
 def test_pair_and_gallery(host: Path) -> None:
     source = host.read_bytes()
-    result = render_document(host, layout())
+    result = render_template(host, gallery_first=True)
     assert result.count('src="before.png"') == 1
     assert result.count('src="after.png"') == 1
     assert result.index('src="before.png"') < result.index('src="after.png"')
-    assert result.index('src="detail.png"') < result.index("## Transformation")
+    assert result.index('src="detail.png"') < result.index("## Material transformation")
     assert host.read_bytes() == source
 
 
 def test_ineligible_pair(host: Path) -> None:
     host.write_text(host.read_text().replace("Creation", "Example"))
-    result = render_document(host, layout())
-    assert "## Transformation" not in result
+    result = render_template(host, gallery_first=True)
+    assert "## Material transformation" not in result
     assert 'src="before.png"' in result
 
 
 def test_incomplete_pair(host: Path) -> None:
     (host.parent / "after.png").unlink()
-    result = render_document(host, layout())
-    assert "## Transformation" not in result
+    result = render_template(host, gallery_first=True)
+    assert "## Material transformation" not in result
     assert 'src="before.png"' in result
 
 
 def test_cascade_columns(host: Path) -> None:
     (host.parent.parent / "_metadata.yml").write_text(
-        "studio-presentation:\n  sections:\n    images: {columns: 3}\n"
+        "studio-presentation:\n  sections:\n    supporting-images: {columns: 4}\n"
     )
-    assert "repeat(3,minmax" in render_document(host, layout())
+    assert "repeat(4,minmax" in render_template(host, gallery_first=True)
 
 
 def test_disabled_pair(host: Path) -> None:
     (host.parent / "_metadata.yml").write_text(
-        "studio-presentation:\n  sections:\n    pair: {enabled: false}\n"
+        "studio-presentation:\n  sections:\n"
+        "    material-transformation: {enabled: false}\n"
     )
-    result = render_document(host, layout())
-    assert "## Transformation" not in result
+    result = render_template(host, gallery_first=True)
+    assert "## Material transformation" not in result
     assert 'src="after.png"' in result
+
+
+def test_all_and_diagnostic(host: Path) -> None:
+    source = host.read_text().replace("Creation", "Example")
+    host.write_text(
+        source.replace("categories:", "studio-presentation: {mode: all}\ncategories:")
+    )
+    result = render_template(host)
+    assert "## Material transformation" in result
+    assert result.count('src="before.png"') == 1
+    host.write_text(
+        source.replace(
+            "categories:", "studio-presentation: {mode: diagnostic}\ncategories:"
+        )
+    )
+    result = render_template(host)
+    assert "category eligible: False" in result
+    assert "## Project files" in result
+    assert "## Video resources" in result

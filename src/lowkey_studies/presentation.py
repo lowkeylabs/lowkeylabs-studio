@@ -1,15 +1,12 @@
-"""Read-only Notebook presentation configuration and section rendering."""
+"""Read-only Notebook presentation helpers."""
 
 import html
 from collections.abc import Mapping
-from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 from urllib.parse import quote, urlsplit
 
 from ruamel.yaml import YAML
-
-from lowkey_studies.frontmatter import read_frontmatter
 
 
 def mapping(value: object) -> dict[str, object]:
@@ -51,15 +48,6 @@ def settings_for(host: Path, metadata: Mapping[str, object]) -> dict[str, object
                 merge(settings, mapping(mapping(raw).get("studio-presentation", {})))
     merge(settings, mapping(metadata.get("studio-presentation", {})))
     return settings
-
-
-@dataclass(frozen=True)
-class Section:
-    id: str
-    title: str
-    kind: str
-    categories: tuple[str, ...] = ()
-    width: int = 600
 
 
 def resources_for(metadata: Mapping[str, object], kind: str) -> list[dict[str, object]]:
@@ -144,92 +132,65 @@ def transformation(
     return cards, targets
 
 
-def render_document(host: Path, sections: list[Section]) -> str:
-    metadata = read_frontmatter(host)
-    settings = settings_for(host, metadata)
-    mode = settings.get("mode", "normal")
+def category_names(metadata: Mapping[str, object]) -> set[str]:
+    raw = metadata.get("categories", [])
+    if isinstance(raw, str):
+        return {raw.casefold()}
+    if isinstance(raw, list):
+        return {v.casefold() for v in cast(list[object], raw) if isinstance(v, str)}
+    return set()
+
+
+def section_options(
+    settings: Mapping[str, object], section_id: str
+) -> dict[str, object]:
+    return mapping(mapping(settings.get("sections", {})).get(section_id, {}))
+
+
+def section_visible(
+    mode: object, enabled: object, eligible: bool, available: int
+) -> bool:
     if mode not in ("normal", "all", "diagnostic"):
         raise ValueError("Invalid presentation mode")
-    raw_categories = metadata.get("categories", [])
-    categories: list[object]
-    if isinstance(raw_categories, str):
-        categories = [raw_categories]
-    elif isinstance(raw_categories, list):
-        categories = cast(list[object], raw_categories)
-    else:
-        categories = []
-    names = {
-        category.casefold() for category in categories if isinstance(category, str)
-    }
-    overrides = mapping(settings.get("sections", {}))
-    output: list[str] = []
-    excluded: set[str] = set()
-    pairs: dict[str, list[str]] = {}
+    if not isinstance(enabled, bool):
+        raise ValueError("Invalid enabled setting")
+    return mode == "diagnostic" or (
+        enabled and available > 0 and (eligible or mode == "all")
+    )
 
-    # Resolve visible transformations before rendering, independent of layout order.
-    for section in sections:
-        if section.kind != "transformation":
-            continue
-        options = mapping(overrides.get(section.id, {}))
-        enabled = options.get("enabled", True)
-        eligible = not section.categories or any(
-            c.casefold() in names for c in section.categories
-        )
-        width = positive_int(options.get("width", section.width), "width")
-        cards, targets = transformation(resources_for(metadata, "image"), host, width)
-        pairs[section.id] = cards
-        if mode == "diagnostic" or (enabled is True and (eligible or mode == "all")):
-            excluded.update(targets)
 
-    for section in sections:
-        options = mapping(overrides.get(section.id, {}))
-        enabled = options.get("enabled", True)
-        if not isinstance(enabled, bool):
-            raise ValueError(f"Invalid enabled setting: {section.id}")
-        eligible = not section.categories or any(
-            c.casefold() in names for c in section.categories
+def section_heading(
+    title: str,
+    mode: object,
+    enabled: object,
+    eligible: bool,
+    available: int,
+    width: int,
+) -> str:
+    heading = f"## {title}\n"
+    if mode == "diagnostic":
+        heading += (
+            f"\nEnabled: {enabled}; category eligible: {eligible}; "
+            f"available: {available}; width: {width}.\n"
         )
-        width = positive_int(options.get("width", section.width), "width")
-        lines: list[str] = []
-        if section.kind == "transformation":
-            lines = pairs[section.id]
-        else:
-            for resource in resources_for(metadata, section.kind):
-                target = locator(resource, host)
-                if target is None:
-                    continue
-                title = str(resource.get("title") or resource.get("filename") or target)
-                label = html.escape(title)
-                href = html.escape(target, quote=True)
-                link = f'<a href="{href}">{label}</a>'
-                if section.kind == "image":
-                    if target not in excluded:
-                        lines.append(image_card(target, title, width))
-                elif (
-                    section.kind == "video"
-                    and resource.get("filename")
-                    and not target.startswith(("http://", "https://"))
-                ):
-                    lines.append(
-                        '<video controls preload="metadata" '
-                        f'width="{width}" style="max-width:100%" '
-                        f'src="{href}"></video> {link}'
-                    )
-                else:
-                    lines.append(link)
-        visible = enabled and bool(lines) and (eligible or mode == "all")
-        if mode == "diagnostic" or visible:
-            output.append(f"## {section.title}\n")
-            if mode == "diagnostic":
-                output.append(
-                    f"Enabled: {enabled}; category eligible: {eligible}; "
-                    f"available: {len(lines)}; width: {width}.\n"
-                )
-            if section.kind in ("image", "transformation"):
-                columns = positive_int(options.get("columns", 2), "columns")
-                if lines:
-                    output.append(gallery(lines, columns))
-            else:
-                output.extend(f"- {line}" for line in lines)
-            output.append("")
-    return "\n".join(output)
+    return heading
+
+
+def resource_title(resource: Mapping[str, object], target: str) -> str:
+    return str(resource.get("title") or resource.get("filename") or target)
+
+
+def resource_link(target: str, title: str) -> str:
+    return f'<a href="{html.escape(target, quote=True)}">{html.escape(title)}</a>'
+
+
+def video_markup(target: str, title: str, width: int) -> str:
+    link = resource_link(target, title)
+    if target.startswith(("http://", "https://")):
+        return link
+    href = html.escape(target, quote=True)
+    return (
+        '<video controls preload="metadata" '
+        f'width="{width}" style="max-width:100%" '
+        f'src="{href}"></video> {link}'
+    )

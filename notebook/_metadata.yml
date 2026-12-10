@@ -3,17 +3,6 @@ studio-notebook-message: "Hello from notebook folder"
 
 studio-presentation:
   mode: normal
-  sections:
-    material-transformation:
-      enabled: true
-      columns: 2
-    supporting-images:
-      enabled: true
-      columns: 3
-    project-files:
-      enabled: true
-    video-resources:
-      enabled: true
 
 format:
   html:

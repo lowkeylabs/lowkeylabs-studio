@@ -1,19 +1,124 @@
 ```{python}
 #| echo: false
-#| output: asis
+#| output: false
 from pathlib import Path
-from lowkey_studies.presentation import Section, render_document
+from lowkey_studies.frontmatter import read_frontmatter
+from lowkey_studies.presentation import (
+    category_names, gallery, image_card, locator, positive_int,
+    resource_link, resource_title, resources_for, section_heading,
+    section_options, section_visible, settings_for, transformation,
+    video_markup,
+)
 
-DOCUMENT_LAYOUT = [
-    Section(
-        "material-transformation",
-        "Material transformation",
-        "transformation",
-        categories=("Creation",),
-    ),
-    Section("supporting-images", "Supporting images", "image"),
-    Section("project-files", "Project files", "project"),
-    Section("video-resources", "Video resources", "video"),
-]
-print(render_document(Path.cwd() / "index.qmd", DOCUMENT_LAYOUT))
+host = Path.cwd() / "index.qmd"
+metadata = read_frontmatter(host)
+settings = settings_for(host, metadata)
+mode = settings.get("mode", "normal")
+section_visible(mode, True, True, 0)  # Validate mode even for empty entries.
+categories = category_names(metadata)
+images = resources_for(metadata, "image")
+
+# Prepare the comparison once so gallery exclusion is independent of cell order.
+pair_options = section_options(settings, "material-transformation")
+pair_enabled = pair_options.get("enabled", True)
+pair_width = positive_int(pair_options.get("width", 600), "width")
+pair_eligible = "creation" in categories
+pair_cards, pair_targets = transformation(images, host, pair_width)
+pair_visible = section_visible(
+    mode, pair_enabled, pair_eligible, len(pair_cards)
+)
+excluded = pair_targets if pair_visible else set()
+```
+
+<!-- Material transformation -->
+
+```{python}
+#| echo: false
+#| output: asis
+def material_transformation():
+    if not pair_visible:
+        return
+    columns = positive_int(pair_options.get("columns", 2), "columns")
+    print(section_heading(
+        "Material transformation", mode, pair_enabled, pair_eligible,
+        len(pair_cards), pair_width,
+    ))
+    if pair_cards:
+        print(gallery(pair_cards, columns))
+    print()
+
+material_transformation()
+```
+
+<!-- Supporting images -->
+
+```{python}
+#| echo: false
+#| output: asis
+def supporting_images():
+    options = section_options(settings, "supporting-images")
+    enabled = options.get("enabled", True)
+    width = positive_int(options.get("width", 600), "width")
+    cards = []
+    for resource in images:
+        target = locator(resource, host)
+        if target is not None and target not in excluded:
+            cards.append(image_card(target, resource_title(resource, target), width))
+    if not section_visible(mode, enabled, True, len(cards)):
+        return
+    columns = positive_int(options.get("columns", 3), "columns")
+    print(section_heading("Supporting images", mode, enabled, True, len(cards), width))
+    if cards:
+        print(gallery(cards, columns))
+    print()
+
+supporting_images()
+```
+
+<!-- Project files -->
+
+```{python}
+#| echo: false
+#| output: asis
+def project_files():
+    options = section_options(settings, "project-files")
+    enabled = options.get("enabled", True)
+    width = positive_int(options.get("width", 600), "width")
+    links = []
+    for resource in resources_for(metadata, "project"):
+        target = locator(resource, host)
+        if target is not None:
+            links.append(resource_link(target, resource_title(resource, target)))
+    if not section_visible(mode, enabled, True, len(links)):
+        return
+    print(section_heading("Project files", mode, enabled, True, len(links), width))
+    for link in links:
+        print(f"- {link}")
+    print()
+
+project_files()
+```
+
+<!-- Video resources -->
+
+```{python}
+#| echo: false
+#| output: asis
+def video_resources():
+    options = section_options(settings, "video-resources")
+    enabled = options.get("enabled", True)
+    width = positive_int(options.get("width", 600), "width")
+    videos = []
+    for resource in resources_for(metadata, "video"):
+        target = locator(resource, host)
+        if target is not None:
+            videos.append(video_markup(target, resource_title(resource, target), width))
+    if not section_visible(mode, enabled, True, len(videos)):
+        return
+    print(section_heading("Video resources", mode, enabled, True, len(videos), width))
+    for video in videos:
+        print(f"- {video}")
+    print()
+
+video_resources()
 ```

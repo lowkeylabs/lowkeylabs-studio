@@ -62,9 +62,9 @@ N5 extends the Notebook from capture, curation and resource acquisition into opt
   - [x] N5.6.5 Policy-aware interactive note creation and resource acquisition (790 tests).
   - [ ] N5.6.6 Integrated acceptance and foundational documentation closeout.
     - [ ] N5.6.6a Narrow capture prompts and explicitly distinguish creation-time
-      questionnaire from editorial expectations (proposed; unaccepted).
+      questionnaire from editorial expectations (implemented and committed; acceptance pending).
     - [ ] N5.6.6b Integrated regression tests, configuration examples and
-      documentation reconciliation (proposed; unaccepted).
+      documentation reconciliation (implemented and committed; acceptance pending).
 
 ### Presentation decisions
 
@@ -93,7 +93,7 @@ Canonical paths, numeric selectors and filters compose with supported maintenanc
 
 Interactive repair and creation preview proposed changes and provide final confirmation. The default is acceptance; explicit cancellation remains available. Noninteractive maintenance retains explicit application requirements.
 
-### N5.6.6a–b design refinement (proposed)
+### N5.6.6a–b design refinement (implemented; acceptance pending)
 
 Keep entry creation a brief, repeatable first step. `notebook/notes/_index.qmd` owns
 initial document structure and explicit values; author-controlled front matter
@@ -104,7 +104,10 @@ category-specific editorial expectations into an interactive capture form.
 Instead, `[metadata.creation].prompt-fields` explicitly selects creation-time
 questions, defaulting to `title`. A name supplied to `--new` satisfies title
 without another prompt. When unnamed, title remains required. Only fields
-listed in `prompt-fields`, or author-specified template markers, are prompted.
+listed in `prompt-fields`, or author-specified template markers, are prompted
+through the general metadata questionnaire. Image choice and alternative text
+are handled separately. Configured prompt fields are processed before silent
+default insertion; explicit template values suppress ordinary configured prompts.
 General and creation-specific metadata defaults are inserted silently when a
 field is absent; literal template values take precedence.
 
@@ -126,6 +129,8 @@ is progressive enrichment, not an additional document type or a new registry.
 Complete integrated acceptance and documentation reconciliation before returning to the Studio website workstream.
 
 ### Documentation
+
+Retain the four foundational documents and this development plan. README is a concise overview and command reference; consolidate substantive AUTHORING guidance into ARCHITECTURE and DEFINITIONS before deleting AUTHORING.md. Do not treat this consolidation as accepted until reviewed.
 
 - [ ] Reconcile CHANGEPLAN with actual milestones and acceptance evidence.
 - [ ] Reconcile ARCHITECTURE with accepted metadata management, creation and presentation contracts.
@@ -193,8 +198,8 @@ Pyright and Ruff were reported green at the N5.6.5 baseline.
 
 Manual interactive image repair and cancellation were accepted at N5.6.4. N5.6.5 changes the default final interactive confirmation from cancellation to acceptance for creation and repair. Automated acceptance of this change is established; integrated manual acceptance remains outstanding.
 
-N5.6.6a–b proposed changes have not been accepted as a new test baseline.
-A partial independent check of the proposed metadata policy changes passed 15
+N5.6.6a–b implementation is committed, but no new full software acceptance baseline has been reported.
+A partial independent check of the delivered metadata policy changes passed 15
 pytest cases under Python 3.13. Complete software verification (`make verify`)
 and manual Quarto/Windows acceptance must be performed in the user's working
 repository; do not mark these proposals accepted until those checks succeed.

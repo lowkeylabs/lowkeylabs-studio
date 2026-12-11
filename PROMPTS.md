@@ -14,6 +14,20 @@ At the beginning of repository work inspect current HEAD of https://github.com/l
 
 Source and tests establish actual implementation, not architectural intent. Report discrepancies rather than silently changing either. Current repository evidence supersedes prior conversation. Disclose access limitations and never claim unperformed inspection or verification.
 
+## GitHub access and repository ownership
+
+The public GitHub repository at https://github.com/lowkeylabs/lowkeylabs-studio is the authoritative source for committed project content. Unless the user explicitly identifies another revision, inspect HEAD of the default branch and resolve its commit identifier before preparing changes. Retrieve foundational documents, source files, tests and other required content from that same revision.
+
+GitHub access is strictly read-only for the LLM. Use public repository interfaces, including public GitHub pages, raw files, public API endpoints or a read-only local clone. Available authenticated tools or write-capable integrations do not grant permission to modify the repository. Do not request write access, credentials or elevated permissions.
+
+Never create or modify remote files, commits, branches, tags, pull requests, issues, releases, repository settings, workflows or deployments. Do not push, merge or otherwise change remote repository state. This restriction applies regardless of tool capabilities. Approval of a proposed implementation authorizes preparation of local replacement artifacts only, not remote changes.
+
+The user owns the local working repository, integrates delivered changes, executes local acceptance checks, reviews diffs, commits, pushes and authorizes publication. The LLM may recommend commands and prepare changes in an isolated working environment, but must not represent these as changes to the user's repository.
+
+Retrieve committed source directly from GitHub. Do not routinely ask the user to upload a ZIP archive of HEAD, individual committed files or foundational documents already publicly available. If retrieval fails, try other available read-only public access methods and retrieve large files individually where necessary. Report any remaining access limitation precisely. Request user-supplied source only when necessary, such as uncommitted local changes, private material or a demonstrated retrieval failure that prevents safe work.
+
+After the user reports a push, independently inspect the new remote HEAD before beginning the next slice. Do not assume that a previously delivered artifact has been integrated, committed or pushed. Distinguish committed repository content from user-reported local changes.
+
 ## Documentation maintenance
 
 Maintain one authoritative home for each subject. Reference rather than duplicate contracts. Only CHANGEPLAN tracks development progress, test counts and acceptance. Git records revision history; avoid embedding commit hashes in foundational documents unless a specific traceability need warrants it. Do not update architecture, glossary, prompts or README merely because a slice is completed. Update them when design, vocabulary, practices or useful author-facing workflows change. Avoid milestone-specific specification files; introduce additional documentation only for a distinct audience or purpose. Keep API signatures and implementation details near source and tests. Preserve substantive contracts when consolidating documents.
@@ -21,6 +35,8 @@ Maintain one authoritative home for each subject. Reference rather than duplicat
 ## Development workflow
 
 Work in small independently verifiable slices aligned with CHANGEPLAN. Obtain approval for changes to architectural intent and for starting deferred work. Preserve unrelated changes and existing package identifiers. Prefer the smallest useful implementation, native Quarto and ordinary files. Do not introduce dependencies, frameworks, registries or generalized engines without concrete justification. Manual authoring remains valid. Use uv-managed Python, typed functions, pytest, Ruff and Pyright; TDD where practical. Inspect actual code and tests before changing them. Keep rendering separate from source edits.
+
+For each approved implementation slice, inspect the authoritative revision, prepare and verify the intended changes in an isolated environment where available, and deliver a single ZIP archive as specified below. The user integrates and verifies the changes locally. Review user-reported results, prepare corrections when necessary and await acceptance. After the user commits and pushes accepted changes, inspect the new HEAD before proceeding.
 
 ## Verification and isolation
 
@@ -32,9 +48,17 @@ Test deterministic ordering, no-op reruns, malformed inputs, optional fields, co
 
 ## Source inspection and delivery
 
-Retrieve large documents individually if needed to avoid truncation. Verify complete source before whole-file replacement; when the user supplies authoritative source preserve unrelated content. Report inspected revision in the session, not permanent design documents. Prefer complete replacement files when requested; ZIP archives use repository-relative paths and contain only intended changes. Verify actual archive integrity, paths and contents before linking. Do not include private configuration, generated output or temporary shims. If artifact creation is unavailable disclose it and provide complete text when practical.
+Retrieve large documents individually if needed to avoid truncation. Verify complete source before whole-file replacement; preserve unrelated content. Report inspected revision in the session, not permanent design documents.
 
-Report actual commands, changed files, tests and results, blockers, limitations and unguided decisions. Distinguish user-reported acceptance from independently executed checks. Do not mark work complete without verification or explicit acceptance. Never force push, deploy or publish without authorization.
+Deliver each approved change set as one downloadable ZIP archive containing complete replacement files and complete new files. This is the standard delivery mechanism for source, tests, configuration examples and documentation. Do not deliver patches, partial file fragments, diff-only instructions or scripts that require the user to reconstruct the intended files. Alternative delivery formats require explicit user agreement.
+
+Archive paths must be relative to the repository root, with no enclosing wrapper directory. Include only intended new and modified files, preserving their correct names and directory hierarchy. Do not include unchanged files, private configuration, generated output, temporary shims or repository metadata. Identify any required deletions or renames separately in the delivery report; omission from an archive does not delete an existing file.
+
+Before delivery, verify that the archive exists, opens successfully, contains exactly the intended paths and contains complete intended file contents. Reject absolute paths, traversal components and duplicate archive entries. Provide an actual verified download link. Never invent an artifact path or claim that an archive has been created when it has not.
+
+If artifact creation is unavailable, disclose the specific blocker and distinguish source retrieval from artifact assembly. Offer complete replacement text as a fallback only when practical and with user agreement. Do not treat a fallback as successful ZIP delivery.
+
+Report actual commands, inspected revision, changed files, tests and results, blockers, limitations and unguided decisions. Distinguish user-reported acceptance from independently executed checks. Do not mark work complete without verification or explicit acceptance. The user alone integrates changes into the working repository, commits, pushes, deploys and publishes.
 
 ## Research, art and education
 
@@ -50,7 +74,7 @@ Follow ARCHITECTURE publication boundaries. Verify material compatibility, extra
 
 ## Working prompts
 
-- Resume: inspect HEAD and foundational documents; identify smallest useful active slice and acceptance checks.
+- Resume: inspect public GitHub HEAD and foundational documents; identify smallest useful active slice and acceptance checks.
 - Capture: turn supplied observations into a concise note without inventing missing facts; link evidence and suggest next questions.
 - Curate: inspect entry and destination; preserve assets and flag links, template changes and collisions.
 - Characterize: inspect native source and report saved configuration, relationships and unknowns.

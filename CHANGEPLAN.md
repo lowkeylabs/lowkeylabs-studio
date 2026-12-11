@@ -4,7 +4,6 @@
 
 Implement the vision in ARCHITECTURE in small independently verifiable slices. Capture real content now. Record progress, acceptance, limitations and deferred work here; do not update other foundational documents merely to reflect milestone status. Git records revision history. Check off only verified or explicitly accepted work.
 
-
 ## Completed Notebook development
 
 - [x] N0 Foundational design review.
@@ -17,7 +16,7 @@ Implement the vision in ARCHITECTURE in small independently verifiable slices. C
   - [x] N3.4–6 Template-driven creation, prompts, CLI and Quarto-compatible YAML.
   - [x] N3.7 Category editing, preview, references, explicit apply and CLI acceptance (327-test baseline).
   - [x] N3.8 Atomic replacement, cleanup and closeout.
-- [x] N4 Curation and resource acquisition (implementation accepted; documentation closeout pending).
+- [x] N4 Curation and resource acquisition.
   - [x] N4.1–5 Canonical selection, planning, impact, application and CLI (338/354/359/368/379 tests).
   - [x] N4.6 Documentation reconciliation.
   - [x] N4.7 Unified selection, cache, numeric ranges and CLI acceptance (439 tests).
@@ -39,32 +38,146 @@ Implement the vision in ARCHITECTURE in small independently verifiable slices. C
     - [x] N4.11.2 Configurable preparation and offline classification (679 tests).
     - [x] N4.11.3 Integrated URL and direct image acquisition (717 tests).
     - [x] N4.11.4 Real CLI acceptance with substituted HTTP transport (725 tests).
-    - [x] N4.11.5 Documentation closeout (see current priority).
+    - [x] N4.11.5 Documentation closeout.
+
+## N5 — Optional presentation and metadata management
+
+N5 extends the Notebook from capture, curation and resource acquisition into optional structured presentation and practical metadata maintenance. Ordinary QMD remains canonical. Native Quarto owns document rendering and website presentation. LKS provides independent authoring and maintenance conveniences.
+
+- [x] N5.1 Minimal native `_template.qmd` include proof.
+- [x] N5.2 Python execution context, originating document identification and presentation infrastructure (726 tests).
+- [x] N5.3 Resource presentation and material transformation (731 tests).
+  - [x] N5.3.1 Simplified native template architecture with independently ordered presentation cells.
+- [x] N5.4 Metadata policy and audit.
+  - [x] N5.4.0 Metadata and CLI design.
+  - [x] N5.4.1 Shared entry selection.
+  - [x] N5.4.2 Configurable metadata policy.
+  - [x] N5.4.3 Read-only metadata audit (747 tests).
+- [x] N5.5 Metadata normalization, preview and explicit application (768 tests).
+- [ ] N5.6 Metadata repair, policy-aware creation and integrated acceptance.
+  - [x] N5.6.1 Interactive metadata repair (780 tests).
+  - [x] N5.6.2 CLI composition and explicit metadata assignments.
+  - [x] N5.6.3 Interactive preview and final confirmation (786 tests).
+  - [x] N5.6.4 Interactive representative image acquisition and repair (788 tests).
+  - [x] N5.6.5 Policy-aware interactive note creation and resource acquisition (790 tests).
+  - [ ] N5.6.6 Integrated acceptance and foundational documentation closeout.
+
+### Presentation decisions
+
+Use an optional shared native `_template.qmd`, available through group-local includes. Keep initialization and presentation sections in separate Python cells. The template's physical section order determines presentation order.
+
+Presentation supports material transformation, supporting images, project files and video resources. Presentation settings support normal, all and diagnostic modes. Named before/after images support material transformation; supporting image presentation avoids duplication of images already presented in that transformation.
+
+Native Quarto metadata and local authored metadata remain distinct. Presentation consumes stored resource metadata without modifying sources or harvesting remote metadata.
+
+Do not introduce a generalized document engine, mandatory shortcode, section registry, preprocessing pipeline or formal document classes. Related-entry sections and additional thematic views remain optional future work driven by actual content.
+
+### Metadata management decisions
+
+Use native Quarto metadata fields wherever appropriate. Retain `studio-resources` as the default structured resource collection.
+
+Metadata policy defines expectations, defaults, category-specific requirements and preferred field ordering. Groups remain organizational locations rather than metadata schemas.
+
+Keep audit, normalization and repair distinct:
+
+- Audit reports findings without modifying entries.
+- Normalization improves representation without inventing content.
+- Repair makes explicitly authorized changes to authored metadata.
+- Interactive creation uses template values, policy defaults and author input.
+
+Canonical paths, numeric selectors and filters compose with supported maintenance actions. Standalone canonical selection displays and saves a one-entry listing. No hidden persistent selection scope is introduced.
+
+Interactive repair and creation preview proposed changes and provide final confirmation. The default is acceptance; explicit cancellation remains available. Noninteractive maintenance retains explicit application requirements.
+
+## Current priority — N5.6.6
+
+Complete integrated acceptance and documentation reconciliation before returning to the Studio website workstream.
+
+### Documentation
+
+- [ ] Reconcile CHANGEPLAN with actual milestones and acceptance evidence.
+- [ ] Reconcile ARCHITECTURE with accepted metadata management, creation and presentation contracts.
+- [ ] Update README with practical authoring and maintenance workflows.
+- [ ] Extend DEFINITIONS with accepted terminology.
+- [ ] Review PROMPTS; change only if collaboration practices materially change.
+
+### Integrated acceptance
+
+- [ ] Exercise policy-aware note creation with defaults and category selection.
+- [ ] Exercise representative image selection and acquisition.
+- [ ] Discover the created entry using shared selectors.
+- [ ] Audit missing or invalid metadata.
+- [ ] Repair metadata through explicit assignments and interactive repair.
+- [ ] Exercise interactive image repair and associated metadata updates.
+- [ ] Normalize metadata and verify unchanged reruns.
+- [ ] Curate the entry into an appropriate group.
+- [ ] Render narrative, structured and hybrid documents.
+- [ ] Verify rendered links, assets, headings, listings and source immutability.
+- [ ] Verify default interactive acceptance and explicit cancellation.
+- [ ] Exercise applicable acquisition and repair failure paths.
+- [ ] Run software verification and record actual results.
+- [ ] Review remaining limitations and explicitly accept or defer them.
+
+Automate CLI workflows using isolated repositories and substituted external boundaries where practical. Retain manual acceptance for installation-specific Windows behavior, actual Quarto rendering and visual presentation.
+
+Do not deploy or publish as part of this slice.
 
 ## Acceptance evidence and outstanding limitations
 
+### N3 and N4
+
 User verified the recorded software baselines; Ruff and Pyright were green at the accepted acquisition baselines. N4.10.1 isolated proof used Quarto 1.11.9 and Python 3.14.6: native `resources` rejected mappings; `studio-resources` passed lookup and linked asset checks. N4.10.2 used PowerShell 7.6.11: network/OneDrive paths, single/multiple selection, cancellation, invalid directory rejection and sorting persistence across WSL shutdown verified. Unicode filenames remain manually unverified. N4.10.9 manual Windows acquisition and full site rendering with HTML review accepted.
 
-N4.11.4 acceptance covers mixed video/image acquisition, explicit properties, provider aliases, duplicate no-ops, original URL/body/cache preservation, staged creation and cancellation, invalid MIME/signature, collisions and identical reuse. Configuration and HTTP tests are isolated. Dedicated external CLI acceptance coverage for custom collections, redirects, intervening document edits and replacement-failure recovery remains incomplete. Live HTTP and provider embedding are not established. Image checks are signature/MIME checks, not full decoding; socket timeout is not a total deadline. See architecture for transaction assumptions and protected requirements. Local copying uses destination hard-link support for independent temporary bytes, not links to sources.
+N4.11.4 acceptance covers mixed video/image acquisition, explicit properties, provider aliases, duplicate no-ops, original URL/body/cache preservation, staged creation and cancellation, invalid MIME/signature, collisions and identical reuse. Configuration and HTTP tests are isolated. Dedicated external CLI acceptance coverage for custom collections, redirects, intervening document edits and replacement-failure recovery remains incomplete. Live HTTP and provider embedding are not established. Image checks are signature/MIME checks, not full decoding; socket timeout is not a total deadline. See ARCHITECTURE for transaction assumptions and protected requirements. Local copying uses destination hard-link support for independent temporary bytes, not links to sources.
 
 Curation impact scanning recognizes common inline Markdown links/images and simple includes; reference-style Markdown, HTML, YAML, absolute Studio URLs and dynamic listings are not comprehensively analyzed. Code examples may produce false positives. Excluded directory names (docs, local-projects, tests, src, assets), hidden paths and symlinks can omit references; ancestor metadata reporting is not per-nested-entry inheritance analysis. Category reference hints use conservative case-insensitive substring scanning in authored QMD/YAML/EJS, not confirmed dependencies. Category replacement preserves permission bits but not guaranteed ownership, ACLs, extended attributes or hard-link identity; abrupt termination can leave temporary files. These are known limitations, not new acceptance blockers unless explicitly prioritized.
 
-## Next workstream — optional presentation (N5)
+### N5 presentation
 
-Deferred until N4 closure and explicit authorization. Reuse the isolated Quarto proof; follow the presentation contract in ARCHITECTURE.
+Native include and Python execution proofs were accepted. N5.3 and N5.3.1 received user-reported successful software verification, full rendering and manual presentation review.
 
-- [ ] N5.1 Minimal native `_template.qmd` include proof.
-- [ ] N5.2 Verify Python execution context and originating document identification.
-- [ ] N5.3 Read local YAML and emit Markdown; consume stored resource metadata, local images and external references, verify provider embedding and fallback links separately.
-- [ ] N5.4 Reuse Notebook queries for optional related-entry sections.
-- [ ] N5.5 Verify narrative, structured and hybrid rendering, headings, TOC, links, listings, assets and source immutability.
-- [ ] N5.6 Accept verified workflow; update README only if practical guidance materially changes.
+Presentation uses local metadata and authorized resources. External video references currently provide links; provider-specific embedding is not established as a verified general capability.
 
-Acceptance: ordinary capture and narrative work without native projects, Python execution or templates. Optional presentation preserves sources and renders authorized assets; no generalized engine, mandatory shortcode or render-time metadata harvesting. Add reusable helpers only where repetition warrants them.
+The upstream Jupyter TCP encryption warning observed during Quarto execution was accepted for the current workflow. Independent CurveZMQ verification succeeded. No dependency downgrade, local patch or warning suppression was introduced.
+
+### N5 metadata maintenance
+
+User-reported software acceptance:
+
+| Slice | Passing tests |
+| --- | ---: |
+| N5.4.3 | 747 |
+| N5.5 | 768 |
+| N5.6.1 | 780 |
+| N5.6.2–3 | 786 |
+| N5.6.4 | 788 |
+| N5.6.5 | 790 |
+
+Pyright and Ruff were reported green at the N5.6.5 baseline.
+
+Manual interactive image repair and cancellation were accepted at N5.6.4. N5.6.5 changes the default final interactive confirmation from cancellation to acceptance for creation and repair. Automated acceptance of this change is established; integrated manual acceptance remains outstanding.
+
+### N5 limitations and follow-up
+
+- Metadata expectations are advisory during creation, except that a nonempty title is required.
+- Named image expectations, including before/after images, are reported but not automatically acquired during creation.
+- Optional representative image acquisition does not establish a source fingerprint before final creation confirmation.
+- Explicit external resource acquisition may collect additional properties after creation confirmation.
+- Custom list-valued template prompt markers require focused regression review; current creation handling may invoke category selection for unrelated list fields.
+- Additional failure-path coverage for combined metadata repair and image acquisition remains desirable.
+- Interactive repair operates through per-entry transactions; a batch is not an all-or-nothing transaction.
+- Existing representative image files are not automatically removed when metadata associations change.
+- Metadata audit is not exhaustive schema validation, image decoding or publication review.
+- Normalization is representation maintenance, not semantic correction or evidence validation.
+- No automatic date-modified update is required for normalization or routine metadata maintenance.
+
+Review these limitations during N5.6.6. Record explicitly accepted deferrals rather than silently expanding the slice or claiming unsupported functionality.
 
 ## Studio website workstream (S0–S4)
 
 Retain prior completed work: S0 foundational/site alignment; S1 native theme, home, canonical URL and navigation; S2.0.1–3 initial Notebook rename, Quarto path changes and foundational alignment. Prior checks are historical, not verification of the new migration. The N work above supersedes the immediate S2.0.4 path correction scope. Do not reopen the entire website design.
+
+Resume this workstream after N5.6.6 acceptance and explicit authorization. Prioritize actual Studio content and useful visitor-facing presentation over speculative software infrastructure.
 
 - [x] S2.0.4 Complete N1–N2 and verify default paths and zero-XS entries.
 - [ ] S2.0.5 Review legacy URLs/feed, CNAME, fixture visibility, clean render and live deployment when authorized.

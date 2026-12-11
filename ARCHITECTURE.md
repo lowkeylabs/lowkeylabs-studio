@@ -7,14 +7,47 @@ lowkeylabs Studio integrates digital fabrication, materials research, artistic p
 - Capture first, curate later. Ordinary files and a brief note are sufficient.
 - Prefer native Quarto and small reusable Python functions to a CMS, registry, database or generalized engine.
 - Preserve human authorship, original evidence, uncertainty and failures. Publication and evidence review are explicit human decisions.
-- Separate capture, curation, presentation, native extraction, synchronization and publication. Automate demonstrated needs, not speculative workflows.
+- Separate capture, curation, metadata maintenance, presentation, native extraction, synchronization and publication. Automate demonstrated needs, not speculative workflows.
 - Keep architectural contracts in this document, terminology in DEFINITIONS, collaboration practices in PROMPTS, practical orientation in README and development status in CHANGEPLAN. Build and publication do not require an LLM.
 
 ## Notebook information architecture
 
 An entry consists of a regular `index.qmd` and optional colocated resources. Discover entries recursively below `notebook/`, excluding the root landing page and symbolic links. Optional groups include notes (default capture), equipment, examples, fabrications and studies. Groups are locations, not schemas, lifecycle states or taxonomies. Categories describe content independently. Group landing pages and asset hierarchies are optional.
 
-Ordinary QMD is canonical. Narrative, structured and hybrid authoring coexist without formal document classes. Structured YAML may be presented through a group-local `_template.qmd` include; `_metadata.yml` supplies native inherited configuration. Authors may expand includes or add narrative, preserving relative paths and nested include meaning. Prefer native shortcodes, includes, listings and conditional content. Optional Python cells may read originating local YAML using ruamel.yaml and emit Markdown (`output: asis`, `echo: false`). Establish document identity and execution context explicitly; local metadata is not inherited Quarto metadata. Narrative documents need no Python execution. Rendering must not rewrite sources or import assets. No mandatory Jinja2, Lua, JavaScript framework or preprocessing pipeline.
+Ordinary QMD is canonical. Narrative, structured and hybrid authoring coexist without formal document classes. Structured YAML may be presented through a group-local `_template.qmd` include; `_metadata.yml` supplies native inherited configuration. Authors may expand includes or add narrative, preserving relative paths and nested include meaning.
+
+Prefer native shortcodes, includes, listings and conditional content. Optional Python cells may read originating local YAML using ruamel.yaml and emit Markdown (`output: asis`, `echo: false`). Establish document identity and execution context explicitly; local metadata is not inherited Quarto metadata. Narrative documents need no Python execution.
+
+Rendering must not rewrite sources or import assets. No mandatory Jinja2, Lua, JavaScript framework or preprocessing pipeline.
+
+### Authored metadata
+
+Prefer native Quarto metadata fields wherever their semantics are appropriate.
+
+| Field | Purpose |
+| --- | --- |
+| `title` | Human-readable entry title |
+| `subtitle` | Optional qualification or secondary title |
+| `description` | Concise summary suitable for listings |
+| `author` | Authorship or responsible contributor |
+| `date` | Significant initial entry date |
+| `date-modified` | Optional date of substantive revision |
+| `categories` | Authored semantic classifications |
+| `image` | Representative image |
+| `image-alt` | Accessible description of representative image |
+| `abstract-title` | Optional heading for the abstract |
+| `abstract` | Extended overview or introduction |
+| `studio-resources` | Default structured supporting resource collection |
+
+Descriptions and abstracts serve different purposes. A description is normally concise enough for a listing. An abstract may provide a more substantial overview. Authors may use `abstract-title: Overview` where appropriate.
+
+The initial date represents the significant date associated with the entry, not necessarily the date of its latest filesystem modification. Creation may default to the current local date. Authors may specify historical dates, including equipment acquisition dates. Preserve existing dates during normalization.
+
+Do not automatically update `date-modified` during routine metadata maintenance. Authors explicitly identify substantive revisions.
+
+Categories may express content roles, technologies, materials, processes and effects. For example, `Study`, `Creation`, `Equipment`, `Laser: UV` and `Mat: Copper` are useful authored classifications. No fixed taxonomy, mandatory prefix convention or Cartesian combination of categories is imposed.
+
+Unknown authored fields remain valid. Preserve them during maintenance. Do not introduce redundant Studio-specific fields where native Quarto metadata is sufficient.
 
 ## Discovery, queries and selection
 
@@ -49,13 +82,56 @@ Notebook queries compile all expressions before discovery, return catalog order 
 
 ### Entry selection and cache
 
-Canonical selection uses an exact Notebook-relative directory. Numeric selectors are positive decimal IDs, comma-separated lists and inclusive ascending ranges, without whitespace or leading zeros; deduplicate repeated IDs. They refer to the last full or filtered entry listing, not permanent identity. Save ordered canonical paths in Git-ignored `.lks-listing.json`; even empty listings replace it. Numeric inspection, category inventory, capture, acquisition and relocation preview preserve it. Nonempty relocation application invalidates it before writes; empty, skipped or rejected plans preserve it. Missing cache, invalid IDs and stale selected paths are errors. Unselected stale paths need not be checked. The cache is shared across terminals; replacement at the same path cannot be detected. Use canonical paths when identity matters and avoid concurrent sessions.
+Canonical selection uses an exact Notebook-relative directory. Numeric selectors are positive decimal IDs, comma-separated lists and inclusive ascending ranges, without whitespace or leading zeros; deduplicate repeated IDs. They refer to the last saved entry listing, not permanent identity.
+
+Save ordered canonical paths in Git-ignored `.lks-listing.json`; even empty listings replace it. Standalone canonical selection displays the selected entry and saves a one-entry listing. Numeric inspection, category inventory, capture, acquisition and relocation preview preserve the listing cache. Nonempty relocation application invalidates it before writes; empty, skipped or rejected plans preserve it.
+
+Missing cache, invalid IDs and stale selected paths are errors. Unselected stale paths need not be checked. The cache is shared across terminals; replacement at the same path cannot be detected. Use canonical paths when identity matters and avoid concurrent sessions.
+
+Canonical selection is not a persistent working-directory or session-scope mechanism. A later unqualified command does not implicitly operate on the previously selected entry. Numeric selection explicitly reuses the saved listing.
+
+### CLI composition
+
+Separate four concerns:
+
+1. Entry selection.
+2. Requested action.
+3. Action parameters and interaction mode.
+4. Execution authorization.
+
+Selection identifies objects without changing them. Supported selectors include numeric IDs, canonical entry paths and metadata filters. Reject incompatible combinations of selection mechanisms.
+
+Actions include inspection, category maintenance, curation, acquisition, audit, normalization, repair and creation. Each action defines its supported selectors and parameters. Do not assume every selector is supported by every action.
+
+Interactive mode determines how author input is collected. It is distinct from authorization to write.
+
+Noninteractive maintenance that changes existing authored content previews by default and requires explicit `--apply`. Interactive repair collects proposed changes, presents a preview and obtains final confirmation. Interactive creation similarly confirms proposed entry creation. Pressing Enter at final interactive confirmation accepts the proposed changes; explicit cancellation remains available.
+
+Resource acquisition retains its established explicit-selection authorization semantics. Selecting resources for an existing entry does not require a separate `--apply`.
+
+Reject incompatible actions and unsupported parameters rather than silently ignoring them.
 
 ## Notebook management
 
 ### Capture
 
-Create notes in `notebook/notes/` from `_index.qmd`, a creation template distinct from a render-time include. An optional name supplies slug and default title; otherwise use a timestamp. Resolve top-level scalar `prompt` and list `[prompt]` markers in YAML order before creation. Accept category IDs or names and new names. Preserve template body and defaults, reject collisions and leave no entry on cancellation. Stage new entries with acquired resources before final directory rename.
+Create notes in `notebook/notes/` from `_index.qmd`, a creation template distinct from a render-time include. An optional name supplies slug and default title; otherwise use a timestamp-based folder name.
+
+The creation template owns initial document structure, explicit authored values and body content. Resolve supported top-level prompt markers before creation. Metadata policy supplements the template with expectations and defaults rather than replacing it.
+
+Collect title and categories early enough to determine applicable category-specific expectations. Accept category IDs or names and new names. Preserve existing category spelling where appropriate and deduplicate selected categories case-insensitively.
+
+Offer applicable metadata fields using template values, configured defaults and author input. Explicit template values take precedence over policy defaults. Evaluate a current-date creation default once per creation operation. Allow the author to override prompted defaults.
+
+Offer optional representative image selection through the configured camera source when an image is not otherwise supplied. An explicit image acquisition request should not cause a second image-selection dialog. Collect image alternative text when appropriate.
+
+Report unmet metadata expectations. Require a nonempty title; other metadata expectations are advisory and do not prevent lightweight capture.
+
+Present the proposed entry destination and metadata before final creation confirmation. The default confirmation is Create. Explicit cancellation leaves no new entry. Preserve template body and unrelated fields, reject destination collisions and stage new entries with acquired resources before final directory rename.
+
+Resource-specific acquisition requirements may be collected during staged preparation. Distinguish final creation authorization from successful completion of subsequent acquisition and validation.
+
+Do not require native projects, representative images, complete research metadata or presentation templates for capture.
 
 ### Category management
 
@@ -73,6 +149,93 @@ Impact analysis reports conventional published URL changes (including nested ent
 
 Revalidate full plan and each move; use native directory rename, not copy/delete fallback. Internal symlinks move without dereferencing. Create only planned directories, not templates or landing pages. Stop on failure, report completed and pending moves, retain completed work and created directories; no automatic rollback. Assume exclusive workspace access; no filesystem locking or atomic no-overwrite guarantee under races. No automatic redirects, reference repair, render, commit or publication.
 
+## Metadata maintenance
+
+Metadata maintenance supports existing entries without imposing a formal document schema. Keep policy, audit, normalization and repair separate from discovery, resource acquisition and presentation.
+
+Use shared entry selection and round-trip front matter editing. Preserve authored narrative bytes, unrelated metadata and unknown fields. Reject malformed or ambiguous YAML rather than silently repairing it.
+
+### Metadata policy
+
+Metadata policy expresses authoring expectations, defaults and preferred representation. It is not a mandatory schema or evidence-quality model.
+
+Maintain built-in defaults and optional project-root `studio.toml` configuration. Keep metadata policy independent of resource acquisition requirements and Quarto presentation configuration.
+
+Policy may specify:
+
+- Default required and recommended metadata fields.
+- Category-specific required and recommended fields.
+- Category-specific named image expectations.
+- General metadata defaults.
+- Creation-specific defaults.
+- Preferred top-level metadata field ordering.
+- Preferred resource mapping field ordering.
+
+Resolve category-specific expectations using case-insensitive category matching. Combine applicable expectations without duplication. Required expectations take precedence over recommended expectations for the same field.
+
+The default policy expects title, description, author, date and categories. Representative image and abstract are generally recommended. Equipment entries may require image and abstract; Study entries may require abstract. Creation entries may expect named before and after images.
+
+These expectations describe useful authoring practices. They do not invalidate ordinary narrative documents or prevent publication solely because an expectation is unmet.
+
+General defaults may supply stable authoring values, such as author. Creation-specific defaults may supply context-dependent values, such as the current date. Do not infer historical dates, descriptions, research results or evidence.
+
+### Audit
+
+Audit is a read-only operation over selected Notebook entries.
+
+Evaluate applicable metadata expectations and supported field validity. Report findings with entry identity, field, severity and explanation. Distinguish required-field deficiencies from recommendations.
+
+Inspect representative image references, image alternative text, recognized resource structures and applicable named image expectations. Local resource checks establish supported path and file conditions, not visual quality, actual image content or publication permission.
+
+Report findings without writing metadata, copying resources, normalizing representation or creating missing files.
+
+Audit is not exhaustive schema validation, native project validation, publication review or evidence evaluation.
+
+### Normalization
+
+Normalization establishes consistent metadata representation without making semantic authoring decisions.
+
+Supported normalization includes preferred field ordering, supported category representation, date representation, configured stable defaults for absent fields and preferred ordering within recognized resource mappings.
+
+Preserve unknown fields and their relative ordering where practical. Preserve resource IDs, resource relationships, existing values and authored narrative. Do not renumber resources or invent missing evidence.
+
+Do not automatically assign historical dates or update `date-modified`. Creation-specific defaults are not retrospective normalization instructions.
+
+Preview proposed changes before application. Require explicit `--apply` to write. Check paths and original document bytes before replacement. Use atomic per-document replacement and report partial failures. An unchanged normalization rerun should be a no-op.
+
+### Repair
+
+Repair makes deliberate changes to authored metadata. It is distinct from normalization because the author supplies or approves changed semantic values.
+
+Support two independent interaction modes:
+
+- Explicit field assignments.
+- Interactive policy-guided repair.
+
+Explicit assignments may address ordinary authored metadata, including custom fields. Parse supported YAML-compatible values while applying appropriate validation to known fields. Protect structured resource collections and their identity rules from unrestricted replacement through general metadata repair.
+
+Preview explicit assignments by default. Require `--apply` to write. Do not combine explicit assignments with interactive repair.
+
+Interactive repair uses audit findings to identify fields requiring attention. Offer relevant prompts, allow the author to skip fields and validate supported answers. Preserve fields that are not changed.
+
+After collecting proposed changes, present a preview and request final confirmation. The default is Apply. Explicit cancellation makes no changes. A separate `--apply` is not required to enter interactive repair and does not bypass its final confirmation.
+
+Avoid unnecessary confirmation when no changes are proposed.
+
+### Interactive image repair
+
+Representative image repair may acquire a new local image through the configured camera source and native file-selection dialog.
+
+Select exactly one supported image. Validate the selected path, classify the file and plan safe acquisition. Report the proposed file association before application. A cancelled selection does not require an image replacement.
+
+Collect alternative text when appropriate. Preserve valid existing metadata unless the author changes it.
+
+Coordinate image acquisition and metadata replacement so that an ordinary failure does not leave an unintended association or orphaned newly acquired file. Revalidate the acquisition plan and original document before applying changes.
+
+Reuse identical destination files and reject different-content collisions. Do not delete an existing image file merely because the representative image association changes.
+
+Interactive repair applies per-entry transactions. Batch confirmation does not imply an all-or-nothing transaction across entries.
+
 ## Resource architecture
 
 ### Model and identity
@@ -85,7 +248,15 @@ IDs are unique across recognized collections in one entry; allocate maximum plus
 
 Keep original files beside the host QMD. Use project-root Git-ignored `studio.toml` with tracked example; named sources resolve explicit directories or Linux XDG directories, configured aliases before built-in aliases. Explicit paths are supported; relative paths resolve against repository root. Do not create or change XDG directories. Source determines initial directory, not type; extension classification is configurable, additive and case-insensitive with generic fallback. Validate malformed configuration and selected sources.
 
-Use native Windows OpenFileDialog from WSL via PowerShell 7 (`pwsh.exe`, STA); Python validates paths and owns copying and association. Multiple selection for collections, single image-classified file for scalar Quarto `image`. Select one numeric entry or new entry, optionally choose collection. Successful selection authorizes acquisition without apply; cancellation or empty selection changes nothing. Append records with ID, filename, filename-stem title and type; create missing/null collections. Scalar image replacement requires explicit overwrite and retains old file. No general scalar editor or collection replacement.
+Use native Windows OpenFileDialog from WSL via PowerShell 7 (`pwsh.exe`, STA); Python validates paths and owns copying and association. Multiple selection for collections, single image-classified file for scalar Quarto `image`.
+
+Explicit acquisition selects one numeric entry or new entry, optionally choosing a collection. Successful selection for an existing entry authorizes acquisition without apply; cancellation or empty selection changes nothing. New-entry acquisition remains subject to creation confirmation.
+
+Append records with ID, filename, filename-stem title and type; create missing/null collections. Scalar image replacement requires explicit overwrite authorization or confirmed interactive repair and retains the old file.
+
+Policy-aware creation and interactive repair may use the configured camera source to acquire a representative image without a separate explicit acquisition command.
+
+No unrestricted scalar acquisition editor or collection replacement.
 
 ### External acquisition
 
@@ -93,7 +264,7 @@ Accept one HTTP(S) URL per invocation for an existing numeric or new entry, opti
 
 Repeatable string `--property key=value` splits at first equals; reject blank or malformed keys and duplicates. Protect id, filename, url, provider and provider-id; allow nonempty type override and validate id-name. No implicit YAML/JSON conversion. Requirements in `[resource.required]` use provider-specific list, otherwise effective type list, otherwise default; no merging. Absent configuration defaults to title; explicit empty list is valid. Derived and explicit nonblank values satisfy requirements; prompt for missing author values in order and reject blank responses. Unavailable protected requirements are errors (including filename before download and unallocated id). Requirements are acquisition-only, not retroactive validity rules. Keep local behavior independent.
 
-Validate entry and collection and detect duplicates before prompts. Preserve duplicate metadata, document bytes and cache. Reject combinations with local source, overwrite, scalar image selection and unrelated maintenance actions. Collect prompts before mutation. No generated embed HTML or redundant embed URLs.
+Validate entry and collection and detect duplicates before acquisition-specific prompts. Preserve duplicate metadata, document bytes and cache. Reject combinations with local source, overwrite, scalar image selection and unrelated maintenance actions. Collect acquisition prompts before committing the resource association. No generated embed HTML or redundant embed URLs.
 
 ### Direct remote raster images
 
@@ -103,9 +274,111 @@ Explicit image acquisition is the network exception. Recognize safe decoded base
 
 Validate all selected destinations before mutation; reject unsafe paths, reserved destinations, symlink escapes and different-content collisions. Reuse identical destination bytes; never modify sources or silently replace physical files. Repeated associations are no-ops. Stage independent bytes and publish without overwriting existing files. Use round-trip YAML editing, detect intervening QMD changes and replace atomically. Recover only newly created files whose identity can be verified; report incomplete recovery. Exclusive access and ordinary failure cleanup, not crash recovery or locking, are the contract. Preserve narrative bytes; unchanged documents remain byte-identical. New-entry acquisition stages the complete folder before rename. Preserve listing cache. No implicit deletion, render, commit or publication.
 
-### Resource presentation
+## Notebook presentation
 
-Consumption is independent of acquisition. Direct Markdown and native Quarto references remain valid. Optional small Python helpers may read originating local YAML, look up actual numeric or named IDs and emit Markdown for lists, tables, local media and external links. Reuse shared Notebook queries for related entries; no parallel selector language. Reconstruct provider embeds from stored properties where supported, with fallback links; verify actual browser compatibility. Browser playback may require network access, but rendering does not harvest remote metadata. Verify asset inclusion and native downloads; association alone does not prove publication. No mandatory shortcode, generated QMD body or general template engine.
+### Native template architecture
+
+Presentation is optional and independent of acquisition and metadata maintenance. Direct Markdown and native Quarto references remain valid.
+
+Maintain a shared native presentation template at `notebook/_template.qmd`. Groups may expose it through group-local `_template.qmd` paths. Entries explicitly include the appropriate template.
+
+Use ordinary QMD, Markdown, native HTML and small Python helpers. Keep presentation logic close to its visible document structure.
+
+The template contains an initialization cell followed by independent presentation cells. Initialization establishes the originating document, reads local metadata, resolves presentation settings and prepares shared values needed by subsequent sections.
+
+Presentation cells consume that shared context and emit their own output. Their physical order in the template determines document presentation order.
+
+Do not introduce a generalized document renderer, section registry, document layout engine or mandatory context framework. Add reusable helpers where repetition or independent testing warrants them.
+
+Authors may omit the template, combine it with narrative or expand it for local customization.
+
+### Presentation configuration
+
+Keep presentation settings distinct from metadata policy and resource acquisition configuration.
+
+Native Quarto configuration continues to control document rendering, navigation, title blocks, listings and inherited metadata.
+
+Studio-specific presentation settings may be resolved from project configuration, ancestor `_metadata.yml` files and local entry metadata. More specific settings override applicable inherited settings.
+
+Use the `studio-presentation` namespace for optional Studio presentation controls.
+
+Support three presentation modes:
+
+| Mode | Purpose |
+| --- | --- |
+| `normal` | Ordinary presentation using applicable category, availability and section settings |
+| `all` | Display applicable available sections without ordinary category restrictions |
+| `diagnostic` | Inspect presentation sections and resource availability, including missing content |
+
+Presentation modes affect output, not authored metadata or resource validity.
+
+Do not treat inherited Quarto metadata as equivalent to local authored resource metadata.
+
+### Material transformation
+
+Material transformation presents a relationship between before and after states using named supporting images.
+
+Use resource `id-name` values `before` and `after` to identify the intended images. These names express authored roles, not list positions or filenames.
+
+Normal presentation may enable this section for Creation entries. Resolve the named images from actual stored resource metadata and available locators.
+
+Do not infer a transformation from unrelated images, timestamps or filename order. Report ambiguous named resources rather than silently choosing one.
+
+When a transformation is presented, exclude its participating images from the supporting image gallery to avoid redundant presentation.
+
+Determine transformation participation independently of the physical order of the transformation and gallery cells.
+
+### Supporting images
+
+Present available supporting image resources from `studio-resources`.
+
+Use local resource locators where available and appropriate external locators where supported. Preserve authored titles and other useful descriptive metadata.
+
+Arrange images using configurable presentation layout and native HTML/CSS or Markdown. Gallery presentation does not require a separate generated asset collection.
+
+Avoid duplication of images already participating in the material transformation section.
+
+Representative image metadata and supporting image resources remain distinct authoring concepts.
+
+### Project files
+
+Present available associated project files through appropriate local links or download references.
+
+Native fabrication projects are saved configurations, not evidence that a process was executed successfully.
+
+Do not inspect, import, synchronize or modify native project files as a side effect of presentation.
+
+Verify actual asset inclusion and download behavior separately from resource association.
+
+### Video resources
+
+Present local video resources using appropriate browser media controls and fallback links.
+
+Present external video resources using stored external references. Provider-specific embedding may be introduced where justified and verified, with fallback links.
+
+Do not harvest remote metadata, download videos or generate persistent embed markup during rendering.
+
+Browser playback and provider embedding may require network access. Distinguish successful rendering from successful playback.
+
+### Additional presentation
+
+Optional small Python helpers may read originating local YAML, look up actual numeric or named resource IDs and emit Markdown for lists, tables, local media and external links.
+
+Reuse shared Notebook queries for related entries where useful. Do not introduce a parallel selector language.
+
+Develop additional sections and thematic views from demonstrated content needs rather than speculative document classes.
+
+### Presentation integrity
+
+Rendering consumes stored metadata and authorized resources without modifying authored QMD, resource files or acquisition configuration.
+
+Preserve native Quarto headings, table of contents, listings, links and asset handling.
+
+Resource association alone does not establish renderability, publication permission or successful asset inclusion.
+
+Verify narrative, structured and hybrid rendering. Verify actual execution context, generated HTML, local assets and browser behavior where applicable.
+
+No mandatory shortcode, generated QMD body, general template engine or render-time metadata harvesting.
 
 ## Native fabrication integration
 
@@ -125,4 +398,12 @@ Working collections may be external. Only explicitly authorized content enters p
 
 ## Software boundaries and integrity
 
-Keep discovery/query, configuration, external interfaces, planning, metadata editing, filesystem application and CLI orchestration separable. Prefer typed functions and existing dependencies. Native extraction remains read-only. Reject duplicate YAML keys; preserve unknown fields and authored bytes where unchanged. Atomic per-document replacement is not a batch transaction or durability guarantee. Preserve regression evidence independently of curated Notebook content. Testing and delivery practices are specified in PROMPTS; implementation progress and known coverage gaps belong in CHANGEPLAN.
+Keep discovery/query, configuration, external interfaces, policy resolution, audit, planning, metadata editing, filesystem application, presentation and CLI orchestration separable.
+
+Prefer typed functions and existing dependencies. Native extraction remains read-only. Reject duplicate YAML keys; preserve unknown fields and authored bytes where unchanged.
+
+Atomic per-document replacement is not a batch transaction or durability guarantee. Interactive authorization does not replace validation, collision checking or ordinary failure recovery.
+
+Keep source editing independent of rendering. Do not perform implicit import, synchronization, publication or evidence review.
+
+Preserve regression evidence independently of curated Notebook content. Testing and delivery practices are specified in PROMPTS; implementation progress and known coverage gaps belong in CHANGEPLAN.

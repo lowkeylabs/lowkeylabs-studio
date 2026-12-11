@@ -1,9 +1,6 @@
 ---
-title: prompt
-author: lowkeylabs
-description: prompt
-categories: [prompt]
-#image:
+{}
 ---
 
 {{< include ../_template.qmd >}}
+

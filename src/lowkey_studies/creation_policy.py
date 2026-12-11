@@ -101,6 +101,8 @@ def create_interactive(
                 show(str(exc))
 
     def populate(source: bytes) -> bytes:
+        summary: list[str] = []
+
         def edit(metadata: dict[str, object]) -> None:
             nonlocal image, final_title
             if explicit_image is not None and name:
@@ -165,7 +167,7 @@ def create_interactive(
                                 show(f"Proposed image: {image}")
                                 break
                             show("Select exactly one supported image")
-            #
+
             title = metadata.get("title")
             if not isinstance(title, str) or not title.strip():
                 raise ValueError("Title is required")
@@ -182,7 +184,6 @@ def create_interactive(
                     metadata["image-alt"] = prompt("image-alt")
             elif not has_image and metadata.get("image-alt") == "prompt":
                 metadata.pop("image-alt")
-            #
             raw = metadata.get("categories")
             names = (
                 (raw,)
@@ -207,6 +208,33 @@ def create_interactive(
             if not isinstance(title, str) or not title.strip():
                 raise ValueError("Title is required")
             final_title = title
+            summary.extend(
+                (
+                    f"Title: {title}",
+                    f"Date: {metadata.get('date') or 'Not set'}",
+                    f"Author: {metadata.get('author') or 'Not set'}",
+                    "Categories: " + (", ".join(names) or "Not set"),
+                )
+            )
+            selected_image = explicit_image or image
+            representative = (
+                selected_image.name if selected_image else metadata.get("image")
+            )
+            summary.append(f"Image: {representative or 'None'}")
+            existing = metadata.get(DEFAULT_COLLECTION)
+            count = (
+                len(cast(list[object], existing)) if isinstance(existing, list) else 0
+            )
+            if explicit_image is not None:
+                records = plan_resources(
+                    metadata,
+                    (explicit_image.name,),
+                    load_config(notebook_root.parent),
+                )
+                count += len(records)
+            summary.append(f"Resources: {count} in Studio collection")
+            if prepare_entry is not None and explicit_image is None:
+                summary.append("Additional resource acquisition pending confirmation")
 
         proposed = edit_frontmatter(source, edit)
         proposed_destination = destination
@@ -216,8 +244,10 @@ def create_interactive(
             )
             if proposed_destination.exists() or proposed_destination.is_symlink():
                 raise FileExistsError(proposed_destination)
-        show(f"Proposed entry: {proposed_destination}")
-        show(proposed.decode("utf-8-sig"))
+        show("Proposed Notebook entry")
+        for line in summary:
+            show(line)
+        show(f"Location: {proposed_destination}")
         decision = ask("Create or cancel [create]: ").strip().lower()
         if decision not in {"", "create"}:
             show("Creation cancelled.")

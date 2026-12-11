@@ -47,13 +47,15 @@ author = "lowkeylabs"
 # Only prompt for these fields during --new if no value is available.
 # A supplied name (lks --new "Name") supplies title, so it is not prompted.
 # With the default list, the remaining interaction is:
+#   Categories (comma-separated names or IDs):
 #   Get image? [Y/n]:
 #   Create or cancel [create]:
 # To prompt for optional metadata at creation, explicitly add it here, e.g.
 # prompt-fields = ["title", "categories", "description"]
-# The image decision is always handled by the separate Get image? prompt.
+# Explicit --source with --select=image selects the image before metadata prompts.
+# Otherwise the image decision is handled by the separate Get image? prompt.
 [metadata.creation]
-prompt-fields = ["title"]
+prompt-fields = ["title", "categories"]
 
 [metadata.creation.defaults]
 date = "today"

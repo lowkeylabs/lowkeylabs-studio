@@ -31,7 +31,7 @@ def test_new_resource(
     args = ["--repository-root", str(tmp_path), "--new", "Crystal", "--source=./camera"]
     if mode == "image":
         args.append("--select=image")
-    answers = "Crystal photo\ncreate\n" if mode == "image" else "n\ncreate\n"
+    answers = "create\n" if mode == "image" else "n\ncreate\n"
     result = CliRunner().invoke(cli_module.cli, args, input=answers)
     entry = notes / "crystal"
     if mode in {"cancel", "invalid"}:
@@ -44,6 +44,10 @@ def test_new_resource(
         assert metadata["title"] == "Crystal"
         if mode == "image":
             assert metadata["image"] == photo.name
+            assert metadata["image-alt"] == "Crystal"
+            assert metadata["studio-resources"] == [
+                {"id": 1, "filename": photo.name, "title": "Crystal", "type": "image"}
+            ]
         else:
             assert "studio-resources" in metadata
     assert photo.read_bytes() == b"original"

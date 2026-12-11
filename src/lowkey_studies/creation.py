@@ -32,6 +32,7 @@ def create_note(
     now: datetime | None = None,
     populate: Callable[[bytes], bytes] | None = None,
     prepare_entry: Callable[[Path], None] | None = None,
+    resolved_name: Callable[[], str] | None = None,
 ) -> Path:
     """Create from a validated template, optionally populating it before writing."""
     notes = checked_directory(checked_directory(notebook_root) / "notes")
@@ -60,10 +61,14 @@ def create_note(
     ):
         raise ValueError("Creation template requires a YAML mapping with string keys")
     destination = notes / note_folder(name, now=now)
-    if destination.exists() or destination.is_symlink():
+    if resolved_name is None and (destination.exists() or destination.is_symlink()):
         raise FileExistsError(destination)
     if populate is not None:
         source = populate(source)
+    if resolved_name is not None:
+        destination = notes / note_folder(resolved_name(), now=now)
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError(destination)
     if prepare_entry is not None:
         # Stage privately beside the final entry; publish only after validation.
         with TemporaryDirectory(dir=notes, prefix=".lks-new-") as temporary:

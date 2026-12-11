@@ -12,8 +12,10 @@ from lowkey_studies.categories import list_categories
 from lowkey_studies.config_loader import classify, load_config, resolve_source
 from lowkey_studies.creation import create_note, note_folder
 from lowkey_studies.frontmatter import edit_frontmatter
+from lowkey_studies.image_capture import image_hints
 from lowkey_studies.metadata_policy import load_metadata_policy, resolve_expectations
 from lowkey_studies.metadata_repair import EDITABLE_FIELDS, parse_answer
+from lowkey_studies.resource_metadata import DEFAULT_COLLECTION, plan_resources
 from lowkey_studies.resource_transaction import acquire_resources
 from lowkey_studies.windows_dialog import select_files
 
@@ -42,6 +44,16 @@ def create_interactive(
         defaults["title"] = name
     destination = notebook_root / "notes" / note_folder(name, now=now)
     image: Path | None = None
+    final_title = ""
+    if explicit_image is not None:
+        config = load_config(notebook_root.parent)
+        if classify(config, explicit_image) != "image":
+            raise ValueError(f"Invalid image filename: {explicit_image.name}")
+        hint, captured_date = image_hints(explicit_image)
+        if hint and not name:
+            defaults["title"] = hint
+        defaults["date"] = captured_date or now.date().isoformat()
+        show(f"Proposed image: {explicit_image}")
 
     def categories() -> list[str]:
         inventory = list_categories(notebook_root)
@@ -90,7 +102,9 @@ def create_interactive(
 
     def populate(source: bytes) -> bytes:
         def edit(metadata: dict[str, object]) -> None:
-            nonlocal image
+            nonlocal image, final_title
+            if explicit_image is not None and name:
+                metadata["title"] = name
             handled: set[str] = set()
             # Prompt markers are explicit directions from the authored template.
             # A named --new supplies the title without another question.
@@ -130,9 +144,7 @@ def create_interactive(
 
             if metadata.get("image") == "prompt":
                 metadata.pop("image")
-            if explicit_image is not None:
-                show(f"Proposed image: {explicit_image}")
-            elif not metadata.get("image"):
+            if explicit_image is None and not metadata.get("image"):
                 answer = ask("Get image? [Y/n]: ").strip().casefold()
                 if answer not in {"n", "no"}:
                     config = load_config(notebook_root.parent)
@@ -153,14 +165,24 @@ def create_interactive(
                                 show(f"Proposed image: {image}")
                                 break
                             show("Select exactly one supported image")
+            #
+            title = metadata.get("title")
+            if not isinstance(title, str) or not title.strip():
+                raise ValueError("Title is required")
 
             has_image = bool(image or explicit_image or metadata.get("image"))
-            # Do not ask for alt text if no image was obtained. An image always
-            # needs author-supplied alt text; it is not generated from a file name.
+            # Explicit image-first capture defaults alt text to the resolved title.
+            # Ordinary capture retains its existing alt-text prompt.
             if has_image and metadata.get("image-alt") in (None, "", "prompt"):
-                metadata["image-alt"] = prompt("image-alt")
+                if explicit_image is not None and metadata.get("image-alt") != "prompt":
+                    metadata["image-alt"] = title
+                else:
+                    if explicit_image is not None:
+                        defaults["image-alt"] = title
+                    metadata["image-alt"] = prompt("image-alt")
             elif not has_image and metadata.get("image-alt") == "prompt":
                 metadata.pop("image-alt")
+            #
             raw = metadata.get("categories")
             names = (
                 (raw,)
@@ -184,9 +206,17 @@ def create_interactive(
             title = metadata.get("title")
             if not isinstance(title, str) or not title.strip():
                 raise ValueError("Title is required")
+            final_title = title
 
         proposed = edit_frontmatter(source, edit)
-        show(f"Proposed entry: {destination}")
+        proposed_destination = destination
+        if explicit_image is not None:
+            proposed_destination = destination.parent / note_folder(
+                final_title, now=now
+            )
+            if proposed_destination.exists() or proposed_destination.is_symlink():
+                raise FileExistsError(proposed_destination)
+        show(f"Proposed entry: {proposed_destination}")
         show(proposed.decode("utf-8-sig"))
         decision = ask("Create or cancel [create]: ").strip().lower()
         if decision not in {"", "create"}:
@@ -201,7 +231,32 @@ def create_interactive(
             )
         if prepare_entry is not None:
             prepare_entry(staged)
+        if explicit_image is not None:
+            document = staged / "index.qmd"
+            config = load_config(notebook_root.parent)
+            if prepare_entry is None:
+                acquire_resources(staged, (explicit_image,), config, collection="image")
+
+            selected_filename = explicit_image.name
+
+            def associate(metadata: dict[str, object]) -> None:
+                filename = metadata.get("image")
+                if filename != selected_filename:
+                    raise ValueError("Selected image was not associated")
+                records = plan_resources(metadata, (selected_filename,), config)
+                if records:
+                    records[0]["title"] = final_title
+                    existing = metadata.get(DEFAULT_COLLECTION)
+                    items = cast(list[object], existing) if existing is not None else []
+                    metadata[DEFAULT_COLLECTION] = [*items, *records]
+
+            document.write_bytes(edit_frontmatter(document.read_bytes(), associate))
 
     return create_note(
-        notebook_root, name, now=now, populate=populate, prepare_entry=prepare
+        notebook_root,
+        name,
+        now=now,
+        populate=populate,
+        prepare_entry=prepare,
+        resolved_name=(lambda: final_title) if explicit_image is not None else None,
     )

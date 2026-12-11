@@ -1,0 +1,15 @@
+---
+title: "Acrylic bitmap"
+author: "lowkeylabs"
+date: "2026-12-11"
+image-alt: "Acrylic bitmap"
+image: "acrylic-bitmap.jpg"
+studio-resources:
+  - id: 1
+    filename: acrylic-bitmap.jpg
+    title: Acrylic bitmap
+    type: image
+---
+
+{{< include ../_template.qmd >}}
+

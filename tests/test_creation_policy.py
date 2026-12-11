@@ -121,29 +121,25 @@ def test_image_yes_without_camera_is_nonfatal(tmp_path: Path) -> None:
     assert any("Image selection unavailable" in m for m in messages)
 
 
-def test_explicit_image_does_not_offer_second_dialog(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_explicit_image_does_not_offer_second_dialog(tmp_path: Path) -> None:
     notebook = _template(tmp_path)
     image = tmp_path / "selected.jpg"
     image.write_bytes(b"test image")
     questions: list[str] = []
-    answers = iter(["Photograph", ""])
+    answers = iter([""])
 
     def ask(question: str) -> str:
         questions.append(question)
         return next(answers)
 
-    # Explicit-image acquisition itself is handled by the caller's staged
-    # resource transaction; this test isolates the interaction contract.
     document = create_interactive(
         notebook,
         "Copper",
         now=NOW,
         ask=ask,
         explicit_image=image,
-        prepare_entry=lambda staged: None,
     )
     assert document.exists()
     assert "Get image? [Y/n]: " not in questions
-    assert any("Image-alt" in question for question in questions)
+    assert questions == ["Create or cancel [create]: "]
+    assert read_frontmatter(document)["image-alt"] == "Copper"

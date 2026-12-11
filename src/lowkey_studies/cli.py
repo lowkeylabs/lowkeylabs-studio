@@ -13,6 +13,7 @@ from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
 from lowkey_studies.cli_audit import run_audit
 from lowkey_studies.cli_normalize import run_normalize
+from lowkey_studies.cli_repair import run_repair
 from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.config_loader import load_config, resolve_source
 from lowkey_studies.discovery import NOTEBOOK_ROOT
@@ -53,6 +54,7 @@ class NotebookGroup(click.Group):
 @click.group(cls=NotebookGroup, invoke_without_command=True)
 @click.option("--audit", is_flag=True, help="Audit selected metadata.")
 @click.option("--normalize", is_flag=True, help="Normalize selected metadata.")
+@click.option("--repair", is_flag=True, help="Interactively repair selected metadata.")
 @click.option("--ids", hidden=True)
 @click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
 @click.option(
@@ -94,6 +96,7 @@ def cli(
     ctx: click.Context,
     audit: bool,
     normalize: bool,
+    repair: bool,
     repository_root: Path,
     ids: str | None,
     expressions: tuple[str, ...],
@@ -112,6 +115,26 @@ def cli(
     properties: tuple[str, ...],
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if repair:
+        if (
+            audit
+            or normalize
+            or categories is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or new_name is not None
+            or source is not None
+            or collection is not None
+            or overwrite
+            or url is not None
+            or properties
+            or ctx.invoked_subcommand is not None
+        ):
+            raise click.UsageError("--repair cannot be combined with other actions.")
+        run_repair(repository_root, ids, entry, expressions, apply)
+        return
     if normalize:
         if (
             audit

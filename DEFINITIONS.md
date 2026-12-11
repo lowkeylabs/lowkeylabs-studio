@@ -6,13 +6,17 @@
 
 **Notebook:** the evolving collection of independent entries and its public Quarto catalog at `notebook/index.qmd`.
 
-**Notebook entry:** A regular `index.qmd` at any depth below `notebook/` and its optional colocated resources. The root landing page and templates are excluded; symbolic links are not followed.
+**Notebook entry:** a regular `index.qmd` at any depth below `notebook/` and its optional colocated resources. The root landing page and templates are excluded; symbolic links are not followed.
 
 **Group:** an optional organizational folder, for example: `notes` (default capture), `equipment` (infrastructure), `examples` (external work), `fabrications` (local work), or `studies` (inquiry). Not a schema, lifecycle or evidence status.
 
-**Capture:** create a minimal entry in notes, without requiring assets or classification.
+**Capture:** creation of a minimal Notebook entry, without requiring complete editorial metadata, supporting assets or classification.
 
-**Policy-aware capture:** interactive entry creation using a creation template, applicable metadata expectations, configured defaults and author input.
+**Policy-aware capture:** interactive entry creation using a creation template, explicitly configured creation prompts, applicable metadata defaults and author input. Editorial expectations are advisory during capture and do not determine the creation questionnaire.
+
+**Minimal capture:** initial entry creation with only the information necessary to establish a useful entry. Additional metadata and resources may be supplied later.
+
+**Progressive enrichment:** deliberate development of an existing Notebook entry through manual editing or successive acquisition, audit, repair, normalization and curation operations. Does not imply formal lifecycle states or mandatory completion thresholds.
 
 **Curation:** explicitly move a complete entry folder, preserving authored content and local assets. Review collisions, URLs, inbound links and inherited presentation.
 
@@ -40,9 +44,11 @@
 
 **Category preview:** proposed document bytes and potential reference hints, without writes.
 
-**Creation template:** `notebook/notes/_index.qmd`, copied once by LKS. Supplies initial document structure, explicit metadata values, supported prompt markers and body content. Distinct from a presentation template.
+**Creation template:** `notebook/notes/_index.qmd`, copied once by LKS. Supplies initial document structure, explicit metadata values, supported prompt markers and body content. Distinct from a presentation template and not a mandatory metadata schema.
 
-**Prompt marker:** a template value indicating that author input should be collected during creation.
+**Prompt marker:** an explicit template value indicating that author input should be collected during creation. Supported forms include scalar `prompt` and the category-list marker `[prompt]`. Independent of editorial expectations and configured creation prompt fields.
+
+**Literal template value:** an explicitly authored metadata value in the creation template, rather than a prompt marker. Takes precedence over applicable metadata defaults.
 
 **Study:** deliberate inquiry; also a historical generic software term for Notebook entries. Retain existing package and CLI identifiers.
 
@@ -90,25 +96,39 @@
 
 ## Metadata policy and maintenance
 
-**Metadata policy:** configurable authoring expectations, defaults and preferred representation. Not a mandatory document schema, publication gate or evidence-quality model.
+**Metadata policy:** configurable editorial expectations, creation interaction preferences, metadata defaults and preferred representation. Not a mandatory document schema, publication gate or evidence-quality model.
 
-**Metadata expectation:** an applicable expectation that an entry contain particular metadata or named resources.
+**Editorial expectation:** an authoring expectation concerning the presence of particular metadata or named resources. Used to guide audit and repair, independently of the creation questionnaire.
 
-**Required expectation:** a policy expectation whose absence warrants a required-field finding. Does not necessarily prohibit creation or rendering.
+**Metadata expectation:** an applicable editorial expectation that an entry contain particular metadata or named resources.
 
-**Recommended expectation:** a policy expectation whose absence warrants an advisory finding.
+**Required expectation:** a policy expectation whose absence warrants a required-field finding. Does not itself establish a mandatory creation prompt or prohibit capture, rendering or publication.
+
+**Recommended expectation:** a policy expectation whose absence warrants an advisory finding. Does not itself establish a creation prompt.
 
 **Category-specific expectation:** metadata or named resource expectation associated with an authored category rather than a group location.
 
-**Named image expectation:** policy expectation for an image resource with a particular author-defined `id-name`, such as `before` or `after`.
+**Named image expectation:** policy expectation for an image resource with a particular author-defined `id-name`, such as `before` or `after`. Does not imply automatic image acquisition.
+
+**Creation questionnaire:** the explicitly configured set of metadata fields eligible for interactive prompting during entry creation, supplemented by supported template prompt markers. Independent of required, recommended and category-specific editorial expectations.
+
+**Creation prompt field:** a metadata field explicitly identified in `metadata.creation.prompt-fields` for creation-time interaction. The built-in list contains only `title`. Literal template values and explicitly supplied creation values may satisfy the corresponding prompt.
 
 **Metadata default:** configured value available to supplement absent metadata where applicable.
 
-**Creation default:** value intended for use during entry creation, potentially dependent on creation context, such as the current local date.
+**General metadata default:** stable authoring value configured under `metadata.defaults`, such as author. May apply during creation and supported normalization operations.
+
+**Creation default:** value intended for use during entry creation, configured under `metadata.creation.defaults`. May depend on creation context, such as the current local date. Takes precedence over a general metadata default for the same field during creation.
+
+**Silent default:** an applicable metadata default inserted without requiring author interaction. Distinct from a value offered during an explicitly requested prompt.
+
+**Default precedence:** ordering used to resolve competing metadata values. Literal template values take precedence over policy defaults; creation-specific defaults take precedence over general defaults during creation. Explicit author input determines the value of an interactively prompted field.
+
+**Current-date default:** creation-specific `date` default represented by the configuration value `today` and resolved to the current local date during creation. Not a retrospective normalization instruction.
 
 **Field ordering:** preferred sequence of metadata keys or resource mapping keys. A representation convention rather than a semantic requirement.
 
-**Policy resolution:** determination of applicable expectations and defaults using configured policy and entry categories.
+**Policy resolution:** determination of applicable editorial expectations, creation prompt fields, defaults and representation preferences from configured policy and relevant entry metadata.
 
 **Audit:** read-only examination of selected entries against applicable metadata expectations and supported validity checks.
 
@@ -156,6 +176,8 @@
 
 **Interactive confirmation:** final author decision after reviewing proposed creation or repair changes. Acceptance is the default; explicit cancellation remains available.
 
+**Creation confirmation:** final interactive authorization to create a proposed Notebook entry. Distinct from authorization to open an image-selection dialog and from successful completion of staged resource acquisition.
+
 **Cancellation:** decision not to execute a proposed operation. Distinct from skipping an individual prompt or resource selection.
 
 **No-op:** operation that produces no changes because the requested state is already established or no applicable changes are proposed.
@@ -190,11 +212,15 @@
 
 **Resource source:** configured directory, XDG directory or explicit path.
 
-**Studio configuration:** local project-root `studio.toml`, distinct from Quarto metadata. May configure resource sources, extension classification, acquisition requirements and metadata policy.
+**Studio configuration:** local project-root `studio.toml`, distinct from Quarto metadata. May configure resource sources, extension classification, acquisition requirements, editorial expectations, creation prompts, metadata defaults and normalization preferences.
 
 **Camera source:** configured acquisition source used for selecting photographs or representative images. A directory alias, not a required physical camera connection.
 
-**Acquisition requirements:** configured author properties collected during acquisition, distinct from general resource validity and metadata policy.
+**Representative image acquisition:** selection and safe association of a supported image with the native Quarto `image` field. Distinct from acquisition into a supporting resource collection.
+
+**Optional image acquisition:** creation-time offer to acquire a representative image when one has not otherwise been supplied. The `Get image? [Y/n]:` decision precedes native file selection. Declining or cancelling image selection does not itself cancel entry creation.
+
+**Acquisition requirements:** configured author properties collected during acquisition, distinct from general resource validity, editorial expectations and creation prompt fields.
 
 **Provider identity:** offline-derived service and provider-specific identifier, with subtype where needed.
 
@@ -208,7 +234,7 @@
 
 **Acquisition transaction:** coordinated validation, file acquisition and metadata persistence with ordinary failure recovery.
 
-**Staged note creation:** prepare a complete entry before final folder rename.
+**Staged note creation:** preparation of a complete entry, including applicable resource acquisition and metadata associations, before final folder rename.
 
 **Identical-file reuse:** association with an existing destination file whose bytes match the intended source, without replacing that file.
 

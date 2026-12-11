@@ -8,7 +8,7 @@ lowkeylabs Studio integrates digital fabrication, materials research, artistic p
 - Prefer native Quarto and small reusable Python functions to a CMS, registry, database or generalized engine.
 - Preserve human authorship, original evidence, uncertainty and failures. Publication and evidence review are explicit human decisions.
 - Separate capture, curation, metadata maintenance, presentation, native extraction, synchronization and publication. Automate demonstrated needs, not speculative workflows.
-- Keep architectural contracts in this document, terminology in DEFINITIONS, collaboration practices in PROMPTS, practical orientation in README and development status in CHANGEPLAN. Build and publication do not require an LLM.
+- Keep architectural contracts in this document, terminology in DEFINITIONS, collaboration practices in PROMPTS, practical orientation and command examples in README and development status in CHANGEPLAN. Build and publication do not require an LLM.
 
 ## Notebook information architecture
 
@@ -115,23 +115,101 @@ Reject incompatible actions and unsupported parameters rather than silently igno
 
 ### Capture
 
-Create notes in `notebook/notes/` from `_index.qmd`, a creation template distinct from a render-time include. An optional name supplies slug and default title; otherwise use a timestamp-based folder name.
+Create notes in `notebook/notes/` from `_index.qmd`, a creation template distinct from a render-time include. An optional name supplies the folder slug and default title; otherwise use a timestamp-based folder name.
 
-The creation template owns initial document structure, explicit authored values and body content. Resolve supported top-level prompt markers before creation. Metadata policy supplements the template with expectations and defaults rather than replacing it.
+Capture is deliberately lightweight. Authors may return to an entry through successive LKS invocations to acquire resources, enrich metadata, repair deficiencies, normalize representation and curate the entry. Do not require complete editorial metadata during initial creation.
 
-Collect title and categories early enough to determine applicable category-specific expectations. Accept category IDs or names and new names. Preserve existing category spelling where appropriate and deduplicate selected categories case-insensitively.
+#### Creation template
 
-Offer applicable metadata fields using template values, configured defaults and author input. Explicit template values take precedence over policy defaults. Evaluate a current-date creation default once per creation operation. Allow the author to override prompted defaults.
+The creation template owns initial document structure, explicit authored metadata values and body content. It may contain empty front matter and an optional presentation include.
 
-Offer optional representative image selection through the configured camera source when an image is not otherwise supplied. An explicit image acquisition request should not cause a second image-selection dialog. Collect image alternative text when appropriate.
+Preserve literal template values and authored body content. Resolve supported top-level prompt markers as explicit authoring instructions. A scalar `prompt` marker requests author input; `[prompt]` supports category selection. Reject unsupported list-valued prompt markers rather than silently interpreting them.
 
-Report unmet metadata expectations. Require a nonempty title; other metadata expectations are advisory and do not prevent lightweight capture.
+The creation template is not a metadata schema. Metadata policy supplements the template rather than replacing it.
 
-Present the proposed entry destination and metadata before final creation confirmation. The default confirmation is Create. Explicit cancellation leaves no new entry. Preserve template body and unrelated fields, reject destination collisions and stage new entries with acquired resources before final directory rename.
+#### Creation prompts
+
+Configure the creation questionnaire independently of editorial expectations through `[metadata.creation].prompt-fields`.
+
+The default questionnaire contains only `title`. A name supplied during creation satisfies the title prompt unless the template already supplies a literal title. Unnamed creation requires a nonempty title.
+
+Additional metadata questions arise only from explicitly configured creation prompt fields or supported template prompt markers. Do not derive creation questions from required, recommended or category-specific editorial expectations.
+
+When categories are requested, accept existing category IDs or names and new category names. Preserve existing category spelling where appropriate and deduplicate selected categories case-insensitively.
+
+Image acquisition, image alternative text and structured resource acquisition are managed separately from the general creation questionnaire.
+
+#### Creation defaults
+
+Apply general and creation-specific metadata defaults silently to otherwise absent or empty fields. Creation-specific defaults take precedence over general defaults.
+
+Literal template values take precedence over configured defaults. Explicit author input takes precedence over suggested defaults.
+
+When an explicitly prompted field has a configured default, offer that default where appropriate. Evaluate the special current-date default once per creation operation.
+
+The built-in policy supplies `lowkeylabs` as the default author and the current local date as the creation date. Authors may override these through configuration, template values or subsequent metadata repair.
+
+Defaults do not authorize the invention of descriptions, classifications, observations, research outcomes or evidence.
+
+#### Representative image acquisition
+
+When a representative image has not otherwise been supplied, offer optional acquisition using:
+
+`Get image? [Y/n]:`
+
+An affirmative response, including the default response, authorizes opening the native file-selection dialog using the configured camera source. A negative response skips image acquisition without opening the dialog.
+
+An explicitly supplied representative image or literal template image suppresses the optional image-selection question.
+
+If the camera source is unavailable, report the limitation and permit creation without an image. Cancelling image selection does not cancel entry creation.
+
+Accept exactly one supported image for the representative image association. Request meaningful alternative text when an image is supplied and alternative text is absent or explicitly marked for prompting. Do not request image alternative text when no representative image is available.
+
+Representative image acquisition remains subject to resource validation, collision protection and staged publication.
+
+#### Editorial expectations
+
+Evaluate applicable editorial expectations using the proposed metadata, including any supplied categories.
+
+Report unmet required metadata expectations as opportunities for subsequent enrichment. Report applicable named image expectations without automatically acquiring those images.
+
+A nonempty title is required for interactive creation. Other editorial expectations remain advisory during capture.
+
+Missing descriptions, categories, abstracts, representative images or supporting resources do not prevent creation of a useful initial note.
+
+#### Creation authorization and integrity
+
+Present the proposed entry destination and metadata before final creation confirmation:
+
+`Create or cancel [create]:`
+
+The default confirmation is acceptance. Explicit cancellation leaves no new entry.
+
+Preserve template body content and unrelated metadata. Reject destination collisions and stage the new entry with acquired resources before final directory rename.
 
 Resource-specific acquisition requirements may be collected during staged preparation. Distinguish final creation authorization from successful completion of subsequent acquisition and validation.
 
 Do not require native projects, representative images, complete research metadata or presentation templates for capture.
+
+#### Progressive enrichment
+
+An entry remains an ordinary editable QMD document throughout its development.
+
+Authors may enrich entries through manual editing or successive LKS operations:
+
+- Acquire representative images and supporting resources.
+- Audit metadata against applicable editorial expectations.
+- Repair metadata through explicit assignments or interactive author input.
+- Normalize metadata representation.
+- Curate complete entry folders into appropriate Notebook groups.
+
+Each operation retains its own selection, validation and authorization semantics.
+
+Creation does not establish a persistent editing session or implicit selection scope. Subsequent operations identify their target entries through supported selection mechanisms.
+
+Progressive enrichment does not introduce document lifecycle states, mandatory completion thresholds, formal document classes or a separate content registry.
+
+Capture, enrichment, presentation and publication remain independent activities.
 
 ### Category management
 
@@ -157,27 +235,90 @@ Use shared entry selection and round-trip front matter editing. Preserve authore
 
 ### Metadata policy
 
-Metadata policy expresses authoring expectations, defaults and preferred representation. It is not a mandatory schema or evidence-quality model.
+Metadata policy expresses editorial expectations, creation interaction preferences, defaults and preferred representation. It is not a mandatory document schema, publication gate or evidence-quality model.
 
 Maintain built-in defaults and optional project-root `studio.toml` configuration. Keep metadata policy independent of resource acquisition requirements and Quarto presentation configuration.
+
+#### Policy configuration
+
+| Configuration section | Responsibility |
+| --- | --- |
+| `metadata.default` | General editorial expectations |
+| `metadata.category` | Category-specific editorial expectations |
+| `metadata.defaults` | General metadata defaults |
+| `metadata.creation` | Explicit creation questionnaire |
+| `metadata.creation.defaults` | Creation-specific metadata defaults |
+| `metadata.normalization` | Preferred metadata and resource field ordering |
+
+These configuration concerns remain independent. In particular, editorial expectations do not determine the creation questionnaire.
+
+#### Editorial expectations
 
 Policy may specify:
 
 - Default required and recommended metadata fields.
-- Category-specific required and recommended fields.
+- Category-specific required and recommended metadata fields.
 - Category-specific named image expectations.
-- General metadata defaults.
-- Creation-specific defaults.
-- Preferred top-level metadata field ordering.
-- Preferred resource mapping field ordering.
 
 Resolve category-specific expectations using case-insensitive category matching. Combine applicable expectations without duplication. Required expectations take precedence over recommended expectations for the same field.
 
-The default policy expects title, description, author, date and categories. Representative image and abstract are generally recommended. Equipment entries may require image and abstract; Study entries may require abstract. Creation entries may expect named before and after images.
+The built-in policy expects title, description, author, date and categories. Representative image and abstract are generally recommended.
 
-These expectations describe useful authoring practices. They do not invalidate ordinary narrative documents or prevent publication solely because an expectation is unmet.
+Equipment entries have recommended image and abstract expectations. Study entries have a recommended abstract expectation. Creation entries have named before and after image expectations.
 
-General defaults may supply stable authoring values, such as author. Creation-specific defaults may supply context-dependent values, such as the current date. Do not infer historical dates, descriptions, research results or evidence.
+Required and recommended expectations distinguish the severity of metadata findings. They do not establish mandatory creation questions.
+
+These expectations describe useful authoring practices. They do not invalidate ordinary narrative documents or prevent rendering or publication solely because an expectation is unmet.
+
+Audit evaluates applicable expectations. Interactive repair uses audit findings to guide subsequent author input.
+
+#### Creation questionnaire
+
+The creation questionnaire is explicitly configured through `metadata.creation.prompt-fields`.
+
+The built-in questionnaire contains only `title`. Configured questionnaires must include `title`.
+
+The fields `image`, `image-alt` and `studio-resources` are excluded from the general questionnaire because their acquisition and association have separate interaction semantics.
+
+The creation questionnaire does not alter editorial expectations. Adding a field to the questionnaire does not make that field a required editorial expectation. Removing an optional field from the questionnaire does not remove its applicable editorial expectations.
+
+Explicit template prompt markers remain independent authoring instructions.
+
+See Notebook management — Capture for creation interaction, precedence and authorization contracts.
+
+#### Metadata defaults
+
+General defaults supply stable authoring values, such as author. They may be applied during creation and supported normalization operations.
+
+Creation-specific defaults supply values applicable only during entry creation, including context-dependent values such as the current local date.
+
+Creation-specific defaults override general defaults during creation. They are not retrospective normalization instructions.
+
+Apply defaults without requiring author interaction unless the corresponding field is explicitly prompted.
+
+Preserve existing authored values. Do not infer historical dates, descriptions, classifications, research results or evidence.
+
+#### Preferred representation
+
+Normalization policy specifies preferred top-level metadata field ordering and preferred resource mapping field ordering.
+
+Field ordering is a representation convention rather than a semantic requirement. Authored YAML remains canonical regardless of its existing field order.
+
+Normalization must not use editorial expectations or creation questionnaires as instructions to invent missing content.
+
+#### Policy boundaries
+
+Metadata policy supports three distinct authoring activities:
+
+- Capture uses explicitly selected creation prompts and applicable defaults.
+- Audit evaluates editorial expectations and supported metadata validity.
+- Repair collects explicitly supplied or approved semantic changes.
+
+Normalization remains a separate representation-maintenance activity.
+
+Resource acquisition requirements govern properties collected when associating resources. Presentation settings govern rendered output. Neither is a substitute for metadata policy.
+
+Do not introduce a generalized schema engine, mandatory metadata completion workflow or automatic publication gate.
 
 ### Audit
 
@@ -254,7 +395,7 @@ Explicit acquisition selects one numeric entry or new entry, optionally choosing
 
 Append records with ID, filename, filename-stem title and type; create missing/null collections. Scalar image replacement requires explicit overwrite authorization or confirmed interactive repair and retains the old file.
 
-Policy-aware creation and interactive repair may use the configured camera source to acquire a representative image without a separate explicit acquisition command.
+Policy-aware creation and interactive repair may use the configured camera source to acquire a representative image without a separate explicit acquisition command. Creation offers the optional image decision before opening the native dialog, as specified under Capture.
 
 No unrestricted scalar acquisition editor or collection replacement.
 

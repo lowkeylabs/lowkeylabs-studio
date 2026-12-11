@@ -107,9 +107,9 @@ The foundational documentation establishes the accepted design direction for lig
 - [x] Reconcile terminology in DEFINITIONS.
 - [x] Review PROMPTS; retain existing collaboration and verification practices.
 - [x] Retire the legacy Phase 9–13 development structure.
-- [ ] Remove redundant AUTHORING.md.
-- [ ] Record final local N5.6.6 software verification results.
-- [ ] Record integrated manual acceptance results and explicitly accepted limitations.
+- [x] Remove redundant AUTHORING.md.
+- [x] Record final local N5.6.6 software verification results.
+- [x] Record integrated manual acceptance results and explicitly accepted limitations.
 
 No additional authoring guide, formal document schema, content registry or generalized presentation engine is required.
 

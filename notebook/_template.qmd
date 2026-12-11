@@ -50,29 +50,48 @@ def material_transformation():
 material_transformation()
 ```
 
-<!-- Supporting images -->
+
+<!-- References -->
 
 ```{python}
 #| echo: false
 #| output: asis
-def supporting_images():
-    options = section_options(settings, "supporting-images")
+import html
+
+def references():
+    options = section_options(settings, "references")
     enabled = options.get("enabled", True)
     width = positive_int(options.get("width", 600), "width")
-    cards = []
-    for resource in images:
-        target = locator(resource, host)
-        if target is not None and target not in excluded:
-            cards.append(image_card(target, resource_title(resource, target), width))
-    if not section_visible(mode, enabled, True, len(cards)):
-        return
-    columns = positive_int(options.get("columns", 3), "columns")
-    print(section_heading("Supporting images", mode, enabled, True, len(cards), width))
-    if cards:
-        print(gallery(cards, columns))
-    print()
+    entries = []
 
-supporting_images()
+    for resource in resources_for(metadata, "reference"):
+        target = locator(resource, host)
+        if target is None:
+            continue
+
+        title = resource_title(resource, target)
+        link = resource_link(target, title)
+        note = resource.get("note")
+
+        entry = f"<p><strong>{link}</strong></p>"
+
+        if isinstance(note, str) and note.strip():
+            entry += f"<p>{html.escape(note.strip())}</p>"
+
+        entries.append(entry)
+
+    if not section_visible(mode, enabled, True, len(entries)):
+        return
+
+    print(section_heading(
+        "References", mode, enabled, True, len(entries), width
+    ))
+
+    for entry in entries:
+        print(f"<div>{entry}</div>")
+        print()
+
+references()
 ```
 
 <!-- Project files -->
@@ -99,26 +118,92 @@ def project_files():
 project_files()
 ```
 
+<!-- Supporting images -->
+
+```{python}
+#| echo: false
+#| output: asis
+def supporting_images():
+    options = section_options(settings, "supporting-images")
+    enabled = options.get("enabled", True)
+    width = positive_int(options.get("width", 600), "width")
+    cards = []
+    for resource in images:
+        target = locator(resource, host)
+        if target is not None and target not in excluded:
+            cards.append(image_card(target, resource_title(resource, target), width))
+    if not section_visible(mode, enabled, True, len(cards)):
+        return
+    columns = positive_int(options.get("columns", 3), "columns")
+    print(section_heading("Supporting images", mode, enabled, True, len(cards), width))
+    if cards:
+        print(gallery(cards, columns))
+    print()
+
+supporting_images()
+```
+
 <!-- Video resources -->
 
 ```{python}
 #| echo: false
 #| output: asis
+import re
+from urllib.parse import urlsplit
+
 def video_resources():
     options = section_options(settings, "video-resources")
     enabled = options.get("enabled", True)
     width = positive_int(options.get("width", 600), "width")
     videos = []
+
     for resource in resources_for(metadata, "video"):
         target = locator(resource, host)
-        if target is not None:
-            videos.append(video_markup(target, resource_title(resource, target), width))
+        if target is None:
+            continue
+
+        title = resource_title(resource, target)
+        provider = resource.get("provider")
+        provider_id = resource.get("provider-id")
+        hostname = urlsplit(target).hostname
+
+        if (
+            provider == "youtube"
+            and hostname in (
+                "youtube.com",
+                "www.youtube.com",
+                "m.youtube.com",
+                "youtu.be",
+            )
+            and isinstance(provider_id, str)
+            and re.fullmatch(r"[A-Za-z0-9_-]{11}", provider_id)
+        ):
+            embed_url = (
+                f"https://www.youtube.com/embed/{provider_id}"
+            )
+            markup = (
+                "{{< video "
+                + embed_url
+                + ' aspect-ratio="16x9" >}}'
+            )
+        else:
+            markup = video_markup(target, title, width)
+
+        videos.append((title, markup))
+
     if not section_visible(mode, enabled, True, len(videos)):
         return
-    print(section_heading("Video resources", mode, enabled, True, len(videos), width))
-    for video in videos:
-        print(f"- {video}")
-    print()
+
+    print(section_heading(
+        "Video resources", mode, enabled, True,
+        len(videos), width
+    ))
+
+    for title, markup in videos:
+        print(f"**{title}**")
+        print()
+        print(markup)
+        print()
 
 video_resources()
 ```

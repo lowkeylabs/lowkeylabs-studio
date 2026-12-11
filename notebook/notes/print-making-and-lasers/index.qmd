@@ -69,6 +69,7 @@ studio-resources:
 {{< include ../_template.qmd >}}
 
 
+<<!--
 
 <iframe
     width="600" height="338"
@@ -150,3 +151,4 @@ studio-resources:
     allowfullscreen>
 </iframe>
 
+-->

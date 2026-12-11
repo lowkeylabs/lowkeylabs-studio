@@ -1,5 +1,5 @@
 ---
-title: "Fda ornament diode"
+title: "FDA Ornament"
 categories:
   - "Creation"
   - "Engraving"
@@ -8,13 +8,15 @@ categories:
   - "Ornament"
 author: "lowkeylabs"
 date: "2026-10-28"
-image-alt: "Fda ornament diode"
+image-alt: "FDA ornament"
 image: "fda-ornament-diode.jpg"
 studio-resources:
   - id: 1
     filename: fda-ornament-diode.jpg
     title: Fda ornament diode
     type: image
+description: "One of my first ornaments.  Laser on K5 Crystal.  Required a black tempera to
+  be applied prior to engraving."
 ---
 
 {{< include ../_template.qmd >}}

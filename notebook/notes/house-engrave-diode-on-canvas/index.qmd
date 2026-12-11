@@ -15,6 +15,22 @@ studio-resources:
     filename: house-engrave-diode-on-canvas.jpg
     title: House engrave diode on canvas
     type: image
+  - id: 2
+    filename: henrico.png
+    title: henrico
+    type: image
+  - id: 3
+    filename: henrico2.png
+    title: henrico2
+    type: image
+  - id: 4
+    filename: henrico-provenance.svg
+    title: henrico-provenance
+    type: artwork
+  - id: 5
+    filename: lowkeylabs_provenance_layout.svg
+    title: lowkeylabs_provenance_layout
+    type: artwork
 ---
 
 {{< include ../_template.qmd >}}

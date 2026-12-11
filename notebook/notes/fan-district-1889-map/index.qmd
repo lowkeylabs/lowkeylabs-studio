@@ -15,6 +15,22 @@ studio-resources:
     filename: fan-district-wood-diode.jpg
     title: Fan District 1889 map
     type: image
+  - id: 2
+    title: Baist Atlas of Richmond VA 1889
+    type: reference
+    url: "https://scholarscompass.vcu.edu/baist/"
+    note: |
+      Historical source for the engraved Fan District map.
+      Available through VCU Libraries Scholars Compass.
+
+  - id: 3
+    filename: fan-adjusted.png
+    title: fan-adjusted
+    type: image
+  - id: 4
+    filename: fan-district-legend-no-bg.png
+    title: fan-district-legend-no-bg
+    type: image
 ---
 
 {{< include ../_template.qmd >}}

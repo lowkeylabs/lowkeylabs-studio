@@ -16,6 +16,14 @@ studio-resources:
     filename: acrylic-bitmap.jpg
     title: Acrylic bitmap
     type: image
+  - id: 2
+    filename: fda-join.png
+    title: fda-join
+    type: image
+  - id: 3
+    filename: fda-yard-sign.png
+    title: fda-yard-sign
+    type: image
 ---
 
 {{< include ../_template.qmd >}}

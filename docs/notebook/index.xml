@@ -21,9 +21,11 @@
 
 
 <!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
 <div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
 <figure style="margin:0;min-width:0" class="figure">
 <a href="8XnceYHTaT6X8x7S6bQF2Kvryg.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" alt="Relief printmaking" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
@@ -32,37 +34,109 @@ Relief printmaking
 </figcaption>
 </figure>
 </div>
-<!-- Project files -->
 <!-- Video resources -->
 </section>
 <section id="video-resources" class="level2">
 <h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=DclfJUV8-I8">Laser engraved lino printing</a></li>
-<li><a href="https://www.youtube.com/watch?v=yKky7p6uBbE">Laser etched relief and intaglio printing plates.</a></li>
-<li><a href="https://www.youtube.com/watch?v=0w7wkyvdeLk">Laser engraving for printmaking</a></li>
-<li><a href="https://www.youtube.com/watch?v=sYeA0Uk3Feo">Woodcut Block Print using laser engraver</a></li>
-<li><a href="https://www.youtube.com/watch?v=gDtbgHMGzzo">Relief printmaking using a laser engraver</a></li>
-<li><a href="https://www.youtube.com/watch?v=21va0KMjGTc">Laser cutting for printmakers</a></li>
-<li><a href="https://www.youtube.com/watch?v=65uvYJD7V1A">Printmaking with lasers</a></li>
-<li><a href="https://www.youtube.com/watch?v=DXrtBs9qGRs">Screen printing using laser engraving</a></li>
-</ul>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/DclfJUV8-I8" title="Laser engraved lino printing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+<p><strong>Laser engraved lino printing</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/DclfJUV8-I8" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Laser etched relief and intaglio printing plates.</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/yKky7p6uBbE" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Laser engraving for printmaking</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/0w7wkyvdeLk" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Woodcut Block Print using laser engraver</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/sYeA0Uk3Feo" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Relief printmaking using a laser engraver</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/gDtbgHMGzzo" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Laser cutting for printmakers</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/21va0KMjGTc" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Printmaking with lasers</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/65uvYJD7V1A" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><strong>Screen printing using laser engraving</strong></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/DXrtBs9qGRs" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p>&lt;<!--
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/DclfJUV8-I8"
+    title="Laser engraved lino printing"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/yKky7p6uBbE" title="Laser etched relief and intaglio printing plates." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/yKky7p6uBbE"
+    title="Laser etched relief and intaglio printing plates."
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/0w7wkyvdeLk" title="Laser engraving for printmaking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/0w7wkyvdeLk"
+    title="Laser engraving for printmaking"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/sYeA0Uk3Feo" title="Woodcut Block Print using laser engraver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/sYeA0Uk3Feo"
+    title="Woodcut Block Print using laser engraver"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/gDtbgHMGzzo" title="Relief printmaking using a laser engraver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/gDtbgHMGzzo"
+    title="Relief printmaking using a laser engraver"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/21va0KMjGTc" title="Laser cutting for printmakers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/21va0KMjGTc"
+    title="Laser cutting for printmakers"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/65uvYJD7V1A" title="Printmaking with lasers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/65uvYJD7V1A"
+    title="Printmaking with lasers"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
-<iframe width="600" height="338" src="https://www.youtube.com/embed/DXrtBs9qGRs" title="Screen printing using laser engraving" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+
+<iframe
+    width="600" height="338"
+    src="https://www.youtube.com/embed/DXrtBs9qGRs"
+    title="Screen printing using laser engraving"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
 </iframe>
+
+--></p>
 
 
 </section>
@@ -664,8 +738,9 @@ Relief printmaking
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 <!--
 
@@ -699,8 +774,9 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -724,8 +800,9 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -751,8 +828,9 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -776,16 +854,16 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 <section id="video-resources" class="level2">
-
-<ul>
-<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="uv-k9-inner-engraving.mp4">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p><strong>uv-k9-inner-engraving.mp4</strong></p>
+<video controls="" preload="metadata" width="600" style="max-width:100%" src="uv-k9-inner-engraving.mp4">
 </video>
-<a href="uv-k9-inner-engraving.mp4">uv-k9-inner-engraving.mp4</a></li>
-</ul>
+<p><a href="uv-k9-inner-engraving.mp4">uv-k9-inner-engraving.mp4</a></p>
 
 
 </section>
@@ -1300,6 +1378,8 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
 
@@ -1311,7 +1391,6 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 </figcaption>
 </figure>
 </div>
-<!-- Project files -->
 <!-- Video resources -->
 
 
@@ -1337,8 +1416,9 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -1363,8 +1443,9 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -1689,8 +1770,9 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -1921,9 +2003,11 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
 <div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
 <figure style="margin:0;min-width:0" class="figure">
 <a href="20261105_090025.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090025.jpg" alt="20261105_090025" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
@@ -1938,19 +2022,18 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 </figcaption>
 </figure>
 </div>
-<!-- Project files -->
 <!-- Video resources -->
 </section>
 <section id="video-resources" class="level2">
 <h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
-<ul>
-<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
+<p><strong>20261105_090503</strong></p>
+<video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
 </video>
-<a href="20261105_090503.mp4">20261105_090503</a></li>
-<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261103_192109.mp4">
+<p><a href="20261105_090503.mp4">20261105_090503</a></p>
+<p><strong>20261103_192109</strong></p>
+<video controls="" preload="metadata" width="600" style="max-width:100%" src="20261103_192109.mp4">
 </video>
-<a href="20261103_192109.mp4">20261103_192109</a></li>
-</ul>
+<p><a href="20261103_192109.mp4">20261103_192109</a></p>
 
 
 </section>
@@ -1975,16 +2058,16 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 <section id="video-resources" class="level2">
-
-<ul>
-<li><video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
+<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
+<p><strong>20261105_090503</strong></p>
+<video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
 </video>
-<a href="20261105_090503.mp4">20261105_090503</a></li>
-</ul>
+<p><a href="20261105_090503.mp4">20261105_090503</a></p>
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" height="600" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title=""><source src="20261105_090503.mp4"></video></div>
 
 
@@ -2010,8 +2093,9 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
-<!-- Supporting images -->
+<!-- References -->
 <!-- Project files -->
+<!-- Supporting images -->
 <!-- Video resources -->
 
 
@@ -2035,6 +2119,8 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 
 
 <!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
 
@@ -2045,8 +2131,19 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 Acrylic bitmap
 </figcaption>
 </figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="fda-join.png"><img src="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/fda-join.png" alt="fda-join" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+fda-join
+</figcaption>
+</figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="fda-yard-sign.png"><img src="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/fda-yard-sign.png" alt="fda-yard-sign" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+fda-yard-sign
+</figcaption>
+</figure>
 </div>
-<!-- Project files -->
 <!-- Video resources -->
 
 

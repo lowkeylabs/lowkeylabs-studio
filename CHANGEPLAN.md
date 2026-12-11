@@ -209,7 +209,7 @@ Review the existing Studio website and repository following completion of active
 - Review clean rendering and source preservation.
 - Identify the smallest justified changes needed before proceeding to S2.1.
 
-Record outstanding N5.6.6 verification alongside this review. Do not reopen Notebook feature development merely to address previously deferred capabilities.
+Notebook feature development is complete. Do not reopen Notebook development merely to address previously deferred capabilities.
 
 ### Boundaries
 

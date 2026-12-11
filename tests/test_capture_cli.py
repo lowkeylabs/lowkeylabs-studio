@@ -24,7 +24,9 @@ def test_create(repository: Path, named: bool) -> None:
     args = ["--repository-root", str(repository), "--new"]
     if named:
         args.append("Copper Pendant")
-    result = CliRunner().invoke(cli, args, input="Revised title\nUV\n")
+    result = CliRunner().invoke(
+        cli, args, input="Revised title\nUV\n\n\n\n\nn\ncreate\n"
+    )
     assert result.exit_code == 0, result.output
     documents = list((repository / "notebook" / "notes").glob("*/index.qmd"))
     assert len(documents) == 1
@@ -38,7 +40,9 @@ def test_create(repository: Path, named: bool) -> None:
 
 def test_default_title(repository: Path) -> None:
     result = CliRunner().invoke(
-        cli, ["--repository-root", str(repository), "--new", "Copper"], input="\n\n"
+        cli,
+        ["--repository-root", str(repository), "--new", "Copper"],
+        input="\n\n\n\n\n\nn\ncreate\n",
     )
     assert result.exit_code == 0, result.output
     document = repository / "notebook/notes/copper/index.qmd"

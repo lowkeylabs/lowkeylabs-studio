@@ -31,7 +31,8 @@ def test_new_resource(
     args = ["--repository-root", str(tmp_path), "--new", "Crystal", "--source=./camera"]
     if mode == "image":
         args.append("--select=image")
-    result = CliRunner().invoke(cli_module.cli, args, input="\n")
+    answers = "\n\n\n\n\n\n" + ("Crystal photo\n" if mode == "image" else "n\n")
+    result = CliRunner().invoke(cli_module.cli, args, input=answers + "create\n")
     entry = notes / "crystal"
     if mode in {"cancel", "invalid"}:
         assert result.exit_code == (0 if mode == "cancel" else 1), result.output

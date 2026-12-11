@@ -16,6 +16,7 @@ from lowkey_studies.cli_normalize import run_normalize
 from lowkey_studies.cli_repair import run_repair
 from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.config_loader import load_config, resolve_source
+from lowkey_studies.creation_policy import create_interactive as prompt_note
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.importing import import_projects
 from lowkey_studies.initialization import initialize_studies
@@ -24,7 +25,6 @@ from lowkey_studies.listing_cache import clear_listing, load_listing, save_listi
 from lowkey_studies.move_apply import apply_move
 from lowkey_studies.move_impact import inspect_batch_move, inspect_move
 from lowkey_studies.move_plan import plan_rename
-from lowkey_studies.prompting import prompt_note
 from lowkey_studies.resource_metadata import DEFAULT_COLLECTION
 from lowkey_studies.resource_requirements import load_requirements
 from lowkey_studies.resource_transaction import (
@@ -328,7 +328,10 @@ def cli(
                     )
 
                 document = prompt_note(
-                    config.root / NOTEBOOK_ROOT, new_name or None, prepare_entry=prepare
+                    config.root / NOTEBOOK_ROOT,
+                    new_name or None,
+                    prepare_entry=prepare,
+                    explicit_image=paths[0] if target == "image" else None,
                 )
                 click.echo(f"created: {document}")
                 return

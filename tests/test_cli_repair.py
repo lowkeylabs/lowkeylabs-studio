@@ -51,7 +51,7 @@ def test_repair_preview_and_apply(tmp_path: Path) -> None:
     result = runner.invoke(
         cli,
         [*base, "--entry", "notes/a", "--repair", "--interactive"],
-        input="2026-11-28\n\napply\n",
+        input="2026-11-28\n\n\n",
     )
     assert result.exit_code == 0, result.output
     assert "Documents modified: 1" in result.output
@@ -88,7 +88,7 @@ def test_explicit_repair(tmp_path: Path) -> None:
     assert read_frontmatter(document)["draft"] is False
 
 
-def test_interactive_default_cancel_even_with_apply(tmp_path: Path) -> None:
+def test_interactive_default_apply_even_with_apply(tmp_path: Path) -> None:
     document = _repo(tmp_path)
     before = document.read_bytes()
     result = CliRunner().invoke(
@@ -97,8 +97,9 @@ def test_interactive_default_cancel_even_with_apply(tmp_path: Path) -> None:
         input="2026-11-28\n\n\n",
     )
     assert result.exit_code == 0, result.output
-    assert "Repair cancelled." in result.output
-    assert document.read_bytes() == before
+    assert "Documents modified: 1" in result.output
+    assert read_frontmatter(document)["date"] == "2026-11-28"
+    assert document.read_bytes() != before
 
 
 def test_interactive_no_changes_needs_no_confirmation(tmp_path: Path) -> None:

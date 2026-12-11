@@ -21,7 +21,9 @@ def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 def test_capture_curate_workflow(workspace: Path) -> None:
     runner = CliRunner()
-    result = runner.invoke(cli, ["--new", "Numeric Move Test"], input="\n")
+    result = runner.invoke(
+        cli, ["--new", "Numeric Move Test"], input="\n\n\n\n\n\nn\ncreate\n"
+    )
     assert result.exit_code == 0, result.output
     source = workspace / "notebook/notes/numeric-move-test"
     original = (source / "index.qmd").read_bytes()

@@ -131,7 +131,7 @@ def run_repair(
                 and click.prompt(
                     "Apply or cancel",
                     type=click.Choice(["apply", "cancel"], case_sensitive=False),
-                    default="cancel",
+                    default="apply",
                 )
                 == "apply"
             )

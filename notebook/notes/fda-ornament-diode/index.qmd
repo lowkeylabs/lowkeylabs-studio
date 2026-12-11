@@ -1,0 +1,20 @@
+---
+title: "Fda ornament diode"
+categories:
+  - "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Mat: K5 Crystal"
+author: "lowkeylabs"
+date: "2026-10-28"
+image-alt: "Fda ornament diode"
+image: "fda-ornament-diode.jpg"
+studio-resources:
+  - id: 1
+    filename: fda-ornament-diode.jpg
+    title: Fda ornament diode
+    type: image
+---
+
+{{< include ../_template.qmd >}}
+

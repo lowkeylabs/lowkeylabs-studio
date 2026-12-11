@@ -1,0 +1,21 @@
+---
+title: "Coaster double sided diode"
+categories:
+  - "Coaster"
+  - "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Mat: Cork"
+author: "lowkeylabs"
+date: "2026-10-28"
+image-alt: "Coaster double sided diode"
+image: "coaster-double-sided-diode.jpg"
+studio-resources:
+  - id: 1
+    filename: coaster-double-sided-diode.jpg
+    title: Coaster double sided diode
+    type: image
+---
+
+{{< include ../_template.qmd >}}
+

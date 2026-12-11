@@ -25,6 +25,18 @@ def note_folder(name: str | None = None, *, now: datetime | None = None) -> str:
     return slug
 
 
+def available_note_folder(notes: Path, base: str) -> Path:
+    """Return the first unused folder, including numeric suffixes as needed."""
+    if note_folder(base) != base:
+        raise ValueError(f"Invalid note folder: {base}")
+    candidate = notes / base
+    number = 0
+    while candidate.exists() or candidate.is_symlink():
+        number += 1
+        candidate = notes / f"{base}-{number}"
+    return candidate
+
+
 def create_note(
     notebook_root: Path,
     name: str | None = None,
@@ -32,7 +44,7 @@ def create_note(
     now: datetime | None = None,
     populate: Callable[[bytes], bytes] | None = None,
     prepare_entry: Callable[[Path], None] | None = None,
-    resolved_name: Callable[[], str] | None = None,
+    confirmed_folder: Callable[[], str] | None = None,
 ) -> Path:
     """Create from a validated template, optionally populating it before writing."""
     notes = checked_directory(checked_directory(notebook_root) / "notes")
@@ -60,15 +72,16 @@ def create_note(
         isinstance(key, str) for key in cast(dict[object, object], metadata)
     ):
         raise ValueError("Creation template requires a YAML mapping with string keys")
-    destination = notes / note_folder(name, now=now)
-    if resolved_name is None and (destination.exists() or destination.is_symlink()):
-        raise FileExistsError(destination)
+    destination = available_note_folder(notes, note_folder(name, now=now))
     if populate is not None:
         source = populate(source)
-    if resolved_name is not None:
-        destination = notes / note_folder(resolved_name(), now=now)
-        if destination.exists() or destination.is_symlink():
-            raise FileExistsError(destination)
+    if confirmed_folder is not None:
+        folder = confirmed_folder()
+        if note_folder(folder) != folder:
+            raise ValueError(f"Invalid note folder: {folder}")
+        destination = notes / folder
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
     if prepare_entry is not None:
         # Stage privately beside the final entry; publish only after validation.
         with TemporaryDirectory(dir=notes, prefix=".lks-new-") as temporary:

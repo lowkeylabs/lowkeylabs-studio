@@ -10,7 +10,7 @@ import click
 
 from lowkey_studies.categories import list_categories
 from lowkey_studies.config_loader import classify, load_config, resolve_source
-from lowkey_studies.creation import create_note, note_folder
+from lowkey_studies.creation import available_note_folder, create_note, note_folder
 from lowkey_studies.frontmatter import edit_frontmatter
 from lowkey_studies.image_capture import image_hints
 from lowkey_studies.metadata_policy import load_metadata_policy, resolve_expectations
@@ -43,6 +43,7 @@ def create_interactive(
     if name:
         defaults["title"] = name
     destination = notebook_root / "notes" / note_folder(name, now=now)
+    confirmed_folder = destination.name
     image: Path | None = None
     final_title = ""
     if explicit_image is not None:
@@ -101,6 +102,7 @@ def create_interactive(
                 show(str(exc))
 
     def populate(source: bytes) -> bytes:
+        nonlocal confirmed_folder
         summary: list[str] = []
 
         def edit(metadata: dict[str, object]) -> None:
@@ -237,13 +239,9 @@ def create_interactive(
                 summary.append("Additional resource acquisition pending confirmation")
 
         proposed = edit_frontmatter(source, edit)
-        proposed_destination = destination
-        if explicit_image is not None:
-            proposed_destination = destination.parent / note_folder(
-                final_title, now=now
-            )
-            if proposed_destination.exists() or proposed_destination.is_symlink():
-                raise FileExistsError(proposed_destination)
+        base = note_folder(final_title, now=now) if explicit_image else destination.name
+        proposed_destination = available_note_folder(destination.parent, base)
+        confirmed_folder = proposed_destination.name
         show("Proposed Notebook entry")
         for line in summary:
             show(line)
@@ -288,5 +286,5 @@ def create_interactive(
         now=now,
         populate=populate,
         prepare_entry=prepare,
-        resolved_name=(lambda: final_title) if explicit_image is not None else None,
+        confirmed_folder=lambda: confirmed_folder,
     )

@@ -64,3 +64,56 @@ def test_image_summary(tmp_path: Path, cancel: bool) -> None:
     assert "Resources: 1 in Studio collection" in messages
     assert not any("Private template body" in message for message in messages)
     assert not any("---" in message for message in messages)
+
+
+@pytest.mark.parametrize("image_first", [False, True])
+@pytest.mark.parametrize("decision", ["create", "cancel", "occupied"])
+def test_collision_summary(tmp_path: Path, image_first: bool, decision: str) -> None:
+    notebook = tmp_path / "notebook"
+    notes = notebook / "notes"
+    notes.mkdir(parents=True)
+    (notes / "_index.qmd").write_text("---\n{}\n---\n")
+    existing = notes / "copper"
+    existing.mkdir()
+    original = existing / "index.qmd"
+    original.write_bytes(b"---\ntitle: Copper\n---\nOriginal\n")
+    before = original.read_bytes()
+    target = notes / "copper-1"
+    photo = tmp_path / "copper.jpg"
+    photo.write_bytes(b"image bytes")
+    messages: list[str] = []
+
+    def ask(question: str) -> str:
+        if question.startswith("Get image?"):
+            return "n"
+        assert question.startswith("Create or cancel")
+        assert f"Location: {target}" in messages
+        if decision == "occupied":
+            target.mkdir()
+            (target / "sentinel").write_bytes(b"occupied after preview")
+        return "cancel" if decision == "cancel" else "create"
+
+    def capture() -> Path:
+        return create_interactive(
+            notebook,
+            "Copper",
+            explicit_image=photo if image_first else None,
+            ask=ask,
+            show=messages.append,
+        )
+
+    if decision == "cancel":
+        with pytest.raises(click.Abort):
+            capture()
+        assert not target.exists()
+    elif decision == "occupied":
+        with pytest.raises(FileExistsError):
+            capture()
+        assert (target / "sentinel").read_bytes() == b"occupied after preview"
+        assert not (notes / "copper-2").exists()
+    else:
+        document = capture()
+        assert document == target / "index.qmd"
+        assert read_frontmatter(document)["title"] == "Copper"
+    assert original.read_bytes() == before
+    assert not list(notes.glob(".lks-new-*"))

@@ -96,6 +96,10 @@ def test_image_first_cancel_and_collision(tmp_path: Path) -> None:
     )
     assert read_frontmatter(document)["date"] == "2026-12-11"
     before = document.read_bytes()
-    with pytest.raises(FileExistsError):
-        create_interactive(notebook, now=now, explicit_image=photo, ask=lambda _: "")
+    second = create_interactive(
+        notebook, now=now, explicit_image=photo, ask=lambda _: ""
+    )
+    assert second.parent.name == "copper-1"
+    assert read_frontmatter(second) == read_frontmatter(document)
+    assert (second.parent / photo.name).read_bytes() == photo.read_bytes()
     assert document.read_bytes() == before

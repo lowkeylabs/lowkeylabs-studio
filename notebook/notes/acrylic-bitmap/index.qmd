@@ -1,9 +1,16 @@
 ---
 title: "Acrylic bitmap"
+categories:
+  - "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Mat: Canvas"
+
 author: "lowkeylabs"
-date: "2026-12-11"
+date: "2026-10-28"
 image-alt: "Acrylic bitmap"
 image: "acrylic-bitmap.jpg"
+
 studio-resources:
   - id: 1
     filename: acrylic-bitmap.jpg

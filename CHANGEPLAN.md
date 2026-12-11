@@ -273,12 +273,6 @@ Address defects that materially affect current workflows. Defer enhancements tha
 - Resource association alone does not establish asset inclusion, browser renderability or publication permission.
 - The observed upstream Jupyter TCP encryption warning remains an accepted environment limitation.
 
-### Acceptance status
-
-Historical verification remains valid as evidence of the recorded baselines, not as proof of current HEAD behavior.
-
-N5.6.6 final local verification and integrated manual acceptance remain to be recorded. Development closeout does not silently waive these checks.
-
 ## Deferred capabilities
 
 The following capabilities are not scheduled development phases. Reconsider them only when actual Studio activities demonstrate sufficient need.

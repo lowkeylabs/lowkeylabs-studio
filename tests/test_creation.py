@@ -34,8 +34,9 @@ def test_copy(tmp_path: Path) -> None:
     assert result == notes / "copper" / "index.qmd"
     assert result.read_bytes() == original
     assert template.read_bytes() == original
-    with pytest.raises(FileExistsError):
-        create_note(tmp_path, "Copper")
+    second = create_note(tmp_path, "Copper")
+    assert second == notes / "copper-1" / "index.qmd"
+    assert second.read_bytes() == original
     assert result.read_bytes() == original
 
 
@@ -68,3 +69,20 @@ def test_symlink(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         create_note(tmp_path, "Copper")
     assert not (notes / "copper").exists()
+
+
+@pytest.mark.parametrize("name", [None, "Copper"])
+def test_occupied_paths(tmp_path: Path, name: str | None) -> None:
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    (notes / "_index.qmd").write_text("---\n{}\n---\n")
+    now = datetime(2026, 12, 11)
+    base = note_folder(name, now=now)
+    (notes / base).mkdir()
+    (notes / f"{base}-1").write_bytes(b"occupied")
+    (notes / f"{base}-2").symlink_to(notes / "missing")
+    (notes / f"{base}-4").mkdir()
+    result = create_note(tmp_path, name, now=now)
+    assert result.parent.name == f"{base}-3"
+    assert (notes / f"{base}-1").read_bytes() == b"occupied"
+    assert (notes / f"{base}-2").is_symlink()

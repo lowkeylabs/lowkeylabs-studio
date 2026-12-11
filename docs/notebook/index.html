@@ -87,7 +87,8 @@ ul.task-list li input[type="checkbox"] {
 
     const options = {
       valueNames: ['listing-date','listing-title','listing-description','listing-categories','listing-image',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
+      page: 25,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
       searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description","listing-categories"],
     };
 
@@ -189,7 +190,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(25)</span></div><div class="category" data-category="M0QlMjBFbmdyYXZpbmc=">3D Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="M0QlMjBQcmludGluZw==">3D Printing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QWlyYnJ1c2g=">Airbrush <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29hc3Rlcg==">Coaster <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Q29sb3JhdGlvbg==">Coloration <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q29tcHV0aW5n">Computing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q3JlYXRpb24=">Creation <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Q3V0dGluZw==">Cutting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGVlcCUyMEVuZ3JhdmluZw==">Deep Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGlnaXRhbCUyMEZhYnJpY2F0aW9u">Digital Fabrication <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RW5ncmF2aW5n">Engraving <span class="quarto-category-count">(9)</span></div><div class="category" data-category="RXF1aXBtZW50">Equipment <span class="quarto-category-count">(8)</span></div><div class="category" data-category="RXhhbXBsZQ==">Example <span class="quarto-category-count">(4)</span></div><div class="category" data-category="SW5ramV0">Inkjet <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW5uZXIlMjBFbmdyYXZpbmc=">Inner Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SmV3ZWxyeQ==">Jewelry <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBDTzI=">Laser: CO2 <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBEaW9kZQ==">Laser: Diode <span class="quarto-category-count">(8)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBJUg==">Laser: IR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBNT1BB">Laser: MOPA <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBVVg==">Laser: UV <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWF0JTNBJTIwQ29wcGVy">Mat: Copper <span class="quarto-category-count">(4)</span></div><div class="category" data-category="TWF0JTNBJTIwQ29yaw==">Mat: Cork <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWF0JTNBJTIwR2xhc3M=">Mat: Glass <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0JTNBJTIwSzUlMjBDcnlzdGFs">Mat: K5 Crystal <span class="quarto-category-count">(4)</span></div><div class="category" data-category="TWF0JTNBJTIwSzklMjBDcnlzdGFs">Mat: K9 Crystal <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0JTNBJTIwU3RhaW5sZXNzJTIwU3RlZWw=">Mat: Stainless Steel <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhvdG9ncmFwaHk=">Photography <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHJpbnQlMjBtYWtpbmc=">Print making <span class="quarto-category-count">(2)</span></div><div class="category" data-category="U3R1ZHk=">Study <span class="quarto-category-count">(3)</span></div><div class="category" data-category="VmlkZW8=">Video <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29vZHdvcmtpbmc=">Woodworking <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(30)</span></div><div class="category" data-category="M0QlMjBFbmdyYXZpbmc=">3D Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="M0QlMjBQcmludGluZw==">3D Printing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QWlyYnJ1c2g=">Airbrush <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29hc3Rlcg==">Coaster <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Q29sb3JhdGlvbg==">Coloration <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q29tcHV0aW5n">Computing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q3JlYXRpb24=">Creation <span class="quarto-category-count">(15)</span></div><div class="category" data-category="Q3V0dGluZw==">Cutting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGVlcCUyMEVuZ3JhdmluZw==">Deep Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGlnaXRhbCUyMEZhYnJpY2F0aW9u">Digital Fabrication <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RW5ncmF2aW5n">Engraving <span class="quarto-category-count">(15)</span></div><div class="category" data-category="RXF1aXBtZW50">Equipment <span class="quarto-category-count">(8)</span></div><div class="category" data-category="RXhhbXBsZQ==">Example <span class="quarto-category-count">(4)</span></div><div class="category" data-category="SW5ramV0">Inkjet <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW5uZXIlMjBFbmdyYXZpbmc=">Inner Engraving <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SmV3ZWxyeQ==">Jewelry <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBDTzI=">Laser: CO2 <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBEaW9kZQ==">Laser: Diode <span class="quarto-category-count">(14)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBJUg==">Laser: IR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBNT1BB">Laser: MOPA <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TGFzZXIlM0ElMjBVVg==">Laser: UV <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWF0JTNBJTIwQ2FudmFz">Mat: Canvas <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWF0JTNBJTIwQ29wcGVy">Mat: Copper <span class="quarto-category-count">(4)</span></div><div class="category" data-category="TWF0JTNBJTIwQ29yaw==">Mat: Cork <span class="quarto-category-count">(4)</span></div><div class="category" data-category="TWF0JTNBJTIwR2xhc3M=">Mat: Glass <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0JTNBJTIwSzUlMjBDcnlzdGFs">Mat: K5 Crystal <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TWF0JTNBJTIwSzklMjBDcnlzdGFs">Mat: K9 Crystal <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0JTNBJTIwU3RhaW5sZXNzJTIwU3RlZWw=">Mat: Stainless Steel <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0JTNBJTIwV29vZA==">Mat: Wood <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhvdG9ncmFwaHk=">Photography <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHJpbnQlMjBtYWtpbmc=">Print making <span class="quarto-category-count">(5)</span></div><div class="category" data-category="U3R1ZHk=">Study <span class="quarto-category-count">(3)</span></div><div class="category" data-category="VmlkZW8=">Video <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29vZHdvcmtpbmc=">Woodworking <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
@@ -252,45 +253,7 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1796965200000" data-listing-file-modified-sort="1797003095031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
-<div class="thumbnail"><a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
-
-<img loading="lazy" src="../notebook/notes/acrylic-bitmap/acrylic-bitmap.jpg" class="thumbnail-image" style="height: 120px;" alt="Acrylic bitmap">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">Acrylic bitmap</a>
-</h3>
-<div class="listing-description">
-<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
-
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-
-<figcaption>
-Acrylic bitmap
-</figcaption>
-</figure>
-</div>
-<!-- Project files -->
-<!-- Video resources -->
-
-
-
-</a>
-</div>
-</div>
-<div class="metadata">
-<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
-<div class="listing-date">
-2026-12-11
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="U3R1ZHklMkNQcmludCUyMG1ha2luZw==" data-listing-date-sort="1796792400000" data-listing-file-modified-sort="1796943291806" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="315">
+<div class="quarto-post image-right" data-index="0" data-categories="U3R1ZHklMkNQcmludCUyMG1ha2luZw==" data-listing-date-sort="1796792400000" data-listing-file-modified-sort="1796943291806" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="315">
 <div class="thumbnail"><a href="../notebook/notes/print-making-and-lasers/index.html" class="no-external-icon">
 
 <img loading="lazy" src="https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" class="thumbnail-image" style="height: 120px;">
@@ -321,7 +284,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDQ29tcHV0aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291776" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="847">
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDQ29tcHV0aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291776" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="847">
 <div class="thumbnail"><a href="../notebook/equipment/computing-systems/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/equipment/computing-systems/computing-infrastructure.webp" class="thumbnail-image" style="height: 120px;" alt="Computing and systems engineering infrastructure">
@@ -352,7 +315,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDVmlkZW8=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291782" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDVmlkZW8=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291782" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
 <div class="thumbnail"><a href="../notebook/equipment/video-production/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/equipment/video-production/video-production-station.webp" class="thumbnail-image" style="height: 120px;" alt="Video production station">
@@ -383,7 +346,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291788" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="3" data-listing-word-count-sort="528">
+<div class="quarto-post image-right" data-index="3" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291788" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="3" data-listing-word-count-sort="528">
 <div class="thumbnail"><a href="../notebook/examples/mopa-copper-coloration/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="thumbnail-image" style="height: 120px;" alt="Coloration of copper plate">
@@ -418,7 +381,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291789" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
+<div class="quarto-post image-right" data-index="4" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291789" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
 <div class="thumbnail"><a href="../notebook/examples/mopa-copper-deep-engrave/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="thumbnail-image" style="height: 120px;" alt="Copper mopa deep engrave">
@@ -453,7 +416,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291790" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="5" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291790" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/examples/mopa-copper-pendant/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="thumbnail-image" style="height: 120px;" alt="Popeye and Olive Pendant">
@@ -492,7 +455,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMFN0YWlubGVzcyUyMFN0ZWVsJTJDQ29sb3JhdGlvbg==" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291791" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="6" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMFN0YWlubGVzcyUyMFN0ZWVsJTJDQ29sb3JhdGlvbg==" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291791" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/examples/mopa-stainless-coloration/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/examples/mopa-stainless-coloration/beachy-smile.webp" class="thumbnail-image" style="height: 120px;" alt="Beachy smile">
@@ -527,7 +490,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="Q3JlYXRpb24lMkNMYXNlciUzQSUyMFVWJTJDTWF0JTNBJTIwSzklMjBDcnlzdGFsJTJDTWF0JTNBJTIwR2xhc3MlMkNJbm5lciUyMEVuZ3JhdmluZyUyQzNEJTIwRW5ncmF2aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291793" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="7" data-categories="Q3JlYXRpb24lMkNMYXNlciUzQSUyMFVWJTJDTWF0JTNBJTIwSzklMjBDcnlzdGFsJTJDTWF0JTNBJTIwR2xhc3MlMkNJbm5lciUyMEVuZ3JhdmluZyUyQzNEJTIwRW5ncmF2aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291793" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/examples/uv-k9-inner-engraving/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/examples/uv-k9-inner-engraving/uv-k9-inner-engraving.webp" class="thumbnail-image" style="height: 120px;" alt="UV inner engraving on K9 Crystal">
@@ -566,7 +529,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="U3R1ZHklMkNNYXQlM0ElMjBDb3BwZXI=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943257885" data-listing-date-modified-sort="1796943257000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2033">
+<div class="quarto-post image-right" data-index="8" data-categories="U3R1ZHklMkNNYXQlM0ElMjBDb3BwZXI=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943257885" data-listing-date-modified-sort="1796943257000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2033">
 <div class="thumbnail"><a href="../notebook/studies/copper/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="examples/mopa-copper-coloration/copper-coloration.webp" alt="Coloration of copper plate" style="height: 120px;"  class="thumbnail-image card-img"/></p>
@@ -597,7 +560,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMENPMiUyQ01hdCUzQSUyMEs1JTIwQ3J5c3RhbA==" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291800" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="9" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMENPMiUyQ01hdCUzQSUyMEs1JTIwQ3J5c3RhbA==" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291800" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/note-20261209-124349/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/note-20261209-124349/20261201_061813.jpg" class="thumbnail-image" style="height: 120px;">
@@ -632,7 +595,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="Q29hc3RlciUyQ0NyZWF0aW9uJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291801" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="10" data-categories="Q29hc3RlciUyQ0NyZWF0aW9uJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291801" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/note-20261209-152118/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/note-20261209-152118/97b9239d-cb68-45e8-82e9-c460b9868f24.jpg" class="thumbnail-image" style="height: 120px;">
@@ -669,7 +632,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMENPMiUyQ01hdCUzQSUyMEs1JTIwQ3J5c3RhbA==" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291802" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="11" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMENPMiUyQ01hdCUzQSUyMEs1JTIwQ3J5c3RhbA==" data-listing-date-sort="1796101200000" data-listing-file-modified-sort="1796943291802" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/note-20261209-152225/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/note-20261209-152225/a1067da4-48b0-48c4-950b-4eb52fbc2cd3.jpg" class="thumbnail-image" style="height: 120px;">
@@ -704,7 +667,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="TGFzZXIlM0ElMjBVViUyQ1N0dWR5JTJDRGlnaXRhbCUyMEZhYnJpY2F0aW9u" data-listing-date-sort="1795842000000" data-listing-file-modified-sort="1796988982189" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="225">
+<div class="quarto-post image-right" data-index="12" data-categories="TGFzZXIlM0ElMjBVViUyQ1N0dWR5JTJDRGlnaXRhbCUyMEZhYnJpY2F0aW9u" data-listing-date-sort="1795842000000" data-listing-file-modified-sort="1796988982189" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="225">
 <div class="thumbnail"><a href="../notebook/studies/uv/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/studies/uv/20261206_104052.jpg" class="thumbnail-image" style="height: 120px;" alt="Example of UV internal engraving">
@@ -737,7 +700,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796943291787" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="quarto-post image-right" data-index="13" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796943291787" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
 <div class="thumbnail"><a href="../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/equipment/xtool-x1/xtool-x1-local.webp" class="thumbnail-image" style="height: 120px;" alt="Xtool X1 laser station">
@@ -774,7 +737,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="Q29hc3RlciUyQ0NyZWF0aW9uJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1794546000000" data-listing-file-modified-sort="1796943291797" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="14" data-categories="Q29hc3RlciUyQ0NyZWF0aW9uJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1794546000000" data-listing-file-modified-sort="1796943291797" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/cork-coasters/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/cork-coasters/IMG_20261113_073137.jpg" class="thumbnail-image" style="height: 120px;">
@@ -811,7 +774,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291773" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="quarto-post image-right" data-index="15" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291773" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
 <div class="thumbnail"><a href="../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/equipment/airbrush-station/equipment-airbrush-station.webp" class="thumbnail-image" style="height: 120px;" alt="Airbrush station">
@@ -842,7 +805,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwSzUlMjBDcnlzdGFs" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291803" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="16" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwSzUlMjBDcnlzdGFs" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291803" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/ornament-and-box/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/ornament-and-box/20261105_090425.jpg" class="thumbnail-image" style="height: 120px;">
@@ -877,7 +840,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwSzUlMjBDcnlzdGFs" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291804" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="8">
+<div class="quarto-post image-right" data-index="17" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwSzUlMjBDcnlzdGFs" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291804" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="8">
 <div class="thumbnail"><a href="../notebook/notes/ornament-closeup/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/ornament-closeup/2026-12-09_13-10-59.webp" class="thumbnail-image" style="height: 120px;">
@@ -912,7 +875,7 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="RW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ1ByaW50JTIwbWFraW5nJTJDQ3JlYXRpb24=" data-listing-date-sort="1793505600000" data-listing-file-modified-sort="1796943291798" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="18" data-categories="RW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ1ByaW50JTIwbWFraW5nJTJDQ3JlYXRpb24=" data-listing-date-sort="1793505600000" data-listing-file-modified-sort="1796943291798" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/laser-ablation/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../notebook/notes/laser-ablation/gmail_images20261101_223822.png" class="thumbnail-image" style="height: 120px;">
@@ -947,10 +910,312 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="Q3JlYXRpb24lMkNDb2FzdGVyJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1792641600000" data-listing-file-modified-sort="1796943291796" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="19" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwQ2FudmFz" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005945783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/acrylic-bitmap/acrylic-bitmap.jpg" class="thumbnail-image" style="height: 120px;" alt="Acrylic bitmap">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">Acrylic bitmap</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwQ2FudmFz'); return false;">Mat: Canvas</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+Acrylic bitmap
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/acrylic-bitmap/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="20" data-categories="Q29hc3RlciUyQ0NyZWF0aW9uJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005945785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/coaster-double-sided-diode/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/coaster-double-sided-diode/coaster-double-sided-diode.jpg" class="thumbnail-image" style="height: 120px;" alt="Coaster double sided diode">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/coaster-double-sided-diode/index.html" class="no-external-icon">Coaster double sided diode</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29hc3Rlcg=='); return false;">Coaster</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwQ29yaw=='); return false;">Mat: Cork</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/coaster-double-sided-diode/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+Coaster double sided diode
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/coaster-double-sided-diode/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="21" data-categories="Q3JlYXRpb24lMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwQ2FudmFzJTJDUHJpbnQlMjBtYWtpbmclMkNFbmdyYXZpbmc=" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005945786" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/engraving-on-canvas/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/engraving-on-canvas/engraving-on-canvas.jpg" class="thumbnail-image" style="height: 120px;" alt="Engraving on canvas">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/engraving-on-canvas/index.html" class="no-external-icon">Engraving on canvas</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwQ2FudmFz'); return false;">Mat: Canvas</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHJpbnQlMjBtYWtpbmc='); return false;">Print making</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/engraving-on-canvas/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+Engraving on canvas
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/engraving-on-canvas/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="22" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDUHJpbnQlMjBtYWtpbmclMkNNYXQlM0ElMjBXb29k" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005501476" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/fan-district-1889-map/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/fan-district-1889-map/fan-district-wood-diode.jpg" class="thumbnail-image" style="height: 120px;" alt="Fan District 1889 map">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/fan-district-1889-map/index.html" class="no-external-icon">Fan District 1889 map</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHJpbnQlMjBtYWtpbmc='); return false;">Print making</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwV29vZA=='); return false;">Mat: Wood</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/fan-district-1889-map/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+Fan District 1889 map
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/fan-district-1889-map/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="23" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwSzUlMjBDcnlzdGFs" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005945788" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/fda-ornament-diode/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/fda-ornament-diode/fda-ornament-diode.jpg" class="thumbnail-image" style="height: 120px;" alt="Fda ornament diode">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/fda-ornament-diode/index.html" class="no-external-icon">Fda ornament diode</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwSzUlMjBDcnlzdGFs'); return false;">Mat: K5 Crystal</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/fda-ornament-diode/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+Fda ornament diode
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/fda-ornament-diode/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="24" data-categories="Q3JlYXRpb24lMkNFbmdyYXZpbmclMkNMYXNlciUzQSUyMERpb2RlJTJDTWF0JTNBJTIwQ2FudmFzJTJDUHJpbnQlMjBtYWtpbmc=" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1797005945790" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="thumbnail"><a href="../notebook/notes/house-engrave-diode-on-canvas/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../notebook/notes/house-engrave-diode-on-canvas/house-engrave-diode-on-canvas.jpg" class="thumbnail-image" style="height: 120px;" alt="House engrave diode on canvas">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notebook/notes/house-engrave-diode-on-canvas/index.html" class="no-external-icon">House engrave diode on canvas</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q3JlYXRpb24='); return false;">Creation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5ncmF2aW5n'); return false;">Engraving</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGFzZXIlM0ElMjBEaW9kZQ=='); return false;">Laser: Diode</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0JTNBJTIwQ2FudmFz'); return false;">Mat: Canvas</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHJpbnQlMjBtYWtpbmc='); return false;">Print making</div>
+
+</div>
+<div class="listing-description">
+<a href="../notebook/notes/house-engrave-diode-on-canvas/index.html" class="no-external-icon">
+
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+
+<figcaption>
+House engrave diode on canvas
+</figcaption>
+</figure>
+</div>
+<!-- Project files -->
+<!-- Video resources -->
+
+
+
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../notebook/notes/house-engrave-diode-on-canvas/index.html" class="no-external-icon">
+<div class="listing-date">
+2026-10-28
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="25" data-categories="Q3JlYXRpb24lMkNDb2FzdGVyJTJDRW5ncmF2aW5nJTJDTGFzZXIlM0ElMjBEaW9kZSUyQ01hdCUzQSUyMENvcms=" data-listing-date-sort="1792641600000" data-listing-file-modified-sort="1796943291796" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="thumbnail"><a href="../notebook/notes/cork-coaster/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../notebook/notes/cork-coaster/20261022_095927.jpg" class="thumbnail-image" style="height: 120px;">
+<img loading="lazy" data-src="../notebook/notes/cork-coaster/20261022_095927.jpg" class="thumbnail-image" style="height: 120px;">
 
 </a></div>
 <div class="body">
@@ -984,10 +1249,10 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796943291785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="quarto-post image-right" data-index="26" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796943291785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
 <div class="thumbnail"><a href="../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../notebook/equipment/xtool-m2/xtool-m2.webp" class="thumbnail-image" style="height: 120px;" alt="Xtool M2 laser station">
+<img loading="lazy" data-src="../notebook/equipment/xtool-m2/xtool-m2.webp" class="thumbnail-image" style="height: 120px;" alt="Xtool M2 laser station">
 
 </a></div>
 <div class="body">
@@ -1019,10 +1284,10 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796943291778" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="quarto-post image-right" data-index="27" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796943291778" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
 <div class="thumbnail"><a href="../notebook/equipment/photo-station/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../notebook/equipment/photo-station/canon-eos-r5-mark-ii-mirrorless_car5m2_5.webp" class="thumbnail-image" style="height: 120px;" alt="Canon R5 Mark 2">
+<img loading="lazy" data-src="../notebook/equipment/photo-station/canon-eos-r5-mark-ii-mirrorless_car5m2_5.webp" class="thumbnail-image" style="height: 120px;" alt="Canon R5 Mark 2">
 
 </a></div>
 <div class="body">
@@ -1050,10 +1315,10 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796943291780" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="quarto-post image-right" data-index="28" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796943291780" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
 <div class="thumbnail"><a href="../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../notebook/equipment/prusa-xl5/prusa-xl-plus.webp" class="thumbnail-image" style="height: 120px;" alt="Prusa XL Plus - 5 heads with heated enclosure">
+<img loading="lazy" data-src="../notebook/equipment/prusa-xl5/prusa-xl-plus.webp" class="thumbnail-image" style="height: 120px;" alt="Prusa XL Plus - 5 heads with heated enclosure">
 
 </a></div>
 <div class="body">
@@ -1081,10 +1346,10 @@ Acrylic bitmap
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796943291783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="quarto-post image-right" data-index="29" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796943291783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
 <div class="thumbnail"><a href="../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../notebook/equipment/woodworking-station/ryobi-router-table.webp" class="thumbnail-image" style="height: 120px;" alt="Router table">
+<img loading="lazy" data-src="../notebook/equipment/woodworking-station/ryobi-router-table.webp" class="thumbnail-image" style="height: 120px;" alt="Router table">
 
 </a></div>
 <div class="body">
@@ -1114,6 +1379,9 @@ Acrylic bitmap
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
+<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

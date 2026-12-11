@@ -16,6 +16,7 @@ from lowkey_studies.metadata_repair import (
     repair_document,
 )
 from lowkey_studies.normalization_apply import NormalizationChange, apply_normalization
+from lowkey_studies.repair_arguments import assignments
 
 
 def _ask(field: str, severity: str, folder: Path) -> object | None:
@@ -40,6 +41,9 @@ def run_repair(
     entry: Path | None,
     expressions: tuple[str, ...],
     apply: bool,
+    *,
+    interactive: bool = False,
+    arguments: tuple[str, ...] = (),
 ) -> None:
     """Prompt, preview, then optionally apply selected metadata corrections."""
     try:
@@ -48,6 +52,13 @@ def run_repair(
         selected = resolve_selection(
             repository_root, ids=ids, entry=entry, expressions=expressions
         )
+        if not interactive and not arguments:
+            for item in selected:
+                click.echo(item.path.as_posix())
+            click.echo("Use --repair --interactive or --repair key=value.")
+            click.echo("Interactive repair asks for confirmation after preview.")
+            click.echo("For explicit assignments, add --apply to write changes.")
+            return
         changes: list[NormalizationChange] = []
         deferred = 0
         for item in selected:
@@ -57,8 +68,8 @@ def run_repair(
                 raise ValueError(f"Not a regular document: {document}")
             before = document.read_bytes()
             click.echo(f"\n{item.path.as_posix()}")
-            findings = audit_entry(item, folder, policy, config)
-            updates: dict[str, object] = {}
+            findings = audit_entry(item, folder, policy, config) if interactive else ()
+            updates = assignments(arguments, folder)
             offered: set[str] = set()
             for finding in findings:
                 field = finding.field
@@ -76,7 +87,11 @@ def run_repair(
                 answer = _ask(field, finding.severity, folder)
                 if answer is not None:
                     updates[field] = answer
-            after = repair_document(before, updates) if updates else before
+            after = (
+                repair_document(before, updates, explicit=not interactive)
+                if updates
+                else before
+            )
             if after != before:
                 changes.append(NormalizationChange(document, before, after))
                 click.echo(
@@ -93,6 +108,18 @@ def run_repair(
         click.echo(f"Entries selected: {len(selected)}")
         click.echo(f"Documents affected: {len(changes)}")
         click.echo(f"Manual findings: {deferred}")
+        if interactive:
+            apply = (
+                bool(changes)
+                and click.prompt(
+                    "Apply or cancel",
+                    type=click.Choice(["apply", "cancel"], case_sensitive=False),
+                    default="cancel",
+                )
+                == "apply"
+            )
+            if changes and not apply:
+                click.echo("Repair cancelled.")
         modified = apply_normalization(tuple(changes)) if apply else 0
         click.echo(f"Documents modified: {modified}")
     except (OSError, ValueError, EOFError) as exc:

@@ -3,6 +3,7 @@
 import csv
 from datetime import date
 from pathlib import Path
+from typing import cast
 
 from lowkey_studies.frontmatter import edit_frontmatter
 from lowkey_studies.resource_metadata import validate_url
@@ -75,14 +76,29 @@ def parse_answer(field: str, answer: str, folder: Path) -> object:
     return value
 
 
-def repair_document(source: bytes, updates: dict[str, object]) -> bytes:
+def repair_document(
+    source: bytes, updates: dict[str, object], *, explicit: bool = False
+) -> bytes:
     """Change only explicitly authorized fields; preserve other metadata and body."""
     unknown = updates.keys() - EDITABLE_FIELDS
-    if unknown:
+    if unknown and not explicit:
         raise ValueError(f"Unsupported repair fields: {', '.join(sorted(unknown))}")
 
     def edit(metadata: dict[str, object]) -> None:
         for field, value in updates.items():
+            if field in {"resources", "studio-resources"} or any(
+                _resource_collection(item) for item in (metadata.get(field), value)
+            ):
+                raise ValueError(f"Protected resource field: {field}")
             metadata[field] = value
 
     return edit_frontmatter(source, edit)
+
+
+def _resource_collection(value: object) -> bool:
+    return isinstance(value, list) and any(
+        isinstance(item, dict)
+        and "id" in item
+        and ("type" in item or "filename" in item)
+        for item in cast(list[object], value)
+    )

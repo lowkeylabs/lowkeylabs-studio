@@ -54,7 +54,6 @@ def test_preview_apply(
 @pytest.mark.parametrize(
     "args",
     [
-        ["--entry", "notes/example"],
         ["--move", "studies"],
         ["--entry", "notes/example", "--move", "studies", "--rename", "x"],
         ["--entry", "notes/example", "--move", "studies", "--categories"],

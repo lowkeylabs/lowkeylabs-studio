@@ -48,13 +48,27 @@ class NotebookGroup(click.Group):
             if prefix and prefix[-1] == "--":
                 prefix = prefix[:-1]
             args = [*prefix, "--ids", remaining[0], *remaining[1:]]
+        # Translate positional repair assignments into a repeatable root option.
+        probe = click.Context(self, resilient_parsing=True)
+        click.Command.parse_args(self, probe, list(args))
+        if probe.params.get("repair") and probe.args:
+            offset = len(args) - len(probe.args)
+            tail = args[offset:]
+            args = args[:offset]
+            for token in tail:
+                if "=" in token and not token.startswith("--"):
+                    args.extend(("--repair-value", token))
+                else:
+                    args.append(token)
         return super().parse_args(ctx, args)
 
 
 @click.group(cls=NotebookGroup, invoke_without_command=True)
 @click.option("--audit", is_flag=True, help="Audit selected metadata.")
 @click.option("--normalize", is_flag=True, help="Normalize selected metadata.")
-@click.option("--repair", is_flag=True, help="Interactively repair selected metadata.")
+@click.option("--repair", is_flag=True, help="Repair selected metadata.")
+@click.option("--interactive", is_flag=True, help="Prompt for repair values.")
+@click.option("--repair-value", multiple=True, hidden=True)
 @click.option("--ids", hidden=True)
 @click.option("--repository-root", type=click.Path(path_type=Path), default=Path("."))
 @click.option(
@@ -97,6 +111,8 @@ def cli(
     audit: bool,
     normalize: bool,
     repair: bool,
+    interactive: bool,
+    repair_value: tuple[str, ...],
     repository_root: Path,
     ids: str | None,
     expressions: tuple[str, ...],
@@ -115,7 +131,11 @@ def cli(
     properties: tuple[str, ...],
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if not repair and (interactive or repair_value):
+        raise click.UsageError("--interactive and repair values require --repair.")
     if repair:
+        if interactive and repair_value:
+            raise click.UsageError("Choose interactive or explicit repair.")
         if (
             audit
             or normalize
@@ -133,7 +153,15 @@ def cli(
             or ctx.invoked_subcommand is not None
         ):
             raise click.UsageError("--repair cannot be combined with other actions.")
-        run_repair(repository_root, ids, entry, expressions, apply)
+        run_repair(
+            repository_root,
+            ids,
+            entry,
+            expressions,
+            apply,
+            interactive=interactive,
+            arguments=repair_value,
+        )
         return
     if normalize:
         if (
@@ -362,6 +390,24 @@ def cli(
             raise click.ClickException(str(exc)) from exc
         return
 
+    if entry is not None and move is None and rename is None:
+        if (
+            categories is not None
+            or new_name is not None
+            or merge is not None
+            or (remove or apply or ctx.invoked_subcommand is not None)
+        ):
+            raise click.UsageError("Invalid options for entry selection.")
+        try:
+            selected = resolve_selection(
+                repository_root, entry=entry, expressions=expressions
+            )
+            save_listing(repository_root, tuple(item.path for item in selected))
+            for number, item in enumerate(selected, 1):
+                click.echo(f"{number:>3}  {item.path.as_posix()}  {item.title}")
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(str(exc)) from exc
+        return
     relocation = entry is not None or move is not None
     if relocation:
         if (

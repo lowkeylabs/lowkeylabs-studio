@@ -1,5 +1,6 @@
-# Copy to studio.toml and customize. Paths are relative to the repository root
-# unless absolute. Only the selected source must be available.
+# Copy to studio.toml and customize. Keep studio.toml private and Git-ignored.
+# Source paths are relative to the repository root unless absolute.
+# A source is resolved only if an operation selects it.
 
 [sources.camera]
 path = "/mnt/c/Users/example/Pictures"
@@ -10,20 +11,16 @@ path = "/mnt/l/local-projects"
 [sources.downloads]
 xdg = "DOWNLOAD"
 
-# Optional extension overrides; unspecified extensions retain defaults.
-
+# Optional extension overrides; unspecified extensions retain built-in defaults.
 [resource.types]
 image = [".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"]
 video = [".mp4", ".mov", ".webm"]
 project = [".xs", ".3mf"]
 artwork = [".svg"]
 
-# Required properties during URL acquisition.
-# Provider requirements take precedence over type requirements,
-# which take precedence over the default.
-# Explicit empty lists disable additional requirements.
-# These requirements do not invalidate existing resources.
-
+# Resource acquisition requirements are separate from entry metadata policy.
+# Provider requirements take precedence over type requirements, which take
+# precedence over default requirements. Empty lists disable extra questions.
 [resource.required]
 default = ["title"]
 
@@ -36,13 +33,27 @@ facebook = ["url", "title"]
 webpage = ["url", "title"]
 image = ["url", "title"]
 
-# Editorial expectations do not prevent Quarto rendering.
+# Editorial expectations: used by --audit and --repair, not as questions
+# during minimal --new creation. Missing fields do not block capture.
 [metadata.default]
 required = ["title", "description", "author", "date", "categories"]
 recommended = ["image", "abstract"]
 
+# Values supplied silently at creation when not fixed in _index.qmd.
+# Stable defaults also apply to supported metadata normalization workflows.
 [metadata.defaults]
 author = "lowkeylabs"
+
+# Only prompt for these fields during --new if no value is available.
+# A supplied name (lks --new "Name") supplies title, so it is not prompted.
+# With the default list, the remaining interaction is:
+#   Get image? [Y/n]:
+#   Create or cancel [create]:
+# To prompt for optional metadata at creation, explicitly add it here, e.g.
+# prompt-fields = ["title", "categories", "description"]
+# The image decision is always handled by the separate Get image? prompt.
+[metadata.creation]
+prompt-fields = ["title"]
 
 [metadata.creation.defaults]
 date = "today"
@@ -56,6 +67,7 @@ recommended = ["image", "abstract"]
 [metadata.category.Study]
 recommended = ["abstract"]
 
+# Field ordering is for normalization; ordinary authored YAML is canonical.
 [metadata.normalization]
 field-order = [
     "title", "subtitle", "description", "author", "date", "date-modified",

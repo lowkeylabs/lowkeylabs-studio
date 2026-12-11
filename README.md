@@ -20,6 +20,8 @@ Studio is an initiative of lowkeylabs LLC. Fabrication, research, art and design
 
 Read all five at current HEAD before repository development. Source and tests establish actual implementation; the architecture describes the intended system. No LLM is needed to build the site.
 
+For the two-stage capture and curation workflow, see [AUTHORING](AUTHORING.md).
+
 ## Getting started
 
 Use WSL, preferably on the Linux filesystem. SSH access is assumed; HTTPS is an alternative.
@@ -139,35 +141,41 @@ lks --new
 lks --new "UV copper deep engrave"
 ```
 
-New notes use `notebook/notes/_index.qmd`.
+New notes use `notebook/notes/_index.qmd`, currently a minimal front-matter and
+shared-template include. With a supplied name, creation uses the folder slug
+and supplies the title without another question. Without a name, the folder
+uses a timestamp and the author is asked for a nonempty title.
 
-Without a supplied name, creation uses a timestamp-based folder name. With a supplied name, creation uses a corresponding folder slug and offers the name as the default title where the template prompts for it.
+The default `[metadata.creation].prompt-fields` list contains only `title`.
+When the title is supplied, the initial question is:
 
-Follow the interactive prompts:
+```text
+Get image? [Y/n]:
+```
 
-1. Supply or accept the title.
-2. Select existing categories by ID or name, or introduce new categories.
-3. Supply applicable metadata, accepting or overriding prompted defaults.
-4. Optionally select a representative image from the configured camera source.
-5. Supply image alternative text when requested.
-6. Review the proposed entry and metadata.
-7. Confirm creation.
-
-At the final confirmation:
+Press Enter or `y` to select a representative image from the configured camera
+source, opening the native file dialog *after* that choice. Enter `n` to skip.
+If a source is unavailable, creation can continue without an image. Supply
+alternative text when an image is selected. Preview the proposed document and
+respond to the final confirmation:
 
 ```text
 Create or cancel [create]:
 ```
 
-Press Enter to create the entry. Enter `cancel` to abandon creation.
+Press Enter to create or enter `cancel` to abandon creation. New entries with
+acquired resources are staged before publication into the Notebook. Refresh
+the listing after creation.
 
-The creation template provides initial document structure and explicit values. Metadata policy supplements the template with applicable expectations and defaults.
-
-A title is required. Other missing metadata may be reported but does not prevent lightweight capture.
-
-The representative image is optional. Selecting one requires a configured camera source and a working native Windows file dialog.
-
-New entries with acquired resources are staged before final publication into the Notebook. Refresh the listing after creation.
+Editorial fields such as `categories`, `description` and `abstract` are not
+asked merely because policy expects them. `[metadata.defaults]` and
+`[metadata.creation.defaults]` supply silent values for missing metadata,
+including author and date. To request additional initial fields, explicitly
+list them under `[metadata.creation].prompt-fields`, or put a supported
+`prompt` marker in the authored creation template. Explicit literal template
+values take precedence over policy defaults. An unsupplied title is the only
+blocking metadata requirement. Other fields can be supplied by later LKS
+invocations or manual editing. See [AUTHORING](AUTHORING.md).
 
 ### Category inventory and maintenance
 
@@ -256,7 +264,7 @@ The policy also supports metadata defaults, creation-specific defaults and prefe
 
 Consult `studio.toml.example` for supported configuration. Keep metadata policy separate from resource acquisition requirements and presentation settings.
 
-Ordinary narrative entries remain valid even when audit reports unmet expectations.
+Ordinary narrative entries remain valid even when audit reports unmet expectations. Metadata expectations do not automatically become creation prompts; `metadata.creation.prompt-fields` determines the fields prompted during capture.
 
 ## Metadata maintenance
 
@@ -568,7 +576,9 @@ A typical Notebook authoring session might proceed as follows.
 lks --new "Copper Pendant"
 ```
 
-Supply available metadata and optionally select a representative image. Confirm creation.
+The supplied title and configured defaults require no initial metadata
+questionnaire. Choose whether to get an image and confirm creation; fill
+optional metadata in later invocations.
 
 ### Discover
 

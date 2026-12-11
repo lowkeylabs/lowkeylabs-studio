@@ -1,4 +1,4 @@
-"""Policy-aware interactive creation with staged publication."""
+"""Minimal interactive note creation with staged resource publication."""
 
 import csv
 from collections.abc import Callable
@@ -28,7 +28,11 @@ def create_interactive(
     prepare_entry: Callable[[Path], None] | None = None,
     explicit_image: Path | None = None,
 ) -> Path:
-    """Collect and confirm metadata before publishing a staged entry."""
+    """Prompt only for explicitly chosen fields and optionally acquire an image.
+
+    General metadata expectations are advisory: they must not expand the capture
+    questionnaire. Authors can complete these later with lks --repair.
+    """
     now = now or datetime.now()
     policy = load_metadata_policy(notebook_root.parent)
     defaults = dict(policy.defaults) | dict(policy.creation_defaults)
@@ -66,6 +70,8 @@ def create_interactive(
                 show(str(exc))
 
     def prompt(field: str) -> object:
+        if field == "categories":
+            return categories()
         default = defaults.get(field, "")
         suffix = f" [{default}]" if default else ""
         while True:
@@ -85,13 +91,76 @@ def create_interactive(
     def populate(source: bytes) -> bytes:
         def edit(metadata: dict[str, object]) -> None:
             nonlocal image
-            offered: set[str] = set()
-            for field in ("title", "categories"):
-                if metadata.get(field) in (None, "prompt", ["prompt"]):
-                    metadata[field] = (
-                        categories() if field == "categories" else prompt(field)
+            handled: set[str] = set()
+            # Prompt markers are explicit directions from the authored template.
+            # A named --new supplies the title without another question.
+            for field, value in tuple(metadata.items()):
+                if value != "prompt" and value != ["prompt"]:
+                    continue
+                if field in {"image", "image-alt"}:
+                    # These are resolved only if an image is actually selected.
+                    continue
+                if field == "title" and name:
+                    metadata[field] = name
+                elif value == ["prompt"] and field != "categories":
+                    raise ValueError(
+                        f"Unsupported list prompt marker for {field}; "
+                        "use a scalar prompt or edit the entry after creation"
                     )
-                    offered.add(field)
+                else:
+                    metadata[field] = prompt(field)
+                handled.add(field)
+
+            # Only configured capture fields can create extra prompts. A
+            # template's literal metadata remains authoritative.
+            for field in policy.creation_prompts:
+                if field in handled:
+                    continue
+                if metadata.get(field) not in (None, ""):
+                    continue
+                if field == "title" and name:
+                    metadata[field] = name
+                else:
+                    metadata[field] = prompt(field)
+
+            # Defaults are applied silently, never turned into prompts.
+            for field, value in defaults.items():
+                if metadata.get(field) in (None, ""):
+                    metadata[field] = value
+
+            if metadata.get("image") == "prompt":
+                metadata.pop("image")
+            if explicit_image is not None:
+                show(f"Proposed image: {explicit_image}")
+            elif not metadata.get("image"):
+                answer = ask("Get image? [Y/n]: ").strip().casefold()
+                if answer not in {"n", "no"}:
+                    config = load_config(notebook_root.parent)
+                    try:
+                        directory = resolve_source(config, "camera")
+                    except ValueError as exc:
+                        show(f"Image selection unavailable: {exc}")
+                    else:
+                        while True:
+                            paths = select_files(directory, multiple=False)
+                            if not paths:
+                                break
+                            if (
+                                len(paths) == 1
+                                and classify(config, paths[0]) == "image"
+                            ):
+                                image = paths[0]
+                                show(f"Proposed image: {image}")
+                                break
+                            show("Select exactly one supported image")
+
+            has_image = bool(image or explicit_image or metadata.get("image"))
+            # Do not ask for alt text if no image was obtained. An image always
+            # needs author-supplied alt text; it is not generated from a file name.
+            if has_image and metadata.get("image-alt") in (None, "", "prompt"):
+                metadata["image-alt"] = prompt("image-alt")
+            elif not has_image and metadata.get("image-alt") == "prompt":
+                metadata.pop("image-alt")
             raw = metadata.get("categories")
             names = (
                 (raw,)
@@ -103,49 +172,13 @@ def create_interactive(
                 else ()
             )
             expectations = resolve_expectations(policy, names)
-            fields = tuple(
-                dict.fromkeys(
-                    (
-                        *metadata,
-                        *defaults,
-                        *expectations.required,
-                        *expectations.recommended,
-                    )
-                )
+            missing = tuple(
+                field
+                for field in expectations.required
+                if not metadata.get(field) and not (field == "image" and has_image)
             )
-            for field in fields:
-                if field in offered or field in {"image", "image-alt", "date-modified"}:
-                    continue
-                value = metadata.get(field)
-                if value == ["prompt"]:
-                    metadata[field] = categories()
-                elif value == "prompt" or (value is None and field in EDITABLE_FIELDS):
-                    metadata[field] = prompt(field)
-                elif value is None and field in defaults:
-                    metadata[field] = defaults[field]
-            if explicit_image is not None:
-                show(f"Proposed image: {explicit_image}")
-            elif not metadata.get("image") or metadata.get("image") == "prompt":
-                if metadata.get("image") == "prompt":
-                    metadata.pop("image")
-                if ask("Select representative image? [y/N]: ").strip().lower() == "y":
-                    config = load_config(notebook_root.parent)
-                    directory = resolve_source(config, "camera")
-                    while True:
-                        paths = select_files(directory, multiple=False)
-                        if not paths:
-                            break
-                        if len(paths) == 1 and classify(config, paths[0]) == "image":
-                            image = paths[0]
-                            show(f"Proposed image: {image}")
-                            break
-                        show("Select exactly one supported image")
-            has_image = bool(image or explicit_image or metadata.get("image"))
-            if has_image and metadata.get("image-alt") in (None, "", "prompt"):
-                metadata["image-alt"] = prompt("image-alt")
-            for field in expectations.required:
-                if not metadata.get(field) and not (field == "image" and has_image):
-                    show(f"Missing required metadata: {field}")
+            if missing:
+                show("Metadata for later curation: " + ", ".join(missing))
             for resource in expectations.named_images:
                 show(f"Named image expectation (manual follow-up): {resource}")
             title = metadata.get("title")

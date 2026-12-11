@@ -1,4 +1,4 @@
-"""Combined note creation and acquisition through the CLI."""
+"""Combined minimal creation and resource acquisition through the CLI."""
 
 from pathlib import Path
 
@@ -16,7 +16,7 @@ def test_new_resource(
     notes = tmp_path / "notebook" / "notes"
     notes.mkdir(parents=True)
     template = notes / "_index.qmd"
-    template.write_text("---\ntitle: prompt\n---\nBody\n")
+    template.write_text("---\n{}\n---\nBody\n")
     camera = tmp_path / "camera"
     camera.mkdir()
     photo = camera / ("bad.qmd" if mode == "invalid" else "photo.jpg")
@@ -31,8 +31,8 @@ def test_new_resource(
     args = ["--repository-root", str(tmp_path), "--new", "Crystal", "--source=./camera"]
     if mode == "image":
         args.append("--select=image")
-    answers = "\n\n\n\n\n\n" + ("Crystal photo\n" if mode == "image" else "n\n")
-    result = CliRunner().invoke(cli_module.cli, args, input=answers + "create\n")
+    answers = "Crystal photo\ncreate\n" if mode == "image" else "n\ncreate\n"
+    result = CliRunner().invoke(cli_module.cli, args, input=answers)
     entry = notes / "crystal"
     if mode in {"cancel", "invalid"}:
         assert result.exit_code == (0 if mode == "cancel" else 1), result.output

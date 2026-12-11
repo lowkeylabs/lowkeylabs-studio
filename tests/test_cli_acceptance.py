@@ -13,7 +13,7 @@ from lowkey_studies.listing_cache import load_listing
 def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     notes = tmp_path / "notebook/notes"
     notes.mkdir(parents=True)
-    (notes / "_index.qmd").write_text("---\ntitle: prompt\n---\nBody\n")
+    (notes / "_index.qmd").write_text("---\n{}\n---\nBody\n")
     (tmp_path / "notebook/fabrications").mkdir()
     monkeypatch.chdir(tmp_path)
     return tmp_path
@@ -21,9 +21,7 @@ def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 def test_capture_curate_workflow(workspace: Path) -> None:
     runner = CliRunner()
-    result = runner.invoke(
-        cli, ["--new", "Numeric Move Test"], input="\n\n\n\n\n\nn\ncreate\n"
-    )
+    result = runner.invoke(cli, ["--new", "Numeric Move Test"], input="n\ncreate\n")
     assert result.exit_code == 0, result.output
     source = workspace / "notebook/notes/numeric-move-test"
     original = (source / "index.qmd").read_bytes()

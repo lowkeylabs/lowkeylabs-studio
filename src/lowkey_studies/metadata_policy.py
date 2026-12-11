@@ -20,6 +20,7 @@ class MetadataPolicy:
     categories: tuple[tuple[str, MetadataExpectations], ...]
     defaults: tuple[tuple[str, str], ...]
     creation_defaults: tuple[tuple[str, str], ...]
+    creation_prompts: tuple[str, ...]
     field_order: tuple[str, ...]
     resource_field_order: tuple[str, ...]
 
@@ -36,6 +37,7 @@ DEFAULT = MetadataPolicy(
     ),
     (("author", "lowkeylabs"),),
     (("date", "today"),),
+    ("title",),
     (
         "title",
         "subtitle",
@@ -132,9 +134,20 @@ def _parse(raw: object) -> MetadataPolicy:
             value, categories.get(key, MetadataExpectations()), name
         )
     creation = _table(table.get("creation", {}), "metadata.creation")
-    _keys(creation, {"defaults"}, "metadata.creation")
+    _keys(creation, {"defaults", "prompt-fields"}, "metadata.creation")
     norm = _table(table.get("normalization", {}), "metadata.normalization")
     _keys(norm, {"field-order", "resource-field-order"}, "metadata.normalization")
+    prompts = _names(
+        creation.get("prompt-fields", DEFAULT.creation_prompts),
+        "metadata.creation.prompt-fields",
+    )
+    if "title" not in prompts:
+        raise ValueError("metadata.creation.prompt-fields must include title")
+    if "image" in prompts or "image-alt" in prompts or "studio-resources" in prompts:
+        raise ValueError(
+            "image, image-alt and studio-resources are managed by acquisition, "
+            "not metadata.creation.prompt-fields"
+        )
     return MetadataPolicy(
         _expectations(table.get("default", {}), DEFAULT.default, "metadata.default"),
         tuple(categories.items()),
@@ -144,6 +157,7 @@ def _parse(raw: object) -> MetadataPolicy:
             DEFAULT.creation_defaults,
             "metadata.creation.defaults",
         ),
+        prompts,
         _names(norm.get("field-order", DEFAULT.field_order), "field-order"),
         _names(
             norm.get("resource-field-order", DEFAULT.resource_field_order),

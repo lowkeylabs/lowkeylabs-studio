@@ -56,7 +56,7 @@ def repository(tmp_path: Path) -> Path:
     notes = tmp_path / "notebook" / "notes"
     entry = notes / "example"
     entry.mkdir(parents=True)
-    (notes / "_index.qmd").write_text("---\ntitle: prompt\n---\nBody\n")
+    (notes / "_index.qmd").write_text("---\n{}\n---\nBody\n")
     (entry / "index.qmd").write_text("---\ntitle: Example\n---\nBody\n")
     (tmp_path / "studio.toml").write_text(
         '[resource.required.provider]\nyoutube = ["url", "title", "note"]\n'
@@ -120,7 +120,7 @@ def test_new_image(repository: Path, transport: Transport, mode: str) -> None:
     args = ["--repository-root", str(repository), "--new", "Crystal", "--url", IMAGE]
     if mode != "cancel":
         args.extend(["--property", "title=Plate"])
-    answers = "\n\n\n\n\n\nn\n" + ("cancel\n" if mode == "cancel" else "create\n")
+    answers = "n\n" + ("cancel\n" if mode == "cancel" else "create\n")
     result = CliRunner().invoke(cli, args, input=answers)
     if mode == "success":
         assert result.exit_code == 0, result.output

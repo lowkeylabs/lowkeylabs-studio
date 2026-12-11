@@ -1,4 +1,4 @@
-"""Interactive capture and category inventory CLI contracts."""
+"""Minimal creation and category inventory through the actual CLI."""
 
 from pathlib import Path
 
@@ -13,9 +13,7 @@ from lowkey_studies.frontmatter import read_frontmatter
 def repository(tmp_path: Path) -> Path:
     notes = tmp_path / "notebook" / "notes"
     notes.mkdir(parents=True)
-    (notes / "_index.qmd").write_text(
-        "---\ntitle: prompt\ncategories: [prompt]\n---\n\nBody\n"
-    )
+    (notes / "_index.qmd").write_text("---\n{}\n---\n\nBody\n")
     return tmp_path
 
 
@@ -24,14 +22,15 @@ def test_create(repository: Path, named: bool) -> None:
     args = ["--repository-root", str(repository), "--new"]
     if named:
         args.append("Copper Pendant")
-    result = CliRunner().invoke(
-        cli, args, input="Revised title\nUV\n\n\n\n\nn\ncreate\n"
-    )
+    answers = "n\ncreate\n" if named else "Revised title\nn\ncreate\n"
+    result = CliRunner().invoke(cli, args, input=answers)
     assert result.exit_code == 0, result.output
     documents = list((repository / "notebook" / "notes").glob("*/index.qmd"))
     assert len(documents) == 1
-    assert read_frontmatter(documents[0])["title"] == "Revised title"
-    assert read_frontmatter(documents[0])["categories"] == ["UV"]
+    assert read_frontmatter(documents[0])["title"] == (
+        "Copper Pendant" if named else "Revised title"
+    )
+    assert read_frontmatter(documents[0])["author"] == "lowkeylabs"
     if named:
         assert documents[0].parent.name == "copper-pendant"
     else:
@@ -42,11 +41,12 @@ def test_default_title(repository: Path) -> None:
     result = CliRunner().invoke(
         cli,
         ["--repository-root", str(repository), "--new", "Copper"],
-        input="\n\n\n\n\n\nn\ncreate\n",
+        input="n\ncreate\n",
     )
     assert result.exit_code == 0, result.output
     document = repository / "notebook/notes/copper/index.qmd"
     assert read_frontmatter(document)["title"] == "Copper"
+    assert "Categories (" not in result.output
 
 
 @pytest.mark.parametrize("extra", [["--categories"], ["--filter", "group=notes"]])

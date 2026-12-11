@@ -13,6 +13,7 @@ from lowkey_studies.metadata_policy import (
 
 def test_defaults(tmp_path: Path) -> None:
     assert load_metadata_policy(tmp_path) == DEFAULT
+    assert DEFAULT.creation_prompts == ("title",)
     assert not list(tmp_path.iterdir())
     config = tmp_path / "studio.toml"
     config.write_text('[resource.types]\nimage = [".png"]\n', encoding="utf-8")
@@ -26,7 +27,8 @@ def test_overrides(tmp_path: Path) -> None:
         "[metadata.category.creation]\nnamed-images = []\n"
         'required = ["abstract", "title"]\n'
         '[metadata.category.Custom]\nrecommended = ["abstract", "image"]\n'
-        '[metadata.defaults]\nauthor = "Example"\n',
+        '[metadata.defaults]\nauthor = "Example"\n'
+        '[metadata.creation]\nprompt-fields = ["title", "categories"]\n',
         encoding="utf-8",
     )
     before = config.read_bytes()
@@ -36,6 +38,7 @@ def test_overrides(tmp_path: Path) -> None:
     assert result.recommended == ("image",)
     assert result.named_images == ()
     assert dict(policy.defaults)["author"] == "Example"
+    assert policy.creation_prompts == ("title", "categories")
     assert config.read_bytes() == before
     assert result == resolve_expectations(policy, ("creation", "custom"))
 
@@ -59,6 +62,10 @@ def test_combined_defaults(tmp_path: Path) -> None:
         "[metadata.category.Creation]\n[metadata.category.creation]",
         '[metadata.defaults]\nauthor = ""',
         '[metadata.normalization]\nfield-order = ["bad name"]',
+        '[metadata.creation]\nprompt-fields = ["description"]',
+        '[metadata.creation]\nprompt-fields = ["title", "image"]',
+        '[metadata.creation]\nprompt-fields = "title"',
+        '[metadata.creation]\nprompt-fields = ["title", 2]',
     ],
 )
 def test_invalid_policy(tmp_path: Path, source: str) -> None:

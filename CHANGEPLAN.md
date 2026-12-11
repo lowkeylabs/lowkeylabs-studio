@@ -61,6 +61,10 @@ N5 extends the Notebook from capture, curation and resource acquisition into opt
   - [x] N5.6.4 Interactive representative image acquisition and repair (788 tests).
   - [x] N5.6.5 Policy-aware interactive note creation and resource acquisition (790 tests).
   - [ ] N5.6.6 Integrated acceptance and foundational documentation closeout.
+    - [ ] N5.6.6a Narrow capture prompts and explicitly distinguish creation-time
+      questionnaire from editorial expectations (proposed; unaccepted).
+    - [ ] N5.6.6b Integrated regression tests, configuration examples and
+      documentation reconciliation (proposed; unaccepted).
 
 ### Presentation decisions
 
@@ -89,6 +93,34 @@ Canonical paths, numeric selectors and filters compose with supported maintenanc
 
 Interactive repair and creation preview proposed changes and provide final confirmation. The default is acceptance; explicit cancellation remains available. Noninteractive maintenance retains explicit application requirements.
 
+### N5.6.6a–b design refinement (proposed)
+
+Keep entry creation a brief, repeatable first step. `notebook/notes/_index.qmd` owns
+initial document structure and explicit values; author-controlled front matter
+remains canonical. The built-in minimal template is deliberately sparse.
+
+Do not turn `metadata.default.required`, `metadata.default.recommended` or
+category-specific editorial expectations into an interactive capture form.
+Instead, `[metadata.creation].prompt-fields` explicitly selects creation-time
+questions, defaulting to `title`. A name supplied to `--new` satisfies title
+without another prompt. When unnamed, title remains required. Only fields
+listed in `prompt-fields`, or author-specified template markers, are prompted.
+General and creation-specific metadata defaults are inserted silently when a
+field is absent; literal template values take precedence.
+
+An optional representative image is offered with `Get image? [Y/n]:` before
+opening a native dialog. No dialog opens when declined, when a representative
+image is already provided or when the template already specifies an image.
+When a camera source is not configured, lightweight creation may continue
+without an image; image-alt text is requested only when an image is supplied.
+The entry and metadata are previewed, followed by `Create or cancel [create]:`.
+Cancellation does not publish the staged entry.
+
+Subsequent `lks` invocations remain the expected route to acquire resources,
+audit findings, repair authored metadata, normalize representation and curate
+entries. The selection cache is not an implicit ongoing editing scope. This
+is progressive enrichment, not an additional document type or a new registry.
+
 ## Current priority — N5.6.6
 
 Complete integrated acceptance and documentation reconciliation before returning to the Studio website workstream.
@@ -103,8 +135,12 @@ Complete integrated acceptance and documentation reconciliation before returning
 
 ### Integrated acceptance
 
-- [ ] Exercise policy-aware note creation with defaults and category selection.
-- [ ] Exercise representative image selection and acquisition.
+- [ ] Exercise minimal note creation with name-supplied title, date/author defaults
+      and no prompts for descriptive editorial fields.
+- [ ] Exercise unnamed note creation and configured additional creation prompts,
+      including category selection and explicit template markers.
+- [ ] Exercise affirmative/negative image choice before native selection,
+      explicit image acquisition, alternative text and missing camera source.
 - [ ] Discover the created entry using shared selectors.
 - [ ] Audit missing or invalid metadata.
 - [ ] Repair metadata through explicit assignments and interactive repair.
@@ -157,13 +193,19 @@ Pyright and Ruff were reported green at the N5.6.5 baseline.
 
 Manual interactive image repair and cancellation were accepted at N5.6.4. N5.6.5 changes the default final interactive confirmation from cancellation to acceptance for creation and repair. Automated acceptance of this change is established; integrated manual acceptance remains outstanding.
 
+N5.6.6a–b proposed changes have not been accepted as a new test baseline.
+A partial independent check of the proposed metadata policy changes passed 15
+pytest cases under Python 3.13. Complete software verification (`make verify`)
+and manual Quarto/Windows acceptance must be performed in the user's working
+repository; do not mark these proposals accepted until those checks succeed.
+
 ### N5 limitations and follow-up
 
 - Metadata expectations are advisory during creation, except that a nonempty title is required.
 - Named image expectations, including before/after images, are reported but not automatically acquired during creation.
 - Optional representative image acquisition does not establish a source fingerprint before final creation confirmation.
 - Explicit external resource acquisition may collect additional properties after creation confirmation.
-- Custom list-valued template prompt markers require focused regression review; current creation handling may invoke category selection for unrelated list fields.
+- Custom list-valued template prompt markers other than categories are rejected with a targeted error; richer list prompting is deferred.
 - Additional failure-path coverage for combined metadata repair and image acquisition remains desirable.
 - Interactive repair operates through per-entry transactions; a batch is not an all-or-nothing transaction.
 - Existing representative image files are not automatically removed when metadata associations change.

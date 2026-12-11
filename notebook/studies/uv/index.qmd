@@ -1,6 +1,7 @@
 ---
 title: "Exploring the Capabilities of the UV Laser"
-description: "An exploratory investigation of UV laser material interactions, precision fabrication and creative applications."
+description: "An exploratory investigation of UV laser material interactions, precision fabrication
+  and creative applications."
 
 author: lowkeylabs
 date: "2026-11-28"
@@ -11,6 +12,10 @@ categories:
 
 status: active
 
+image: "20261206_104052.jpg"
+abstract: "UV lasers can be more gentle on materials, allowing for example, glass to be engraved
+  internally without damaging the overall structure."
+image-alt: "Example of UV internal engraving"
 ---
 
 ## Purpose

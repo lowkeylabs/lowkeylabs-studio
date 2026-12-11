@@ -17,6 +17,9 @@ from lowkey_studies.metadata_repair import (
 )
 from lowkey_studies.normalization_apply import NormalizationChange, apply_normalization
 from lowkey_studies.repair_arguments import assignments
+from lowkey_studies.repair_image import choose_image
+from lowkey_studies.repair_transaction import apply_image_repair
+from lowkey_studies.resource_acquisition import AcquisitionPlan
 
 
 def _ask(field: str, severity: str, folder: Path) -> object | None:
@@ -60,6 +63,7 @@ def run_repair(
             click.echo("For explicit assignments, add --apply to write changes.")
             return
         changes: list[NormalizationChange] = []
+        images: dict[Path, AcquisitionPlan] = {}
         deferred = 0
         for item in selected:
             folder = repository_root / NOTEBOOK_ROOT / item.path
@@ -84,15 +88,27 @@ def run_repair(
                     continue
                 offered.add(field)
                 click.echo(f"  {finding.message}")
+                if field == "image":
+                    plan = choose_image(folder, config)
+                    if plan is not None:
+                        images[document] = plan
+                        updates[field] = plan.copies[0].destination.name
+                    continue
                 answer = _ask(field, finding.severity, folder)
                 if answer is not None:
                     updates[field] = answer
+            if document in images and "image-alt" not in offered:
+                alt = item.metadata.get("image-alt")
+                if not isinstance(alt, str) or not alt.strip():
+                    answer = _ask("image-alt", "recommended", folder)
+                    if answer is not None:
+                        updates["image-alt"] = answer
             after = (
                 repair_document(before, updates, explicit=not interactive)
                 if updates
                 else before
             )
-            if after != before:
+            if after != before or document in images:
                 changes.append(NormalizationChange(document, before, after))
                 click.echo(
                     "\n".join(
@@ -109,6 +125,7 @@ def run_repair(
         click.echo(f"Documents affected: {len(changes)}")
         click.echo(f"Manual findings: {deferred}")
         if interactive:
+            click.echo(f"Images planned: {len(images)}")
             apply = (
                 bool(changes)
                 and click.prompt(
@@ -120,7 +137,27 @@ def run_repair(
             )
             if changes and not apply:
                 click.echo("Repair cancelled.")
-        modified = apply_normalization(tuple(changes)) if apply else 0
+        modified = 0
+        if apply:
+            if not images:
+                modified = apply_normalization(tuple(changes))
+            else:
+                for change in changes:
+                    try:
+                        plan = images.get(change.path)
+                        if plan is None:
+                            modified += apply_normalization((change,))
+                        else:
+                            result = apply_image_repair(change, plan)
+                            for path in result.created:
+                                click.echo(f"Copied: {path.name}")
+                            for path in result.reused:
+                                click.echo(f"Reused: {path.name}")
+                            modified += int(change.before != change.after)
+                    except (OSError, ValueError) as exc:
+                        raise ValueError(
+                            f"Repair stopped after {modified} document(s): {exc}"
+                        ) from exc
         click.echo(f"Documents modified: {modified}")
     except (OSError, ValueError, EOFError) as exc:
         raise click.ClickException(str(exc)) from exc

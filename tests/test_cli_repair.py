@@ -2,11 +2,21 @@
 
 from pathlib import Path
 
+import pytest
 from click.testing import CliRunner
 
 from lowkey_studies.cli import cli
+from lowkey_studies.config_loader import StudioConfig
 from lowkey_studies.frontmatter import read_frontmatter
 from lowkey_studies.listing_cache import load_listing
+
+
+@pytest.fixture(autouse=True)
+def skip_image_dialog(monkeypatch: pytest.MonkeyPatch) -> None:
+    def choose_image(folder: Path, config: StudioConfig) -> None:
+        return None
+
+    monkeypatch.setattr("lowkey_studies.cli_repair.choose_image", choose_image)
 
 
 def _repo(tmp_path: Path) -> Path:
@@ -32,7 +42,7 @@ def test_repair_preview_and_apply(tmp_path: Path) -> None:
         result = runner.invoke(
             cli,
             [*base, *selection, "--repair", "--interactive"],
-            input="2026-11-28\n\n\ncancel\n",
+            input="2026-11-28\n\ncancel\n",
         )
         assert result.exit_code == 0, result.output
         assert "Documents affected: 1" in result.output
@@ -41,7 +51,7 @@ def test_repair_preview_and_apply(tmp_path: Path) -> None:
     result = runner.invoke(
         cli,
         [*base, "--entry", "notes/a", "--repair", "--interactive"],
-        input="2026-11-28\n\n\napply\n",
+        input="2026-11-28\n\napply\n",
     )
     assert result.exit_code == 0, result.output
     assert "Documents modified: 1" in result.output
@@ -84,7 +94,7 @@ def test_interactive_default_cancel_even_with_apply(tmp_path: Path) -> None:
     result = CliRunner().invoke(
         cli,
         ["--repository-root", str(tmp_path), "--repair", "--interactive", "--apply"],
-        input="2026-11-28\n\n\n\n",
+        input="2026-11-28\n\n\n",
     )
     assert result.exit_code == 0, result.output
     assert "Repair cancelled." in result.output
@@ -97,7 +107,7 @@ def test_interactive_no_changes_needs_no_confirmation(tmp_path: Path) -> None:
     result = CliRunner().invoke(
         cli,
         ["--repository-root", str(tmp_path), "--repair", "--interactive"],
-        input="\n\n\n",
+        input="\n\n",
     )
     assert result.exit_code == 0, result.output
     assert "Apply or cancel" not in result.output

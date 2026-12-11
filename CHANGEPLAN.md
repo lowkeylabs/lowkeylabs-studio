@@ -334,3 +334,275 @@ Keep documentation responsibilities distinct. Do not introduce additional founda
 Record actual acceptance evidence, known limitations and explicit deferrals. Do not equate implementation, committed tests or successful rendering with comprehensive acceptance.
 
 The objective is a useful, sustainable Studio supporting creative practice, fabrication, research and education, rather than continual expansion of its supporting software.
+
+---------------------
+
+## Deferred Notebook enhancements — authoring experience
+
+The following enhancements have been identified through actual Studio authoring, content acquisition, curation and publication activities.
+
+These are recorded development candidates, not active development requirements. Their inclusion does not reopen the completed Notebook development workstream or supersede the current Studio website priorities.
+
+Implement these enhancements when operational needs justify the effort and development is explicitly authorized. Review current HEAD and applicable foundational documentation before implementation.
+
+### N5.6.12 — Representative image curation
+
+Extend existing metadata repair workflows to support selection and reassignment of representative images using resources already associated with Notebook entries.
+
+Image-first capture establishes an association between the representative image and the resource inventory. Subsequent curation should maintain that relationship without requiring repeated acquisition, manual filename transcription or direct YAML editing.
+
+NOTE:  we already can use:
+
+```bash
+lks 20 --source=camera --select=image --overwrite
+```
+to select an image visually.
+
+This new command would complement this, allowing a quick reset of the image from one already stored in the note.
+
+#### N5.6.12a — Explicit image resolution
+
+Extend the existing `--repair` command to resolve representative images by resource ID, resource name or local filename.
+
+Proposed commands:
+
+```bash
+lks 20 --repair image=3
+lks 20 --repair image=after
+lks 20 --repair image=finished.jpg
+```
+
+Use existing preview and apply conventions:
+
+```bash
+lks 20 --repair image=3 --apply
+```
+
+Resolution conventions:
+
+- A positive integer identifies a resource by `id`.
+- A resource name identifies a resource by `id-name`.
+- A filename identifies an existing local image within the selected entry.
+- Resource identifiers are resolved independently within each entry.
+- Resolution must be deterministic and unambiguous.
+- Do not use fuzzy matching or silently substitute another image.
+
+Review compatibility with existing image repair behavior before establishing the final command contract.
+
+#### N5.6.12b — Representative image and resource integrity
+
+Maintain the relationship between the representative image and the resource inventory.
+
+Every locally stored representative image assigned through the enhanced LKS workflow should also be registered as an image in `studio-resources`.
+
+- [ ] Validate the requested image before changing metadata.
+- [ ] Verify that the selected resource identifies an eligible local image.
+- [ ] Register valid manually maintained images that are not already associated with the entry.
+- [ ] Reuse existing resource records rather than creating duplicates.
+- [ ] Allocate new resource IDs using established allocation conventions.
+- [ ] Preserve existing resource IDs, names, titles, notes and unrelated properties.
+- [ ] Preserve previous representative image files and resource associations.
+- [ ] Register a previous unregistered representative image when replacing it, provided that the previous image remains valid.
+- [ ] Preserve unrelated metadata and authored document content.
+- [ ] Apply metadata and resource association changes together through existing per-entry transaction mechanisms.
+
+Do not copy, rename, delete or reacquire an existing image merely to change its representative designation.
+
+An unsuccessful image resolution must not clear or replace an existing `image` or `image-alt` value.
+
+Initially restrict representative image reassignment to validated local images. Remote image reassignment remains deferred.
+
+#### N5.6.12c — Alternative-text maintenance
+
+Update `image-alt` appropriately when the representative image changes.
+
+Proposed precedence:
+
+1. Explicit alternative text supplied by the author.
+2. Alternative text associated with the selected resource, if available.
+3. Selected resource title.
+4. Notebook entry title.
+5. Human-readable filename.
+
+For example:
+
+```bash
+lks 20 --repair image=after \
+    image-alt="Copper plate after laser engraving" \
+    --apply
+```
+
+Preserve existing alternative text when the representative image remains unchanged, unless the author explicitly requests a change.
+
+Derived alternative text is an editorial convenience, not proof of accessibility or accurate visual description.
+
+#### N5.6.12d — Interactive dot selection
+
+Introduce the dot value as a request for interactive image selection.
+
+```bash
+lks 20 --repair image=.
+```
+
+The interactive workflow should:
+
+- Display the selected Notebook entry.
+- Display eligible image resources using their actual resource IDs.
+- Display resource names, titles and filenames where available.
+- Identify the current representative image.
+- Report missing or invalid image resources separately.
+- Prompt for the desired image resource.
+- Offer appropriate alternative text as an editable default.
+- Present a concise summary of proposed changes.
+- Request confirmation before applying changes.
+- Support cancellation without modifying the entry.
+
+Where the current representative image is an eligible resource, offer it as the default selection.
+
+Initially restrict interactive dot selection to a single Notebook entry. Do not initiate interactive selection for every entry in a batch.
+
+The dot convention may eventually support interactive resolution of other metadata fields. Do not implement generalized dot-based editing as part of this increment.
+
+#### N5.6.12e — Resource collection selection
+
+Use the existing `--select` option to identify the resource collection used for representative image resolution, subject to review of existing command semantics.
+
+Default to `studio-resources`.
+
+The following proposed commands are equivalent:
+
+```bash
+lks 20 --repair image=.
+lks 20 --repair image=. --select=studio-resources
+```
+
+An alternative collection may be selected explicitly:
+
+```bash
+lks 20 --repair image=. --select=photographs
+```
+
+Explicit resource ID and resource name resolution should also respect the selected collection.
+
+When an image is selected from another collection, ensure that it is also appropriately registered in `studio-resources`, following established resource identity and ID allocation conventions.
+
+Do not duplicate the underlying image file.
+
+Preserve the original resource collection and its associations.
+
+Review the existing acquisition meaning of `--select`, including scalar metadata targets, before extending its use to representative image repair.
+
+#### N5.6.12f — Batch representative image maintenance
+
+Support noninteractive representative image reassignment across selected Notebook entries.
+
+For example:
+
+```bash
+lks --filter 'categories=Creation' --repair image=after
+```
+
+Apply the proposed changes explicitly:
+
+```bash
+lks --filter 'categories=Creation' \
+    --repair image=after --apply
+```
+
+Support whole-Notebook selection using established selection conventions.
+
+Resolve the requested image independently within each selected entry.
+
+Missing named images are expected during batch processing and should not prevent processing of other eligible entries.
+
+Skip an entry without modifying its image metadata when:
+
+- The requested resource does not exist.
+- The requested resource is not an image.
+- The associated file is missing or invalid.
+- The resource identifier is ambiguous.
+- The filename is unsafe or unsupported.
+- Resource registration cannot be completed safely.
+
+Report the reason for each skipped entry.
+
+Distinguish updated, unchanged, skipped and failed entries in the operation summary.
+
+Repeated execution against unchanged inputs should not create duplicate resources, alter unrelated metadata or cause unnecessary document rewrites.
+
+Batch operations remain collections of per-entry transactions rather than all-or-nothing transactions.
+
+#### N5.6.12g — Preview and reporting
+
+Preserve the established distinction between preview and application.
+
+Provide concise, human-readable reporting of:
+
+- Current and proposed representative images.
+- Current and proposed alternative text.
+- Proposed resource registrations.
+- Entries requiring no changes.
+- Skipped entries and reasons.
+- Actual failures.
+- Aggregate operation results.
+
+Do not require authors to inspect complete YAML documents to understand routine image reassignment.
+
+Preview operations must not modify documents, resources or image files.
+
+Interactive confirmation must accurately describe the changes that will be applied.
+
+#### N5.6.12h — Automated verification
+
+Provide automated coverage for:
+
+- Resource ID resolution.
+- Resource name resolution.
+- Local filename resolution.
+- Interactive dot selection.
+- Interactive cancellation and invalid selections.
+- Default and alternative resource collections.
+- Automatic registration of manually maintained images.
+- Preservation of previous representative images.
+- Resource ID allocation and duplicate prevention.
+- Alternative-text precedence and preservation.
+- Missing files and unsupported image formats.
+- Unsafe paths and ambiguous resource identifiers.
+- Batch processing with mixed eligible and ineligible entries.
+- Preview immutability.
+- Repeated execution and idempotence.
+- Transaction failure recovery.
+- Preservation of unrelated metadata and authored content.
+- Compatibility with existing image acquisition and repair workflows.
+
+Prefer existing test fixtures, resource validation functions and transaction mechanisms over parallel implementations.
+
+Native Windows file selection is not required for choosing images already associated with an entry.
+
+#### N5.6.12 acceptance
+
+Authors can safely select representative images from existing Notebook resources without reacquiring or duplicating image files.
+
+Interactive selection supports efficient individual entry curation. Explicit resource selection supports repeatable batch maintenance.
+
+Representative image metadata and resource associations remain consistent. Missing or invalid resources do not cause loss of existing image designations.
+
+Automated verification establishes successful operation, cancellation, failure handling, preview behavior and preservation of unrelated content.
+
+### Implementation discipline
+
+Before implementing either increment:
+
+- Reload HEAD and review existing implementation and tests.
+- Determine which proposed behaviors are already available.
+- Review locally developed template changes and reconcile them with committed source.
+- Identify the smallest remaining implementation changes.
+- Preserve existing command conventions and ordinary QMD authoring.
+- Update ARCHITECTURE and DEFINITIONS when new contracts are established.
+- Update README and PROMPTS only where their respective responsibilities warrant changes.
+- Record actual verification results and remaining limitations.
+
+Do not introduce additional foundational documents, dependencies, resource registries or generalized command frameworks merely to accommodate these enhancements.
+
+These development candidates remain deferred until explicitly authorized. Continue ordinary Studio authoring and the established website workstream in the meantime.
+

@@ -10,7 +10,7 @@ categories:
   - "Engraving"
   - "Laser: CO2"
   - "Mat: K5 Crystal"
-
+  - "Ornament"
 image: 20261201_061813.jpg
 
 studio-resources:

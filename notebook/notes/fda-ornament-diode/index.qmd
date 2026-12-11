@@ -5,6 +5,7 @@ categories:
   - "Engraving"
   - "Laser: Diode"
   - "Mat: K5 Crystal"
+  - "Ornament"
 author: "lowkeylabs"
 date: "2026-10-28"
 image-alt: "Fda ornament diode"

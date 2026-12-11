@@ -10,8 +10,7 @@ categories:
   - "Engraving"
   - "Laser: Diode"
   - "Mat: K5 Crystal"
-
-
+  - "Ornament"
 image: "20261105_090425.jpg"
 
 studio-resources:

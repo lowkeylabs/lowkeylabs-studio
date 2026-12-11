@@ -10,7 +10,44 @@
 <atom:link href="https://studio.lowkeylabs.com/notebook/index.xml" rel="self" type="application/rss+xml"/>
 <description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Wed, 09 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Trivia Kings logo</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/</link>
+  <description><![CDATA[ 
+
+
+
+
+<!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
+<!-- Supporting images -->
+<section id="supporting-images" class="level2">
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="trivia_kings_logo.png"><img src="https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/trivia_kings_logo.png" alt="Trivia Kings logo" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+Trivia Kings logo
+</figcaption>
+</figure>
+</div>
+<!-- Video resources -->
+
+
+</section>
+
+ ]]></description>
+  <category>Coaster</category>
+  <category>Creation</category>
+  <category>Inkjet</category>
+  <category>Mat: Cork</category>
+  <guid>https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/</guid>
+  <pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/trivia_kings_logo.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
 <item>
   <title>Print making and lasers</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -1773,9 +1810,20 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 <!-- References -->
 <!-- Project files -->
 <!-- Supporting images -->
+<section id="supporting-images" class="level2">
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="calavera.png"><img src="https://studio.lowkeylabs.com/notebook/notes/cork-coasters/calavera.png" alt="calavera" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+calavera
+</figcaption>
+</figure>
+</div>
 <!-- Video resources -->
 
 
+</section>
 
  ]]></description>
   <category>Coaster</category>
@@ -2108,55 +2156,6 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <guid>https://studio.lowkeylabs.com/notebook/notes/laser-ablation/</guid>
   <pubDate>Sun, 01 Nov 2026 04:00:00 GMT</pubDate>
   <media:content url="https://studio.lowkeylabs.com/notebook/notes/laser-ablation/gmail_images20261101_223822.png" medium="image" type="image/png" height="108" width="144"/>
-</item>
-<item>
-  <title>Acrylic bitmap</title>
-  <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/</link>
-  <description><![CDATA[ 
-
-
-
-
-<!-- Material transformation -->
-<!-- References -->
-<!-- Project files -->
-<!-- Supporting images -->
-<section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="acrylic-bitmap.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/acrylic-bitmap.jpg" alt="Acrylic bitmap" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Acrylic bitmap
-</figcaption>
-</figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="fda-join.png"><img src="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/fda-join.png" alt="fda-join" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-fda-join
-</figcaption>
-</figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="fda-yard-sign.png"><img src="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/fda-yard-sign.png" alt="fda-yard-sign" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-fda-yard-sign
-</figcaption>
-</figure>
-</div>
-<!-- Video resources -->
-
-
-</section>
-
- ]]></description>
-  <category>Creation</category>
-  <category>Engraving</category>
-  <category>Laser: Diode</category>
-  <category>Mat: Canvas</category>
-  <guid>https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/</guid>
-  <pubDate>Wed, 28 Oct 2026 04:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/acrylic-bitmap/acrylic-bitmap.jpg" medium="image" type="image/jpeg" height="192" width="144"/>
 </item>
 </channel>
 </rss>

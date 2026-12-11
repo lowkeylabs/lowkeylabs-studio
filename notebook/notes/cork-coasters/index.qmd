@@ -14,6 +14,15 @@ categories:
 
 #image:
 image: "IMG_20261113_073137.jpg"
+studio-resources:
+  - id: 1
+    filename: calavera.png
+    title: calavera
+    type: image
+  - id: 2
+    filename: calavera.svg
+    title: calavera
+    type: artwork
 ---
 
 {{< include ../_template.qmd >}}

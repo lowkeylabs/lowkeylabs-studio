@@ -15,6 +15,10 @@ studio-resources:
     filename: engraving-on-canvas.jpg
     title: Engraving on canvas
     type: image
+  - id: 2
+    filename: skylar-carpet.png
+    title: skylar-carpet
+    type: image
 ---
 
 {{< include ../_template.qmd >}}

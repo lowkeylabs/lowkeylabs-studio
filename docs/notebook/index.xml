@@ -10,7 +10,64 @@
 <atom:link href="https://studio.lowkeylabs.com/notebook/index.xml" rel="self" type="application/rss+xml"/>
 <description>A studio and laboratory for digital fabrication, materials research, artistic practice and education.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Coasters front and back</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/</link>
+  <description><![CDATA[ 
+
+
+
+
+<!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
+<!-- Supporting images -->
+<section id="supporting-images" class="level2">
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261211_162721.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162721.jpg" alt="20261211_162721" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261211_162721
+</figcaption>
+</figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261211_162713.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162713.jpg" alt="20261211_162713" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261211_162713
+</figcaption>
+</figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261211_160610.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160610.jpg" alt="20261211_160610" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261211_160610
+</figcaption>
+</figure>
+<figure style="margin:0;min-width:0" class="figure">
+<a href="20261211_160605.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160605.jpg" alt="20261211_160605" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
+<figcaption>
+20261211_160605
+</figcaption>
+</figure>
+</div>
+<!-- Video resources -->
+
+
+</section>
+
+ ]]></description>
+  <category>Coaster</category>
+  <category>Creation</category>
+  <category>Engraving</category>
+  <category>Laser: Diode</category>
+  <category>Inkjet</category>
+  <category>Mat: Cork</category>
+  <guid>https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/</guid>
+  <pubDate>Sat, 12 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162721.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
+</item>
 <item>
   <title>Trivia Kings logo</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -2130,32 +2187,6 @@ calavera
   <guid>https://studio.lowkeylabs.com/notebook/notes/ornament-closeup/</guid>
   <pubDate>Thu, 05 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://studio.lowkeylabs.com/notebook/notes/ornament-closeup/2026-12-09_13-10-59.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-  <title>Laser engraving on canvas</title>
-  <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/notes/laser-ablation/</link>
-  <description><![CDATA[ 
-
-
-
-
-<!-- Material transformation -->
-<!-- References -->
-<!-- Project files -->
-<!-- Supporting images -->
-<!-- Video resources -->
-
-
-
- ]]></description>
-  <category>Engraving</category>
-  <category>Laser: Diode</category>
-  <category>Print making</category>
-  <category>Creation</category>
-  <guid>https://studio.lowkeylabs.com/notebook/notes/laser-ablation/</guid>
-  <pubDate>Sun, 01 Nov 2026 04:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/laser-ablation/gmail_images20261101_223822.png" medium="image" type="image/png" height="108" width="144"/>
 </item>
 </channel>
 </rss>

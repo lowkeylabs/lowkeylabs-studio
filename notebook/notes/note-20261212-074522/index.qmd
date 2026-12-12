@@ -1,0 +1,34 @@
+---
+title: "Coasters front and back"
+categories:
+  - "Coaster"
+  - "Creation"
+  - "Engraving"
+  - "Laser: Diode"
+  - "Inkjet"
+  - "Mat: Cork"
+author: "lowkeylabs"
+date: "2026-12-12"
+image-alt: "Coasters engraved"
+image: "20261211_162721.jpg"
+studio-resources:
+  - id: 1
+    filename: 20261211_162721.jpg
+    title: '20261211_162721'
+    type: image
+  - id: 2
+    filename: 20261211_162713.jpg
+    title: '20261211_162713'
+    type: image
+  - id: 3
+    filename: 20261211_160610.jpg
+    title: '20261211_160610'
+    type: image
+  - id: 4
+    filename: 20261211_160605.jpg
+    title: '20261211_160605'
+    type: image
+---
+
+{{< include ../_template.qmd >}}
+

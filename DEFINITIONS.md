@@ -1,5 +1,7 @@
 # Definitions
 
+**Image-first capture:** creation initiated by selecting a local image, with filename-derived metadata suggestions and association of the image as both representative image and supporting resource.
+
 ## Collection and authoring
 
 **Studio:** lowkeylabs Studio, an initiative of lowkeylabs LLC, for fabrication, research, art and education. The Studio website and commercial LLC website are independent.
@@ -86,7 +88,7 @@
 
 **Modification date:** optional `date-modified` metadata identifying a substantive revision. Not an automatic record of every metadata edit or filesystem modification.
 
-**Representative image:** the image associated through the native Quarto `image` field, typically used to represent an entry in listings or other presentation.
+**Representative image:** an existing supported colocated image designated through the native Quarto `image` field, typically used in listings or other presentation. An explicit false value expresses no designated image; native Quarto inference may still occur.
 
 **Image alternative text:** meaningful textual description associated with an image. The native Quarto `image-alt` field describes the representative image.
 
@@ -97,6 +99,18 @@
 ## Metadata policy and maintenance
 
 **Metadata policy:** configurable editorial expectations, creation interaction preferences, metadata defaults and preferred representation. Not a mandatory document schema, publication gate or evidence-quality model.
+
+**Visual metadata editor:** temporary local browser interface (`--edit`) for explicitly saving metadata and resource property changes to one selected entry.
+
+**Direct editing:** opening selected QMD documents in VS Code through `--open`, or editing ordinary files manually.
+
+**Resource preview:** visual or media representation of an associated resource in the editor, not evidence of publication readiness.
+
+**Page image selection:** designation of an existing local supporting image as the representative image, without reacquisition or duplication.
+
+**Additional YAML:** editable mapping of author-defined properties outside the editor's recognized and protected fields.
+
+**Explicit save:** author authorization to persist changed visual editor fields; distinct from acquisition, rendering and publication.
 
 **Editorial expectation:** an authoring expectation concerning the presence of particular metadata or named resources. Used to guide audit and repair, independently of the creation questionnaire.
 
@@ -224,7 +238,13 @@
 
 **Provider identity:** offline-derived service and provider-specific identifier, with subtype where needed.
 
-**Original URL:** supplied external locator, retained independently of provider identity or redirects.
+**Original URL:** supplied external locator (`url`), retained independently of provider identity or redirects. For downloaded images it identifies the source, not the displayed asset.
+
+**Local filename:** `filename` identifies the colocated resource file independently of external source URLs.
+
+**Source webpage:** contextual external page identified by `url-parent`, distinct from the direct resource URL.
+
+**Reference resource:** explicitly classified `reference` resource supporting attribution or further inquiry through a local or external locator.
 
 **Scalar association:** association with a single-valued metadata field.
 

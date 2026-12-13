@@ -40,9 +40,10 @@ Run from the repository root. Use `uv run --locked lks` if `lks` is not on your 
 ```bash
 lks --new "Copper pendant"
 lks --new
+lks --new --source=camera --select=image
 ```
 
-Named capture supplies the title; unnamed capture prompts for it. Default author and date are supplied silently. Answer `Get image? [Y/n]:` and review `Create or cancel [create]:`. Configure additional questions through `[metadata.creation].prompt-fields`, independently of editorial expectations.
+Named capture supplies a default title. Image-first capture selects an image before the creation questionnaire, offers filename-derived title and date hints where available, and registers the image as a supporting resource. Review the proposed entry before confirming creation. Configure additional questions through `[metadata.creation].prompt-fields`, independently of editorial expectations.
 
 Manual authoring remains valid. Entries live under `notebook/`; new notes use `notebook/notes/_index.qmd` as their creation template.
 
@@ -59,32 +60,38 @@ lks --categories
 
 Numeric IDs refer to the last saved listing. Refresh before using them when the Notebook may have changed. See the [selector grammar](ARCHITECTURE.md#metadata-selector-grammar).
 
-### Enrich and maintain
+### Edit and enrich
 
 ```bash
+lks 3 --edit
+lks 3 --open
 lks 3 --source=camera
 lks 3 --source=projects
 lks 3 --source=camera --select=image --overwrite
 lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
+```
+
+`--edit` opens a local browser editor for one selected entry. Edit metadata and resource descriptions, inspect media previews, and choose an existing local resource with **Use as page image**. Save changes explicitly. Stop the server with Ctrl+C and close the browser tab manually. Use `--open` to edit QMD directly in VS Code.
+
+Acquire external images explicitly through `--url`. Supported direct raster image URLs are downloaded locally; retain `url` for the original source and `url-parent` for its contextual webpage. The page image and supporting image presentation use local files. Acquisition does not establish publication permission.
+
+### Maintain and curate
+
+```bash
 lks 3 --audit
 lks 3 --repair --interactive
 lks 3 --repair description="Initial observations" --apply
+lks --filter 'categories=Creation' --repair categories+=Engraving
+lks --filter 'categories=Creation' --repair categories+=Engraving --apply
 lks 3 --normalize
 lks 3 --normalize --apply
-```
-
-Audit is read-only. Noninteractive repair and normalization preview by default; `--apply` authorizes changes. Interactive repair has its own final confirmation. Resource acquisition has separate authorization semantics; see [ARCHITECTURE](ARCHITECTURE.md#resource-architecture).
-
-### Curate
-
-```bash
 lks --entry notes/copper-pendant --move fabrications
 lks --entry notes/copper-pendant --move fabrications --apply
 lks --categories UV --rename "UV Laser"
 lks --categories UV --rename "UV Laser" --apply
 ```
 
-Review relocation impacts and refresh the listing after moving entries. See [Notebook management](ARCHITECTURE.md#notebook-management).
+Audit is read-only. Noninteractive repair, normalization and curation preview by default; `--apply` authorizes changes. Interactive repair has its own final confirmation. Resource acquisition and visual editing have separate authorization semantics. Review relocation impacts and refresh the listing after moving entries.
 
 ### Present and verify
 
@@ -96,5 +103,7 @@ quarto render notebook/notes/copper-pendant/index.qmd
 make render
 make verify
 ```
+
+For a fast software check, use `uv run --locked pytest -m "not slow"`; run the complete suite for acceptance.
 
 Review generated `docs/`, links, accessibility and authorized assets before publication. Keep private material outside the public repository. See [PROMPTS](PROMPTS.md) for development and verification practices and [CHANGEPLAN](CHANGEPLAN.md) for outstanding acceptance work.

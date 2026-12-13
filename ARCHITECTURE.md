@@ -101,7 +101,7 @@ Separate four concerns:
 
 Selection identifies objects without changing them. Supported selectors include numeric IDs, canonical entry paths and metadata filters. Reject incompatible combinations of selection mechanisms.
 
-Actions include inspection, category maintenance, curation, acquisition, audit, normalization, repair and creation. Each action defines its supported selectors and parameters. Do not assume every selector is supported by every action.
+Actions include inspection, category maintenance, curation, acquisition, audit, normalization, repair, creation and editing. Each action defines its supported selectors and parameters. Do not assume every selector is supported by every action.
 
 Interactive mode determines how author input is collected. It is distinct from authorization to write.
 
@@ -112,6 +112,10 @@ Resource acquisition retains its established explicit-selection authorization se
 Reject incompatible actions and unsupported parameters rather than silently ignoring them.
 
 ## Notebook management
+#### Image-first capture
+
+Explicit image-first capture (`lks --new --source=camera --select=image`) selects an image before the creation questionnaire. Offer filename-derived title and valid date suggestions where available, otherwise use ordinary creation defaults. Use the confirmed title to derive the folder name. Associate the selected local image both as the representative image and as a supporting resource without duplicating its bytes. When no representative image is supplied, creation may explicitly record `image: false`.
+
 
 ### Capture
 
@@ -185,7 +189,7 @@ Present the proposed entry destination and metadata before final creation confir
 
 The default confirmation is acceptance. Explicit cancellation leaves no new entry.
 
-Preserve template body content and unrelated metadata. Reject destination collisions and stage the new entry with acquired resources before final directory rename.
+Preserve template body content and unrelated metadata. Choose the first available numeric suffix when the proposed creation folder already exists. Show the actual destination before confirmation and reject intervening collisions. Stage the new entry with acquired resources before final directory rename.
 
 Resource-specific acquisition requirements may be collected during staged preparation. Distinguish final creation authorization from successful completion of subsequent acquisition and validation.
 
@@ -196,6 +200,16 @@ Do not require native projects, representative images, complete research metadat
 An entry remains an ordinary editable QMD document throughout its development.
 
 Authors may enrich entries through manual editing or successive LKS operations:
+### Direct and visual editing
+
+Use `--open` with explicit entry selection to open selected QMD documents in VS Code. Direct authoring remains appropriate for narrative, custom structures and unrestricted YAML editing.
+
+Use `--edit` with exactly one explicitly selected entry to launch a temporary loopback HTTP server and browser-based metadata editor. Display common entry fields and default `studio-resources` records, including resource IDs, read-only filenames, editable descriptive properties and additional YAML mappings. Preserve protected resource identity fields. Additional YAML must not replace recognized or protected fields.
+
+Show supported local image and video previews, supported YouTube embeds and external video links. Missing local images are reported. Selecting Use as page image assigns an existing supported colocated filename and suggests alternative text from resource alternative text, resource title, entry title or filename. Preserve existing alternative text when the selected image is unchanged. Selection changes the form, not the document, until Save changes is invoked.
+
+Explicit saving applies changed fields through round-trip YAML editing, preserves narrative bytes and checks for intervening document changes before atomic replacement. Changed representative image values must identify an existing supported local image, be false or be cleared. The editor does not acquire, rename or delete assets, normalize metadata, render, commit or publish. It is not a CMS or comprehensive metadata validator. Use exclusive editing sessions; stop the server and close the browser tab manually.
+
 
 - Acquire representative images and supporting resources.
 - Audit metadata against applicable editorial expectations.
@@ -473,9 +487,9 @@ Determine transformation participation independently of the physical order of th
 
 Present available supporting image resources from `studio-resources`.
 
-Use local resource locators where available and appropriate external locators where supported. Preserve authored titles and other useful descriptive metadata.
+Use existing supported colocated files for image presentation. Never substitute an external image URL for a missing local image. Report unavailable local images through audit and applicable presentation diagnostics. Preserve authored titles and descriptive metadata; retain external URLs as source references. The `filename` field identifies the local asset, `url` identifies the original external resource and `url-parent` identifies its contextual webpage.
 
-Arrange images using configurable presentation layout and native HTML/CSS or Markdown. Gallery presentation does not require a separate generated asset collection.
+Arrange images using configurable native Quarto lightbox cards, with titles above images, contextual source links and optional notes. Gallery presentation does not require a separate generated asset collection.
 
 Avoid duplication of images already participating in the material transformation section.
 
@@ -495,7 +509,7 @@ Verify actual asset inclusion and download behavior separately from resource ass
 
 Present local video resources using appropriate browser media controls and fallback links.
 
-Present external video resources using stored external references. Provider-specific embedding may be introduced where justified and verified, with fallback links.
+Present supported YouTube resources using native Quarto video shortcodes and other external videos using appropriate links. Present video titles as headings and optional notes before media. Verify actual provider playback separately from generated markup.
 
 Do not harvest remote metadata, download videos or generate persistent embed markup during rendering.
 
@@ -506,6 +520,10 @@ Browser playback and provider embedding may require network access. Distinguish 
 Optional small Python helpers may read originating local YAML, look up actual numeric or named resource IDs and emit Markdown for lists, tables, local media and external links.
 
 Reuse shared Notebook queries for related entries where useful. Do not introduce a parallel selector language.
+### References
+
+Present explicitly classified `reference` resources using available local or external locators, titles and optional notes. Reference classification expresses author intent; it does not automatically reclassify ordinary webpages or establish a bibliography schema.
+
 
 Develop additional sections and thematic views from demonstrated content needs rather than speculative document classes.
 

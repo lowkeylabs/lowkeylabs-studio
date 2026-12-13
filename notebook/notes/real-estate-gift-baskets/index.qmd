@@ -8,7 +8,13 @@ author: "lowkeylabs"
 date: "2026-12-12"
 description: |
   A collection of ideas for housewarming gift baskets.  Many baskets include
-  food, candies, wine, nuts, as well as custom engraved pieces.
+  food, candies, wine, nuts, as well as custom engraved pieces.  Lowkey Labs
+  can't manufacture food, but perhaps we can brand it or otherwise customize
+  it's presentation without getting into trouble with food labeling rules.
+
+abstract: |
+  this is the abstract section.  it's used to provide an overview, perhaps longer, or perhaps
+  the same as the description already used.
 
 studio-resources:
   - id: 1

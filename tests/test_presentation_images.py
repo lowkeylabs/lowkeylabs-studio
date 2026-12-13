@@ -24,10 +24,11 @@ def host(tmp_path: Path) -> Path:
 def test_pair_and_gallery(host: Path) -> None:
     source = host.read_bytes()
     result = render_template(host, gallery_first=True)
-    assert result.count('src="before.png"') == 1
-    assert result.count('src="after.png"') == 1
-    assert result.index('src="before.png"') < result.index('src="after.png"')
-    assert result.index('src="detail.png"') < result.index("## Material transformation")
+    assert result.count("](<before.png>)") == 1
+    assert result.count("](<after.png>)") == 1
+    assert result.index("](<before.png>)") < result.index("](<after.png>)")
+    assert result.count("](<detail.png>)") == 1
+    assert "## Supporting images" in result
     assert host.read_bytes() == source
 
 
@@ -35,21 +36,21 @@ def test_ineligible_pair(host: Path) -> None:
     host.write_text(host.read_text().replace("Creation", "Example"))
     result = render_template(host, gallery_first=True)
     assert "## Material transformation" not in result
-    assert 'src="before.png"' in result
+    assert "](<before.png>)" in result
 
 
 def test_incomplete_pair(host: Path) -> None:
     (host.parent / "after.png").unlink()
     result = render_template(host, gallery_first=True)
     assert "## Material transformation" not in result
-    assert 'src="before.png"' in result
+    assert "](<before.png>)" in result
 
 
 def test_cascade_columns(host: Path) -> None:
     (host.parent.parent / "_metadata.yml").write_text(
         "studio-presentation:\n  sections:\n    supporting-images: {columns: 4}\n"
     )
-    assert "repeat(4,minmax" in render_template(host, gallery_first=True)
+    assert "--studio-columns:4" in render_template(host, gallery_first=True)
 
 
 def test_disabled_pair(host: Path) -> None:
@@ -59,7 +60,7 @@ def test_disabled_pair(host: Path) -> None:
     )
     result = render_template(host, gallery_first=True)
     assert "## Material transformation" not in result
-    assert 'src="after.png"' in result
+    assert "](<after.png>)" in result
 
 
 def test_all_and_diagnostic(host: Path) -> None:
@@ -69,7 +70,7 @@ def test_all_and_diagnostic(host: Path) -> None:
     )
     result = render_template(host)
     assert "## Material transformation" in result
-    assert result.count('src="before.png"') == 1
+    assert result.count("](<before.png>)") == 1
     host.write_text(
         source.replace(
             "categories:", "studio-presentation: {mode: diagnostic}\ncategories:"

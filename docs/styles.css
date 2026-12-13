@@ -213,10 +213,73 @@ main a:not(.btn) {
 
 
 /* =========================================================
+   Notebook image resources
+   ========================================================= */
+
+.studio-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--studio-columns, 3), minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.studio-resource-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: .75rem;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: .5rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.studio-resource-card:hover,
+.studio-resource-card:focus-within {
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 2px var(--studio-accent);
+}
+
+.studio-resource-card > p,
+.studio-resource-card > figure {
+  margin: 0 0 .75rem;
+}
+
+.studio-resource-card > figure > figcaption {
+  display: none; /* The card displays the resource title separately. */
+}
+
+.studio-resource-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.studio-resource-caption {
+  overflow-wrap: anywhere;
+}
+
+.studio-resource-title {
+  font-weight: 600;
+}
+
+.studio-resource-notes {
+  margin: .45rem 0 0;
+  color: var(--studio-muted);
+  font-size: .9rem;
+  white-space: pre-line;
+}
+
+/* =========================================================
    Responsive layout
    ========================================================= */
 
 @media (max-width: 767px) {
+
+  .studio-resource-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
 
   /* Document title block */
 

@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-22b974a7d087c79cb26df500fcbfe9df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -206,25 +209,46 @@ ul.task-list li input[type="checkbox"] {
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
 <h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="house-engrave-diode-on-canvas.jpg"><img src="house-engrave-diode-on-canvas.jpg" alt="House engrave diode on canvas" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="house-engrave-diode-on-canvas.jpg" class="lightbox" data-gallery="studio-resources" title="House engrave diode on canvas"><img src="house-engrave-diode-on-canvas.jpg" class="img-fluid figure-img" width="600" alt="House engrave diode on canvas"></a></p>
+<figcaption>House engrave diode on canvas</figcaption>
+</figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 House engrave diode on canvas
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="henrico.png" class="lightbox" data-gallery="studio-resources" title="henrico"><img src="henrico.png" class="img-fluid figure-img" width="600" alt="henrico"></a></p>
+<figcaption>henrico</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="henrico.png"><img src="henrico.png" alt="henrico" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 henrico
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="henrico2.png" class="lightbox" data-gallery="studio-resources" title="henrico2"><img src="henrico2.png" class="img-fluid figure-img" width="600" alt="henrico2"></a></p>
+<figcaption>henrico2</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="henrico2.png"><img src="henrico2.png" alt="henrico2" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 henrico2
-</figcaption>
-</figure>
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -722,6 +746,38 @@ henrico2
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

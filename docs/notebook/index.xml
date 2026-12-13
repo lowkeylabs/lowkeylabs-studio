@@ -25,32 +25,60 @@
 <!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261211_162721.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162721.jpg" alt="20261211_162721" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261211_162721.jpg" class="lightbox" data-gallery="studio-resources" title="20261211_162721"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162721.jpg" class="img-fluid figure-img" width="600" alt="20261211_162721"></a></p>
+<figcaption>20261211_162721</figcaption>
+</figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261211_162721
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261211_162713.jpg" class="lightbox" data-gallery="studio-resources" title="20261211_162713"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162713.jpg" class="img-fluid figure-img" width="600" alt="20261211_162713"></a></p>
+<figcaption>20261211_162713</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261211_162713.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_162713.jpg" alt="20261211_162713" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261211_162713
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261211_160610.jpg" class="lightbox" data-gallery="studio-resources" title="20261211_160610"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160610.jpg" class="img-fluid figure-img" width="600" alt="20261211_160610"></a></p>
+<figcaption>20261211_160610</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261211_160610.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160610.jpg" alt="20261211_160610" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261211_160610
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261211_160605.jpg" class="lightbox" data-gallery="studio-resources" title="20261211_160605"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160605.jpg" class="img-fluid figure-img" width="600" alt="20261211_160605"></a></p>
+<figcaption>20261211_160605</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261211_160605.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261212-074522/20261211_160605.jpg" alt="20261211_160605" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261211_160605
-</figcaption>
-</figure>
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -82,74 +110,151 @@
 <!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.6770014588_oayt.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6770014588_oayt.jpg" alt="Example 1" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Example 1
-</figcaption>
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.6770014588_oayt.jpg" class="lightbox" data-gallery="studio-resources" title="Example 1"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6770014588_oayt.jpg" class="img-fluid figure-img" width="600" alt="Example 1"></a></p>
+<figcaption>Example 1</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="1080x1080sweaterupdated_1024x1024.png"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/1080x1080sweaterupdated_1024x1024.png" alt="Example 2" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Example 2
-</figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.etsy.com/listing/1798423708/personalized-housewarming-gift-basket">Example 1</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="1080x1080sweaterupdated_1024x1024.png" class="lightbox" data-gallery="studio-resources" title="Example 2"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/1080x1080sweaterupdated_1024x1024.png" class="img-fluid figure-img" width="600" alt="Example 2"></a></p>
+<figcaption>Example 2</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="71EZWyQCfUL._AC_SL1500_.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/71EZWyQCfUL._AC_SL1500_.jpg" alt="Example (amazon)" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://mapofourlife.com/products/map-of-home">Example 2</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="71EZWyQCfUL._AC_SL1500_.jpg" class="lightbox" data-gallery="studio-resources" title="Example (amazon)"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/71EZWyQCfUL._AC_SL1500_.jpg" class="img-fluid figure-img" width="600" alt="Example (amazon)"></a></p>
+<figcaption>Example (amazon)</figcaption>
+</figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 Example (amazon)
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="716ozGj7r-L._AC_SL1500_.jpg" class="lightbox" data-gallery="studio-resources" title="Example (amazon)"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/716ozGj7r-L._AC_SL1500_.jpg" class="img-fluid figure-img" width="600" alt="Example (amazon)"></a></p>
+<figcaption>Example (amazon)</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="716ozGj7r-L._AC_SL1500_.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/716ozGj7r-L._AC_SL1500_.jpg" alt="Example (amazon)" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 Example (amazon)
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ff4fd63cbada5d47c204195aff029919435f8bbb.jpeg" class="lightbox" data-gallery="studio-resources" title="Cookies"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/ff4fd63cbada5d47c204195aff029919435f8bbb.jpeg" class="img-fluid figure-img" width="600" alt="Cookies"></a></p>
+<figcaption>Cookies</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="ff4fd63cbada5d47c204195aff029919435f8bbb.jpeg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/ff4fd63cbada5d47c204195aff029919435f8bbb.jpeg" alt="Cookies" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 Cookies
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.8304976587_dfii.jpg" class="lightbox" data-gallery="studio-resources" title="Etsy"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.8304976587_dfii.jpg" class="img-fluid figure-img" width="600" alt="Etsy"></a></p>
+<figcaption>Etsy</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.8304976587_dfii.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.8304976587_dfii.jpg" alt="Etsy" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 Etsy
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.6688182566_dc7m.jpg" class="lightbox" data-gallery="studio-resources" title="Etsy"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6688182566_dc7m.jpg" class="img-fluid figure-img" width="600" alt="Etsy"></a></p>
+<figcaption>Etsy</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.6688182566_dc7m.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6688182566_dc7m.jpg" alt="Etsy" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Etsy
-</figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.etsy.com/listing/4448589027/new-home-gift-for-couple-personalized">Etsy</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.7081306374_s01s.jpg" class="lightbox" data-gallery="studio-resources" title="Etsy"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7081306374_s01s.jpg" class="img-fluid figure-img" width="600" alt="Etsy"></a></p>
+<figcaption>Etsy</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.7081306374_s01s.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7081306374_s01s.jpg" alt="Etsy" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Etsy
-</figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.etsy.com/listing/4346552579/personalized-realtor-closing-gift-basket">Etsy</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.7822054707_jdma.jpg" class="lightbox" data-gallery="studio-resources" title="Etsy"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7822054707_jdma.jpg" class="img-fluid figure-img" width="600" alt="Etsy"></a></p>
+<figcaption>Etsy</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.7822054707_jdma.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7822054707_jdma.jpg" alt="Etsy" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Etsy
-</figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.etsy.com/listing/4371409235/custom-closing-gift-basket-housewarming">Etsy</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="il_1588xN.7247941556_hxna.jpg" class="lightbox" data-gallery="studio-resources" title="Etsy"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7247941556_hxna.jpg" class="img-fluid figure-img" width="600" alt="Etsy"></a></p>
+<figcaption>Etsy</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="il_1588xN.7247941556_hxna.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.7247941556_hxna.jpg" alt="Etsy" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Etsy
-</figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.etsy.com/listing/4379569862/realtor-closing-gift-basket-personalized">Etsy</a>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="img266xl.jpg" class="lightbox" data-gallery="studio-resources" title="Williams Sonoma"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/img266xl.jpg" class="img-fluid figure-img" width="600" alt="Williams Sonoma"></a></p>
+<figcaption>Williams Sonoma</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="img266xl.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/img266xl.jpg" alt="Williams Sonoma" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Williams Sonoma
-</figcaption>
-</figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+<a href="https://www.williams-sonoma.com/products/fortnum-and-mason-kings-hamper/">Williams Sonoma</a>
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -177,14 +282,21 @@ Williams Sonoma
 <!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="trivia_kings_logo.png"><img src="https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/trivia_kings_logo.png" alt="Trivia Kings logo" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Trivia Kings logo
-</figcaption>
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="trivia_kings_logo.png" class="lightbox" data-gallery="studio-resources" title="Trivia Kings logo"><img src="https://studio.lowkeylabs.com/notebook/notes/trivia-kings-logo/trivia_kings_logo.png" class="img-fluid figure-img" width="600" alt="Trivia Kings logo"></a></p>
+<figcaption>Trivia Kings logo</figcaption>
 </figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+Trivia Kings logo
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -215,13 +327,20 @@ Trivia Kings logo
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
 <h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="8XnceYHTaT6X8x7S6bQF2Kvryg.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" alt="Relief printmaking" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-Relief printmaking
-</figcaption>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" class="lightbox" data-gallery="studio-resources" title="Relief printmaking"><img src="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" class="img-fluid figure-img" width="600" alt="Relief printmaking"></a></p>
+<figcaption>Relief printmaking</figcaption>
 </figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+Relief printmaking
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 </section>
@@ -1571,14 +1690,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 <!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261201_061813.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/20261201_061813.jpg" alt="20261201_061813" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-20261201_061813
-</figcaption>
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261201_061813.jpg" class="lightbox" data-gallery="studio-resources" title="20261201_061813"><img src="https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/20261201_061813.jpg" class="img-fluid figure-img" width="600" alt="20261201_061813"></a></p>
+<figcaption>20261201_061813</figcaption>
 </figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+20261201_061813
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -1963,14 +2089,21 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 <!-- Project files -->
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
-
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="calavera.png"><img src="https://studio.lowkeylabs.com/notebook/notes/cork-coasters/calavera.png" alt="calavera" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
-calavera
-</figcaption>
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="calavera.png" class="lightbox" data-gallery="studio-resources" title="calavera"><img src="https://studio.lowkeylabs.com/notebook/notes/cork-coasters/calavera.png" class="img-fluid figure-img" width="600" alt="calavera"></a></p>
+<figcaption>calavera</figcaption>
 </figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
+calavera
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 
@@ -2208,19 +2341,33 @@ calavera
 <!-- Supporting images -->
 <section id="supporting-images" class="level2">
 <h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
-<div style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261105_090025.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090025.jpg" alt="20261105_090025" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261105_090025.jpg" class="lightbox" data-gallery="studio-resources" title="20261105_090025"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090025.jpg" class="img-fluid figure-img" width="600" alt="20261105_090025"></a></p>
+<figcaption>20261105_090025</figcaption>
+</figure>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261105_090025
-</figcaption>
+</div>
+</div>
+</div>
+<div class="studio-resource-card">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="20261105_085940.jpg" class="lightbox" data-gallery="studio-resources" title="20261105_085940"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_085940.jpg" class="img-fluid figure-img" width="600" alt="20261105_085940"></a></p>
+<figcaption>20261105_085940</figcaption>
 </figure>
-<figure style="margin:0;min-width:0" class="figure">
-<a href="20261105_085940.jpg"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_085940.jpg" alt="20261105_085940" width="600" style="max-width:100%;height:auto" class="figure-img"></a>
-<figcaption>
+</div>
+<div class="studio-resource-caption">
+<div class="studio-resource-title">
 20261105_085940
-</figcaption>
-</figure>
+</div>
+</div>
+</div>
 </div>
 <!-- Video resources -->
 </section>

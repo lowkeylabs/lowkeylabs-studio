@@ -87,23 +87,70 @@ def locator(resource: Mapping[str, object], host: Path) -> str | None:
     return None
 
 
-def image_card(target: str, label: str, width: int) -> str:
-    href = html.escape(target, quote=True)
+def source_page(resource: Mapping[str, object]) -> str | None:
+    """Return a safe contextual URL, without implying ownership or rights."""
+    value = resource.get("url-parent")
+    if not isinstance(value, str) or any(c.isspace() or ord(c) < 32 for c in value):
+        return None
+    try:
+        parts = urlsplit(value)
+        hostname = parts.hostname
+    except ValueError:
+        return None
+    if (
+        parts.scheme not in {"http", "https"}
+        or not hostname
+        or parts.username is not None
+        or parts.password is not None
+    ):
+        return None
+    return value
+
+
+def image_card(
+    target: str, label: str, width: int, resource: Mapping[str, object]
+) -> str:
+    """Generate native Quarto lightbox Markdown inside a styled card."""
+    # Native Markdown is important: Quarto must see the image to lightbox it
+    # and to include its local asset in the rendered website.
+    alt = (
+        " ".join(label.split())
+        .replace("\\", "\\\\")
+        .replace("[", "\\[")
+        .replace("]", "\\]")
+        .replace("<", "\\<")
+        .replace(">", "\\>")
+    )
+    image_target = target.replace("<", "%3C").replace(">", "%3E")
+    image = (
+        f"![{alt}](<{image_target}>)"
+        f'{{.lightbox group="studio-resources" width="{width}"}}'
+    )
     caption = html.escape(label)
+    parent = source_page(resource)
+    if parent is not None:
+        caption = resource_link(parent, label)
+    note = resource.get("notes", resource.get("note"))
+    note_markup = (
+        f'<p class="studio-resource-notes">{html.escape(note.strip())}</p>'
+        if isinstance(note, str) and note.strip()
+        else ""
+    )
     return (
-        '<figure style="margin:0;min-width:0">'
-        f'<a href="{href}"><img src="{href}" alt="{caption}" '
-        f'width="{width}" style="max-width:100%;height:auto" /></a>'
-        f"<figcaption>{caption}</figcaption></figure>"
+        "::: {.studio-resource-card}\n\n"
+        f"{image}\n\n"
+        f'<div class="studio-resource-caption">'
+        f'<div class="studio-resource-title">{caption}</div>'
+        f"{note_markup}</div>\n\n"
+        ":::"
     )
 
 
 def gallery(cards: list[str], columns: int) -> str:
     return (
-        '<div style="display:grid;gap:1rem;'
-        f'grid-template-columns:repeat({columns},minmax(0,1fr))">\n'
-        + "\n".join(cards)
-        + "\n</div>"
+        f':::: {{.studio-resource-grid style="--studio-columns:{columns}"}}\n\n'
+        + "\n\n".join(cards)
+        + "\n\n::::"
     )
 
 
@@ -127,7 +174,9 @@ def transformation(
         target = locator(matches[0], host)
         if target is None:
             return [], set()
-        cards.append(image_card(target, name.capitalize(), width))
+        title = matches[0].get("title")
+        label = title if isinstance(title, str) and title.strip() else name.capitalize()
+        cards.append(image_card(target, label, width, matches[0]))
         targets.add(target)
     return cards, targets
 

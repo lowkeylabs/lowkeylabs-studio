@@ -131,7 +131,7 @@ def supporting_images():
     for resource in images:
         target = locator(resource, host)
         if target is not None and target not in excluded:
-            cards.append(image_card(target, resource_title(resource, target), width))
+            cards.append(image_card(target, resource_title(resource, target), width, resource))
     if not section_visible(mode, enabled, True, len(cards)):
         return
     columns = positive_int(options.get("columns", 3), "columns")

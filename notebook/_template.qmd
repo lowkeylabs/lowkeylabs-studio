@@ -130,7 +130,19 @@ def supporting_images():
     cards = []
     for resource in images:
         target = locator(resource, host)
-        if target is not None and target not in excluded:
+        if target is None:
+            from lowkey_studies.resource_metadata import validate_url
+            label = resource_title(resource, "Image")
+            try:
+                source = validate_url(resource.get("url-parent"))
+            except ValueError:
+                try:
+                    source = validate_url(resource.get("url"))
+                except ValueError:
+                    source = None
+            title = resource_link(source, label) if source else html.escape(label)
+            cards.append(f"<p>{title}: Local image unavailable</p>")
+        elif target not in excluded:
             cards.append(image_card(target, resource_title(resource, target), width, resource))
     if not section_visible(mode, enabled, True, len(cards)):
         return

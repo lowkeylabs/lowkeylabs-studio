@@ -16,12 +16,13 @@ def test_page_image_controls(tmp_path: Path) -> None:
     assert b'button.onclick = save' in result
 
 
-def test_page_image_save_preserves_resources() -> None:
+def test_page_image_save_preserves_resources(tmp_path: Path) -> None:
+    (tmp_path / "a.png").write_bytes(b"image")
     source = (b"---\ntitle: Example\nstudio-resources:\n"
               b"- id: 1\n  type: image\n  filename: a.png\n---\nBody\n")
     result = update_document(source, {"entry": {
         "image": "a.png", "image-alt": "Example image",
-    }})
+    }}, folder=tmp_path)
     assert b'image: "a.png"' in result
     assert b'image-alt: "Example image"' in result
     assert b"filename: a.png" in result

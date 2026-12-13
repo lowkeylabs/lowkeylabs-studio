@@ -95,7 +95,7 @@ def audit_entry(
     ):
         findings.append(Finding("invalid", "categories", "Expected category names"))
 
-    if "image" in metadata:
+    if "image" in metadata and metadata["image"] is not False:
         image = metadata["image"]
         if not (_local(folder, image) or _external(image)):
             findings.append(Finding("resource", "image", "Unavailable image locator"))

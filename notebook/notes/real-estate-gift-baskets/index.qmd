@@ -1,11 +1,11 @@
 ---
-title: "Real Estate Gift Basketsx"
+title: "Real Estate Gift Baskets"
 categories:
   - "Example"
   - "Study"
   - "Gift basket"
 author: "lowkeylabs"
-image: false
+image: "il_1588xN.6770014588_oayt.jpg"
 date: "2026-12-13"
 description: |
   A collection of ideas for housewarming gift baskets. 
@@ -115,6 +115,7 @@ studio-resources:
     url-parent: https://www.williams-sonoma.com/products/fortnum-and-mason-kings-hamper/
     title: Williams Sonoma
     filename: img266xl.jpg
+image-alt: "Example 1"
 ---
 
 {{< include ../_template.qmd >}}

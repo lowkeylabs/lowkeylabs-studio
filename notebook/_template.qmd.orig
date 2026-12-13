@@ -189,7 +189,7 @@ def video_resources():
         else:
             markup = video_markup(target, title, width)
 
-        videos.append((title, markup))
+        videos.append((title, markup, resource.get("note")))
 
     if not section_visible(mode, enabled, True, len(videos)):
         return
@@ -199,9 +199,12 @@ def video_resources():
         len(videos), width
     ))
 
-    for title, markup in videos:
+    for title, markup, note in videos:
         print(f"### {html.escape(' '.join(title.split()))}")
         print()
+        if isinstance(note, str) and note.strip():
+            print(f"<p>{html.escape(note.strip())}</p>")
+            print()
         print(markup)
         print()
 

@@ -20,6 +20,7 @@ from ruamel.yaml.error import YAMLError
 from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.frontmatter import edit_frontmatter, read_frontmatter
+from lowkey_studies.local_image import local_image
 from lowkey_studies.resource_metadata import validate_url
 
 ENTRY = (
@@ -134,11 +135,19 @@ def apply_fields(data: dict[str, object], changes: dict[str, object],
             data[key] = value
 
 
-def update_document(source: bytes, changes: dict[str, object]) -> bytes:
+def update_document(
+    source: bytes, changes: dict[str, object], *, folder: Path | None = None
+) -> bytes:
     def edit(metadata: dict[str, object]) -> None:
         for key, value in changes.items():
             if key == "entry":
-                apply_fields(metadata, mapping(value), ENTRY, (COLLECTION,))
+                fields = mapping(value)
+                if "image" in fields:
+                    image = fields["image"]
+                    if isinstance(image, str) and image.strip() and image != "false":
+                        if folder is None or local_image(folder, image) is None:
+                            raise ValueError("Page image needs an existing local file")
+                apply_fields(metadata, fields, ENTRY, (COLLECTION,))
             elif key == "resources":
                 items = records(metadata)
                 for index, fields in mapping(value).items():
@@ -183,19 +192,19 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
     for i, resource in enumerate(records(metadata)):
         parts.append("<article><div>")
         filename = resource.get("filename")
-        parts.append(f"<p>{html.escape(str(filename or resource.get('type', '')))}</p>")
-        if isinstance(filename, str) and Path(filename).suffix.lower() in MIME:
-            parts.append(f'<a href="/image/{i}" target="_blank" rel="noopener">'
-                         f'<img src="/image/{i}" alt="Resource image"></a>')
-            asset = path.parent / filename
-            if (
-                resource.get("type") == "image"
-                and Path(filename).name == filename
-                and "\\" not in filename
-                and not asset.is_symlink()
-                and asset.is_file()
-            ):
-                escaped = html.escape(filename, quote=True)
+        if resource.get("type") == "image":
+            asset = local_image(path.parent, filename)
+            if asset is None:
+                parts.append("<p>Local image unavailable</p>")
+            else:
+                if asset.suffix.lower() in MIME:
+                    parts.append(
+                        f'<a href="/image/{i}" target="_blank" rel="noopener">'
+                        f'<img src="/image/{i}" alt="Resource image"></a>'
+                    )
+                else:
+                    parts.append("<p>Local image available; preview unsupported</p>")
+                escaped = html.escape(asset.name, quote=True)
                 parts.append(
                     f'<p><button type="button" class="page-image" '
                     f'data-index="{i}" data-filename="{escaped}">'
@@ -206,6 +215,8 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
         parts.append("</div><div>")
         identifier = html.escape(str(resource.get("id", "")))
         parts.append(f"<p><strong>Resource ID: {identifier}</strong></p>")
+        name = html.escape(str(filename or "(none)"))
+        parts.append(f"<p><strong>Filename (read-only):</strong> {name}</p>")
         parts.extend(field(str(i), k, resource.get(k)) for k in RESOURCE)
         parts.append(
             field(str(i), "additional", extra(resource, (*RESOURCE, *PROTECTED)))
@@ -339,7 +350,7 @@ def serve(path: Path) -> None:
                 if path.is_symlink() or path.read_bytes() != snapshot:
                     self.reply(409, b"Document changed externally; restart editor")
                     return
-                updated = update_document(snapshot, changes)
+                updated = update_document(snapshot, changes, folder=path.parent)
                 if updated != snapshot:
                     fd, name = tempfile.mkstemp(dir=path.parent)
                     temp = Path(name)

@@ -8,6 +8,9 @@ from urllib.parse import quote, urlsplit
 
 from ruamel.yaml import YAML
 
+from lowkey_studies.local_image import local_image
+from lowkey_studies.resource_metadata import validate_url
+
 
 def mapping(value: object) -> dict[str, object]:
     if not isinstance(value, dict):
@@ -65,6 +68,9 @@ def resources_for(metadata: Mapping[str, object], kind: str) -> list[dict[str, o
 
 def locator(resource: Mapping[str, object], host: Path) -> str | None:
     filename = resource.get("filename")
+    if resource.get("type") == "image":
+        asset = local_image(host.parent, filename)
+        return quote(asset.name) if asset is not None else None
     if (
         isinstance(filename, str)
         and filename
@@ -121,6 +127,11 @@ def image_card(
     )
     caption = html.escape(label)
     parent = source_page(resource)
+    if parent is None:
+        try:
+            parent = validate_url(resource.get("url"))
+        except ValueError:
+            pass
     if parent is not None:
         caption = resource_link(parent, label)
     note = resource.get("notes", resource.get("note"))

@@ -32,6 +32,7 @@ def test_page_escapes_text_and_displays_missing_fields(tmp_path: Path) -> None:
 
 
 def test_video_previews_and_resource_ids(tmp_path: Path) -> None:
+    (tmp_path / "photo.png").write_bytes(b"fixture")
     result = page(tmp_path / "index.qmd", {"studio-resources": [
         {"id": 9, "type": "video", "url": "https://youtu.be/DXrtBs9qGRs"},
         {"id": 12, "type": "video", "filename": "clip.mp4"},

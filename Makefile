@@ -35,7 +35,7 @@ reformat:
 	uv run ruff format src tests
 
 format-check:
-	uv run --locked ruff format --check src tests
+	uv run ruff format --check src tests
 
 typecheck:
 	uv run --locked pyright

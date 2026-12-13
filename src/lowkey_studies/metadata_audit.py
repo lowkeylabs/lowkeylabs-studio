@@ -6,9 +6,10 @@ from pathlib import Path
 from typing import cast
 
 from lowkey_studies.config_loader import StudioConfig
+from lowkey_studies.local_image import local_image
 from lowkey_studies.metadata_policy import MetadataPolicy, resolve_expectations
 from lowkey_studies.notebook import NotebookEntry
-from lowkey_studies.resource_metadata import plan_resources, validate_url
+from lowkey_studies.resource_metadata import plan_resources
 
 
 @dataclass(frozen=True)
@@ -43,14 +44,6 @@ def _date(value: object) -> bool:
         return date.fromisoformat(value).isoformat() == value
     except ValueError:
         return False
-
-
-def _external(value: object) -> bool:
-    try:
-        validate_url(value)
-    except ValueError:
-        return False
-    return True
 
 
 def _local(folder: Path, value: object) -> bool:
@@ -97,8 +90,10 @@ def audit_entry(
 
     if "image" in metadata and metadata["image"] is not False:
         image = metadata["image"]
-        if not (_local(folder, image) or _external(image)):
-            findings.append(Finding("resource", "image", "Unavailable image locator"))
+        if local_image(folder, image) is None:
+            findings.append(
+                Finding("resource", "image", "Page image needs a local file")
+            )
         if not _text(metadata.get("image-alt")):
             findings.append(
                 Finding("recommended", "image-alt", "Missing image alt text")
@@ -119,7 +114,10 @@ def audit_entry(
     )
     for record in records:
         label = f"studio-resources[{record.get('id')}]"
-        if "filename" in record and not _local(folder, record["filename"]):
+        if record.get("type") == "image":
+            if local_image(folder, record.get("filename")) is None:
+                findings.append(Finding("resource", label, "Image needs a local file"))
+        elif "filename" in record and not _local(folder, record["filename"]):
             findings.append(Finding("resource", label, "Unavailable local file"))
     for name in expectations.named_images:
         matches = [record for record in records if record.get("id-name") == name]
@@ -129,6 +127,6 @@ def audit_entry(
             )
         elif matches[0].get("type") != "image":
             findings.append(Finding("resource", name, "Named resource is not an image"))
-        elif not _local(folder, matches[0].get("filename")):
+        elif local_image(folder, matches[0].get("filename")) is None:
             findings.append(Finding("resource", name, "Named image needs a local file"))
     return tuple(findings)

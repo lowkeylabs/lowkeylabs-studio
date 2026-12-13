@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import re
 import secrets
 import tempfile
 import webbrowser
@@ -10,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import StringIO
 from pathlib import Path
 from typing import cast
+from urllib.parse import parse_qs, urlsplit
 
 import click
 from ruamel.yaml import YAML
@@ -31,6 +33,46 @@ MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
         ".webp": "image/webp", ".gif": "image/gif", ".bmp": "image/bmp"}
 
 
+VIDEO_MIME = {".mp4": "video/mp4", ".webm": "video/webm"}
+
+
+def youtube_id(value: object) -> str | None:
+    try:
+        parts = urlsplit(validate_url(value))
+    except ValueError:
+        return None
+    identifier = ""
+    if parts.hostname == "youtu.be":
+        identifier = parts.path.strip("/")
+    elif parts.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com"}:
+        if parts.path == "/watch":
+            identifier = parse_qs(parts.query).get("v", [""])[0]
+        elif parts.path.startswith(("/embed/", "/shorts/")):
+            identifier = parts.path.split("/")[-1]
+    return identifier if re.fullmatch(r"[A-Za-z0-9_-]{11}", identifier) else None
+
+
+def video_preview(resource: dict[str, object], index: int) -> str:
+    filename = resource.get("filename")
+    if isinstance(filename, str) and Path(filename).suffix.lower() in VIDEO_MIME:
+        return f'<video controls preload="metadata" src="/video/{index}"></video>'
+    identifier = youtube_id(resource.get("url"))
+    if identifier:
+        return (
+            '<iframe class="video-preview" title="YouTube video preview" '
+            f'src="https://www.youtube-nocookie.com/embed/{identifier}" '
+            'loading="lazy" allowfullscreen></iframe>'
+        )
+    try:
+        url = validate_url(resource.get("url"))
+    except ValueError:
+        return "<p>Video unavailable</p>"
+    return (
+        f'<a href="{html.escape(url, quote=True)}" target="_blank" '
+        'rel="noopener noreferrer">Open video</a>'
+    )
+
+
 def dump(value: object) -> str:
     stream = StringIO()
     YAML().dump(value, stream)  # pyright: ignore[reportUnknownMemberType]
@@ -44,7 +86,7 @@ def mapping(value: object) -> dict[str, object]:
     if not all(isinstance(key, str) for key in result):
         raise ValueError("Expected string keys")
     return cast(dict[str, object], result)
-    
+
 
 def records(metadata: dict[str, object]) -> list[dict[str, object]]:
     value = metadata.get(COLLECTION, [])
@@ -64,7 +106,10 @@ def apply_fields(data: dict[str, object], changes: dict[str, object],
         if not isinstance(value, str):
             raise ValueError("Expected text field")
         if key == "additional":
-            parsed: object = YAML(typ="safe").load(value)  # pyright: ignore[reportUnknownMemberType]
+            yaml = YAML(typ="safe")
+            parsed: object = yaml.load(  # pyright: ignore[reportUnknownMemberType]
+                value
+            )
             additions = {} if parsed is None else mapping(parsed)
             reserved = (*fields, *protected)
             if any(k.casefold() in {r.casefold() for r in reserved} for k in additions):
@@ -99,8 +144,9 @@ def update_document(source: bytes, changes: dict[str, object]) -> bytes:
                 for index, fields in mapping(value).items():
                     if not index.isdecimal() or int(index) >= len(items):
                         raise ValueError("Invalid resource index")
-                    apply_fields(items[int(index)], 
-                        mapping(fields), RESOURCE, PROTECTED)
+                    apply_fields(
+                        items[int(index)], mapping(fields), RESOURCE, PROTECTED
+                    )
             else:
                 raise ValueError("Unknown edit section")
     return edit_frontmatter(source, edit)
@@ -117,15 +163,20 @@ def field(group: str, key: str, value: object) -> str:
 
 def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
     parts = ["<!doctype html><meta charset=utf-8><title>Studio editor</title>",
-        "<style>body{font:16px system-ui;max-width:1200px;margin:auto;padding:24px}"
-        "label{display:block;margin:8px 0}textarea{display:block;width:100%;"
-        "box-sizing:border-box;font:inherit}article{display:grid;grid-template-columns:"
-        "minmax(160px,30%) 1fr;gap:24px;border-top:1px solid #aaa;padding:20px 0}"
-        "img{max-width:100%;max-height:440px;object-fit:contain}header{position:sticky;"
-        "top:0;background:white;padding:12px}button{padding:10px}</style>",
-        '<header><button id="save">'
-        'Save changes</button> <span id="status"></span></header>',
-        f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>"]
+             "<style>body{font:16px system-ui;max-width:1200px;"
+             "margin:auto;padding:24px}"
+             "label{display:block;margin:8px 0}textarea{display:block;width:100%;"
+             "box-sizing:border-box;font:inherit}"
+             "article{display:grid;grid-template-columns:"
+             "minmax(160px,30%) 1fr;gap:24px;border-top:1px solid #aaa;padding:20px 0}"
+             "video,.video-preview{width:100%;max-width:320px;"
+             "aspect-ratio:16/9;border:0}"
+             "img{max-width:100%;max-height:440px;object-fit:contain}"
+             "header{position:sticky;"
+             "top:0;background:white;padding:12px}button{padding:10px}</style>",
+             '<header><button id="save">Save changes</button> '
+             '<span id="status"></span></header>',
+             f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>"]
     parts.extend(field("entry", k, metadata.get(k)) for k in ENTRY)
     parts.append(field("entry", "additional", extra(metadata, (*ENTRY, COLLECTION))))
     parts.append("<h2>Studio resources</h2>")
@@ -136,17 +187,23 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
         if isinstance(filename, str) and Path(filename).suffix.lower() in MIME:
             parts.append(f'<a href="/image/{i}" target="_blank" rel="noopener">'
                          f'<img src="/image/{i}" alt="Resource image"></a>')
+        elif resource.get("type") == "video":
+            parts.append(video_preview(resource, i))
         parts.append("</div><div>")
+        identifier = html.escape(str(resource.get("id", "")))
+        parts.append(f"<p><strong>Resource ID: {identifier}</strong></p>")
         parts.extend(field(str(i), k, resource.get(k)) for k in RESOURCE)
-        parts.append(field(str(i), "additional",
-            extra(resource, (*RESOURCE, *PROTECTED))))
+        parts.append(
+            field(str(i), "additional", extra(resource, (*RESOURCE, *PROTECTED)))
+        )
         parts.append("</div></article>")
     parts.append('''<script>
 const fields = [...document.querySelectorAll('textarea')];
 const baseline = new Map(fields.map(f => [f, f.value]));
 const dirty = () => fields.some(f => f.value !== baseline.get(f));
-window.addEventListener('beforeunload',
-    e => {if(dirty()){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload', e => {
+ if(dirty()){e.preventDefault();e.returnValue='';}
+});
 document.getElementById('save').onclick = async () => {
  const changes = {entry:{},resources:{}};
  for(const f of fields) if(f.value !== baseline.get(f)) {
@@ -157,8 +214,8 @@ document.getElementById('save').onclick = async () => {
  const button=document.getElementById('save'); button.disabled=true;
  const submitted=new Map(fields.map(f=>[f,f.value]));
  try {
-  const response=await fetch('/save',
-  {method:'POST',headers:{'Content-Type':'application/json',
+  const response=await fetch('/save',{method:'POST',
+  headers:{'Content-Type':'application/json',
   'X-Editor-Token':TOKEN},body:JSON.stringify(changes)});
   const message=await response.text();
   document.getElementById('status').textContent=message;
@@ -184,7 +241,9 @@ def serve(path: Path) -> None:
             self.send_header("Content-Security-Policy",
                              "default-src 'none'; img-src 'self'; "
                              "style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
-                             "connect-src 'self'; frame-ancestors 'none'")
+                             "connect-src 'self'; media-src 'self'; "
+                             "frame-src https://www.youtube-nocookie.com; "
+                             "frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
 
@@ -200,7 +259,7 @@ def serve(path: Path) -> None:
                 return
             try:
                 prefix, index = self.path.rsplit("/", 1)
-                if prefix != "/image" or not index.isdecimal():
+                if prefix not in {"/image", "/video"} or not index.isdecimal():
                     raise ValueError("Invalid image")
                 filename = records(metadata)[int(index)].get("filename")
                 if not isinstance(filename, str) or Path(filename).name != filename:
@@ -208,14 +267,16 @@ def serve(path: Path) -> None:
                 asset = path.parent / filename
                 if asset.is_symlink() or not asset.is_file():
                     raise ValueError("Missing image")
-                self.reply(200, asset.read_bytes(), MIME[asset.suffix.lower()])
+                types = MIME if prefix == "/image" else VIDEO_MIME
+                self.reply(200, asset.read_bytes(), types[asset.suffix.lower()])
             except (ValueError, IndexError, KeyError, OSError):
                 self.reply(404, b"Image unavailable")
 
         def do_POST(self) -> None:
             nonlocal snapshot, metadata
             if (not self.valid_host() or self.path != "/save"
-                or self.headers.get("Origin") != f"http://127.0.0.1:{server.server_port}"
+                or self.headers.get("Origin")
+                != f"http://127.0.0.1:{server.server_port}"
                 or self.headers.get("X-Editor-Token") != token):
                 self.reply(403, b"Invalid session")
                 return

@@ -1,5 +1,5 @@
 ---
-title: "Real Estate Gift Baskets"
+title: "Real Estate Gift Basketsx"
 categories:
   - "Example"
   - "Study"
@@ -30,8 +30,7 @@ studio-resources:
       items are branded.
 
   - id: 2
-    url: 
-      https://mapofourlife.com/cdn/shop/files/1080x1080sweaterupdated_1024x1024.png
+    url: https://mapofourlife.com/cdn/shop/files/1080x1080sweaterupdated_1024x1024.png
     url-parent: https://mapofourlife.com/products/map-of-home
     type: image
     title: Example 2
@@ -51,7 +50,8 @@ studio-resources:
     type: image
     title: Example (item list)
     filename: 71EZWyQCfUL._AC_SL1500_.jpg
-    url-parent: https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
+    url-parent: 
+      https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
     note: |
       Image offers examples of what is included in this gift basket.
 
@@ -59,7 +59,8 @@ studio-resources:
     url: 
       https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/716ozGj7r-L._AC_SL1500_.jpg
     type: image
-    parent-url: https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
+    parent-url: 
+      https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
     title: Example (Amazon)
     filename: 716ozGj7r-L._AC_SL1500_.jpg
     note: Same basket as before, different image.

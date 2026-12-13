@@ -30,6 +30,7 @@ def run_open(
         click.echo(f"Documents opened: {len(paths)}")
     except FileNotFoundError as exc:
         raise click.ClickException(
-            f"File or VS Code launcher not found: {exc}") from exc
+            f"File or VS Code launcher not found: {exc}"
+        ) from exc
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         raise click.ClickException(str(exc)) from exc

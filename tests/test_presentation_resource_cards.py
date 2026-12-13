@@ -73,7 +73,7 @@ def test_image_text_is_escaped_for_markup() -> None:
     assert "<script>bad</script>" not in result
 
 
-@pytest.mark.skipif(shutil.which("pandoc") is None, reason="Pandoc not installed")
+@pytest.mark.skipif(shutil.which("quarto") is None, reason="Quarto not installed")
 def test_generated_markdown_is_native_html_with_image() -> None:
     card = image_card(
         "sample.png",
@@ -82,7 +82,7 @@ def test_generated_markdown_is_native_html_with_image() -> None:
         {"url-parent": "https://example.com/listing", "notes": "Context"},
     )
     result = subprocess.run(
-        ["pandoc", "-f", "markdown+fenced_divs", "-t", "html"],
+        ["quarto", "pandoc", "-f", "markdown+fenced_divs", "-t", "html"],
         input=gallery([card], 3),
         capture_output=True,
         text=True,

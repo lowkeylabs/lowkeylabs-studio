@@ -1,367 +1,176 @@
-diff --git a/src/lowkey_studies/presentation.py b/src/lowkey_studies/presentation.py
 --- a/src/lowkey_studies/presentation.py
 +++ b/src/lowkey_studies/presentation.py
-@@ -87,23 +87,69 @@
-     return None
- 
- 
--def image_card(target: str, label: str, width: int) -> str:
--    href = html.escape(target, quote=True)
-+def source_page(resource: Mapping[str, object]) -> str | None:
-+    """Return a safe contextual URL, without implying ownership or rights."""
-+    value = resource.get("url-parent")
-+    if not isinstance(value, str) or any(c.isspace() or ord(c) < 32 for c in value):
-+        return None
-+    try:
-+        parts = urlsplit(value)
-+        hostname = parts.hostname
-+    except ValueError:
-+        return None
-+    if (
-+        parts.scheme not in {"http", "https"}
-+        or not hostname
-+        or parts.username is not None
-+        or parts.password is not None
-+    ):
-+        return None
-+    return value
-+
-+
-+def image_card(
-+    target: str, label: str, width: int, resource: Mapping[str, object]
-+) -> str:
-+    """Generate native Quarto lightbox Markdown inside a styled card."""
-+    # Native Markdown is important: Quarto must see the image to lightbox it
-+    # and to include its local asset in the rendered website.
-+    alt = (
-+        " ".join(label.split()).replace("\\", "\\\\")
-+        .replace("[", "\\[")
-+        .replace("]", "\\]")
-+        .replace("<", "\\<")
-+        .replace(">", "\\>")
-+    )
-+    image_target = target.replace("<", "%3C").replace(">", "%3E")
-+    image = (
-+        f'![{alt}](<{image_target}>)'
-+        f'{{.lightbox group="studio-resources" width="{width}"}}'
-+    )
-     caption = html.escape(label)
-+    parent = source_page(resource)
-+    if parent is not None:
-+        caption = resource_link(parent, label)
-+    note = resource.get("notes", resource.get("note"))
-+    note_markup = (
-+        f'<p class="studio-resource-notes">{html.escape(note.strip())}</p>'
-+        if isinstance(note, str) and note.strip()
-+        else ""
-+    )
-     return (
--        '<figure style="margin:0;min-width:0">'
--        f'<a href="{href}"><img src="{href}" alt="{caption}" '
--        f'width="{width}" style="max-width:100%;height:auto" /></a>'
--        f"<figcaption>{caption}</figcaption></figure>"
-+        "::: {.studio-resource-card}\n\n"
-+        f"{image}\n\n"
-+        f'<div class="studio-resource-caption">'
-+        f'<div class="studio-resource-title">{caption}</div>'
-+        f"{note_markup}</div>\n\n"
-+        ":::"
+@@ -113,18 +113,11 @@
+     """Generate native Quarto lightbox Markdown inside a styled card."""
+     # Native Markdown is important: Quarto must see the image to lightbox it
+     # and to include its local asset in the rendered website.
+-    alt = (
+-        " ".join(label.split())
+-        .replace("\\", "\\\\")
+-        .replace("[", "\\[")
+-        .replace("]", "\\]")
+-        .replace("<", "\\<")
+-        .replace(">", "\\>")
+-    )
++    alt = html.escape(" ".join(label.split()), quote=True)
+     image_target = target.replace("<", "%3C").replace(">", "%3E")
+     image = (
+-        f"![{alt}](<{image_target}>)"
+-        f'{{.lightbox group="studio-resources" width="{width}"}}'
++        f"![](<{image_target}>)"
++        f'{{.lightbox group="studio-resources" width="{width}" fig-alt="{alt}"}}'
      )
+     caption = html.escape(label)
+     parent = source_page(resource)
+@@ -138,12 +131,12 @@
+     )
+     return (
+         "::: {.studio-resource-card}\n\n"
++        f'<div class="studio-resource-title">{caption}</div>\n\n'
+         f"{image}\n\n"
+-        f'<div class="studio-resource-caption">'
+-        f'<div class="studio-resource-title">{caption}</div>'
+-        f"{note_markup}</div>\n\n"
+-        ":::"
+-    )
++        + (f"{note_markup}\n\n" if note_markup else "")
++        + ":::"
++    )
++
  
  
  def gallery(cards: list[str], columns: int) -> str:
-     return (
--        '<div style="display:grid;gap:1rem;'
--        f'grid-template-columns:repeat({columns},minmax(0,1fr))">\n'
--        + "\n".join(cards)
--        + "\n</div>"
-+        f':::: {{.studio-resource-grid style="--studio-columns:{columns}"}}\n\n'
-+        + "\n\n".join(cards)
-+        + "\n\n::::"
-     )
- 
- 
-@@ -127,7 +173,9 @@
-         target = locator(matches[0], host)
-         if target is None:
-             return [], set()
--        cards.append(image_card(target, name.capitalize(), width))
-+        title = matches[0].get("title")
-+        label = title if isinstance(title, str) and title.strip() else name.capitalize()
-+        cards.append(image_card(target, label, width, matches[0]))
-         targets.add(target)
-     return cards, targets
- 
-diff --git a/notebook/_template.qmd b/notebook/_template.qmd
---- a/notebook/_template.qmd
-+++ b/notebook/_template.qmd
-@@ -131,7 +131,7 @@
-     for resource in images:
-         target = locator(resource, host)
-         if target is not None and target not in excluded:
--            cards.append(image_card(target, resource_title(resource, target), width))
-+            cards.append(image_card(target, resource_title(resource, target), width, resource))
-     if not section_visible(mode, enabled, True, len(cards)):
-         return
-     columns = positive_int(options.get("columns", 3), "columns")
-diff --git a/styles.css b/styles.css
 --- a/styles.css
 +++ b/styles.css
-@@ -213,10 +213,73 @@
+@@ -244,7 +244,7 @@
+   margin: 0 0 .75rem;
+ }
  
+-.studio-resource-card > figure > figcaption {
++.studio-resource-card figcaption {
+   display: none; /* The card displays the resource title separately. */
+ }
  
- /* =========================================================
-+   Notebook image resources
-+   ========================================================= */
-+
-+.studio-resource-grid {
-+  display: grid;
-+  grid-template-columns: repeat(var(--studio-columns, 3), minmax(0, 1fr));
-+  gap: 1rem;
-+  margin: 1rem 0 1.5rem;
-+}
-+
-+.studio-resource-card {
-+  min-width: 0;
-+  overflow: hidden;
-+  padding: .75rem;
-+  background: var(--studio-surface);
-+  border: 1px solid var(--studio-border);
-+  border-radius: .5rem;
-+  transition: border-color .15s ease, box-shadow .15s ease;
-+}
-+
-+.studio-resource-card:hover,
-+.studio-resource-card:focus-within {
-+  border-color: var(--studio-accent);
-+  box-shadow: 0 0 0 2px var(--studio-accent);
-+}
-+
-+.studio-resource-card > p,
-+.studio-resource-card > figure {
-+  margin: 0 0 .75rem;
-+}
-+
-+.studio-resource-card > figure > figcaption {
-+  display: none; /* The card displays the resource title separately. */
-+}
-+
-+.studio-resource-card img {
-+  display: block;
-+  width: 100%;
-+  height: auto;
-+  max-height: 300px;
-+  object-fit: contain;
-+}
-+
-+.studio-resource-caption {
-+  overflow-wrap: anywhere;
-+}
-+
+@@ -256,11 +256,9 @@
+   object-fit: contain;
+ }
+ 
+-.studio-resource-caption {
 +.studio-resource-title {
-+  font-weight: 600;
-+}
+   overflow-wrap: anywhere;
+-}
+-
+-.studio-resource-title {
++  margin-bottom: .75rem;
+   font-weight: 600;
+ }
+ 
+--- a/notebook/_metadata.yml
++++ b/notebook/_metadata.yml
+@@ -1,5 +1,8 @@
+ studio-notebook: notebook
+ studio-notebook-message: "Hello from notebook folder"
 +
-+.studio-resource-notes {
-+  margin: .45rem 0 0;
-+  color: var(--studio-muted);
-+  font-size: .9rem;
-+  white-space: pre-line;
-+}
-+
-+/* =========================================================
-    Responsive layout
-    ========================================================= */
++# Explicit entry image metadata overrides this presentation default.
++image: /assets/studio-confluence.svg
  
- @media (max-width: 767px) {
-+
-+  .studio-resource-grid {
-+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-+  }
- 
-   /* Document title block */
- 
-diff --git a/tests/test_presentation_images.py b/tests/test_presentation_images.py
---- a/tests/test_presentation_images.py
-+++ b/tests/test_presentation_images.py
-@@ -24,10 +24,11 @@
- def test_pair_and_gallery(host: Path) -> None:
-     source = host.read_bytes()
-     result = render_template(host, gallery_first=True)
--    assert result.count('src="before.png"') == 1
--    assert result.count('src="after.png"') == 1
--    assert result.index('src="before.png"') < result.index('src="after.png"')
--    assert result.index('src="detail.png"') < result.index("## Material transformation")
-+    assert result.count('](<before.png>)') == 1
-+    assert result.count('](<after.png>)') == 1
-+    assert result.index('](<before.png>)') < result.index('](<after.png>)')
-+    assert result.count('](<detail.png>)') == 1
-+    assert "## Supporting images" in result
-     assert host.read_bytes() == source
- 
- 
-@@ -35,21 +36,21 @@
-     host.write_text(host.read_text().replace("Creation", "Example"))
-     result = render_template(host, gallery_first=True)
-     assert "## Material transformation" not in result
--    assert 'src="before.png"' in result
-+    assert '](<before.png>)' in result
- 
- 
- def test_incomplete_pair(host: Path) -> None:
-     (host.parent / "after.png").unlink()
-     result = render_template(host, gallery_first=True)
-     assert "## Material transformation" not in result
--    assert 'src="before.png"' in result
-+    assert '](<before.png>)' in result
- 
- 
- def test_cascade_columns(host: Path) -> None:
-     (host.parent.parent / "_metadata.yml").write_text(
-         "studio-presentation:\n  sections:\n    supporting-images: {columns: 4}\n"
-     )
--    assert "repeat(4,minmax" in render_template(host, gallery_first=True)
-+    assert "--studio-columns:4" in render_template(host, gallery_first=True)
- 
- 
- def test_disabled_pair(host: Path) -> None:
-@@ -59,7 +60,7 @@
-     )
-     result = render_template(host, gallery_first=True)
-     assert "## Material transformation" not in result
--    assert 'src="after.png"' in result
-+    assert '](<after.png>)' in result
- 
- 
- def test_all_and_diagnostic(host: Path) -> None:
-@@ -69,7 +70,7 @@
-     )
-     result = render_template(host)
-     assert "## Material transformation" in result
--    assert result.count('src="before.png"') == 1
-+    assert result.count('](<before.png>)') == 1
-     host.write_text(
-         source.replace(
-             "categories:", "studio-presentation: {mode: diagnostic}\ncategories:"
-diff --git a/tests/test_presentation_resource_cards.py b/tests/test_presentation_resource_cards.py
-new file mode 100644
---- /dev/null
+ studio-presentation:
+   mode: normal
+--- a/tests/test_presentation_resource_cards.py
 +++ b/tests/test_presentation_resource_cards.py
-@@ -0,0 +1,117 @@
-+"""Native Quarto lightbox cards and source attribution."""
+@@ -93,6 +93,7 @@
+     assert 'class="studio-resource-card"' in result.stdout
+     assert 'class="lightbox"' in result.stdout
+     assert 'src="sample.png"' in result.stdout
++    assert "<figcaption" not in result.stdout
+     assert 'href="https://example.com/listing"' in result.stdout
+ 
+ 
+@@ -116,3 +117,24 @@
+     assert output.count('.lightbox group="studio-resources"') == 2
+     assert "Preparation" in output
+     assert '<a href="https://example.com/context">After</a>' in output
 +
++
++@pytest.mark.parametrize("resource", [{}, {"notes": ""}, {"notes": " \n "}])
++def test_card_has_one_title_and_no_empty_notes(resource: dict[str, object]) -> None:
++    card = image_card("sample.png", "Detail", 600, resource)
++    assert card.count('class="studio-resource-title"') == 1
++    assert card.index('class="studio-resource-title"') < card.index("![](")
++    assert 'fig-alt="Detail"' in card
++    assert "studio-resource-notes" not in card
++    assert "studio-resource-caption" not in card
++
++
++def test_linked_title_precedes_image_and_notes_follow() -> None:
++    card = image_card(
++        "sample.png",
++        "Detail",
++        600,
++        {"url-parent": "https://example.com/item", "notes": "Context"},
++    )
++    assert card.index('href="https://example.com/item"') < card.index("![](")
++    assert card.index("![](") < card.index('class="studio-resource-notes"')
+--- /dev/null
++++ b/tests/test_presentation_default_image.py
+@@ -0,0 +1,60 @@
++"""Verify the inherited Notebook image in a real Quarto render."""
++
++import os
 +import shutil
 +import subprocess
++import sys
 +from pathlib import Path
 +
 +import pytest
 +
-+from lowkey_studies.presentation import gallery, image_card, source_page
-+from tests_presentation_support import render_template
++ROOT = Path(__file__).resolve().parents[1]
 +
 +
-+def test_lightbox_title_parent_and_notes(tmp_path: Path) -> None:
-+    (tmp_path / "_quarto.yml").write_text("project: {type: website}\n")
-+    entry = tmp_path / "notebook" / "examples" / "sample"
-+    entry.mkdir(parents=True)
-+    (entry / "sample.png").write_bytes(b"image")
-+    host = entry / "index.qmd"
-+    host.write_text(
-+        "---\ntitle: Sample\ncategories: [Example]\nstudio-resources:\n"
-+        "- id: 1\n  type: image\n  filename: sample.png\n"
-+        '  title: "Example & source"\n'
-+        '  url-parent: "https://www.etsy.com/listing/123?x=1&y=2"\n'
-+        '  notes: "First line\\nSecond line"\n'
-+        "---\n{{< include ../../_template.qmd >}}\n"
++@pytest.mark.skipif(shutil.which("quarto") is None, reason="Quarto not installed")
++def test_default_image_and_explicit_override(tmp_path: Path) -> None:
++    (tmp_path / "_quarto.yml").write_text(
++        "project:\n  type: website\n  output-dir: docs\n"
++        '  render: ["notebook/**/index.qmd"]\n'
++        "website:\n  title: Acceptance\nformat:\n  html:\n    lightbox: true\n"
 +    )
-+    before = host.read_bytes()
-+    out = render_template(host)
-+    assert ".studio-resource-grid" in out
-+    assert ".studio-resource-card" in out
-+    assert '.lightbox group="studio-resources"' in out
-+    assert '](<sample.png>)' in out
-+    assert '<a href="https://www.etsy.com/listing/123?x=1&amp;y=2">' in out
-+    assert 'Example &amp; source</a>' in out
-+    assert "First line" in out and "Second line" in out
-+    assert host.read_bytes() == before
-+
-+
-+def test_image_without_parent_keeps_plain_caption_and_legacy_note() -> None:
-+    rendered = image_card(
-+        "photo.png", "Detail", 600, {"type": "image", "note": "A note"}
-+    )
-+    assert '.lightbox group="studio-resources"' in rendered
-+    assert '<div class="studio-resource-title">Detail</div>' in rendered
-+    assert 'class="studio-resource-notes">A note</p>' in rendered
-+    assert '<a href=' not in rendered
-+
-+
-+def test_source_page_rejects_unsafe_links() -> None:
-+    for url in (
-+        "javascript:alert(1)",
-+        "data:text/html,hi",
-+        "https://user:pass@example.com/a",
-+        "https://example.com/has space",
-+        "//example.com/item",
++    for name in (
++        "notebook/_metadata.yml",
++        "notebook/_template.qmd",
++        "templates/title-block.html",
++        "assets/studio-confluence.svg",
 +    ):
-+        assert source_page({"url-parent": url}) is None
-+    assert source_page({"url-parent": "https://example.com/item"}) == (
-+        "https://example.com/item"
-+    )
-+
-+
-+def test_image_text_is_escaped_for_markup() -> None:
-+    result = image_card(
-+        "photo.png",
-+        "Title [A] <script>",
-+        250,
-+        {"notes": "<script>bad</script>", "url-parent": "https://example.com"},
-+    )
-+    assert "Title \\[A\\] <script>" not in result
-+    assert "&lt;script&gt;" in result
-+    assert '<a href="https://example.com">' in result
-+    assert "<script>bad</script>" not in result
-+
-+
-+@pytest.mark.skipif(shutil.which("pandoc") is None, reason="Pandoc not installed")
-+def test_generated_markdown_is_native_html_with_image() -> None:
-+    card = image_card(
-+        "sample.png",
-+        "Example",
-+        600,
-+        {"url-parent": "https://example.com/listing", "notes": "Context"},
-+    )
++        target = tmp_path / name
++        target.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copyfile(ROOT / name, target)
++    for name in ("default", "explicit"):
++        folder = tmp_path / "notebook" / name
++        folder.mkdir()
++        shutil.copyfile(ROOT / "assets/studio-confluence.svg", folder / "photo.svg")
++        image = "image: photo.svg\n" if name == "explicit" else ""
++        (folder / "index.qmd").write_text(
++            f"---\ntitle: {name}\n{image}studio-resources:\n"
++            "- {id: 1, type: image, filename: photo.svg, title: Detail}\n"
++            "---\n\n{{< include ../_template.qmd >}}\n"
++        )
 +    result = subprocess.run(
-+        ["pandoc", "-f", "markdown+fenced_divs", "-t", "html"],
-+        input=gallery([card], 3),
++        ["quarto", "render"],
++        cwd=tmp_path,
++        env={**os.environ, "QUARTO_PYTHON": sys.executable},
 +        capture_output=True,
 +        text=True,
-+        check=True,
++        timeout=300,
++        check=False,
 +    )
-+    assert 'class="studio-resource-grid"' in result.stdout
-+    assert 'class="studio-resource-card"' in result.stdout
-+    assert 'class="lightbox"' in result.stdout
-+    assert 'src="sample.png"' in result.stdout
-+    assert 'href="https://example.com/listing"' in result.stdout
-+
-+
-+def test_transformation_cards_include_parent_and_notes(tmp_path: Path) -> None:
-+    (tmp_path / "_quarto.yml").write_text("project: {type: website}\n")
-+    entry = tmp_path / "notebook" / "fabrications" / "copper"
-+    entry.mkdir(parents=True)
-+    for name in ("before", "after"):
-+        (entry / f"{name}.png").write_bytes(b"fixture")
-+    host = entry / "index.qmd"
-+    host.write_text(
-+        "---\ncategories: [Creation]\nstudio-resources:\n"
-+        "- {id: 1, type: image, id-name: before, filename: before.png, "
-+        "title: Before, notes: Preparation}\n"
-+        "- {id: 2, type: image, id-name: after, filename: after.png, "
-+        "title: After, url-parent: 'https://example.com/context'}\n---\n"
-+    )
-+    output = render_template(host)
-+    assert "## Material transformation" in output
-+    assert "## Supporting images" not in output
-+    assert output.count('.lightbox group="studio-resources"') == 2
-+    assert "Preparation" in output
-+    assert '<a href="https://example.com/context">After</a>' in output
++    assert result.returncode == 0, result.stdout + result.stderr
++    for name, expected in (
++        ("default", "studio-confluence.svg"),
++        ("explicit", "photo.svg"),
++    ):
++        page = (tmp_path / "docs/notebook" / name / "index.html").read_text()
++        title = page.split('class="studio-title-image"', 1)[1].split("</div>", 1)[0]
++        assert expected in title
++        assert "studio-resource-grid" not in title
++        assert 'class="lightbox"' in page
++        assert "studio-resource-notes" not in page
++        assert "<figcaption" not in page

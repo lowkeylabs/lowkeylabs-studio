@@ -1,6 +1,9 @@
 studio-notebook: notebook
 studio-notebook-message: "Hello from notebook folder"
 
+# Explicit entry image metadata overrides this presentation default.
+image: /assets/studio-confluence.svg
+
 studio-presentation:
   mode: normal
 

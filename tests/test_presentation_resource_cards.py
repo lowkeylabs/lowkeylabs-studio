@@ -92,6 +92,7 @@ def test_generated_markdown_is_native_html_with_image() -> None:
     assert 'class="studio-resource-card"' in result.stdout
     assert 'class="lightbox"' in result.stdout
     assert 'src="sample.png"' in result.stdout
+    assert "<figcaption" not in result.stdout
     assert 'href="https://example.com/listing"' in result.stdout
 
 
@@ -115,3 +116,24 @@ def test_transformation_cards_include_parent_and_notes(tmp_path: Path) -> None:
     assert output.count('.lightbox group="studio-resources"') == 2
     assert "Preparation" in output
     assert '<a href="https://example.com/context">After</a>' in output
+
+
+@pytest.mark.parametrize("resource", [{}, {"notes": ""}, {"notes": " \n "}])
+def test_card_has_one_title_and_no_empty_notes(resource: dict[str, object]) -> None:
+    card = image_card("sample.png", "Detail", 600, resource)
+    assert card.count('class="studio-resource-title"') == 1
+    assert card.index('class="studio-resource-title"') < card.index("![](")
+    assert 'fig-alt="Detail"' in card
+    assert "studio-resource-notes" not in card
+    assert "studio-resource-caption" not in card
+
+
+def test_linked_title_precedes_image_and_notes_follow() -> None:
+    card = image_card(
+        "sample.png",
+        "Detail",
+        600,
+        {"url-parent": "https://example.com/item", "notes": "Context"},
+    )
+    assert card.index('href="https://example.com/item"') < card.index("![](")
+    assert card.index("![](") < card.index('class="studio-resource-notes"')

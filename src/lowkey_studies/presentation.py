@@ -113,18 +113,11 @@ def image_card(
     """Generate native Quarto lightbox Markdown inside a styled card."""
     # Native Markdown is important: Quarto must see the image to lightbox it
     # and to include its local asset in the rendered website.
-    alt = (
-        " ".join(label.split())
-        .replace("\\", "\\\\")
-        .replace("[", "\\[")
-        .replace("]", "\\]")
-        .replace("<", "\\<")
-        .replace(">", "\\>")
-    )
+    alt = html.escape(" ".join(label.split()), quote=True)
     image_target = target.replace("<", "%3C").replace(">", "%3E")
     image = (
-        f"![{alt}](<{image_target}>)"
-        f'{{.lightbox group="studio-resources" width="{width}"}}'
+        f"![](<{image_target}>)"
+        f'{{.lightbox group="studio-resources" width="{width}" fig-alt="{alt}"}}'
     )
     caption = html.escape(label)
     parent = source_page(resource)
@@ -138,11 +131,8 @@ def image_card(
     )
     return (
         "::: {.studio-resource-card}\n\n"
-        f"{image}\n\n"
-        f'<div class="studio-resource-caption">'
-        f'<div class="studio-resource-title">{caption}</div>'
-        f"{note_markup}</div>\n\n"
-        ":::"
+        f'<div class="studio-resource-title">{caption}</div>\n\n'
+        f"{image}\n\n" + (f"{note_markup}\n\n" if note_markup else "") + ":::"
     )
 
 

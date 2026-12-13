@@ -7,14 +7,13 @@ categories:
 author: "lowkeylabs"
 date: "2026-12-12"
 description: |
-  A collection of ideas for housewarming gift baskets.  Many baskets include
-  food, candies, wine, nuts, as well as custom engraved pieces.  Lowkey Labs
-  can't manufacture food, but perhaps we can brand it or otherwise customize
-  it's presentation without getting into trouble with food labeling rules.
+  A collection of ideas for housewarming gift baskets. 
 
 abstract: |
-  this is the abstract section.  it's used to provide an overview, perhaps longer, or perhaps
-  the same as the description already used.
+  To seed discussions and imagination, we gather a bunch of links from Etsy, Amazon, and specific sites.
+  Many baskets include food, candies, wine, nuts, as well as custom engraved pieces.  Lowkey Labs
+  can't manufacture food, but perhaps we can brand it or otherwise customize
+  it's presentation without getting into trouble with food labeling rules.
 
 studio-resources:
   - id: 1
@@ -25,6 +24,10 @@ studio-resources:
     type: image
     title: Example 1
     filename: il_1588xN.6770014588_oayt.jpg
+    note: |
+      Sample gift basket from Etsy. This basket does not contain food.  Most if not all
+      items are branded.
+
   - id: 2
     url: 
       https://mapofourlife.com/cdn/shop/files/1080x1080sweaterupdated_1024x1024.png
@@ -32,22 +35,34 @@ studio-resources:
     type: image
     title: Example 2
     filename: 1080x1080sweaterupdated_1024x1024.png
+    note: |
+      This could be part of a larger basket, perhaps inkjet printed on canvas using a clip
+      from google maps, or something more sophisticatd like wood engraving.
+
   - id: 3
     url: https://www.gourmetgiftbaskets.com/Housewarming-Gift-Baskets.asp
     type: webpage
     title: Example 3
+
   - id: 4
     url: 
       https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71EZWyQCfUL._AC_SL1500_.jpg
     type: image
-    title: Example (amazon)
+    title: Example (item list)
     filename: 71EZWyQCfUL._AC_SL1500_.jpg
+    url-parent: https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
+    note: |
+      Image offers examples of what is included in this gift basket.
+
   - id: 5
     url: 
       https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/716ozGj7r-L._AC_SL1500_.jpg
     type: image
-    title: Example (amazon)
+    parent-url: https://www.amazon.com/Housewarming-Closing-Apartment-Christmas-Precents/dp/B0HF7QLHZP/ref=sr_1_7
+    title: Example (Amazon)
     filename: 716ozGj7r-L._AC_SL1500_.jpg
+    note: Same basket as before, different image.
+
   - id: 6
     url: 
       https://forum.makerforums.info/uploads/default/original/3X/f/f/ff4fd63cbada5d47c204195aff029919435f8bbb.jpeg

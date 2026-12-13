@@ -1,0 +1,329 @@
+--- a/src/lowkey_studies/cli.py
++++ b/src/lowkey_studies/cli.py
+@@ -16,2 +16,3 @@
+ from lowkey_studies.cli_audit import run_audit
++from lowkey_studies.cli_edit import run_edit
+ from lowkey_studies.cli_normalize import run_normalize
+@@ -59,2 +59,3 @@
+ @click.option("--open", "open_entries", is_flag=True, help="Open entries in VS Code.")
++@click.option("--edit", "edit_entry", is_flag=True, help="Edit entry in a browser.")
+ @click.option("--interactive", is_flag=True, help="Prompt for repair values.")
+@@ -107,2 +107,3 @@
+     open_entries: bool,
++    edit_entry: bool,
+     interactive: bool,
+@@ -129,3 +129,17 @@
++    if edit_entry:
++        if (
++            open_entries or audit or normalize or repair or interactive
++            or repair_value or categories is not None or move is not None
++            or rename is not None or merge is not None or remove or apply
++            or new_name is not None or source is not None or collection is not None
++            or overwrite or url is not None or properties
++            or ctx.invoked_subcommand is not None
++        ):
++            raise click.UsageError("--edit cannot be combined with other actions.")
++        if ids is None and entry is None and not expressions:
++            raise click.UsageError("--edit requires an explicit selector.")
++        run_edit(repository_root, ids, entry, expressions)
++        return
+     if open_entries:
+         if (
+             audit
+--- /dev/null
++++ b/tests/test_cli_edit.py
+@@ -0,0 +1,28 @@
++from pathlib import Path
++
++import pytest
++
++from lowkey_studies.cli_edit import page, update_document
++
++
++def test_edit_preserves_body_and_custom_metadata() -> None:
++    source = b"---\ntitle: Old\ncustom: [1, 2]\nstudio-resources:\n- id: 1\n  type: image\n  filename: a.png\n---\nBody\n"
++    updated = update_document(source, {"entry": {"description": "New"},
++                                       "resources": {"0": {"note": "Detail"}}})
++    assert updated.endswith(b"---\nBody\n")
++    assert b"custom:" in updated
++    assert b"filename: a.png" in updated
++    assert b"Detail" in updated
++    assert update_document(source, {}) == source
++
++
++def test_additional_cannot_replace_title() -> None:
++    with pytest.raises(ValueError, match="conflicts"):
++        update_document(b"---\ntitle: Old\n---\n", {"entry": {"additional": "title: New"}})
++
++
++def test_page_escapes_text_and_displays_missing_fields(tmp_path: Path) -> None:
++    result = page(tmp_path / "index.qmd", {"title": "<script>"}, "token")
++    assert b"&lt;script&gt;" in result
++    assert b'data-key="abstract"' in result
++    assert b'data-key="additional"' in result
+--- /dev/null
++++ b/src/lowkey_studies/cli_edit.py
+@@ -0,0 +1,263 @@
++"""Single-entry, loopback-only visual metadata editor."""
++
++import html
++import json
++import os
++import secrets
++import tempfile
++import webbrowser
++from http.server import BaseHTTPRequestHandler, HTTPServer
++from io import StringIO
++from pathlib import Path
++from typing import cast
++
++import click
++from ruamel.yaml import YAML
++from ruamel.yaml.error import YAMLError
++
++from lowkey_studies.cli_selection import resolve_selection
++from lowkey_studies.discovery import NOTEBOOK_ROOT
++from lowkey_studies.frontmatter import edit_frontmatter, read_frontmatter
++from lowkey_studies.resource_metadata import validate_url
++
++ENTRY = (
++    "title", "subtitle", "description", "abstract-title", "abstract", "author",
++    "date", "date-modified", "categories", "image", "image-alt",
++)
++RESOURCE = ("title", "type", "id-name", "url", "url-parent", "note", "image-alt")
++PROTECTED = ("id", "filename", "provider", "provider-id")
++COLLECTION = "studio-resources"
++MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
++        ".webp": "image/webp", ".gif": "image/gif", ".bmp": "image/bmp"}
++
++
++def dump(value: object) -> str:
++    stream = StringIO()
++    YAML().dump(value, stream)  # pyright: ignore[reportUnknownMemberType]
++    return stream.getvalue()
++
++
++def mapping(value: object) -> dict[str, object]:
++    if not isinstance(value, dict):
++        raise ValueError("Expected a YAML mapping")
++    result = cast(dict[str, object], value)
++    if not all(isinstance(key, str) for key in result):
++        raise ValueError("Expected string keys")
++    return result
++
++
++def records(metadata: dict[str, object]) -> list[dict[str, object]]:
++    value = metadata.get(COLLECTION, [])
++    if not isinstance(value, list):
++        raise ValueError("Expected a resource list")
++    return [mapping(item) for item in cast(list[object], value)]
++
++
++def extra(data: dict[str, object], reserved: tuple[str, ...]) -> str:
++    values = {key: value for key, value in data.items() if key not in reserved}
++    return dump(values) if values else ""
++
++
++def apply_fields(data: dict[str, object], changes: dict[str, object],
++                 fields: tuple[str, ...], protected: tuple[str, ...]) -> None:
++    for key, value in changes.items():
++        if not isinstance(value, str):
++            raise ValueError("Expected text field")
++        if key == "additional":
++            parsed: object = YAML(typ="safe").load(value)  # pyright: ignore[reportUnknownMemberType]
++            additions = {} if parsed is None else mapping(parsed)
++            reserved = (*fields, *protected)
++            if any(k.casefold() in {r.casefold() for r in reserved} for k in additions):
++                raise ValueError("Additional YAML conflicts with recognized fields")
++            for old in tuple(data):
++                if old not in reserved and old not in additions:
++                    del data[old]
++            for k, v in additions.items():
++                if k not in data or data[k] != v:
++                    data[k] = v
++        elif key not in fields:
++            raise ValueError(f"Unsupported field: {key}")
++        elif not value.strip():
++            data.pop(key, None)
++        elif key in ("url", "url-parent"):
++            data[key] = validate_url(value.strip())
++        elif key == "categories":
++            data[key] = [v.strip() for v in value.splitlines() if v.strip()]
++        elif key == "image" and value == "false":
++            data[key] = False
++        else:
++            data[key] = value
++
++
++def update_document(source: bytes, changes: dict[str, object]) -> bytes:
++    def edit(metadata: dict[str, object]) -> None:
++        for key, value in changes.items():
++            if key == "entry":
++                apply_fields(metadata, mapping(value), ENTRY, (COLLECTION,))
++            elif key == "resources":
++                items = records(metadata)
++                for index, fields in mapping(value).items():
++                    if not index.isdecimal() or int(index) >= len(items):
++                        raise ValueError("Invalid resource index")
++                    apply_fields(items[int(index)], mapping(fields), RESOURCE, PROTECTED)
++            else:
++                raise ValueError("Unknown edit section")
++    return edit_frontmatter(source, edit)
++
++
++def field(group: str, key: str, value: object) -> str:
++    if isinstance(value, list):
++        value = "\n".join(str(v) for v in cast(list[object], value))
++    text = "false" if value is False else "" if value is None else str(value)
++    rows = 5 if key in {"additional", "abstract", "note", "description"} else 1
++    return (f'<label>{html.escape(key)}<textarea data-group="{group}" '
++            f'data-key="{key}" rows="{rows}">{html.escape(text)}</textarea></label>')
++
++
++def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
++    parts = ["<!doctype html><meta charset=utf-8><title>Studio editor</title>",
++             "<style>body{font:16px system-ui;max-width:1200px;margin:auto;padding:24px}"
++             "label{display:block;margin:8px 0}textarea{display:block;width:100%;"
++             "box-sizing:border-box;font:inherit}article{display:grid;grid-template-columns:"
++             "minmax(160px,30%) 1fr;gap:24px;border-top:1px solid #aaa;padding:20px 0}"
++             "img{max-width:100%;max-height:440px;object-fit:contain}header{position:sticky;"
++             "top:0;background:white;padding:12px}button{padding:10px}</style>",
++             '<header><button id="save">Save changes</button> <span id="status"></span></header>',
++             f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>"]
++    parts.extend(field("entry", k, metadata.get(k)) for k in ENTRY)
++    parts.append(field("entry", "additional", extra(metadata, (*ENTRY, COLLECTION))))
++    parts.append("<h2>Studio resources</h2>")
++    for i, resource in enumerate(records(metadata)):
++        parts.append("<article><div>")
++        filename = resource.get("filename")
++        parts.append(f"<p>{html.escape(str(filename or resource.get('type', '')))}</p>")
++        if isinstance(filename, str) and Path(filename).suffix.lower() in MIME:
++            parts.append(f'<a href="/image/{i}" target="_blank" rel="noopener">'
++                         f'<img src="/image/{i}" alt="Resource image"></a>')
++        parts.append("</div><div>")
++        parts.extend(field(str(i), k, resource.get(k)) for k in RESOURCE)
++        parts.append(field(str(i), "additional", extra(resource, (*RESOURCE, *PROTECTED))))
++        parts.append("</div></article>")
++    parts.append('''<script>
++const fields = [...document.querySelectorAll('textarea')];
++const baseline = new Map(fields.map(f => [f, f.value]));
++const dirty = () => fields.some(f => f.value !== baseline.get(f));
++window.addEventListener('beforeunload', e => {if(dirty()){e.preventDefault();e.returnValue='';}});
++document.getElementById('save').onclick = async () => {
++ const changes = {entry:{},resources:{}};
++ for(const f of fields) if(f.value !== baseline.get(f)) {
++   const g=f.dataset.group;
++   const target=g==='entry'?changes.entry:(changes.resources[g]??={});
++   target[f.dataset.key]=f.value;
++ }
++ const button=document.getElementById('save'); button.disabled=true;
++ const submitted=new Map(fields.map(f=>[f,f.value]));
++ try {
++  const response=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json',
++  'X-Editor-Token':TOKEN},body:JSON.stringify(changes)});
++  const message=await response.text();
++  document.getElementById('status').textContent=message;
++  if(response.ok) for(const [f,v] of submitted) baseline.set(f,v);
++ } catch(e){document.getElementById('status').textContent=String(e);}
++ finally{button.disabled=false;}
++};</script>'''.replace("TOKEN", json.dumps(token)))
++    return "\n".join(parts).encode()
++
++
++def serve(path: Path) -> None:
++    snapshot = path.read_bytes()
++    metadata = read_frontmatter(path)
++    token = secrets.token_urlsafe(32)
++
++    class Handler(BaseHTTPRequestHandler):
++        def reply(self, status: int, body: bytes, mime: str = "text/plain") -> None:
++            self.send_response(status)
++            self.send_header("Content-Type", mime)
++            self.send_header("Content-Length", str(len(body)))
++            self.send_header("Cache-Control", "no-store")
++            self.send_header("X-Content-Type-Options", "nosniff")
++            self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; "
++                             "style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
++                             "connect-src 'self'; frame-ancestors 'none'")
++            self.end_headers()
++            self.wfile.write(body)
++
++        def valid_host(self) -> bool:
++            return self.headers.get("Host") == f"127.0.0.1:{server.server_port}"
++
++        def do_GET(self) -> None:
++            if not self.valid_host():
++                self.reply(403, b"Invalid host")
++                return
++            if self.path == "/":
++                self.reply(200, page(path, metadata, token), "text/html; charset=utf-8")
++                return
++            try:
++                prefix, index = self.path.rsplit("/", 1)
++                if prefix != "/image" or not index.isdecimal():
++                    raise ValueError("Invalid image")
++                filename = records(metadata)[int(index)].get("filename")
++                if not isinstance(filename, str) or Path(filename).name != filename:
++                    raise ValueError("Invalid filename")
++                asset = path.parent / filename
++                if asset.is_symlink() or not asset.is_file():
++                    raise ValueError("Missing image")
++                self.reply(200, asset.read_bytes(), MIME[asset.suffix.lower()])
++            except (ValueError, IndexError, KeyError, OSError):
++                self.reply(404, b"Image unavailable")
++
++        def do_POST(self) -> None:
++            nonlocal snapshot, metadata
++            if (not self.valid_host() or self.path != "/save"
++                or self.headers.get("Origin") != f"http://127.0.0.1:{server.server_port}"
++                or self.headers.get("X-Editor-Token") != token):
++                self.reply(403, b"Invalid session")
++                return
++            try:
++                length = int(self.headers.get("Content-Length", "0"))
++                if not 0 < length <= 2_000_000:
++                    raise ValueError("Invalid request length")
++                changes = mapping(json.loads(self.rfile.read(length)))
++                if path.is_symlink() or path.read_bytes() != snapshot:
++                    self.reply(409, b"Document changed externally; restart editor")
++                    return
++                updated = update_document(snapshot, changes)
++                if updated != snapshot:
++                    fd, name = tempfile.mkstemp(dir=path.parent)
++                    temp = Path(name)
++                    try:
++                        with os.fdopen(fd, "wb") as stream:
++                            stream.write(updated)
++                        temp.chmod(path.stat().st_mode & 0o777)
++                        if path.is_symlink() or path.read_bytes() != snapshot:
++                            raise ValueError("Document changed externally")
++                        temp.replace(path)
++                    finally:
++                        temp.unlink(missing_ok=True)
++                    snapshot = updated
++                    metadata = read_frontmatter(path)
++                self.reply(200, b"Saved")
++            except (ValueError, OSError, YAMLError) as exc:
++                self.reply(400, str(exc).encode())
++
++    with HTTPServer(("127.0.0.1", 0), Handler) as server:
++        url = f"http://127.0.0.1:{server.server_port}/"
++        click.echo(f"Studio editor: {url}\nPress Ctrl+C to stop.")
++        webbrowser.open(url)
++        try:
++            server.serve_forever()
++        except KeyboardInterrupt:
++            pass
++
++
++def run_edit(repository_root: Path, ids: str | None, entry: Path | None,
++             expressions: tuple[str, ...]) -> None:
++    try:
++        selected = resolve_selection(repository_root, ids=ids, entry=entry,
++                                     expressions=expressions)
++        if len(selected) != 1:
++            raise ValueError("--edit requires exactly one entry")
++        path = repository_root / NOTEBOOK_ROOT / selected[0].path / "index.qmd"
++        serve(path.resolve(strict=True))
++    except (OSError, ValueError, YAMLError) as exc:
++        raise click.ClickException(str(exc)) from exc

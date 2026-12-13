@@ -174,8 +174,8 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
              "img{max-width:100%;max-height:440px;object-fit:contain}"
              "header{position:sticky;"
              "top:0;background:white;padding:12px}button{padding:10px}</style>",
-             '<header><button id="save">Save changes</button> '
-             '<span id="status"></span></header>',
+             '<header><button id="save" class="save">Save changes</button> '
+             '<span id="status" class="status" role="status"></span></header>',
              f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>"]
     parts.extend(field("entry", k, metadata.get(k)) for k in ENTRY)
     parts.append(field("entry", "additional", extra(metadata, (*ENTRY, COLLECTION))))
@@ -187,6 +187,20 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
         if isinstance(filename, str) and Path(filename).suffix.lower() in MIME:
             parts.append(f'<a href="/image/{i}" target="_blank" rel="noopener">'
                          f'<img src="/image/{i}" alt="Resource image"></a>')
+            asset = path.parent / filename
+            if (
+                resource.get("type") == "image"
+                and Path(filename).name == filename
+                and "\\" not in filename
+                and not asset.is_symlink()
+                and asset.is_file()
+            ):
+                escaped = html.escape(filename, quote=True)
+                parts.append(
+                    f'<p><button type="button" class="page-image" '
+                    f'data-index="{i}" data-filename="{escaped}">'
+                    'Use as page image</button></p>'
+                )
         elif resource.get("type") == "video":
             parts.append(video_preview(resource, i))
         parts.append("</div><div>")
@@ -197,6 +211,10 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
             field(str(i), "additional", extra(resource, (*RESOURCE, *PROTECTED)))
         )
         parts.append("</div></article>")
+    parts.append(
+        '<footer><button id="save-bottom" class="save">Save changes</button> '
+        '<span class="status" role="status"></span></footer>'
+    )
     parts.append('''<script>
 const fields = [...document.querySelectorAll('textarea')];
 const baseline = new Map(fields.map(f => [f, f.value]));
@@ -204,25 +222,58 @@ const dirty = () => fields.some(f => f.value !== baseline.get(f));
 window.addEventListener('beforeunload', e => {
  if(dirty()){e.preventDefault();e.returnValue='';}
 });
-document.getElementById('save').onclick = async () => {
+const getField = (group, key) => fields.find(
+ f => f.dataset.group === group && f.dataset.key === key);
+const image = getField('entry', 'image');
+const imageButtons = [...document.querySelectorAll('.page-image')];
+const refreshImage = () => {
+ for(const b of imageButtons) {
+  const selected = b.dataset.filename === image.value;
+  b.textContent = selected ? 'Current page image' : 'Use as page image';
+  b.setAttribute('aria-pressed', String(selected));
+ }
+};
+image.addEventListener('input', refreshImage);
+for(const b of imageButtons) b.onclick = () => {
+ const group = b.dataset.index;
+ const filename = b.dataset.filename;
+ if(image.value !== filename) {
+  image.value = filename;
+  getField('entry', 'image-alt').value =
+   getField(group, 'image-alt').value.trim() ||
+   getField(group, 'title').value.trim() ||
+   getField('entry', 'title').value.trim() || filename;
+ }
+ refreshImage();
+};
+refreshImage();
+const saveButtons = [...document.querySelectorAll('.save')];
+const status = message => {
+ for(const node of document.querySelectorAll('.status')) {
+  node.textContent = message;
+ }
+};
+const save = async () => {
  const changes = {entry:{},resources:{}};
  for(const f of fields) if(f.value !== baseline.get(f)) {
    const g=f.dataset.group;
    const target=g==='entry'?changes.entry:(changes.resources[g]??={});
    target[f.dataset.key]=f.value;
  }
- const button=document.getElementById('save'); button.disabled=true;
+ for(const button of saveButtons) button.disabled=true;
  const submitted=new Map(fields.map(f=>[f,f.value]));
  try {
   const response=await fetch('/save',{method:'POST',
   headers:{'Content-Type':'application/json',
   'X-Editor-Token':TOKEN},body:JSON.stringify(changes)});
   const message=await response.text();
-  document.getElementById('status').textContent=message;
+  status(message);
   if(response.ok) for(const [f,v] of submitted) baseline.set(f,v);
- } catch(e){document.getElementById('status').textContent=String(e);}
- finally{button.disabled=false;}
-};</script>'''.replace("TOKEN", json.dumps(token)))
+ } catch(e){status(String(e));}
+ finally{for(const button of saveButtons) button.disabled=false;}
+};
+for(const button of saveButtons) button.onclick = save;
+</script>'''.replace("TOKEN", json.dumps(token)))
     return "\n".join(parts).encode()
 
 

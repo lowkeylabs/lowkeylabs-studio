@@ -9,7 +9,7 @@ categories:
   - "Study"
   - "Print making"
 
-image: https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
+image: ./8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
 studio-resources:
   - id: 1
     type: video
@@ -19,7 +19,7 @@ studio-resources:
     title: Laser engraved lino printing
     note: |
       sample note for laser engraved lino.
-    
+
   - id: 2
     type: video
     url: https://www.youtube.com/watch?v=yKky7p6uBbE
@@ -59,7 +59,6 @@ studio-resources:
   - id: 8
     type: image
     filename: 8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
-    url: https://framerusercontent.com/images/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg
     title: Relief printmaking
   - id: 9
     type: video

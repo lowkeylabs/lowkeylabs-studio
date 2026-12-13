@@ -16,18 +16,26 @@ studio-resources:
     filename: 20261211_162721.jpg
     title: '20261211_162721'
     type: image
+    note: Jonquil Drive is their street name.  The image is a representation of their 
+      custom stained glass front door, with a Jonquil flower.  Engraved using diode 
+      laser, slightly darker than other image on this page.
   - id: 2
     filename: 20261211_162713.jpg
     title: '20261211_162713'
     type: image
+    note: Background is Cucamonga Peak of the San Gabriels.  This image was captured 
+      from their back yard, with the snow and all.  This particular coaster side was 
+      printed with inkjet rather than engraved.
   - id: 3
     filename: 20261211_160610.jpg
     title: '20261211_160610'
     type: image
+    note: This coaster side was engraved using a diode laser.
   - id: 4
     filename: 20261211_160605.jpg
     title: '20261211_160605'
     type: image
+description: "Holiday gift for the Morrison family.  "
 ---
 
 {{< include ../_template.qmd >}}

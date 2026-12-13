@@ -200,7 +200,7 @@ def video_resources():
     ))
 
     for title, markup in videos:
-        print(f"**{title}**")
+        print(f"### {html.escape(' '.join(title.split()))}")
         print()
         print(markup)
         print()

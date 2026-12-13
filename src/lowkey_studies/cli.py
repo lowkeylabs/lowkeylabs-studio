@@ -13,6 +13,7 @@ from lowkey_studies.category_apply import apply_categories
 from lowkey_studies.category_preview import preview_categories
 from lowkey_studies.cli_audit import run_audit
 from lowkey_studies.cli_normalize import run_normalize
+from lowkey_studies.cli_open import run_open
 from lowkey_studies.cli_repair import run_repair
 from lowkey_studies.cli_selection import resolve_selection
 from lowkey_studies.config_loader import load_config, resolve_source
@@ -67,6 +68,7 @@ class NotebookGroup(click.Group):
 @click.option("--audit", is_flag=True, help="Audit selected metadata.")
 @click.option("--normalize", is_flag=True, help="Normalize selected metadata.")
 @click.option("--repair", is_flag=True, help="Repair selected metadata.")
+@click.option("--open", "open_entries", is_flag=True, help="Open entries in VS Code.")
 @click.option("--interactive", is_flag=True, help="Prompt for repair values.")
 @click.option("--repair-value", multiple=True, hidden=True)
 @click.option("--ids", hidden=True)
@@ -111,6 +113,7 @@ def cli(
     audit: bool,
     normalize: bool,
     repair: bool,
+    open_entries: bool,
     interactive: bool,
     repair_value: tuple[str, ...],
     repository_root: Path,
@@ -131,6 +134,34 @@ def cli(
     properties: tuple[str, ...],
 ) -> None:
     """List Notebook entries or run explicit maintenance commands."""
+    if open_entries:
+        if (
+            audit
+            or normalize
+            or repair
+            or interactive
+            or repair_value
+            or categories is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or apply
+            or new_name is not None
+            or source is not None
+            or collection is not None
+            or overwrite
+            or url is not None
+            or properties
+            or ctx.invoked_subcommand is not None
+        ):
+            raise click.UsageError("--open cannot be combined with other actions.")
+        if ids is None and entry is None and not expressions:
+            raise click.UsageError(
+                "--open requires a numeric, entry or filter selector."
+            )
+        run_open(repository_root, ids, entry, expressions)
+        return
     if not repair and (interactive or repair_value):
         raise click.UsageError("--interactive and repair values require --repair.")
     if repair:

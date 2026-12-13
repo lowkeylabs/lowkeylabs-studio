@@ -1,6 +1,11 @@
 
 ---
 title: "Studio Notebook"
+image: false
+description: |
+  This electronic notebook captures ideas, examples, studies, observations,
+  artifacts, and just about anything else that I encounter on this journey.
+
 listing:
   contents: "**/index.qmd"
   sort: "date desc"
@@ -16,9 +21,3 @@ listing:
 page-layout: full
 toc: false
 ---
-
-This electronic notebook captures ideas, examples, studies, observations,
-artifacts, and just about anything else that I encounter on this journey.
-
-
-

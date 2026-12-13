@@ -5,7 +5,8 @@ categories:
   - "Study"
   - "Gift basket"
 author: "lowkeylabs"
-date: "2026-12-12"
+image: false
+date: "2026-12-13"
 description: |
   A collection of ideas for housewarming gift baskets. 
 

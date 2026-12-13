@@ -39,6 +39,14 @@ def assignments(arguments: tuple[str, ...], folder: Path) -> dict[str, object]:
         seen.add(key)
         if key in {"resources", "studio-resources"}:
             raise ValueError(f"Protected resource field: {key}")
+        if key == "image-default":
+            if raw.casefold() != "false" or "image" in seen:
+                raise ValueError("Expected image-default=false without image")
+            seen.add("image")
+            current = read_frontmatter(folder / "index.qmd")
+            if "image" not in current:
+                result["image"] = False
+            continue
         if key in EDITABLE_FIELDS and key != "categories":
             result[key] = parse_answer(key, raw, folder)
             continue

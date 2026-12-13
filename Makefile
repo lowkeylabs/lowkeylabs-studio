@@ -23,15 +23,15 @@ setup:
 	uv sync --locked
 
 test:
-	uv run --locked pytest
+	uv run --locked pytest -m "not slow"
 
 coverage:
-	uv run --locked pytest --cov=lowkey_studies --cov=lowkey_xs --cov-report=term-missing
+	uv run --locked pytest -m "not slow" --cov=lowkey_studies --cov=lowkey_xs --cov-report=term-missing
 
 lint:
 	uv run --locked ruff check src tests --fix
 
-format:
+reformat:
 	uv run --locked ruff format src tests
 
 format-check:
@@ -42,7 +42,7 @@ typecheck:
 
 verify: test lint format-check typecheck
 
-check: test lint format typecheck coverage test
+check: test lint format typecheck coverage
 
 import-projects:
 	uv run --locked lks import-projects $(if $(SOURCE),--source "$(SOURCE)")

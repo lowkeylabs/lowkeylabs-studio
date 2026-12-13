@@ -186,6 +186,8 @@ def create_interactive(
                     metadata["image-alt"] = prompt("image-alt")
             elif not has_image and metadata.get("image-alt") == "prompt":
                 metadata.pop("image-alt")
+            if not has_image:
+                metadata["image"] = False
             raw = metadata.get("categories")
             names = (
                 (raw,)

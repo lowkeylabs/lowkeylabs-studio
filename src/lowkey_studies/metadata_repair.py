@@ -72,6 +72,8 @@ def parse_answer(field: str, answer: str, folder: Path) -> object:
         except ValueError as exc:
             raise ValueError("Date must be a real ISO date (YYYY-MM-DD)") from exc
     if field == "image":
+        if value.casefold() == "false":
+            return False
         return _image(value, folder)
     return value
 

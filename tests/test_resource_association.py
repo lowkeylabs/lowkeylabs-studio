@@ -83,7 +83,7 @@ def test_overwrite_collection(tmp_path: Path) -> None:
         associate_resources(BASE, ("a.jpg",), load_config(tmp_path), overwrite=True)
 
 
-@pytest.mark.parametrize("value", ["[a.jpg]", "{path: a.jpg}", "false"])
+@pytest.mark.parametrize("value", ["[a.jpg]", "{path: a.jpg}", "true"])
 def test_invalid_existing_image(tmp_path: Path, value: str) -> None:
     source = BASE.replace(
         b"---\n\nNarrative", f"image: {value}\n---\n\nNarrative".encode()

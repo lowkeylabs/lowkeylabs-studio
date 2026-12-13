@@ -36,8 +36,12 @@ def associate_resources(
             ):
                 raise ValueError(f"Invalid image filename: {filename}")
             previous = metadata.get("image")
-            if previous is not None and not isinstance(previous, str):
-                raise ValueError("Image must be a scalar filename")
+            if (
+                previous is not None
+                and previous is not False
+                and not isinstance(previous, str)
+            ):
+                raise ValueError("Image must be a scalar filename or false")
             if previous and not overwrite:
                 raise ValueError("Image is populated; overwrite is required")
             metadata["image"] = filename

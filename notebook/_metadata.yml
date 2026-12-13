@@ -1,8 +1,10 @@
 studio-notebook: notebook
 studio-notebook-message: "Hello from notebook folder"
 
-# Explicit entry image metadata overrides this presentation default.
-image: /assets/studio-confluence.svg
+# Presentation defaults; explicit entry metadata takes precedence.
+# Quarto respects image: false when constructing listings.
+image: false
+description: "(no description provided)"
 
 studio-presentation:
   mode: normal

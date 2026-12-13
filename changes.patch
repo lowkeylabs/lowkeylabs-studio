@@ -1,176 +1,141 @@
---- a/src/lowkey_studies/presentation.py
-+++ b/src/lowkey_studies/presentation.py
-@@ -113,18 +113,11 @@
-     """Generate native Quarto lightbox Markdown inside a styled card."""
-     # Native Markdown is important: Quarto must see the image to lightbox it
-     # and to include its local asset in the rendered website.
--    alt = (
--        " ".join(label.split())
--        .replace("\\", "\\\\")
--        .replace("[", "\\[")
--        .replace("]", "\\]")
--        .replace("<", "\\<")
--        .replace(">", "\\>")
--    )
-+    alt = html.escape(" ".join(label.split()), quote=True)
-     image_target = target.replace("<", "%3C").replace(">", "%3E")
-     image = (
--        f"![{alt}](<{image_target}>)"
--        f'{{.lightbox group="studio-resources" width="{width}"}}'
-+        f"![](<{image_target}>)"
-+        f'{{.lightbox group="studio-resources" width="{width}" fig-alt="{alt}"}}'
-     )
-     caption = html.escape(label)
-     parent = source_page(resource)
-@@ -138,12 +131,12 @@
-     )
-     return (
-         "::: {.studio-resource-card}\n\n"
-+        f'<div class="studio-resource-title">{caption}</div>\n\n'
-         f"{image}\n\n"
--        f'<div class="studio-resource-caption">'
--        f'<div class="studio-resource-title">{caption}</div>'
--        f"{note_markup}</div>\n\n"
--        ":::"
--    )
-+        + (f"{note_markup}\n\n" if note_markup else "")
-+        + ":::"
-+    )
-+
- 
- 
- def gallery(cards: list[str], columns: int) -> str:
---- a/styles.css
-+++ b/styles.css
-@@ -244,7 +244,7 @@
-   margin: 0 0 .75rem;
- }
- 
--.studio-resource-card > figure > figcaption {
-+.studio-resource-card figcaption {
-   display: none; /* The card displays the resource title separately. */
- }
- 
-@@ -256,11 +256,9 @@
-   object-fit: contain;
- }
- 
--.studio-resource-caption {
-+.studio-resource-title {
-   overflow-wrap: anywhere;
--}
--
--.studio-resource-title {
-+  margin-bottom: .75rem;
-   font-weight: 600;
- }
- 
---- a/notebook/_metadata.yml
-+++ b/notebook/_metadata.yml
-@@ -1,5 +1,8 @@
- studio-notebook: notebook
- studio-notebook-message: "Hello from notebook folder"
-+
-+# Explicit entry image metadata overrides this presentation default.
-+image: /assets/studio-confluence.svg
- 
- studio-presentation:
-   mode: normal
---- a/tests/test_presentation_resource_cards.py
-+++ b/tests/test_presentation_resource_cards.py
-@@ -93,6 +93,7 @@
-     assert 'class="studio-resource-card"' in result.stdout
-     assert 'class="lightbox"' in result.stdout
-     assert 'src="sample.png"' in result.stdout
-+    assert "<figcaption" not in result.stdout
-     assert 'href="https://example.com/listing"' in result.stdout
- 
- 
-@@ -116,3 +117,24 @@
-     assert output.count('.lightbox group="studio-resources"') == 2
-     assert "Preparation" in output
-     assert '<a href="https://example.com/context">After</a>' in output
-+
-+
-+@pytest.mark.parametrize("resource", [{}, {"notes": ""}, {"notes": " \n "}])
-+def test_card_has_one_title_and_no_empty_notes(resource: dict[str, object]) -> None:
-+    card = image_card("sample.png", "Detail", 600, resource)
-+    assert card.count('class="studio-resource-title"') == 1
-+    assert card.index('class="studio-resource-title"') < card.index("![](")
-+    assert 'fig-alt="Detail"' in card
-+    assert "studio-resource-notes" not in card
-+    assert "studio-resource-caption" not in card
-+
-+
-+def test_linked_title_precedes_image_and_notes_follow() -> None:
-+    card = image_card(
-+        "sample.png",
-+        "Detail",
-+        600,
-+        {"url-parent": "https://example.com/item", "notes": "Context"},
-+    )
-+    assert card.index('href="https://example.com/item"') < card.index("![](")
-+    assert card.index("![](") < card.index('class="studio-resource-notes"')
---- /dev/null
+--- a/tests/test_notebook_listing_defaults.py
++++ b/tests/test_notebook_listing_defaults.py
+@@ -31,6 +31,8 @@
+     for name in ("missing", "explicit"):
+         folder = notebook / "notes" / name
+         metadata = f"---\ntitle: {name}\ndate: 2026-12-11\n"
++        if name == "missing":
++            metadata += "image: false\n"
+         if name == "explicit":
+             metadata += "image: cover.png\ndescription: Authored description.\n"
+         _write(
+--- a/tests/test_presentation_default_image.py
 +++ b/tests/test_presentation_default_image.py
-@@ -0,0 +1,60 @@
-+"""Verify the inherited Notebook image in a real Quarto render."""
+@@ -1,4 +1,4 @@
+-"""Verify the inherited Notebook image in a real Quarto render."""
++"""Verify explicit and suppressed Notebook images in a real Quarto render."""
+ 
+ import os
+ import shutil
+@@ -31,7 +31,7 @@
+         folder = tmp_path / "notebook" / name
+         folder.mkdir()
+         shutil.copyfile(ROOT / "assets/studio-confluence.svg", folder / "photo.svg")
+-        image = "image: photo.svg\n" if name == "explicit" else ""
++        image = "image: photo.svg\n" if name == "explicit" else "image: false\n"
+         (folder / "index.qmd").write_text(
+             f"---\ntitle: {name}\n{image}studio-resources:\n"
+             "- {id: 1, type: image, filename: photo.svg, title: Detail}\n"
+@@ -47,14 +47,14 @@
+         check=False,
+     )
+     assert result.returncode == 0, result.stdout + result.stderr
+-    for name, expected in (
+-        ("default", "studio-confluence.svg"),
+-        ("explicit", "photo.svg"),
+-    ):
++    for name in ("default", "explicit"):
+         page = (tmp_path / "docs/notebook" / name / "index.html").read_text()
+-        title = page.split('class="studio-title-image"', 1)[1].split("</div>", 1)[0]
+-        assert expected in title
+-        assert "studio-resource-grid" not in title
++        if name == "default":
++            assert 'class="studio-title-image"' not in page
++        else:
++            title = page.split('class="studio-title-image"', 1)[1].split("</div>", 1)[0]
++            assert "photo.svg" in title
++            assert "studio-resource-grid" not in title
+         assert 'class="lightbox"' in page
+         assert "studio-resource-notes" not in page
+         assert "<figcaption" not in page
+--- a/src/lowkey_studies/creation_policy.py
++++ b/src/lowkey_studies/creation_policy.py
+@@ -1,3 +1,5 @@
+             elif not has_image and metadata.get("image-alt") == "prompt":
+                 metadata.pop("image-alt")
++            if not has_image:
++                metadata["image"] = False
+             raw = metadata.get("categories")
+--- a/src/lowkey_studies/resource_association.py
++++ b/src/lowkey_studies/resource_association.py
+@@ -1,4 +1,6 @@
+             previous = metadata.get("image")
+-            if previous is not None and not isinstance(previous, str):
+-                raise ValueError("Image must be a scalar filename")
++            if previous is not None and previous is not False and not isinstance(
++                previous, str
++            ):
++                raise ValueError("Image must be a scalar filename or false")
+             if previous and not overwrite:
+--- a/src/lowkey_studies/metadata_audit.py
++++ b/src/lowkey_studies/metadata_audit.py
+@@ -1,3 +1,3 @@
+-    if "image" in metadata:
++    if "image" in metadata and metadata["image"] is not False:
+         image = metadata["image"]
+         if not (_local(folder, image) or _external(image)):
+--- a/src/lowkey_studies/metadata_repair.py
++++ b/src/lowkey_studies/metadata_repair.py
+@@ -1,3 +1,5 @@
+     if field == "image":
++        if value.casefold() == "false":
++            return False
+         return _image(value, folder)
+     return value
+--- a/src/lowkey_studies/repair_arguments.py
++++ b/src/lowkey_studies/repair_arguments.py
+@@ -1,3 +1,11 @@
+         if key in {"resources", "studio-resources"}:
+             raise ValueError(f"Protected resource field: {key}")
++        if key == "image-default":
++            if raw.casefold() != "false" or "image" in seen:
++                raise ValueError("Expected image-default=false without image")
++            seen.add("image")
++            current = read_frontmatter(folder / "index.qmd")
++            if "image" not in current:
++                result["image"] = False
++            continue
+         if key in EDITABLE_FIELDS and key != "categories":
+--- /dev/null
++++ b/tests/test_image_false.py
+@@ -0,0 +1,40 @@
++"""Regression coverage for explicit representative-image suppression."""
 +
-+import os
-+import shutil
-+import subprocess
-+import sys
 +from pathlib import Path
 +
-+import pytest
++from lowkey_studies.config_loader import load_config
++from lowkey_studies.creation_policy import create_interactive
++from lowkey_studies.frontmatter import read_frontmatter
++from lowkey_studies.repair_arguments import assignments
++from lowkey_studies.resource_association import associate_resources
 +
-+ROOT = Path(__file__).resolve().parents[1]
++
++def test_capture_without_image(tmp_path: Path) -> None:
++    notes = tmp_path / "notebook/notes"
++    notes.mkdir(parents=True)
++    (notes / "_index.qmd").write_text("---\n{}\n---\n")
++    answers = iter(("n", ""))
++    folder = create_interactive(notes.parent, "Copper", ask=lambda _: next(answers))
++    assert read_frontmatter(folder / "index.qmd")["image"] is False
 +
 +
-+@pytest.mark.skipif(shutil.which("quarto") is None, reason="Quarto not installed")
-+def test_default_image_and_explicit_override(tmp_path: Path) -> None:
-+    (tmp_path / "_quarto.yml").write_text(
-+        "project:\n  type: website\n  output-dir: docs\n"
-+        '  render: ["notebook/**/index.qmd"]\n'
-+        "website:\n  title: Acceptance\nformat:\n  html:\n    lightbox: true\n"
-+    )
-+    for name in (
-+        "notebook/_metadata.yml",
-+        "notebook/_template.qmd",
-+        "templates/title-block.html",
-+        "assets/studio-confluence.svg",
++def test_default_repair_preserves_existing_image(tmp_path: Path) -> None:
++    document = tmp_path / "index.qmd"
++    for source, expected in (
++        ("{}", {"image": False}),
++        ("image: photo.png", {}),
++        ("image: false", {}),
 +    ):
-+        target = tmp_path / name
-+        target.parent.mkdir(parents=True, exist_ok=True)
-+        shutil.copyfile(ROOT / name, target)
-+    for name in ("default", "explicit"):
-+        folder = tmp_path / "notebook" / name
-+        folder.mkdir()
-+        shutil.copyfile(ROOT / "assets/studio-confluence.svg", folder / "photo.svg")
-+        image = "image: photo.svg\n" if name == "explicit" else ""
-+        (folder / "index.qmd").write_text(
-+            f"---\ntitle: {name}\n{image}studio-resources:\n"
-+            "- {id: 1, type: image, filename: photo.svg, title: Detail}\n"
-+            "---\n\n{{< include ../_template.qmd >}}\n"
-+        )
-+    result = subprocess.run(
-+        ["quarto", "render"],
-+        cwd=tmp_path,
-+        env={**os.environ, "QUARTO_PYTHON": sys.executable},
-+        capture_output=True,
-+        text=True,
-+        timeout=300,
-+        check=False,
++        document.write_text(f"---\n{source}\n---\n")
++        assert assignments(("image-default=false",), tmp_path) == expected
++    assert assignments(("image=false",), tmp_path) == {"image": False}
++
++
++def test_acquisition_replaces_false(tmp_path: Path) -> None:
++    source = b"---\nimage: false\n---\n"
++    updated = associate_resources(
++        source, ("photo.png",), load_config(tmp_path), collection="image"
 +    )
-+    assert result.returncode == 0, result.stdout + result.stderr
-+    for name, expected in (
-+        ("default", "studio-confluence.svg"),
-+        ("explicit", "photo.svg"),
-+    ):
-+        page = (tmp_path / "docs/notebook" / name / "index.html").read_text()
-+        title = page.split('class="studio-title-image"', 1)[1].split("</div>", 1)[0]
-+        assert expected in title
-+        assert "studio-resource-grid" not in title
-+        assert 'class="lightbox"' in page
-+        assert "studio-resource-notes" not in page
-+        assert "<figcaption" not in page
++    document = tmp_path / "index.qmd"
++    document.write_bytes(updated)
++    assert read_frontmatter(document)["image"] == "photo.png"

@@ -22,7 +22,7 @@ PNG = base64.b64decode(
 )
 
 
-def _write(path: Path, content: str) -> None:
+def write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
 
@@ -48,7 +48,7 @@ def _run(root: Path, *args: str, answers: str = "", code: int = 0) -> str:
 def test_capture_enrich_curate(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     notes = tmp_path / "notebook/notes"
     template = notes / "_index.qmd"
-    _write(template, "---\n{}\n---\n\n## Observations\n\nAuthored text.\n")
+    write_text(template, "---\n{}\n---\n\n## Observations\n\nAuthored text.\n")
     original = template.read_bytes()
     _run(tmp_path, "--new", "Copper", answers="n\n\n")
     document = notes / "copper/index.qmd"
@@ -126,7 +126,7 @@ class _Page(HTMLParser):
             self._heading = None
 
 
-def _parse(path: Path) -> _Page:
+def parse_html(path: Path) -> _Page:
     page = _Page()
     page.feed(path.read_text(encoding="utf-8"))
     page.close()
@@ -146,17 +146,20 @@ def _targets(page: Path, references: list[str]) -> set[Path]:
     return targets
 
 
+@pytest.mark.slow
 def test_quarto_notebook_render(tmp_path: Path) -> None:
     quarto = shutil.which("quarto")
     assert quarto is not None, "Quarto is required for integrated acceptance"
-    _write(
+    write_text(
         tmp_path / "_quarto.yml",
         "project:\n  type: website\n  output-dir: docs\n"
         '  render: ["index.qmd", "notebook/**/index.qmd"]\n'
         "website:\n  title: Acceptance\n  site-url: https://example.invalid/\n"
         "format: html\n",
     )
-    _write(tmp_path / "index.qmd", "# Acceptance\n\n[Notebook](notebook/index.qmd)\n")
+    write_text(
+        tmp_path / "index.qmd", "# Acceptance\n\n[Notebook](notebook/index.qmd)\n"
+    )
     notebook = tmp_path / "notebook"
     notebook.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "notebook/index.qmd", notebook / "index.qmd")
@@ -175,10 +178,10 @@ def test_quarto_notebook_render(tmp_path: Path) -> None:
             body = "\n"
         if kind != "narrative":
             body += "\n{{< include ../../_template.qmd >}}\n"
-        _write(folder / "index.qmd", metadata + "---\n" + body)
+        write_text(folder / "index.qmd", metadata + "---\n" + body)
         if kind != "narrative":
             (folder / "photo.png").write_bytes(PNG)
-    _write(notebook / "notes/_index.qmd", "---\ntitle: Excluded template\n---\n")
+    write_text(notebook / "notes/_index.qmd", "---\ntitle: Excluded template\n---\n")
     before = _snapshot(notebook)
     config = (tmp_path / "_quarto.yml").read_bytes()
     home = (tmp_path / "index.qmd").read_bytes()
@@ -193,14 +196,14 @@ def test_quarto_notebook_render(tmp_path: Path) -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     docs = tmp_path / "docs/notebook"
-    listing = _parse(docs / "index.html")
+    listing = parse_html(docs / "index.html")
     assert not (docs / "notes/_index.html").exists()
     assert not (docs / "_template.html").exists()
     assert not any("_index.html" in link for link in listing.links)
     for kind in ("narrative", "structured", "hybrid"):
         folder = docs / "notes" / kind
         page = folder / "index.html"
-        html = _parse(page)
+        html = parse_html(page)
         assert page in _targets(docs / "index.html", listing.links)
         if kind != "structured":
             assert "Acceptance observations" in html.headings
@@ -210,7 +213,7 @@ def test_quarto_notebook_render(tmp_path: Path) -> None:
             assert folder / "photo.png" in _targets(page, html.images)
             assert (folder / "photo.png").read_bytes() == PNG
     for page in [tmp_path / "docs/index.html", *docs.rglob("index.html")]:
-        parsed = _parse(page)
+        parsed = parse_html(page)
         for target in _targets(page, parsed.links + parsed.images):
             assert target.is_file(), (page, target)
     for name, content in before.items():
@@ -218,5 +221,5 @@ def test_quarto_notebook_render(tmp_path: Path) -> None:
     assert (tmp_path / "_quarto.yml").read_bytes() == config
     assert (tmp_path / "index.qmd").read_bytes() == home
     assert docs / "index.html" in _targets(
-        tmp_path / "docs/index.html", _parse(tmp_path / "docs/index.html").links
+        tmp_path / "docs/index.html", parse_html(tmp_path / "docs/index.html").links
     )

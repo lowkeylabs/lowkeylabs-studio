@@ -50,6 +50,7 @@ listing:
     filter-ui: false
     sort-ui: false
 
+image: false
 ---
 
 Copper is a particularly interesting material for laser fabrication because of its combination of high thermal conductivity, wavelength-dependent reflectivity, oxidation behavior and aesthetic qualities. It is also an excellent candidate for a comparative materials study at lowkeylabs Studio.

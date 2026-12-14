@@ -222,34 +222,55 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="xs-viewer" class="level2">
 <h2 class="anchored" data-anchor-id="xs-viewer">XS viewer</h2>
-<div>
+<style>
+.studio-xs-canvas { border: 1px solid var(--studio-border, #ccc);
+  border-top: 3px solid var(--studio-accent, #777); border-radius: .5rem;
+  padding: 1rem; margin: 1.5rem 0; }
+.studio-xs-canvas h4 { margin: 0 0 .35rem; }
+.studio-xs-material { margin: 0 0 1rem; color: var(--studio-muted, inherit); }
+.studio-xs-layout { display: grid; grid-template-columns: minmax(120px, 1fr)
+  minmax(0, 3fr); gap: 1rem; align-items: start; }
+.studio-xs-preview { min-height: 140px; display: flex; align-items: center;
+  justify-content: center; text-align: center; padding: 1rem;
+  border: 1px dashed var(--studio-border, #ccc); border-radius: .35rem;
+  background: var(--studio-surface, transparent);
+  color: var(--studio-muted, inherit); font-size: .85rem; }
+.studio-xs-processes { min-width: 0; }
+.studio-xs-table-wrap { overflow-x: auto; }
+.studio-xs-table { width: 100%; font-size: .85rem; }
+.studio-xs-table th, .studio-xs-table td { padding: .4rem .5rem; }
+.studio-xs-inactive { opacity: .65; }
+@media (max-width: 767px) { .studio-xs-layout { grid-template-columns: 1fr; }
+  .studio-xs-preview { min-height: 100px; } }
+</style>
+<div class="studio-xs-project">
 <h3 class="anchored">
 tk-shield.xs
 </h3>
 <p>
 <strong>Equipment:</strong> M2
 </p>
+<section class="studio-xs-canvas">
 <h4 class="anchored">
 Sticker
 </h4>
-<p>
+<p class="studio-xs-material">
 <strong>Material:</strong> Advanced Glossy Photo Paper
 </p>
-<p>
-<strong>Mode:</strong> FREE_COMBINATION
-</p>
-<p>
-<strong>Diode · 20 W — Cut</strong>
-</p>
-<div style="overflow-x: auto">
-<table>
+<div class="studio-xs-layout">
+<div class="studio-xs-preview" role="note" aria-label="Canvas preview unavailable">
+Canvas preview unavailable
+</div>
+<div class="studio-xs-processes">
+<div class="studio-xs-table-wrap">
+<table class="studio-xs-table">
 <thead>
 <tr>
 <th scope="col">
-State
+Mode
 </th>
 <th scope="col">
-Objects
+Process
 </th>
 <th scope="col">
 Power (%)
@@ -258,20 +279,20 @@ Power (%)
 Speed (mm/s)
 </th>
 <th scope="col">
-Passes (count)
+LPC
 </th>
 <th scope="col">
-Air assist (unit unverified)
+Air assist
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Enabled
+Diode 20 W
 </td>
 <td>
-1
+Cut
 </td>
 <td>
 70
@@ -280,96 +301,59 @@ Enabled
 10
 </td>
 <td>
-1
+-
 </td>
 <td>
-10 (?)
+10
+</td>
+</tr>
+<tr class="studio-xs-inactive">
+<td>
+Inkjet
+</td>
+<td>
+Print (ignored)
+</td>
+<td>
+-
+</td>
+<td>
+-
+</td>
+<td>
+-
+</td>
+<td>
+-
 </td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>
-<strong>Printer — Inkjet printing</strong>
-</p>
-<div style="overflow-x: auto">
-<table>
-<thead>
-<tr>
-<th scope="col">
-State
-</th>
-<th scope="col">
-Objects
-</th>
-<th scope="col">
-Color density (%)
-</th>
-<th scope="col">
-Brightness (%)
-</th>
-<th scope="col">
-Resolution (dots/inch)
-</th>
-<th scope="col">
-Passes (count)
-</th>
-<th scope="col">
-Bitmap mode
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-Ignored
-</td>
-<td>
-5
-</td>
-<td>
-100 (?)
-</td>
-<td>
-100 (?)
-</td>
-<td>
-1200 (?)
-</td>
-<td>
-1 (?)
-</td>
-<td>
-grayscale (?)
-</td>
-</tr>
-</tbody>
-</table>
 </div>
-<p>
-— = inapplicable; Missing = absent; Unknown = null; (?) = applicability undetermined. Saved fabrication configuration, not evidence of execution.
-</p>
+</div>
+</section>
+<section class="studio-xs-canvas">
 <h4 class="anchored">
 Coaster
 </h4>
-<p>
+<p class="studio-xs-material">
 <strong>Material:</strong> Round Cork Coasters
 </p>
-<p>
-<strong>Mode:</strong> FREE_COMBINATION
-</p>
-<p>
-<strong>Diode · 10 W — Score</strong>
-</p>
-<div style="overflow-x: auto">
-<table>
+<div class="studio-xs-layout">
+<div class="studio-xs-preview" role="note" aria-label="Canvas preview unavailable">
+Canvas preview unavailable
+</div>
+<div class="studio-xs-processes">
+<div class="studio-xs-table-wrap">
+<table class="studio-xs-table">
 <thead>
 <tr>
 <th scope="col">
-State
+Mode
 </th>
 <th scope="col">
-Objects
+Process
 </th>
 <th scope="col">
 Power (%)
@@ -378,20 +362,20 @@ Power (%)
 Speed (mm/s)
 </th>
 <th scope="col">
-Passes (count)
+LPC
 </th>
 <th scope="col">
-Air assist (unit unverified)
+Air assist
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Enabled
+Diode 10 W
 </td>
 <td>
-1
+Score
 </td>
 <td>
 16
@@ -400,64 +384,18 @@ Enabled
 70
 </td>
 <td>
-1
+-
 </td>
 <td>
-15 (?)
+15
 </td>
 </tr>
-</tbody>
-</table>
-</div>
-<p>
-<strong>Diode · 10 W — Engrave</strong>
-</p>
-<div style="overflow-x: auto">
-<table>
-<thead>
-<tr>
-<th scope="col">
-State
-</th>
-<th scope="col">
-Objects
-</th>
-<th scope="col">
-Power (%)
-</th>
-<th scope="col">
-Speed (mm/s)
-</th>
-<th scope="col">
-Passes (count)
-</th>
-<th scope="col">
-Density (lines/cm)
-</th>
-<th scope="col">
-Horizontal resolution (dpi)
-</th>
-<th scope="col">
-Vertical resolution (dpi)
-</th>
-<th scope="col">
-Scan mode
-</th>
-<th scope="col">
-Scan angle (unit unverified)
-</th>
-<th scope="col">
-Air assist (unit unverified)
-</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>
-Enabled
+Diode 10 W
 </td>
 <td>
-5
+Engrave
 </td>
 <td>
 14
@@ -466,33 +404,18 @@ Enabled
 200
 </td>
 <td>
-1
-</td>
-<td>
 160
 </td>
 <td>
-254 (?)
-</td>
-<td>
-254 (?)
-</td>
-<td>
-zMode (?)
-</td>
-<td>
-0 (?)
-</td>
-<td>
-15 (?)
+15
 </td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>
-— = inapplicable; Missing = absent; Unknown = null; (?) = applicability undetermined. Saved fabrication configuration, not evidence of execution.
-</p>
+</div>
+</div>
+</section>
 </div>
 <!-- Supporting images -->
 </section>

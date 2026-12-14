@@ -19,7 +19,6 @@ def test_empty_viewer(tmp_path: Path) -> None:
 
 def test_disabled_viewer(tmp_path: Path) -> None:
     settings = {"sections": {"xs-viewer": {"enabled": False}}}
-    # Invalid resources would raise if discovery were attempted.
     assert xs_viewer({"studio-resources": 42}, tmp_path / "index.qmd", settings) == ""
 
 
@@ -47,7 +46,10 @@ def test_multiple_projects_and_failure(tmp_path: Path) -> None:
     assert output.index("first.xs") < output.index("last.XS")
     assert "broken.xs" not in output
     assert "missing.xs" not in output
-    assert output.count("<table>") >= 2
+    assert output.count("<table ") >= 2
+    assert output.count('class="studio-xs-canvas"') >= 2
+    assert "Canvas preview unavailable" in output
+    assert output.count("<style>") == 1
     diagnostic = xs_viewer(metadata, host, {"mode": "diagnostic"})
     assert "available: 2" in diagnostic
     assert "broken.xs" in diagnostic

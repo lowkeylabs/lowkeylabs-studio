@@ -1,4 +1,4 @@
-"""Discover and extract colocated XS projects without modifying resources."""
+"""Discover XS projects and present compact, canvas-oriented summaries."""
 
 import html
 from collections.abc import Mapping
@@ -9,11 +9,7 @@ from typing import cast
 from lowkey_studies.presentation import resources_for
 from lowkey_studies.reporting.text import OPERATIONS, TECHNOLOGIES
 from lowkey_xs import Canvas, Configuration, Project, extract_project
-from lowkey_xs.parameters import (
-    parameter_applicability,
-    parameter_definition,
-)
-from lowkey_xs.presentation_parameters import LABELS, parameter_keys
+from lowkey_xs.parameters import parameter_applicability
 
 
 @dataclass(frozen=True)
@@ -60,7 +56,6 @@ def xs_projects(metadata: Mapping[str, object], host: Path) -> tuple[XSResult, .
         try:
             project = extract_project(path)
         except ValueError, OSError:
-            # Native exceptions can include private absolute paths.
             results.append(XSResult(name, None, "Invalid or unreadable XS project"))
         else:
             results.append(XSResult(name, project))
@@ -76,8 +71,9 @@ def project_header(result: XSResult, *, show_notes: bool = True) -> str:
     parts = [f"<h3>{html.escape(result.filename)}</h3>"]
     project = result.project
     if project is None:
-        error = result.error or "Local XS file unavailable"
-        parts.append(f"<p>{html.escape(error)}</p>")
+        parts.append(
+            f"<p>{html.escape(result.error or 'Local XS file unavailable')}</p>"
+        )
         return "\n".join(parts)
     equipment = _text(project.device.get("extName"))
     if equipment is not None:
@@ -92,10 +88,7 @@ def project_header(result: XSResult, *, show_notes: bool = True) -> str:
     return "\n".join(parts)
 
 
-def canvas_header(canvas: Canvas, number: int) -> str:
-    """Render saved canvas identity, material and mode without inference."""
-    title = _text(canvas.raw.get("title")) or f"Canvas {number}"
-    parts = [f"<h4>{html.escape(title)}</h4>"]
+def _material(canvas: Canvas) -> str | None:
     name = canvas.material.get("name")
     if isinstance(name, dict):
         name = cast(dict[str, object], name).get("en")
@@ -106,100 +99,124 @@ def canvas_header(canvas: Canvas, number: int) -> str:
         or (isinstance(identifier, int) and not isinstance(identifier, bool))
     ):
         material = f"ID: {identifier}" if str(identifier).strip() else None
-    if material is not None:
+    return material
+
+
+def canvas_header(canvas: Canvas, number: int) -> str:
+    """Preserve the public canvas heading helper for existing callers."""
+    title = _text(canvas.raw.get("title")) or f"Canvas {number}"
+    parts = [f"<h4>{html.escape(title)}</h4>"]
+    if (material := _material(canvas)) is not None:
         parts.append(f"<p><strong>Material:</strong> {html.escape(material)}</p>")
     parts.append(f"<p><strong>Mode:</strong> {html.escape(canvas.mode)}</p>")
     return "\n".join(parts)
 
 
-def _parameter_heading(key: str) -> str:
-    if key in LABELS:
-        return LABELS[key]
-    definition = parameter_definition(key)
-    if definition is None:
-        return key
-    if key in {"bitmapMode", "bitmapEngraveMode", "compensationStrength"}:
-        return definition.label
-    return f"{definition.label} ({definition.unit or 'unit unverified'})"
+def _operation(operation: str) -> str:
+    return {
+        "VECTOR_CUTTING": "Cut",
+        "VECTOR_ENGRAVING": "Score",
+        "FILL_VECTOR_ENGRAVING": "Engrave",
+        "INK_PRINT": "Print",
+    }.get(operation, OPERATIONS.get(operation, operation))
 
 
-def _parameter_cell(config: Configuration, key: str) -> str:
-    state = parameter_applicability(
-        key, config.values, config.technology, config.operation
-    )
-    if state == "inapplicable":
-        return "—"
-    if key not in config.values:
-        return "Missing"
-    value = config.values[key]
+def _mode(config: Configuration) -> str:
+    technology = config.technology
+    if technology == "inkjet":
+        return "Inkjet"
+    name = TECHNOLOGIES.get(technology, technology) if technology else "Unknown"
+    if config.nominal_power_w is not None:
+        name += f" {config.nominal_power_w} W"
+    return name
+
+
+def _value(config: Configuration, key: str) -> str:
+    if config.technology == "inkjet":
+        return "-"
+    if (
+        parameter_applicability(key, config.values, config.technology, config.operation)
+        == "inapplicable"
+    ):
+        return "-"
+    value = config.values.get(key)
     if value is None:
-        return "Unknown"
-    text = ("Yes" if value else "No") if isinstance(value, bool) else str(value)
-    return text + (" (?)" if state == "undetermined" else "")
+        return "-"
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    return str(value)
 
 
-def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
-    """Group saved settings by module and operation, not native layer."""
-    configs = canvas.configurations + tuple(
+def _configurations(canvas: Canvas, diagnostic: bool) -> tuple[Configuration, ...]:
+    return canvas.configurations + tuple(
         config
         for config in canvas.inactive_configurations
         if config.state == "ignored" or diagnostic
     )
+
+
+def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
+    """One concise process table per canvas, preserving processing state."""
+    configs = _configurations(canvas, diagnostic)
     if not configs:
         return "<p>No resolved processing configurations.</p>"
-    groups: dict[
-        tuple[str | None, int | None, str | None, str], list[Configuration]
-    ] = {}
+    headings = ("Mode", "Process", "Power (%)", "Speed (mm/s)", "LPC", "Air assist")
+    parts = [
+        '<div class="studio-xs-table-wrap">',
+        '<table class="studio-xs-table">',
+        "<thead><tr>"
+        + "".join(
+            f'<th scope="col">{html.escape(heading)}</th>' for heading in headings
+        )
+        + "</tr></thead>",
+        "<tbody>",
+    ]
     for config in configs:
-        key = (
-            config.technology,
-            config.nominal_power_w,
-            config.laser_id,
-            config.operation,
+        state = config.state
+        process = _operation(config.operation)
+        if state != "enabled":
+            process += f" ({state})"
+        cells = (
+            _mode(config),
+            process,
+            _value(config, "power"),
+            _value(config, "speed"),
+            _value(config, "density"),
+            _value(config, "airPump"),
         )
-        groups.setdefault(key, []).append(config)
-    parts: list[str] = []
-    for (technology, watts, _, operation), rows in groups.items():
-        module = TECHNOLOGIES.get(technology, technology) if technology else "Unknown"
-        if technology == "inkjet":
-            module = "Printer"
-        if watts is not None:
-            module += f" · {watts} W"
-        label = {
-            "VECTOR_CUTTING": "Cut",
-            "VECTOR_ENGRAVING": "Score",
-            "FILL_VECTOR_ENGRAVING": "Engrave",
-        }.get(operation, OPERATIONS.get(operation, operation))
-        columns = tuple(
-            dict.fromkeys(key for config in rows for key in parameter_keys(config))
+        klass = ' class="studio-xs-inactive"' if state != "enabled" else ""
+        parts.append(
+            f"<tr{klass}>"
+            + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells)
+            + "</tr>"
         )
-        headings = ["State", "Objects", *map(_parameter_heading, columns)]
-        parts.extend(
-            [
-                f"<p><strong>{html.escape(module)} — {html.escape(label)}</strong></p>",
-                '<div style="overflow-x: auto">',
-                "<table>",
-                "<thead><tr>"
-                + "".join(f'<th scope="col">{html.escape(h)}</th>' for h in headings)
-                + "</tr></thead>",
-                "<tbody>",
-            ]
-        )
-        for config in rows:
-            cells = [
-                config.state.capitalize(),
-                str(len(config.display_ids)),
-                *(_parameter_cell(config, key) for key in columns),
-            ]
-            parts.append(
-                "<tr>"
-                + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells)
-                + "</tr>"
-            )
-        parts.append("</tbody></table></div>")
-    parts.append(
-        "<p>— = inapplicable; Missing = absent; Unknown = null; "
-        "(?) = applicability undetermined. Saved fabrication configuration, "
-        "not evidence of execution.</p>"
-    )
+    parts.extend(("</tbody></table></div>",))
     return "\n".join(parts)
+
+
+def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> str:
+    """An independently framed canvas with a preview slot and compact process table.
+
+    The current extracted Canvas has no image bytes or image path. A labeled
+    placeholder avoids misrepresenting the project-level cover as canvas art.
+    """
+    title = _text(canvas.raw.get("title")) or f"Canvas {number}"
+    material = _material(canvas)
+    subtitle = (
+        f"<strong>Material:</strong> {html.escape(material)}"
+        if material
+        else "Material: -"
+    )
+    return "\n".join(
+        (
+            '<section class="studio-xs-canvas">',
+            f"<h4>{html.escape(title)}</h4>",
+            f'<p class="studio-xs-material">{subtitle}</p>',
+            '<div class="studio-xs-layout">',
+            '<div class="studio-xs-preview" role="note" '
+            'aria-label="Canvas preview unavailable">Canvas preview unavailable</div>',
+            '<div class="studio-xs-processes">',
+            configuration_table(canvas, diagnostic=diagnostic),
+            "</div></div></section>",
+        )
+    )

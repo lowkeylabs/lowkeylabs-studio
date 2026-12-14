@@ -1,10 +1,16 @@
 """Compose the independent Notebook XS viewer section."""
 
+import html
 from collections.abc import Mapping
 from pathlib import Path
+from typing import cast
 
 from lowkey_studies.presentation import (
+    gallery,
+    image_card,
+    locator,
     positive_int,
+    resources_for,
     section_heading,
     section_options,
     section_visible,
@@ -26,13 +32,92 @@ _XS_STYLE = """<style>
 .studio-xs-table { width: 100%; font-size: .85rem; }
 .studio-xs-table th, .studio-xs-table td { padding: .4rem .5rem; }
 .studio-xs-inactive { opacity: .65; }
+.studio-xs-notes { white-space: pre-wrap; }
 </style>"""
+
+
+def _canvas_title(canvas: object, number: int) -> str:
+    """Use the same visible title and fallback as canvas_summary."""
+    from lowkey_xs import Canvas
+
+    if not isinstance(canvas, Canvas):
+        raise TypeError("Expected XS canvas")
+    title = canvas.raw.get("title")
+    return (
+        title.strip()
+        if isinstance(title, str) and title.strip()
+        else f"Canvas {number}"
+    )
+
+
+def _associations(resource: Mapping[str, object]) -> list[dict[str, object]]:
+    raw = resource.get("canvases", [])
+    if not isinstance(raw, list):
+        return []
+    return [
+        cast(dict[str, object], item)
+        for item in cast(list[object], raw)
+        if isinstance(item, dict)
+    ]
+
+
+def _image_index(metadata: Mapping[str, object]) -> dict[int, dict[str, object]]:
+    images: dict[int, dict[str, object]] = {}
+    for resource in resources_for(metadata, "image"):
+        identifier = resource.get("id")
+        if isinstance(identifier, int) and not isinstance(identifier, bool):
+            images[identifier] = resource
+    return images
+
+
+def _annotations(
+    association: Mapping[str, object],
+    images: Mapping[int, dict[str, object]],
+    host: Path,
+    width: int,
+    diagnostic: bool,
+) -> str:
+    parts: list[str] = []
+    notes = association.get("notes")
+    if isinstance(notes, str) and notes.strip():
+        parts.append(
+            '<div class="studio-xs-notes"><strong>Studio notes:</strong> '
+            + html.escape(notes.strip())
+            + "</div>"
+        )
+    raw_ids = association.get("images", [])
+    cards: list[str] = []
+    if isinstance(raw_ids, list):
+        for identifier in cast(list[object], raw_ids):
+            if not isinstance(identifier, int) or isinstance(identifier, bool):
+                if diagnostic:
+                    parts.append("<p>Invalid canvas image reference.</p>")
+                continue
+            resource = images.get(identifier)
+            if resource is None:
+                if diagnostic:
+                    parts.append(f"<p>Canvas image {identifier} unavailable.</p>")
+                continue
+            target = locator(resource, host)
+            if target is None:
+                if diagnostic:
+                    parts.append(f"<p>Canvas image {identifier} unavailable.</p>")
+                continue
+            label = resource.get("title") or resource.get("filename") or "Image"
+            cards.append(image_card(target, str(label), width, resource))
+    elif diagnostic:
+        parts.append("<p>Invalid canvas images list.</p>")
+    if cards:
+        parts.append(
+            "<p><strong>Associated images</strong></p>\n\n" + gallery(cards, 2)
+        )
+    return "\n\n".join(parts)
 
 
 def xs_viewer(
     metadata: Mapping[str, object], host: Path, settings: Mapping[str, object]
 ) -> str:
-    """Render available projects, with failure details in diagnostic mode."""
+    """Render XS projects with optional canvas notes and image associations."""
     mode = settings.get("mode", "normal")
     options = section_options(settings, "xs-viewer")
     enabled = options.get("enabled", True)
@@ -46,6 +131,9 @@ def xs_viewer(
     available = sum(result.project is not None for result in results)
     if not section_visible(mode, enabled, True, available):
         return ""
+    diagnostic = mode == "diagnostic"
+    projects = resources_for(metadata, "project")
+    images = _image_index(metadata)
     parts = [
         section_heading(
             "Xtool XS Project Files", mode, enabled, True, available, width
@@ -54,14 +142,41 @@ def xs_viewer(
     ]
     for result in results:
         project = result.project
-        if project is None and mode != "diagnostic":
+        if project is None and not diagnostic:
             continue
         blocks = [project_header(result, show_notes=show_notes)]
         if project is not None:
+            # Resource metadata is scoped to this project, not to other XS files.
+            resource = next(
+                (r for r in projects if r.get("filename") == result.filename), None
+            )
+            associations = _associations(resource) if resource is not None else []
+            titles = [
+                _canvas_title(canvas, number)
+                for number, canvas in enumerate(project.canvases, 1)
+            ]
             for number, canvas in enumerate(project.canvases, 1):
-                blocks.append(
-                    canvas_summary(canvas, number, diagnostic=mode == "diagnostic")
-                )
+                title = titles[number - 1]
+                blocks.append(canvas_summary(canvas, number, diagnostic=diagnostic))
+                matches = [a for a in associations if a.get("name") == title]
+                if titles.count(title) != 1 or len(matches) != 1:
+                    if diagnostic and matches:
+                        blocks.append(
+                            f"<p>Ambiguous canvas association: {html.escape(title)}</p>"
+                        )
+                    continue
+                annotation = _annotations(matches[0], images, host, width, diagnostic)
+                if annotation:
+                    blocks.append(annotation)
+            if diagnostic:
+                for association in associations:
+                    name = association.get("name")
+                    if not isinstance(name, str) or name not in titles:
+                        blocks.append(
+                            "<p>Unresolved canvas association: "
+                            + html.escape(str(name))
+                            + "</p>"
+                        )
         parts.append(
             '<div class="studio-xs-project">\n' + "\n".join(blocks) + "\n</div>"
         )

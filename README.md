@@ -75,11 +75,11 @@ lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
 
 Acquire external images explicitly through `--url`. Supported direct raster image URLs are downloaded locally; retain `url` for the original source and `url-parent` for its contextual webpage. The page image and supporting image presentation use local files. Acquisition does not establish publication permission.
 
-### XS viewer and planned resource refresh
+### XS viewer and resource refresh
 
-The approved design (implementation tracked in [CHANGEPLAN](CHANGEPLAN.md)) retains local copies of external working files. Named roots reuse `[sources]` in private `studio.toml`. Acquisition will identify the actual selected file's containing root, even if the dialog opens elsewhere.
+The resource workflow retains local copies of external working files. Named roots reuse `[sources]` in private `studio.toml`. Acquisition identifies the selected file's containing configured source root, even when the selection dialog opens elsewhere.
 
-Example planned resource association:
+Example project resource association:
 
 ```yaml
 studio-resources:
@@ -89,11 +89,17 @@ studio-resources:
     source: projects
     source-path: ornaments/2026/ornament.xs
     refresh: true
+    canvases:
+      - name: Sticker
+        notes: Printed first, then laser cut.
+        images: [2]
 ```
 
-With refresh enabled, an executing template render will update the local copy when source bytes change. Set `refresh: false` to retain the last captured copy and source association. Without a source association, a resource remains an independent local copy. Missing external sources will not prevent use of available local copies. Review refreshed files and publication permission before committing or publishing.
+The `images` list contains IDs of image resources in the same entry. Canvas associations use the canvas name saved in the XS project; a unique matching canvas receives the Studio notes and associated images. Associated images are presented beneath the corresponding canvas card rather than repeated in Supporting Images.
 
-The XS viewer reads associated colocated XS files during shared-template rendering and presents project notes and per-canvas tables grouped by processing module and operation. Enabled and ignored configurations appear normally; diagnostic mode also shows hidden configurations. Use `studio-presentation.sections.xs-viewer.enabled: false` to disable the viewer or `studio-presentation.sections.xs-viewer.show-notes: false` to suppress embedded notes (nested YAML settings). No extracted settings are written to YAML. Saved settings are not evidence of execution. See [resource architecture](ARCHITECTURE.md#resource-architecture).
+When refresh is explicitly enabled, an executing shared-template render checks the configured source and updates the local copy if the bytes changed. Set `refresh: false` to retain the captured copy and its source association. Without a source association, the resource remains an independent local copy. Missing external sources do not prevent using an available local copy. Review refreshed files and publication permission before committing or publishing.
+
+The XS viewer reads colocated XS projects during shared-template rendering and presents project notes, canvas material and Studio notes, and per-canvas process tables. Enabled and ignored configurations appear normally; diagnostic mode also shows hidden configurations. Set `studio-presentation.sections.xs-viewer.enabled: false` to disable the viewer or `studio-presentation.sections.xs-viewer.show-notes: false` to suppress embedded project notes (nested YAML settings). Extracted settings are not written to YAML. Saved settings are not evidence of execution. See [resource architecture](ARCHITECTURE.md#resource-architecture).
 
 ### Maintain and curate
 

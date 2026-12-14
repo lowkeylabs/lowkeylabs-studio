@@ -8,7 +8,7 @@ Record development priorities, acceptance evidence, known limitations and deferr
 
 ## Current direction and Notebook closeout
 
-Notebook feature development is reopened only for the authorized resource refresh and XS viewer work below. Existing infrastructure supports lightweight and image-first capture, discovery, category maintenance, curation, local and external resource acquisition, metadata audit, repair and normalization, direct QMD editing and visual metadata editing.
+Notebook resource refresh and XS viewer work have reached owner-reviewed acceptance through XS.12. Remaining priorities are website integration and Studio content, rather than further speculative Notebook infrastructure. Existing infrastructure supports lightweight and image-first capture, discovery, category maintenance, curation, local and external resource acquisition, metadata audit, repair and normalization, direct QMD editing and visual metadata editing.
 
 The visual editor provides individual entry and resource enrichment, local image previews, video previews, additional YAML editing, explicit saves and selection of an existing local resource as the page image. Supporting image presentation uses local files; external image URLs retain provenance. Native Quarto remains responsible for rendering.
 
@@ -16,9 +16,9 @@ The owner reports all 953 tests across slow and non-slow runs, Pyright and Ruff 
 
 Retire the detailed N5.6.12 representative-image proposals. Visual selection supersedes interactive dot selection and its associated prompts, previews and tests. Do not implement parallel single-entry image selection merely for CLI symmetry. Batch resource-based image reassignment and alternate collection selection remain optional candidates, not scheduled work. Manual browser tab closure is sufficient; no heartbeat or automatic tab closure is planned.
 
-Resume S2.0.5 after acceptance of the following focused Notebook slices.
+Resume S2.0.5 following XS.12 acceptance. Record any remaining resource-refresh acceptance evidence separately.
 
-### XS viewer acceptance and remaining resource lifecycle slices
+### XS viewer and resource lifecycle closeout
 
 - [x] XS.1–XS.8 — Local XS discovery, extraction, project and canvas presentation, grouped contextual processing tables, enabled/ignored/hidden states and native Quarto integration. Owner reports all 900 tests, Pyright and Ruff passing. Regression coverage uses repository-local fixtures, including X1 and M2 laser/inkjet projects. Visual and publication review remain separate.
 - [x] SA.1 — Source association model: validate source-relative paths and Boolean authorization; resolve actual selected-path containment, nested roots, equal-root aliases and outside-root selections.
@@ -27,8 +27,9 @@ Resume S2.0.5 after acceptance of the following focused Notebook slices.
 - [x] SA.2c — CLI and image-first note creation integration. Owner reports 936 tests across slow and non-slow runs, Pyright and Ruff passing.
 - [x] SA.2d — Visual editor source association and explicit refresh controls, with save validation and preservation tests. Owner reports 947 tests across slow and non-slow runs, Pyright and Ruff passing.
 - [x] SA.3 — Source association integration acceptance: verify actual acquisition and editor workflows, changed dialog directories, existing records, validation and failure preservation using isolated roots.
-- [ ] RF.1 — Refresh eligibility and transaction (implementation delivered for owner verification): verify explicit Boolean authorization, disabled refresh without source access, missing configuration/source fallback, unchanged-byte no-ops, containment and symlink checks, collision handling, same-file rejection, atomic replacement and failure preservation.
-- [ ] RF.2 — Notebook and Quarto refresh integration: perform format-independent refresh before presentation; verify execution and caching behavior, local asset inclusion, source and authored-byte preservation, and clean checkout rendering without external sources.
+- [x] XS.11–XS.12 — Canvas-specific Studio notes and image associations, inline project notes, refined canvas layout and exclusion of associated images from Supporting Images. Owner reports 991 slow and non-slow tests, Pyright and Ruff passing, and satisfactory manual site inspection after XS.12. XS presentation is accepted; clean publication and broader website integration remain separate.
+- [ ] RF.1 — Refresh eligibility and transaction (implemented; formal acceptance evidence to reconcile): verify explicit Boolean authorization, disabled refresh without source access, missing configuration/source fallback, unchanged-byte no-ops, containment and symlink checks, collision handling, same-file rejection, atomic replacement and failure preservation.
+- [ ] RF.2 — Notebook and Quarto refresh integration (implemented; formal acceptance evidence to reconcile): perform format-independent refresh before presentation; verify execution and caching behavior, local asset inclusion, source and authored-byte preservation, and clean checkout rendering without external sources.
 
 Acceptance: each slice passes applicable local checks and owner review. No derived fabrication YAML, new synchronization commands or persistent synchronization state. Keep existing read-only inspection and comparison capabilities.
 

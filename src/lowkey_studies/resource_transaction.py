@@ -29,6 +29,7 @@ from lowkey_studies.resource_preparation import (
 )
 from lowkey_studies.resource_requirements import ResourceRequirements
 from lowkey_studies.resource_url import classify_url
+from lowkey_studies.source_association import SourceAssociation, identify_source
 
 
 @dataclass(frozen=True)
@@ -104,8 +105,13 @@ def acquire_resources(
     *,
     collection: str = DEFAULT_COLLECTION,
     overwrite: bool = False,
+    requested_source: str | None = None,
 ) -> ResourceTransactionResult:
-    """Apply a validated selection, assuming exclusive workspace access."""
+    """Apply a validated selection, assuming exclusive workspace access.
+
+    Named source roots are inferred from the actual paths after file selection.
+    Initial dialog directories and explicit arbitrary paths confer no identity.
+    """
     if not selections:
         return ResourceTransactionResult((), (), False)
     plan = plan_acquisition(entry, selections)
@@ -113,12 +119,23 @@ def acquire_resources(
     if document.is_symlink() or not document.is_file():
         raise ValueError(f"Invalid Notebook document: {document}")
     original = document.read_bytes()
+    associations: dict[str, SourceAssociation] = {}
+    if collection != "image":
+        for item in plan.copies:
+            if item.source == item.destination:
+                continue
+            association = identify_source(
+                config, item.source, requested=requested_source
+            )
+            if association is not None:
+                associations[item.destination.name] = association
     proposed = associate_resources(
         original,
         tuple(item.destination.name for item in plan.copies),
         config,
         collection=collection,
         overwrite=overwrite,
+        associations=associations or None,
     )
     _check_document(document, original)
     result: AcquisitionResult = AcquisitionResult((), ())

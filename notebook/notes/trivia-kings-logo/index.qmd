@@ -21,7 +21,14 @@ studio-resources:
     filename: tk-shield.xs
     title: tk-shield
     type: project
-
+    source: projects
+    source-path: tk-shield.xs
+    refresh: true
+    canvases:
+      - name: Sticker
+        images:
+          - 1
+        notes: here is a note.
 ---
 
 {{< include ../_template.qmd >}}

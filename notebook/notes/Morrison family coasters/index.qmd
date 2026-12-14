@@ -35,6 +35,26 @@ studio-resources:
     filename: 20261211_160605.jpg
     title: '20261211_160605'
     type: image
+  - id: 5
+    filename: morrison-coaster.xs
+    title: morrison-coaster
+    type: project
+    source: projects
+    source-path: morrison-coaster.xs
+    refresh: false
+    canvases:
+      - name: Front
+        images:
+          - 1
+          - 4
+        notes: The darker image was 25% power, lighter was 20% power.  All else the 
+          same.
+      - name: Back
+        images:
+          - 2
+          - 3
+        notes: One image was engraved.  The otherwas inkjet printed.  No inkaid was 
+          used.
 description: "Holiday gift for the Morrison family.  "
 ---
 

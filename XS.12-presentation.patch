@@ -1,0 +1,128 @@
+diff --git a/src/lowkey_studies/xs_presentation.py b/src/lowkey_studies/xs_presentation.py
+--- a/src/lowkey_studies/xs_presentation.py
++++ b/src/lowkey_studies/xs_presentation.py
+@@ -80,6 +80,6 @@ def project_header(result: XSResult, *, show_notes: bool = True) -> str:
+         note = _text(project.metadata.notes.get("note"))
+         if note is not None:
+             parts.append(
+-                "<p><strong>Project notes:</strong></p>\\n"
+-                f'<p style="white-space: pre-wrap">{html.escape(note)}</p>'
++                '<p class="studio-xs-notes"><strong>Project notes:</strong> '
++                f'{html.escape(note)}</p>'
+             )
+@@ -187,1 +186,4 @@ def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
+-def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> str:
++def canvas_summary(
++    canvas: Canvas, number: int, *, diagnostic: bool = False,
++    annotations: str = "",
++) -> str:
+@@ -201,5 +205,6 @@ def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> str:
+             '<section class="studio-xs-canvas">',
+             f"<h4>{html.escape(title)}</h4>",
+             f'<p class="studio-xs-material">{subtitle}</p>',
++            annotations,
+             '<div class="studio-xs-processes">',
+             configuration_table(canvas, diagnostic=diagnostic),
+diff --git a/src/lowkey_studies/xs_viewer.py b/src/lowkey_studies/xs_viewer.py
+--- a/src/lowkey_studies/xs_viewer.py
++++ b/src/lowkey_studies/xs_viewer.py
+@@ -16,6 +16,6 @@ _XS_STYLE = """<style>
+ .studio-xs-canvas { border: 1px solid var(--studio-border, #ccc);
+   border-top: 3px solid var(--studio-accent, #777); border-radius: .5rem;
+-  padding: 1rem; margin: 1.5rem 0; }
++  padding: 1rem; margin: 1rem 0 .5rem; }
+ .studio-xs-canvas h4 { margin: 0 0 .35rem; }
+-.studio-xs-material { margin: 0 0 1rem; color: var(--studio-muted, inherit); }
++.studio-xs-material { margin: 0 0 .4rem; color: var(--studio-muted, inherit); }
+ .studio-xs-processes { min-width: 0; }
+@@ -25,3 +25,4 @@ _XS_STYLE = """<style>
+ .studio-xs-inactive { opacity: .65; }
+-.studio-xs-notes { white-space: pre-wrap; }
++.studio-xs-notes { white-space: pre-wrap; margin: .25rem 0 .5rem; }
++.studio-xs-associated { margin: .4rem 0; }
+ </style>"""
+@@ -91,4 +92,4 @@ def _annotations(
+     if cards:
+         parts.append(
+-            "<p><strong>Associated images</strong></p>\n\n" + gallery(cards, 2)
++            '<p class="studio-xs-associated"><strong>Associated images</strong></p>\n\n' + gallery(cards, 2)
+         )
+@@ -139,14 +140,15 @@ def xs_viewer(
+             ]
+             for number, canvas in enumerate(project.canvases, 1):
+                 title = titles[number - 1]
+-                blocks.append(canvas_summary(canvas, number, diagnostic=diagnostic))
+                 matches = [a for a in associations if a.get("name") == title]
++                annotation = ""
+                 if titles.count(title) != 1 or len(matches) != 1:
+                     if diagnostic and matches:
+                         blocks.append(
+                             f"<p>Ambiguous canvas association: {html.escape(title)}</p>"
+                         )
+-                    continue
+-                annotation = _annotations(matches[0], images, host, width, diagnostic)
+-                if annotation:
+-                    blocks.append(annotation)
++                else:
++                    annotation = _annotations(matches[0], images, host, width, diagnostic)
++                blocks.append(canvas_summary(
++                    canvas, number, diagnostic=diagnostic, annotations=annotation
++                ))
+@@ -157,1 +161,45 @@ def xs_viewer(
+     return "\n\n".join(parts) + "\n"
++
++
++def associated_image_ids(
++    metadata: Mapping[str, object], host: Path, settings: Mapping[str, object]
++) -> set[int]:
++    """Image IDs attached to unambiguous, visible XS canvases."""
++    mode = settings.get("mode", "normal")
++    options = section_options(settings, "xs-viewer")
++    if not section_visible(mode, options.get("enabled", True), True, 1):
++        return set()
++    results = xs_projects(metadata, host)
++    available = sum(result.project is not None for result in results)
++    if not section_visible(mode, options.get("enabled", True), True, available):
++        return set()
++    images = _image_index(metadata)
++    projects = resources_for(metadata, "project")
++    used: set[int] = set()
++    for result in results:
++        if result.project is None:
++            continue
++        resource = next(
++            (r for r in projects if r.get("filename") == result.filename), None
++        )
++        if resource is None:
++            continue
++        titles = [
++            _canvas_title(canvas, number)
++            for number, canvas in enumerate(result.project.canvases, 1)
++        ]
++        for title in titles:
++            matches = [a for a in _associations(resource) if a.get("name") == title]
++            if titles.count(title) != 1 or len(matches) != 1:
++                continue
++            raw = matches[0].get("images")
++            if isinstance(raw, list):
++                for identifier in cast(list[object], raw):
++                    if (
++                        isinstance(identifier, int)
++                        and not isinstance(identifier, bool)
++                        and identifier in images
++                        and locator(images[identifier], host) is not None
++                    ):
++                        used.add(identifier)
++    return used
+diff --git a/notebook/_template.qmd b/notebook/_template.qmd
+--- a/notebook/_template.qmd
++++ b/notebook/_template.qmd
+@@ -143,4 +143,8 @@ def supporting_images():
+     width = positive_int(options.get("width", 600), "width")
+     cards = []
++    from lowkey_studies.xs_viewer import associated_image_ids
++    associated = associated_image_ids(metadata, host, settings)
+     for resource in images:
++        if resource.get("id") in associated:
++            continue
+         target = locator(resource, host)

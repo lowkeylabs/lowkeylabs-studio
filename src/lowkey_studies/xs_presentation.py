@@ -79,8 +79,9 @@ def project_header(result: XSResult, *, show_notes: bool = True) -> str:
         note = _text(project.metadata.notes.get("note"))
         if note is not None:
             parts.append(
-                "<p><strong>Project notes:</strong></p>\\n"
-                f'<p style="white-space: pre-wrap">{html.escape(note)}</p>'
+                '<p class="studio-xs-notes"><strong>Project notes:</strong> '
+                + html.escape(note)
+                + "</p>"
             )
     equipment = _text(project.device.get("extName"))
     if equipment is not None:
@@ -194,8 +195,10 @@ def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
     return "\n".join(parts)
 
 
-def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> str:
-    """Render canvas identity and processing settings without imagery."""
+def canvas_summary(
+    canvas: Canvas, number: int, *, diagnostic: bool = False, annotations: str = ""
+) -> str:
+    """Render canvas identity, annotations, and processing settings in one card."""
     title = _text(canvas.raw.get("title")) or f"Canvas {number}"
     material = _material(canvas)
     subtitle = (
@@ -208,6 +211,7 @@ def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> 
             '<section class="studio-xs-canvas">',
             f"<h4>{html.escape(title)}</h4>",
             f'<p class="studio-xs-material">{subtitle}</p>',
+            annotations,
             '<div class="studio-xs-processes">',
             configuration_table(canvas, diagnostic=diagnostic),
             "</div></section>",

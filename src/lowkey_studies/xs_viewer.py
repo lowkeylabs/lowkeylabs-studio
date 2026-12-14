@@ -15,24 +15,22 @@ from lowkey_studies.presentation import (
     section_options,
     section_visible,
 )
-from lowkey_studies.xs_presentation import (
-    canvas_summary,
-    project_header,
-    xs_projects,
-)
+from lowkey_studies.xs_presentation import canvas_summary, project_header, xs_projects
 
 _XS_STYLE = """<style>
 .studio-xs-canvas { border: 1px solid var(--studio-border, #ccc);
   border-top: 3px solid var(--studio-accent, #777); border-radius: .5rem;
-  padding: 1rem; margin: 1.5rem 0; }
+  padding: 1rem; margin: .75rem 0; }
 .studio-xs-canvas h4 { margin: 0 0 .35rem; }
-.studio-xs-material { margin: 0 0 1rem; color: var(--studio-muted, inherit); }
+.studio-xs-material { margin: 0 0 .35rem; color: var(--studio-muted, inherit); }
 .studio-xs-processes { min-width: 0; }
 .studio-xs-table-wrap { overflow-x: auto; }
 .studio-xs-table { width: 100%; font-size: .85rem; }
 .studio-xs-table th, .studio-xs-table td { padding: .4rem .5rem; }
 .studio-xs-inactive { opacity: .65; }
-.studio-xs-notes { white-space: pre-wrap; }
+.studio-xs-notes { white-space: pre-wrap; margin: 0 0 .5rem; }
+.studio-xs-associated { margin-top: .5rem; }
+.studio-xs-associated > p { margin: 0 0 .35rem; }
 </style>"""
 
 
@@ -70,20 +68,58 @@ def _image_index(metadata: Mapping[str, object]) -> dict[int, dict[str, object]]
     return images
 
 
+def _resolved_associations(
+    metadata: Mapping[str, object], host: Path
+) -> list[tuple[Mapping[str, object], Mapping[str, object]]]:
+    """Only associations to unique, existing canvas names are active."""
+    projects = resources_for(metadata, "project")
+    resolved: list[tuple[Mapping[str, object], Mapping[str, object]]] = []
+    for result in xs_projects(metadata, host):
+        if result.project is None:
+            continue
+        resource = next(
+            (r for r in projects if r.get("filename") == result.filename), None
+        )
+        if resource is None:
+            continue
+        associations = _associations(resource)
+        titles = [_canvas_title(c, n) for n, c in enumerate(result.project.canvases, 1)]
+        for title in titles:
+            matches = [a for a in associations if a.get("name") == title]
+            if titles.count(title) == 1 and len(matches) == 1:
+                resolved.append((resource, matches[0]))
+    return resolved
+
+
+def associated_image_ids(metadata: Mapping[str, object], host: Path) -> set[int]:
+    """Image IDs rendered in XS canvases, for supporting-gallery exclusion."""
+    images = _image_index(metadata)
+    used: set[int] = set()
+    for _, association in _resolved_associations(metadata, host):
+        raw = association.get("images", [])
+        if isinstance(raw, list):
+            for identifier in cast(list[object], raw):
+                if isinstance(identifier, int) and not isinstance(identifier, bool):
+                    resource = images.get(identifier)
+                    if resource is not None and locator(resource, host) is not None:
+                        used.add(identifier)
+    return used
+
+
 def _annotations(
     association: Mapping[str, object],
     images: Mapping[int, dict[str, object]],
     host: Path,
     width: int,
     diagnostic: bool,
-) -> str:
+) -> tuple[str, str]:
     parts: list[str] = []
     notes = association.get("notes")
     if isinstance(notes, str) and notes.strip():
         parts.append(
-            '<div class="studio-xs-notes"><strong>Studio notes:</strong> '
+            '<p class="studio-xs-notes"><strong>Studio notes:</strong> '
             + html.escape(notes.strip())
-            + "</div>"
+            + "</p>"
         )
     raw_ids = association.get("images", [])
     cards: list[str] = []
@@ -107,11 +143,13 @@ def _annotations(
             cards.append(image_card(target, str(label), width, resource))
     elif diagnostic:
         parts.append("<p>Invalid canvas images list.</p>")
-    if cards:
-        parts.append(
-            "<p><strong>Associated images</strong></p>\n\n" + gallery(cards, 2)
-        )
-    return "\n\n".join(parts)
+    associated = (
+        "::: {.studio-xs-associated}\n\n"
+        "**Associated images**\n\n" + gallery(cards, 2) + "\n\n:::"
+        if cards
+        else ""
+    )
+    return "\n\n".join(parts), associated
 
 
 def xs_viewer(
@@ -146,28 +184,32 @@ def xs_viewer(
             continue
         blocks = [project_header(result, show_notes=show_notes)]
         if project is not None:
-            # Resource metadata is scoped to this project, not to other XS files.
             resource = next(
                 (r for r in projects if r.get("filename") == result.filename), None
             )
             associations = _associations(resource) if resource is not None else []
-            titles = [
-                _canvas_title(canvas, number)
-                for number, canvas in enumerate(project.canvases, 1)
-            ]
+            titles = [_canvas_title(c, n) for n, c in enumerate(project.canvases, 1)]
             for number, canvas in enumerate(project.canvases, 1):
                 title = titles[number - 1]
-                blocks.append(canvas_summary(canvas, number, diagnostic=diagnostic))
                 matches = [a for a in associations if a.get("name") == title]
+                annotation = ""
+                associated = ""
                 if titles.count(title) != 1 or len(matches) != 1:
                     if diagnostic and matches:
                         blocks.append(
                             f"<p>Ambiguous canvas association: {html.escape(title)}</p>"
                         )
-                    continue
-                annotation = _annotations(matches[0], images, host, width, diagnostic)
-                if annotation:
-                    blocks.append(annotation)
+                else:
+                    annotation, associated = _annotations(
+                        matches[0], images, host, width, diagnostic
+                    )
+                blocks.append(
+                    canvas_summary(
+                        canvas, number, diagnostic=diagnostic, annotations=annotation
+                    )
+                )
+                if associated:
+                    blocks.append(associated)
             if diagnostic:
                 for association in associations:
                     name = association.get("name")

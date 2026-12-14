@@ -131,8 +131,9 @@ project_files()
 ```{python}
 #| echo: false
 #| output: asis
-from lowkey_studies.xs_viewer import xs_viewer
+from lowkey_studies.xs_viewer import associated_image_ids, xs_viewer
 
+xs_used_image_ids = associated_image_ids(metadata, host)
 print(xs_viewer(metadata, host, settings))
 ```
 
@@ -147,6 +148,8 @@ def supporting_images():
     width = positive_int(options.get("width", 600), "width")
     cards = []
     for resource in images:
+        if resource.get("id") in xs_used_image_ids:
+            continue
         target = locator(resource, host)
         if target is None:
             from lowkey_studies.resource_metadata import validate_url

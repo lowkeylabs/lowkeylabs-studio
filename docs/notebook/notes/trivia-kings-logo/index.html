@@ -146,8 +146,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#project-files" id="toc-project-files" class="nav-link active" data-scroll-target="#project-files">Project files</a></li>
-  <li><a href="#xs-viewer" id="toc-xs-viewer" class="nav-link" data-scroll-target="#xs-viewer">XS viewer</a></li>
-  <li><a href="#supporting-images" id="toc-supporting-images" class="nav-link" data-scroll-target="#supporting-images">Supporting images</a></li>
+  <li><a href="#xtool-xs-project-files" id="toc-xtool-xs-project-files" class="nav-link" data-scroll-target="#xtool-xs-project-files">Xtool XS Project Files</a></li>
   </ul>
 </nav>
     </div>
@@ -220,33 +219,30 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <!-- XS viewer -->
 </section>
-<section id="xs-viewer" class="level2">
-<h2 class="anchored" data-anchor-id="xs-viewer">XS viewer</h2>
+<section id="xtool-xs-project-files" class="level2">
+<h2 class="anchored" data-anchor-id="xtool-xs-project-files">Xtool XS Project Files</h2>
 <style>
 .studio-xs-canvas { border: 1px solid var(--studio-border, #ccc);
   border-top: 3px solid var(--studio-accent, #777); border-radius: .5rem;
-  padding: 1rem; margin: 1.5rem 0; }
+  padding: 1rem; margin: .75rem 0; }
 .studio-xs-canvas h4 { margin: 0 0 .35rem; }
-.studio-xs-material { margin: 0 0 1rem; color: var(--studio-muted, inherit); }
-.studio-xs-layout { display: grid; grid-template-columns: minmax(120px, 1fr)
-  minmax(0, 3fr); gap: 1rem; align-items: start; }
-.studio-xs-preview { min-height: 140px; display: flex; align-items: center;
-  justify-content: center; text-align: center; padding: 1rem;
-  border: 1px dashed var(--studio-border, #ccc); border-radius: .35rem;
-  background: var(--studio-surface, transparent);
-  color: var(--studio-muted, inherit); font-size: .85rem; }
+.studio-xs-material { margin: 0 0 .35rem; color: var(--studio-muted, inherit); }
 .studio-xs-processes { min-width: 0; }
 .studio-xs-table-wrap { overflow-x: auto; }
 .studio-xs-table { width: 100%; font-size: .85rem; }
 .studio-xs-table th, .studio-xs-table td { padding: .4rem .5rem; }
 .studio-xs-inactive { opacity: .65; }
-@media (max-width: 767px) { .studio-xs-layout { grid-template-columns: 1fr; }
-  .studio-xs-preview { min-height: 100px; } }
+.studio-xs-notes { white-space: pre-wrap; margin: 0 0 .5rem; }
+.studio-xs-associated { margin-top: .5rem; }
+.studio-xs-associated > p { margin: 0 0 .35rem; }
 </style>
 <div class="studio-xs-project">
 <h3 class="anchored">
 tk-shield.xs
 </h3>
+<p class="studio-xs-notes">
+<strong>Project notes:</strong> A quick creation for Hunter, a coaster and car magnet.
+</p>
 <p>
 <strong>Equipment:</strong> M2
 </p>
@@ -257,10 +253,9 @@ Sticker
 <p class="studio-xs-material">
 <strong>Material:</strong> Advanced Glossy Photo Paper
 </p>
-<div class="studio-xs-layout">
-<div class="studio-xs-preview" role="note" aria-label="Canvas preview unavailable">
-Canvas preview unavailable
-</div>
+<p class="studio-xs-notes">
+<strong>Studio notes:</strong> here is a note.
+</p>
 <div class="studio-xs-processes">
 <div class="studio-xs-table-wrap">
 <table class="studio-xs-table">
@@ -331,8 +326,18 @@ Print (ignored)
 </table>
 </div>
 </div>
-</div>
 </section>
+<div class="studio-xs-associated">
+<p><strong>Associated images</strong></p>
+<div class="studio-resource-grid" style="--studio-columns:2">
+<div class="studio-resource-card">
+<div class="studio-resource-title">
+Trivia Kings logo
+</div>
+<p><a href="trivia_kings_logo.png" class="lightbox" data-gallery="studio-resources"><img src="trivia_kings_logo.png" class="img-fluid" alt="Trivia Kings logo" width="600"></a></p>
+</div>
+</div>
+</div>
 <section class="studio-xs-canvas">
 <h4 class="anchored">
 Coaster
@@ -340,10 +345,6 @@ Coaster
 <p class="studio-xs-material">
 <strong>Material:</strong> Round Cork Coasters
 </p>
-<div class="studio-xs-layout">
-<div class="studio-xs-preview" role="note" aria-label="Canvas preview unavailable">
-Canvas preview unavailable
-</div>
 <div class="studio-xs-processes">
 <div class="studio-xs-table-wrap">
 <table class="studio-xs-table">
@@ -414,21 +415,9 @@ Engrave
 </table>
 </div>
 </div>
-</div>
 </section>
 </div>
 <!-- Supporting images -->
-</section>
-<section id="supporting-images" class="level2">
-<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
-<div class="studio-resource-grid" style="--studio-columns:3">
-<div class="studio-resource-card">
-<div class="studio-resource-title">
-Trivia Kings logo
-</div>
-<p><a href="trivia_kings_logo.png" class="lightbox" data-gallery="studio-resources"><img src="trivia_kings_logo.png" class="img-fluid" alt="Trivia Kings logo" width="600"></a></p>
-</div>
-</div>
 <!-- Video resources -->
 
 

@@ -1,11 +1,13 @@
 """Discover and extract colocated XS projects without modifying resources."""
 
+import html
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
+from typing import cast
 
 from lowkey_studies.presentation import resources_for
-from lowkey_xs import Project, extract_project
+from lowkey_xs import Canvas, Project, extract_project
 
 
 @dataclass(frozen=True)
@@ -57,3 +59,48 @@ def xs_projects(metadata: Mapping[str, object], host: Path) -> tuple[XSResult, .
         else:
             results.append(XSResult(name, project))
     return tuple(results)
+
+
+def _text(value: object) -> str | None:
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def project_header(result: XSResult, *, show_notes: bool = True) -> str:
+    """Render escaped project information, independently of canvas tables."""
+    parts = [f"<h3>{html.escape(result.filename)}</h3>"]
+    project = result.project
+    if project is None:
+        error = result.error or "Local XS file unavailable"
+        parts.append(f"<p>{html.escape(error)}</p>")
+        return "\n".join(parts)
+    equipment = _text(project.device.get("extName"))
+    if equipment is not None:
+        parts.append(f"<p><strong>Equipment:</strong> {html.escape(equipment)}</p>")
+    if show_notes:
+        note = _text(project.metadata.notes.get("note"))
+        if note is not None:
+            parts.append(
+                "<p><strong>Project notes:</strong></p>\n"
+                f'<p style="white-space: pre-wrap">{html.escape(note)}</p>'
+            )
+    return "\n".join(parts)
+
+
+def canvas_header(canvas: Canvas, number: int) -> str:
+    """Render saved canvas identity, material and mode without inference."""
+    title = _text(canvas.raw.get("title")) or f"Canvas {number}"
+    parts = [f"<h4>{html.escape(title)}</h4>"]
+    name = canvas.material.get("name")
+    if isinstance(name, dict):
+        name = cast(dict[str, object], name).get("en")
+    material = _text(name)
+    identifier = canvas.material.get("id")
+    if material is None and (
+        isinstance(identifier, str)
+        or (isinstance(identifier, int) and not isinstance(identifier, bool))
+    ):
+        material = f"ID: {identifier}" if str(identifier).strip() else None
+    if material is not None:
+        parts.append(f"<p><strong>Material:</strong> {html.escape(material)}</p>")
+    parts.append(f"<p><strong>Mode:</strong> {html.escape(canvas.mode)}</p>")
+    return "\n".join(parts)

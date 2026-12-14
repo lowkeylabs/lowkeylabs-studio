@@ -23,6 +23,7 @@ from lowkey_studies.frontmatter import edit_frontmatter, read_frontmatter
 from lowkey_studies.local_image import local_image
 from lowkey_studies.resource_metadata import validate_url
 from lowkey_studies.source_association import read_association
+from lowkey_xs import extract_project
 
 ENTRY = (
     "title",
@@ -49,7 +50,7 @@ RESOURCE = (
     "source-path",
     "refresh",
 )
-PROTECTED = ("id", "filename", "provider", "provider-id")
+PROTECTED = ("id", "filename", "provider", "provider-id", "canvases")
 COLLECTION = "studio-resources"
 MIME = {
     ".png": "image/png",
@@ -169,6 +170,100 @@ def apply_fields(
             data[key] = value
 
 
+def canvas_names(resource: dict[str, object], folder: Path) -> tuple[str, ...]:
+    """Read unique user-visible canvas names from a colocated XS project."""
+    filename = resource.get("filename")
+    if not isinstance(filename, str) or not filename.lower().endswith(".xs"):
+        return ()
+    if Path(filename).name != filename or any(c in filename for c in ("\\", "\0")):
+        return ()
+    path = folder / filename
+    if path.is_symlink() or not path.is_file():
+        return ()
+    try:
+        project = extract_project(path)
+    except ValueError, OSError:
+        return ()
+    names: list[str] = []
+    for index, canvas in enumerate(project.canvases, 1):
+        name = canvas.raw.get("title")
+        names.append(
+            name.strip()
+            if isinstance(name, str) and name.strip()
+            else f"Canvas {index}"
+        )
+    return tuple(names)
+
+
+def canvas_annotations(resource: dict[str, object]) -> dict[str, dict[str, object]]:
+    raw = resource.get("canvases", [])
+    if not isinstance(raw, list):
+        raise ValueError("Canvas annotations must be a list")
+    result: dict[str, dict[str, object]] = {}
+    for item in cast(list[object], raw):
+        annotation = mapping(item)
+        name = annotation.get("name")
+        if not isinstance(name, str) or not name.strip() or name in result:
+            raise ValueError("Invalid or duplicate canvas annotation name")
+        result[name] = annotation
+    return result
+
+
+def apply_canvas_edits(
+    resource: dict[str, object],
+    changes: object,
+    folder: Path,
+    images: list[dict[str, object]],
+) -> None:
+    names = canvas_names(resource, folder)
+    if len(set(names)) != len(names):
+        raise ValueError("Duplicate XS canvas names; cannot edit associations")
+    existing = canvas_annotations(resource)
+    updates = mapping(changes)
+    if any(name not in names for name in updates):
+        raise ValueError("Unknown XS canvas name")
+    valid_ids = {item.get("id") for item in images if type(item.get("id")) is int}
+    for name, value in updates.items():
+        fields = mapping(value)
+        if not fields or not set(fields) <= {"images", "notes"}:
+            raise ValueError("Invalid canvas fields")
+        previous = existing.get(name, {})
+        previous_ids = previous.get("images", [])
+        if not isinstance(previous_ids, list):
+            raise ValueError("Invalid existing canvas image IDs")
+        raw_ids = fields.get(
+            "images", ", ".join(str(v) for v in cast(list[object], previous_ids))
+        )
+        note = fields.get("notes", previous.get("notes", ""))
+        if not isinstance(raw_ids, str) or not isinstance(note, str):
+            raise ValueError("Canvas images and notes must be text")
+        pieces = [part.strip() for part in raw_ids.split(",") if part.strip()]
+        if any(not part.isdecimal() for part in pieces):
+            raise ValueError("Image IDs must be comma-separated integers")
+        ids = [int(part) for part in pieces]
+        if len(ids) != len(set(ids)) or any(
+            identifier not in valid_ids for identifier in ids
+        ):
+            raise ValueError("Duplicate or unknown image resource ID")
+        annotation = existing.get(name, {"name": name}).copy()
+        if ids:
+            annotation["images"] = ids
+        else:
+            annotation.pop("images", None)
+        if note.strip():
+            annotation["notes"] = note
+        else:
+            annotation.pop("notes", None)
+        if len(annotation) > 1:
+            existing[name] = annotation
+        else:
+            existing.pop(name, None)
+    if existing:
+        resource["canvases"] = list(existing.values())
+    else:
+        resource.pop("canvases", None)
+
+
 def update_document(
     source: bytes, changes: dict[str, object], *, folder: Path | None = None
 ) -> bytes:
@@ -190,6 +285,18 @@ def update_document(
                     record = items[int(index)]
                     apply_fields(record, mapping(fields), RESOURCE, PROTECTED)
                     read_association(record)
+            elif key == "canvases":
+                if folder is None:
+                    raise ValueError("Canvas editing requires a local folder")
+                items = records(metadata)
+                images = [item for item in items if item.get("type") == "image"]
+                for index, fields in mapping(value).items():
+                    if not index.isdecimal() or int(index) >= len(items):
+                        raise ValueError("Invalid project resource index")
+                    record = items[int(index)]
+                    if record.get("type") != "project":
+                        raise ValueError("Canvas edits require a project resource")
+                    apply_canvas_edits(record, fields, folder, images)
             else:
                 raise ValueError("Unknown edit section")
 
@@ -263,8 +370,44 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
         name = html.escape(str(filename or "(none)"))
         parts.append(f"<p><strong>Filename (read-only):</strong> {name}</p>")
         parts.extend(field(str(i), k, resource.get(k)) for k in RESOURCE)
+        if resource.get("type") == "project":
+            names = canvas_names(resource, path.parent)
+            if names:
+                annotations = canvas_annotations(resource)
+                parts.append("<h3>Canvas annotations</h3>")
+                if len(names) != len(set(names)):
+                    parts.append("<p>Duplicate canvas names; editing unavailable.</p>")
+                else:
+                    for name in names:
+                        annotation = annotations.get(name, {})
+                        images = annotation.get("images", [])
+                        if not isinstance(images, list):
+                            images = []
+                        ids = ", ".join(str(v) for v in cast(list[object], images))
+                        parts.append(f"<h4>Canvas: {html.escape(name)}</h4>")
+                        group = html.escape(str(i), quote=True)
+                        escaped_name = html.escape(name, quote=True)
+                        parts.append(
+                            f'<label>Image IDs <textarea rows="1"'
+                            f' data-canvas-project="{group}"'
+                            f' data-canvas-name="{escaped_name}"'
+                            f' data-canvas-field="images">'
+                            f"{html.escape(ids)}</textarea></label>"
+                        )
+                        parts.append(
+                            f'<label>Notes <textarea rows="5"'
+                            f' data-canvas-project="{group}" '
+                            f'data-canvas-name="{escaped_name}"'
+                            f' data-canvas-field="notes">'
+                            f"{html.escape(str(annotation.get('notes', '')))}"
+                            f"</textarea></label>"
+                        )
         parts.append(
-            field(str(i), "additional", extra(resource, (*RESOURCE, *PROTECTED)))
+            field(
+                str(i),
+                "additional",
+                extra(resource, (*RESOURCE, *PROTECTED, "canvases")),
+            )
         )
         parts.append("</div></article>")
     parts.append(
@@ -314,9 +457,15 @@ const status = message => {
 const save = async () => {
  const changes = {entry:{},resources:{}};
  for(const f of fields) if(fieldValue(f) !== baseline.get(f)) {
-   const g=f.dataset.group;
-   const target=g==='entry'?changes.entry:(changes.resources[g]??={});
-   target[f.dataset.key]=fieldValue(f);
+   if(f.dataset.canvasProject !== undefined) {
+     const project=f.dataset.canvasProject, name=f.dataset.canvasName;
+     const entry=((changes.canvases??={})[project]??={})[name]??={};
+     entry[f.dataset.canvasField]=fieldValue(f);
+   } else {
+     const g=f.dataset.group;
+     const target=g==='entry'?changes.entry:(changes.resources[g]??={});
+     target[f.dataset.key]=fieldValue(f);
+   }
  }
  for(const button of saveButtons) button.disabled=true;
  const submitted=new Map(fields.map(f=>[f,fieldValue(f)]));

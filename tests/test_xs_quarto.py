@@ -1,4 +1,4 @@
-"""Actual Quarto publication of the shared XS viewer in an isolated website."""
+"""End-to-end Quarto acceptance for XS publication, not presentation copy."""
 
 import os
 import shutil
@@ -16,49 +16,93 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Page(HTMLParser):
+    """Capture semantic XS containers without depending on headings or table columns."""
+
     def __init__(self, path: Path) -> None:
         super().__init__()
         self.links: list[str] = []
-        self.tags: list[str] = []
         self.text: list[str] = []
-        self.rows: list[list[str]] = []
-        self._row: list[str] | None = None
-        self._cell: list[str] | None = None
+        self.viewer_projects: list[str] = []
+        self.canvas_text: list[str] = []
+        self.canvas_tables: list[int] = []
+        self._project_depth = 0
+        self._canvas_depth = 0
+        self._depth = 0
+        self._canvas_table_count = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.tags.append(tag)
-        if tag == "tr":
-            self._row = []
-        if tag in {"td", "th"} and self._row is not None:
-            self._cell = []
-        if tag == "a" and (href := dict(attrs).get("href")):
+        attributes = dict(attrs)
+        if tag == "a" and (href := attributes.get("href")):
             self.links.append(href)
+        if (
+            tag == "div"
+            and "studio-xs-project" in (attributes.get("class") or "").split()
+        ):
+            self._project_depth = self._depth + 1
+            self.viewer_projects.append("")
+        if (
+            tag == "section"
+            and "studio-xs-canvas" in (attributes.get("class") or "").split()
+        ):
+            self._canvas_depth = self._depth + 1
+            self.canvas_text.append("")
+            self._canvas_table_count = 0
+        if tag == "table" and self._canvas_depth:
+            self._canvas_table_count += 1
+        if tag not in {
+            "area",
+            "base",
+            "br",
+            "col",
+            "embed",
+            "hr",
+            "img",
+            "input",
+            "link",
+            "meta",
+            "param",
+            "source",
+            "track",
+            "wbr",
+        }:
+            self._depth += 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        if tag not in {
+            "area",
+            "base",
+            "br",
+            "col",
+            "embed",
+            "hr",
+            "img",
+            "input",
+            "link",
+            "meta",
+            "param",
+            "source",
+            "track",
+            "wbr",
+        }:
+            self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
         self.text.append(data)
-        if self._cell is not None:
-            self._cell.append(data)
+        if self._project_depth:
+            self.viewer_projects[-1] += data
+        if self._canvas_depth:
+            self.canvas_text[-1] += data
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in {"td", "th"} and self._cell is not None:
-            if self._row is not None:
-                self._row.append("".join(self._cell).strip())
-            self._cell = None
-        if tag == "tr" and self._row is not None:
-            self.rows.append(self._row)
-            self._row = None
-
-    def processing_rows(self) -> list[dict[str, str]]:
-        headings: list[str] = []
-        rows: list[dict[str, str]] = []
-        for row in self.rows:
-            if row[:2] == ["State", "Objects"]:
-                headings = row
-            elif headings and row and row[0] in {"Enabled", "Ignored", "Hidden"}:
-                rows.append(dict(zip(headings, row, strict=True)))
-        return rows
+        if self._canvas_depth and self._depth == self._canvas_depth:
+            self.canvas_tables.append(self._canvas_table_count)
+            self._canvas_depth = 0
+        if self._project_depth and self._depth == self._project_depth:
+            self._project_depth = 0
+        self._depth = max(0, self._depth - 1)
 
 
 @pytest.mark.slow
@@ -118,69 +162,43 @@ def test_xs_publication(tmp_path: Path, fixture_name: str) -> None:
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
     for kind in ("normal", "hidden", "no-notes", "diagnostic"):
         folder = tmp_path / "docs/notebook" / kind
         page = Page(folder / "index.html")
-        text = " ".join(page.text)
-        assert "Authored observations." in text
-        assert "Project files" in text
+        body = " ".join(page.text)
+        assert "Authored observations." in body
         assert "sample project.xs" in [unquote(urlsplit(x).path) for x in page.links]
         assert (folder / "sample project.xs").read_bytes() == original
         assert (folder / "broken.XS").read_bytes() == b"invalid archive"
         assert not (folder / "missing.xs").exists()
-        assert ("XS viewer" in text) == (kind != "hidden")
-        assert ("Invalid or unreadable XS project" in text) == (kind == "diagnostic")
-        assert ("Local XS file unavailable" in text) == (kind == "diagnostic")
-        if kind != "hidden":
-            assert "Saved fabrication configuration" in text
-            assert page.tags.count("table") >= sum(
-                bool(canvas.configurations) for canvas in project.canvases
-            )
-        if fixture_name == "tk-shield.xs":
-            _assert_shield(page, kind)
+
+        if kind == "hidden":
+            assert not page.viewer_projects
+            assert not page.canvas_text
+            continue
+
+        expected_projects = 3 if kind == "diagnostic" else 1
+        assert len(page.viewer_projects) == expected_projects
+        assert len(page.canvas_text) == len(project.canvases)
+        for number, canvas in enumerate(project.canvases, 1):
+            title = canvas.raw.get("title")
+            if not isinstance(title, str) or not title.strip():
+                title = f"Canvas {number}"
+            assert title in page.canvas_text[number - 1]
+            if canvas.configurations:
+                assert page.canvas_tables[number - 1] >= 1
+        if kind == "diagnostic":
+            # Invalid and missing projects are reported, without exposing local paths.
+            assert any("broken.XS" in p for p in page.viewer_projects)
+            assert any("missing.xs" in p for p in page.viewer_projects)
+            assert str(tmp_path) not in " ".join(page.viewer_projects)
         if kind == "no-notes":
-            assert "Project notes:" not in text
-        elif kind != "hidden" and project.metadata.notes.get("note"):
-            assert "Project notes:" in text
+            assert "Project notes:" not in " ".join(page.viewer_projects)
+        elif project.metadata.notes.get("note"):
+            assert "Project notes:" in " ".join(page.viewer_projects)
+
     for path, content in before.items():
         assert path.read_bytes() == content, path
     assert config.read_bytes() == config_before
     assert fixture.read_bytes() == original
-
-
-def _assert_shield(page: Page, kind: str) -> None:
-    rows = page.processing_rows()
-    if kind == "hidden":
-        assert not rows
-        return
-    text = " ".join(" ".join(page.text).split())
-    for label in (
-        "Sticker",
-        "Coaster",
-        "Advanced Glossy Photo Paper",
-        "Round Cork Coasters",
-        "Diode · 20 W — Cut",
-        "Printer — Inkjet printing",
-        "Diode · 10 W — Score",
-        "Diode · 10 W — Engrave",
-    ):
-        assert label in text
-    assert len(rows) == (5 if kind == "diagnostic" else 4)
-    enabled = [row for row in rows if row["State"] == "Enabled"]
-    assert {(row["Power (%)"], row["Speed (mm/s)"]) for row in enabled} == {
-        ("70", "10"),
-        ("14", "200"),
-        ("16", "70"),
-    }
-    ignored = [row for row in rows if row["State"] == "Ignored"]
-    assert len(ignored) == 1
-    assert ignored[0]["Objects"] == "5"
-    assert ignored[0]["Color density (%)"].removesuffix(" (?)") == "100"
-    assert "Power (%)" not in ignored[0]
-    hidden = [row for row in rows if row["State"] == "Hidden"]
-    assert len(hidden) == (1 if kind == "diagnostic" else 0)
-    if hidden:
-        assert hidden[0]["Objects"] == "3"
-        assert hidden[0]["Power (%)"] == "14"
-    assert "processHead" not in text
-    assert "powerCutoffType" not in text

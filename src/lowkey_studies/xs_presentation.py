@@ -10,10 +10,10 @@ from lowkey_studies.presentation import resources_for
 from lowkey_studies.reporting.text import OPERATIONS, TECHNOLOGIES
 from lowkey_xs import Canvas, Configuration, Project, extract_project
 from lowkey_xs.parameters import (
-    DEFINITIONS,
     parameter_applicability,
     parameter_definition,
 )
+from lowkey_xs.presentation_parameters import LABELS, parameter_keys
 
 
 @dataclass(frozen=True)
@@ -113,6 +113,8 @@ def canvas_header(canvas: Canvas, number: int) -> str:
 
 
 def _parameter_heading(key: str) -> str:
+    if key in LABELS:
+        return LABELS[key]
     definition = parameter_definition(key)
     if definition is None:
         return key
@@ -136,46 +138,68 @@ def _parameter_cell(config: Configuration, key: str) -> str:
     return text + (" (?)" if state == "undetermined" else "")
 
 
-def configuration_table(canvas: Canvas) -> str:
-    """Render one row per resolved configuration, retaining uncertain settings."""
-    configs = canvas.configurations
+def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
+    """Group saved settings by module and operation, not native layer."""
+    configs = canvas.configurations + tuple(
+        config
+        for config in canvas.inactive_configurations
+        if config.state == "ignored" or diagnostic
+    )
     if not configs:
         return "<p>No resolved processing configurations.</p>"
-    keys = {key for config in configs for key in config.applicable}
-    columns = sorted(keys, key=lambda key: (key not in DEFINITIONS, key))
-    headings = ["Module", "Operation", "Objects", *map(_parameter_heading, columns)]
-    parts = [
-        '<div style="overflow-x: auto">',
-        "<table>",
-        "<thead><tr>"
-        + "".join(
-            f'<th scope="col">{html.escape(heading)}</th>' for heading in headings
-        )
-        + "</tr></thead>",
-        "<tbody>",
-    ]
+    groups: dict[
+        tuple[str | None, int | None, str | None, str], list[Configuration]
+    ] = {}
     for config in configs:
-        technology = config.technology
+        key = (
+            config.technology,
+            config.nominal_power_w,
+            config.laser_id,
+            config.operation,
+        )
+        groups.setdefault(key, []).append(config)
+    parts: list[str] = []
+    for (technology, watts, _, operation), rows in groups.items():
         module = TECHNOLOGIES.get(technology, technology) if technology else "Unknown"
-        if config.nominal_power_w is not None:
-            module += f" · {config.nominal_power_w} W"
-        cells = [
-            module,
-            OPERATIONS.get(config.operation, config.operation),
-            str(len(config.display_ids)),
-            *(_parameter_cell(config, key) for key in columns),
-        ]
-        parts.append(
-            "<tr>"
-            + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells)
-            + "</tr>"
+        if technology == "inkjet":
+            module = "Printer"
+        if watts is not None:
+            module += f" · {watts} W"
+        label = {
+            "VECTOR_CUTTING": "Cut",
+            "VECTOR_ENGRAVING": "Score",
+            "FILL_VECTOR_ENGRAVING": "Engrave",
+        }.get(operation, OPERATIONS.get(operation, operation))
+        columns = tuple(
+            dict.fromkeys(key for config in rows for key in parameter_keys(config))
         )
-    parts.extend(
-        (
-            "</tbody></table></div>",
-            "<p>— = inapplicable; Missing = absent; Unknown = null; "
-            "(?) = applicability undetermined. Saved fabrication configuration, "
-            "not evidence of execution.</p>",
+        headings = ["State", "Objects", *map(_parameter_heading, columns)]
+        parts.extend(
+            [
+                f"<p><strong>{html.escape(module)} — {html.escape(label)}</strong></p>",
+                '<div style="overflow-x: auto">',
+                "<table>",
+                "<thead><tr>"
+                + "".join(f'<th scope="col">{html.escape(h)}</th>' for h in headings)
+                + "</tr></thead>",
+                "<tbody>",
+            ]
         )
+        for config in rows:
+            cells = [
+                config.state.capitalize(),
+                str(len(config.display_ids)),
+                *(_parameter_cell(config, key) for key in columns),
+            ]
+            parts.append(
+                "<tr>"
+                + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells)
+                + "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+    parts.append(
+        "<p>— = inapplicable; Missing = absent; Unknown = null; "
+        "(?) = applicability undetermined. Saved fabrication configuration, "
+        "not evidence of execution.</p>"
     )
     return "\n".join(parts)

@@ -36,12 +36,10 @@ def test_dynamic_columns_and_states() -> None:
     assert "Air assist (unit unverified)" in markup
     assert "<td>0</td>" in markup
     assert "<td>No (?)</td>" in markup
-    assert "<td>—</td>" in markup
-    assert "<td>Missing</td>" in markup
     assert "<td>Unknown</td>" in markup
     assert "<td>40</td>" in markup
     assert "<td>99</td>" not in markup
-    assert markup.count("<tr>") == 3
+    assert markup.count("<tr>") == 4
 
 
 def test_inapplicable_only_column_omitted() -> None:
@@ -52,8 +50,8 @@ def test_inapplicable_only_column_omitted() -> None:
 def test_escaping_and_unknown_parameter() -> None:
     markup = configuration_table(canvas(config("<laser>", {"<key>": "<value>"})))
     assert "&lt;laser&gt;" in markup
-    assert "&lt;key&gt;" in markup
-    assert "&lt;value&gt; (?)" in markup
+    assert "&lt;key&gt;" not in markup
+    assert "&lt;value&gt;" not in markup
     assert "<value>" not in markup
 
 
@@ -69,5 +67,27 @@ def test_native_table_is_deterministic() -> None:
         markup = configuration_table(item)
         assert markup == configuration_table(item)
         if item.configurations:
-            assert markup.count("<tr>") == len(item.configurations) + 1
+            assert markup.count("<tr>") == (
+                len(item.configurations) + markup.count("<table>")
+            )
+    assert path.read_bytes() == before
+
+
+def test_tk_shield_presentation() -> None:
+    path = Path(__file__).parent / "assets" / "tk-shield.xs"
+    before = path.read_bytes()
+    sticker, coaster = extract_project(path).canvases
+    markup = configuration_table(sticker)
+    assert markup.count("<table>") == 2
+    assert "Printer — Inkjet printing" in markup
+    assert "<td>Ignored</td>" in markup
+    assert "Color density (%)" in markup
+    assert "processHead" not in markup
+    assert "powerCutoffType" not in markup
+    markup = configuration_table(coaster)
+    assert markup.count("<table>") == 2
+    assert "Diode · 10 W — Score" in markup
+    assert "Diode · 10 W — Engrave" in markup
+    assert "<td>Hidden</td>" not in markup
+    assert "<td>Hidden</td>" in configuration_table(coaster, diagnostic=True)
     assert path.read_bytes() == before

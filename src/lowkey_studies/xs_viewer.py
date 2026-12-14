@@ -43,7 +43,10 @@ def xs_viewer(
         if project is not None:
             for number, canvas in enumerate(project.canvases, 1):
                 blocks.extend(
-                    (canvas_header(canvas, number), configuration_table(canvas))
+                    (
+                        canvas_header(canvas, number),
+                        configuration_table(canvas, diagnostic=mode == "diagnostic"),
+                    )
                 )
         parts.append("<div>\n" + "\n".join(blocks) + "\n</div>")
     return "\n\n".join(parts) + "\n"

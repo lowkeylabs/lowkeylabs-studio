@@ -75,7 +75,7 @@ lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
 
 Acquire external images explicitly through `--url`. Supported direct raster image URLs are downloaded locally; retain `url` for the original source and `url-parent` for its contextual webpage. The page image and supporting image presentation use local files. Acquisition does not establish publication permission.
 
-### Planned resource refresh and XS viewer
+### XS viewer and planned resource refresh
 
 The approved design (implementation tracked in [CHANGEPLAN](CHANGEPLAN.md)) retains local copies of external working files. Named roots reuse `[sources]` in private `studio.toml`. Acquisition will identify the actual selected file's containing root, even if the dialog opens elsewhere.
 
@@ -93,7 +93,7 @@ studio-resources:
 
 With refresh enabled, an executing template render will update the local copy when source bytes change. Set `refresh: false` to retain the last captured copy and source association. Without a source association, a resource remains an independent local copy. Missing external sources will not prevent use of available local copies. Review refreshed files and publication permission before committing or publishing.
 
-The planned XS viewer will read local XS files during rendering and present project notes and per-canvas processing configuration tables. No extracted settings will be written to YAML. Saved settings are not evidence of execution. See [resource architecture](ARCHITECTURE.md#resource-architecture).
+The XS viewer reads associated colocated XS files during shared-template rendering and presents project notes and per-canvas tables grouped by processing module and operation. Enabled and ignored configurations appear normally; diagnostic mode also shows hidden configurations. Use `studio-presentation.sections.xs-viewer.enabled: false` to disable the viewer or `studio-presentation.sections.xs-viewer.show-notes: false` to suppress embedded notes (nested YAML settings). No extracted settings are written to YAML. Saved settings are not evidence of execution. See [resource architecture](ARCHITECTURE.md#resource-architecture).
 
 ### Maintain and curate
 

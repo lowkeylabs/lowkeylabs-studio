@@ -312,7 +312,7 @@
 
 **XS viewer:** independent render-time presentation of local XS project notes, equipment, canvases, materials and resolved processing configurations.
 
-**Processing configuration table:** per-canvas table with one row per resolved configuration and columns for module, operation and relevant saved parameters.
+**Processing configuration table:** per-canvas table grouped by saved module and operation, with one row per resolved configuration and columns for state, object count and contextually relevant saved parameters.
 
 **Video resource presentation:** local video controls or external video references derived from stored resource metadata.
 
@@ -377,6 +377,8 @@
 **Artwork object:** current raster, vector or text geometry record.
 
 **Effective processing configuration:** resolved device, mode, technology, operation and settings for current artwork, accounting for active profiles, overrides and exclusions.
+
+**Processing state:** enabled, ignored or hidden status of current artwork and its resolved configuration. Ignored artwork is explicitly excluded by the saved mode, including inherited exclusions; hidden artwork is not visible. Ignored takes precedence over hidden. Enabled artwork is neither ignored nor hidden. None of these states establishes execution.
 
 **Resolved settings:** applicable values after overrides; unknown, missing and null remain distinct.
 

@@ -385,7 +385,12 @@ def cli(
 
                 def prepare(staged: Path) -> None:
                     acquire_resources(
-                        staged, paths, config, collection=target, overwrite=overwrite
+                        staged,
+                        paths,
+                        config,
+                        collection=target,
+                        overwrite=overwrite,
+                        requested_source=source,
                     )
 
                 document = prompt_note(
@@ -393,6 +398,7 @@ def cli(
                     new_name or None,
                     prepare_entry=prepare,
                     explicit_image=paths[0] if target == "image" else None,
+                    requested_source=source,
                 )
                 click.echo(f"created: {document}")
                 return
@@ -404,6 +410,7 @@ def cli(
                 config,
                 collection=target,
                 overwrite=overwrite,
+                requested_source=source,
             )
             for path in result.created:
                 click.echo(f"Copied: {path.name}")

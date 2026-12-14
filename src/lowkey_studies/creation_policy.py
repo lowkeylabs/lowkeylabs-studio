@@ -17,6 +17,7 @@ from lowkey_studies.metadata_policy import load_metadata_policy, resolve_expecta
 from lowkey_studies.metadata_repair import EDITABLE_FIELDS, parse_answer
 from lowkey_studies.resource_metadata import DEFAULT_COLLECTION, plan_resources
 from lowkey_studies.resource_transaction import acquire_resources
+from lowkey_studies.source_association import identify_source
 from lowkey_studies.windows_dialog import select_files
 
 
@@ -29,6 +30,7 @@ def create_interactive(
     show: Callable[[str], None] = print,
     prepare_entry: Callable[[Path], None] | None = None,
     explicit_image: Path | None = None,
+    requested_source: str | None = None,
 ) -> Path:
     """Prompt only for explicitly chosen fields and optionally acquire an image.
 
@@ -268,6 +270,7 @@ def create_interactive(
                 acquire_resources(staged, (explicit_image,), config, collection="image")
 
             selected_filename = explicit_image.name
+            selected_image = explicit_image
 
             def associate(metadata: dict[str, object]) -> None:
                 filename = metadata.get("image")
@@ -276,6 +279,12 @@ def create_interactive(
                 records = plan_resources(metadata, (selected_filename,), config)
                 if records:
                     records[0]["title"] = final_title
+                    # The scalar page image remains independent of this record.
+                    association = identify_source(
+                        config, selected_image, requested=requested_source
+                    )
+                    if association is not None:
+                        records[0].update(association.metadata())
                     existing = metadata.get(DEFAULT_COLLECTION)
                     items = cast(list[object], existing) if existing is not None else []
                     metadata[DEFAULT_COLLECTION] = [*items, *records]

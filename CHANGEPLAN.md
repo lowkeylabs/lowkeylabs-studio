@@ -8,7 +8,7 @@ Record development priorities, acceptance evidence, known limitations and deferr
 
 ## Current direction and Notebook closeout
 
-Active Notebook feature development is closed. Existing infrastructure supports lightweight and image-first capture, discovery, category maintenance, curation, local and external resource acquisition, metadata audit, repair and normalization, direct QMD editing and visual metadata editing.
+Notebook feature development is reopened only for the authorized resource refresh and XS viewer work below. Existing infrastructure supports lightweight and image-first capture, discovery, category maintenance, curation, local and external resource acquisition, metadata audit, repair and normalization, direct QMD editing and visual metadata editing.
 
 The visual editor provides individual entry and resource enrichment, local image previews, video previews, additional YAML editing, explicit saves and selection of an existing local resource as the page image. Supporting image presentation uses local files; external image URLs retain provenance. Native Quarto remains responsible for rendering.
 
@@ -16,7 +16,16 @@ The owner reports the complete test suite, Pyright and Ruff passing after local 
 
 Retire the detailed N5.6.12 representative-image proposals. Visual selection supersedes interactive dot selection and its associated prompts, previews and tests. Do not implement parallel single-entry image selection merely for CLI symmetry. Batch resource-based image reassignment and alternate collection selection remain optional candidates, not scheduled work. Manual browser tab closure is sufficient; no heartbeat or automatic tab closure is planned.
 
-Resume S2.0.5. Reopen Notebook development only for an actual defect or explicitly authorized demonstrated requirement.
+Resume S2.0.5 after acceptance of the following focused Notebook slices.
+
+### Active resource lifecycle and XS viewer slices
+
+- [ ] A — Foundational alignment: establish consistent resource association, refresh, archival and render-time extraction contracts across all five documents. Review and accept the documentation changes before implementation.
+- [ ] B — Source association: reuse configured sources; identify actual selected file containment after dialog selection, including changed directories, nested roots and outside-root selections. Support source-relative paths and refresh authorization in acquisition and `--edit`. Verify existing resources remain valid and no absolute source paths are persisted.
+- [ ] C — Resource refresh: implement format-independent refresh before template presentation. Verify explicit Boolean authorization, disabled refresh without source access, missing configuration/source fallback, unchanged-byte no-ops, containment and symlink checks, collision handling, same-file rejection, atomic replacement and failure preservation. Verify actual Quarto execution and caching behavior, local asset inclusion and clean checkout rendering without external sources.
+- [ ] D — XS viewer: use existing `lowkey_xs` extraction on local copies; present multiple files and canvases, project notes, equipment, material and mode, with one row per resolved configuration and dynamic parameter columns. Verify labels, known units, uncertainty, notes opt-out, section controls, malformed/missing files and representative rendered output. Preserve native bytes and authored YAML.
+
+Acceptance: each slice passes applicable local checks and owner review. No derived fabrication YAML, new synchronization commands or persistent synchronization state. Keep existing read-only inspection and comparison capabilities.
 
 ## S2 — Website organization and discovery
 
@@ -26,7 +35,7 @@ Resume S2.0.5. Reopen Notebook development only for an actual defect or explicit
 - [x] S2.0.4 Complete N1–N2 and verify default paths and entries without native fabrication projects.
 - [ ] S2.0.5 Review website integration following Notebook development.
 
-#### Current priority: S2.0.5
+#### S2.0.5 — Resume after resource lifecycle and XS viewer acceptance
 
 Review current HEAD and applicable foundational documents; `_quarto.yml`, render configuration, navigation and project paths; home, Capabilities, Equipment, Notebook and Research; Notebook discovery, listing configuration and fixture visibility; legacy paths and URLs, feeds, sitemap, CNAME and canonical domain; missing links and assets; clean rendering and source preservation.
 
@@ -128,7 +137,7 @@ Public Git history is public even when Quarto excludes content. Acquisition perm
 
 ### S4.3 — Rendering and reproducibility
 
-- [ ] Verify clean checkout rendering, source/resource immutability, navigation, search, feeds, sitemap, canonical URLs and assets.
+- [ ] Verify clean checkout rendering, authored and external source immutability, authorized local refresh behavior, navigation, search, feeds, sitemap, canonical URLs and assets.
 - [ ] Review reproducibility and record material dependency/environment limitations.
 
 No mandatory preprocessing pipeline or LLM-dependent build.
@@ -179,11 +188,11 @@ These are not automatically new development requirements. Correct material defec
 Reconsider only when actual Studio activities demonstrate sufficient need and development is explicitly authorized.
 
 - Batch representative image reassignment by resource identity, alternate collection selection and registration of manually maintained representative images where repeated authoring needs warrant them. Preserve existing associations and files; no implicit acquisition or deletion.
-- Configurable native project working roots, conservative identity matching, additional read-only settings extraction, software-owned derived fabrication metadata, synchronization, validation, comparisons, semantic fingerprints, evidence baselines and additional native format adapters.
+- Additional native format viewers, read-only extraction and comparison presentation where actual content warrants them. Derived fabrication YAML synchronization and associated fingerprint/baseline infrastructure are retired, not deferred.
 - External working collections where public/private content management exceeds existing practices; composite maintenance commands or additional verification where repeated workflows justify them.
 - Registries, advanced schemas, generalized templating, automated redirects, evidence grading and other infrastructure only when actual use establishes value.
 
-Existing acquisition and presentation suffice for associating native projects. Do not require extraction, synchronization or derived metadata for ordinary authoring.
+Ordinary authoring remains valid without native projects, source associations, refresh or extraction.
 
 ## Ongoing Studio operations
 

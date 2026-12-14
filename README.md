@@ -75,6 +75,26 @@ lks 3 --url="https://www.youtube.com/watch?v=oAnziJrQTBA"
 
 Acquire external images explicitly through `--url`. Supported direct raster image URLs are downloaded locally; retain `url` for the original source and `url-parent` for its contextual webpage. The page image and supporting image presentation use local files. Acquisition does not establish publication permission.
 
+### Planned resource refresh and XS viewer
+
+The approved design (implementation tracked in [CHANGEPLAN](CHANGEPLAN.md)) retains local copies of external working files. Named roots reuse `[sources]` in private `studio.toml`. Acquisition will identify the actual selected file's containing root, even if the dialog opens elsewhere.
+
+Example planned resource association:
+
+```yaml
+studio-resources:
+  - id: 1
+    type: project
+    filename: ornament.xs
+    source: projects
+    source-path: ornaments/2026/ornament.xs
+    refresh: true
+```
+
+With refresh enabled, an executing template render will update the local copy when source bytes change. Set `refresh: false` to retain the last captured copy and source association. Without a source association, a resource remains an independent local copy. Missing external sources will not prevent use of available local copies. Review refreshed files and publication permission before committing or publishing.
+
+The planned XS viewer will read local XS files during rendering and present project notes and per-canvas processing configuration tables. No extracted settings will be written to YAML. Saved settings are not evidence of execution. See [resource architecture](ARCHITECTURE.md#resource-architecture).
+
 ### Maintain and curate
 
 ```bash

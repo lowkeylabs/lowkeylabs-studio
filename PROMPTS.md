@@ -34,7 +34,7 @@ Maintain one authoritative home for each subject. Reference rather than duplicat
 
 ## Development workflow
 
-Work in small independently verifiable slices aligned with CHANGEPLAN. Obtain approval for changes to architectural intent and for starting deferred work. Preserve unrelated changes and existing package identifiers. Prefer the smallest useful implementation, native Quarto and ordinary files. Do not introduce dependencies, frameworks, registries or generalized engines without concrete justification. Manual authoring remains valid. Use uv-managed Python, typed functions, pytest, Ruff and Pyright; TDD where practical. Inspect actual code and tests before changing them. Keep rendering separate from source edits.
+Work in small independently verifiable slices aligned with CHANGEPLAN. Obtain approval for changes to architectural intent and for starting deferred work. Preserve unrelated changes and existing package identifiers. Prefer the smallest useful implementation, native Quarto and ordinary files. Do not introduce dependencies, frameworks, registries or generalized engines without concrete justification. Manual authoring remains valid. Use uv-managed Python, typed functions, pytest, Ruff and Pyright; TDD where practical. Inspect actual code and tests before changing them. Rendering must not edit authored QMD, configuration or external originals. Explicitly authorized local resource refresh is the narrow exception to resource immutability; native extraction and presentation remain read-only. Do not persist extracted settings in YAML.
 
 For each approved implementation slice, inspect the authoritative revision, prepare and verify the intended changes in an isolated environment where available, and deliver a single ZIP archive as specified below. The user integrates and verifies the changes locally. Review user-reported results, prepare corrections when necessary and await acceptance. After the user commits and pushes accepted changes, inspect the new HEAD before proceeding.
 
@@ -46,6 +46,8 @@ Use pytest tmp_path for simulated repositories and all mutable filesystem data. 
 
 Test deterministic ordering, no-op reruns, malformed inputs, optional fields, collisions, cancellation, authored-byte preservation, cache lifecycle and partial failures. For acquisition exercise real CLI and controlled HTTP response validation, duplicate aliases, mixed/custom collections, staged creation and recovery as appropriate to the slice. Verify actual Quarto version, execution context, includes, listings, links, assets and render output when relevant. `make verify` ordinarily establishes software acceptance; manual checks remain appropriate for visual output, physical fabrication, live external integrations and installation-specific behavior. Passing tests do not prove these separately.
 
+
+Test actual selected-path containment independently of the dialog start directory, nested roots, outside-root acquisition, refresh authorization, missing sources, no-op copies, atomic failure preservation and render-time local XS extraction. Use isolated source roots and fixtures; never refresh live workspaces during tests. Verify caching and asset inclusion in actual Quarto rendering where relevant.
 ## Source inspection and delivery
 
 Retrieve large documents individually if needed to avoid truncation. Verify complete source before whole-file replacement; preserve unrelated content. Report inspected revision in the session, not permanent design documents.
@@ -70,7 +72,7 @@ A brief note is valid. Link and attribute accessible original sources; disclose 
 
 ## Safety, privacy and publication
 
-Follow ARCHITECTURE publication boundaries. Verify material compatibility, extraction, optical safeguards, fire precautions, equipment limitations and appropriate supervision/institutional approval. Never bypass safeguards or assume unknown plastics/coatings/composites are safe. Do not expose private designs, embedded native notes, credentials, student data or unauthorized assets. Public Git history is public. Do not select a license without approval.
+Follow ARCHITECTURE publication boundaries. Verify material compatibility, extraction, optical safeguards, fire precautions, equipment limitations and appropriate supervision/institutional approval. Never bypass safeguards or assume unknown plastics/coatings/composites are safe. Do not expose private designs, embedded native notes, credentials, student data or unauthorized assets. Review embedded project notes before enabling their public presentation; honor the notes opt-out. Keep absolute external paths and private source configuration out of public metadata. Refresh authorization is not publication authorization. Public Git history is public. Do not select a license without approval.
 
 ## Working prompts
 
@@ -78,7 +80,7 @@ Follow ARCHITECTURE publication boundaries. Verify material compatibility, extra
 - Capture: turn supplied observations into a concise note without inventing missing facts; link evidence and suggest next questions.
 - Curate: inspect entry and destination; preserve assets and flag links, template changes and collisions.
 - Characterize: inspect native source and report saved configuration, relationships and unknowns.
-- Review: compare explicitly selected sources and derived metadata; preserve authored content and evidence baselines.
+- Review: compare explicitly selected native files and resolved configurations; preserve authored content and distinguish saved settings from evidence.
 - Plan: propose a focused safe experiment with variables, controls, measurements and evaluation criteria.
 
 Be concise and practical. Ask only materially necessary questions. End implementation reports with verification, limitations and next useful step.

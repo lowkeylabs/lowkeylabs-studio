@@ -74,7 +74,7 @@
 
 **Inherited metadata:** configuration or metadata supplied through applicable Quarto project and directory configuration. Distinct from local authored metadata.
 
-**Derived metadata:** reproducible facts in an explicitly software-owned namespace. Proposed `fabrication` is not a mandatory schema.
+**Derived presentation:** information extracted or computed during rendering, without persistence in authored YAML.
 
 **Front matter:** the YAML metadata block at the beginning of a QMD document.
 
@@ -224,7 +224,21 @@
 
 **Resource acquisition:** explicit association with a host QMD, optionally copying or downloading original bytes.
 
-**Resource source:** configured directory, XDG directory or explicit path.
+**Resource source:** configured directory, XDG directory or explicit path used for acquisition.
+
+**Named source root:** filesystem directory resolved from a named source under `[sources]` in private local configuration.
+
+**Source association:** verified relationship between a local resource and an original file, represented by `source` and `source-path`.
+
+**Source-relative path:** original file path relative to its named root, validated for filesystem containment.
+
+**Resource refresh:** explicitly authorized one-way, byte-preserving update of a local resource from its associated original file during rendering.
+
+**Independent resource:** local resource without a source association.
+
+**Live resource:** source-associated local resource with `refresh: true`.
+
+**Archived resource:** source-associated local resource with refresh disabled; retains the last captured bytes and source association, without implying immutable storage.
 
 **Studio configuration:** local project-root `studio.toml`, distinct from Quarto metadata. May configure resource sources, extension classification, acquisition requirements, editorial expectations, creation prompts, metadata defaults and normalization preferences.
 
@@ -240,7 +254,7 @@
 
 **Original URL:** supplied external locator (`url`), retained independently of provider identity or redirects. For downloaded images it identifies the source, not the displayed asset.
 
-**Local filename:** `filename` identifies the colocated resource file independently of external source URLs.
+**Local filename:** `filename` identifies the colocated resource copy independently of original source paths and external URLs.
 
 **Source webpage:** contextual external page identified by `url-parent`, distinct from the direct resource URL.
 
@@ -268,7 +282,7 @@
 
 **Shared presentation template:** the common `notebook/_template.qmd` used through appropriate group-local template paths.
 
-**Presentation initialization:** establishment of originating document identity, local metadata, applicable presentation settings and shared values needed by subsequent presentation cells.
+**Presentation initialization:** establishment of originating document identity, local metadata, applicable presentation settings and shared values; authorized resource refresh precedes resource-specific presentation.
 
 **Presentation cell:** independent template cell responsible for emitting a particular presentation section.
 
@@ -294,7 +308,11 @@
 
 **Supporting image gallery:** presentation of available supporting images, avoiding duplication of images already participating in a displayed material transformation.
 
-**Project file presentation:** links or download references to available associated project files, without implicit native extraction or synchronization.
+**Project file presentation:** links or download references to available associated local project files.
+
+**XS viewer:** independent render-time presentation of local XS project notes, equipment, canvases, materials and resolved processing configurations.
+
+**Processing configuration table:** per-canvas table with one row per resolved configuration and columns for module, operation and relevant saved parameters.
 
 **Video resource presentation:** local video controls or external video references derived from stored resource metadata.
 
@@ -302,7 +320,7 @@
 
 **Remote metadata enrichment:** retrieval of additional information from external services.
 
-**Presentation integrity:** preservation of authored documents, resources and configuration during rendering.
+**Presentation integrity:** preservation of authored documents, external originals and configuration during rendering; only explicitly authorized local resource refresh may change resource bytes.
 
 ## Working collections and publication
 
@@ -326,7 +344,7 @@
 
 **External project:** independently managed native file outside entry.
 
-**External reference:** authored association, not automatically derived metadata.
+**External reference:** authored association with external content, distinct from a local source association.
 
 **Project identity:** embedded identifier when available; matching clue, not guaranteed persistent.
 
@@ -398,27 +416,15 @@
 
 **Research gap:** unanswered question, not incompatibility.
 
-## Native maintenance
+## Native extraction and inspection
 
-**Import:** explicit copying of selected unrepresented native sources unchanged; does not initialize QMD.
-
-**Initialization:** create missing QMD only.
-
-**Extraction:** read native files without modifying them.
-
-**Synchronization:** reconcile derived metadata with colocated sources; preserve authored content.
+**Extraction:** read and interpret native files without modifying them or persisting derived YAML.
 
 **Validation:** read-only checks.
 
-**Project drift:** differences in explicitly compared external and colocated files.
+**Project comparison:** explicit comparison of native files or resolved configurations.
 
-**Metadata drift:** native source versus derived YAML.
-
-**Evidence drift:** changed configuration may affect applicability of observations.
-
-**Reviewed baseline:** explicitly acknowledged evidence configuration; never silently advanced.
-
-**Semantic fingerprint:** deferred normalized configuration hash.
+**Evidence applicability:** relationship between saved configuration and documented observations; changed settings may limit applicability.
 
 ## Queries
 

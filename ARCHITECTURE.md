@@ -7,7 +7,8 @@ lowkeylabs Studio integrates digital fabrication, materials research, artistic p
 - Capture first, curate later. Ordinary files and a brief note are sufficient.
 - Prefer native Quarto and small reusable Python functions to a CMS, registry, database or generalized engine.
 - Preserve human authorship, original evidence, uncertainty and failures. Publication and evidence review are explicit human decisions.
-- Separate capture, curation, metadata maintenance, presentation, native extraction, synchronization and publication. Automate demonstrated needs, not speculative workflows.
+- Separate capture, curation, metadata maintenance, resource acquisition, resource refresh, native extraction, presentation and publication. Automate demonstrated needs, not speculative workflows.
+- Preserve native resource files as authoritative sources of saved configuration. Extract and present native information during rendering rather than maintaining redundant derived metadata.
 - Keep architectural contracts in this document, terminology in DEFINITIONS, collaboration practices in PROMPTS, practical orientation and command examples in README and development status in CHANGEPLAN. Build and publication do not require an LLM.
 
 ## Notebook information architecture
@@ -18,7 +19,7 @@ Ordinary QMD is canonical. Narrative, structured and hybrid authoring coexist wi
 
 Prefer native shortcodes, includes, listings and conditional content. Optional Python cells may read originating local YAML using ruamel.yaml and emit Markdown (`output: asis`, `echo: false`). Establish document identity and execution context explicitly; local metadata is not inherited Quarto metadata. Narrative documents need no Python execution.
 
-Rendering must not rewrite sources or import assets. No mandatory Jinja2, Lua, JavaScript framework or preprocessing pipeline.
+Rendering must not rewrite authored QMD, YAML metadata or external source files. Rendering may refresh explicitly authorized local resource copies under the resource refresh contracts below. Optional Python cells may read local resources and emit format-specific presentation content. Do not persist extracted information in front matter or intermediate fabrication records. No mandatory Jinja2, Lua, JavaScript framework or preprocessing pipeline.
 
 ### Authored metadata
 
@@ -429,6 +430,42 @@ Explicit image acquisition is the network exception. Recognize safe decoded base
 
 Validate all selected destinations before mutation; reject unsafe paths, reserved destinations, symlink escapes and different-content collisions. Reuse identical destination bytes; never modify sources or silently replace physical files. Repeated associations are no-ops. Stage independent bytes and publish without overwriting existing files. Use round-trip YAML editing, detect intervening QMD changes and replace atomically. Recover only newly created files whose identity can be verified; report incomplete recovery. Exclusive access and ordinary failure cleanup, not crash recovery or locking, are the contract. Preserve narrative bytes; unchanged documents remain byte-identical. New-entry acquisition stages the complete folder before rename. Preserve listing cache. No implicit deletion, render, commit or publication.
 
+### Configured sources
+
+Reuse named filesystem roots under `[sources]` in private local `studio.toml`, including `projects`, `camera` and `downloads`. The requested source determines the initial directory of the native file-selection dialog, not the actual source association.
+
+After selection, normalize the returned Windows path into the runtime filesystem representation, resolve the selected file and configured roots, and establish actual filesystem containment. Use path components rather than string-prefix matching. Prefer the most specific containing root; resolve equal-root aliases deterministically, preferring the requested source if it matches, otherwise lexical source-name order. Permit selection outside configured roots; acquire such files as independent local snapshots without automatic refresh. Do not persist absolute external paths.
+
+### Source association
+
+Extend local resource records with optional `source` (configured source name), `source-path` (portable source-relative path) and `refresh` (Boolean authorization). The existing `filename` identifies the colocated copy and may differ from the original basename.
+
+```yaml
+studio-resources:
+  - id: 1
+    type: project
+    filename: ornament.xs
+    source: projects
+    source-path: ornaments/2026/ornament.xs
+    refresh: true
+```
+
+Record verified source associations during acquisition. Expose source association and refresh controls through existing authoring and visual editing workflows. Validate edited associations before saving. Source association alone does not authorize refresh; only explicit Boolean true does. Missing refresh defaults to false. Existing records without source association remain valid. A source association identifies a location, not stable external file identity.
+
+### Resource lifecycle
+
+Independent resources have no source association. Live resources have an association and refresh enabled. Archived resources retain their association with refresh disabled. These are derived states, not additional metadata fields. Disabling refresh preserves the last captured local bytes; it does not perform a final copy. Re-enabling refresh authorizes replacement with current external contents on a subsequent executing render. Archival does not imply immutable storage, version history or evidence validation. Use Git and ordinary file management for historical preservation.
+
+### Resource refresh
+
+Refresh is format-independent, explicitly authorized, one-way maintenance of a colocated resource. Evaluate authorized refresh in shared template initialization before resource-specific presentation. Keep refresh independent of viewer visibility. Do not require a new CLI command or a mandatory preprocessing pipeline.
+
+For each authorized resource, resolve the named root and validate the relative source path and local destination. Reject absolute or traversing source paths, escapes through symbolic links, invalid local filenames, nonregular sources and source/destination identity. Preserve existing destination containment and collision protections. Compare contents rather than relying exclusively on timestamps. Stage copying and atomically replace only when contents differ; create missing local copies when the source is available. Preserve exact source bytes. Never write back to the original, modify authored metadata or delete a local copy because its source is unavailable.
+
+If refresh fails, preserve the previous local copy and issue a diagnostic without exposing private absolute paths in published output. If no local copy exists, omit unavailable resource-specific content and report the limitation. Continue processing unrelated resources. Builds without external roots or private configuration must remain renderable from committed local copies. A disabled refresh must not access the external source.
+
+Review Quarto execution caching, freeze behavior and asset inclusion so that an executing refresh precedes presentation and published downloads correspond to the same local bytes. Do not promise refresh when execution is skipped. Publication remains separately authorized; live resources must be reviewed before committing or publishing, including native embedded notes and source-relative path information.
+
 ## Notebook presentation
 
 ### Native template architecture
@@ -439,7 +476,7 @@ Maintain a shared native presentation template at `notebook/_template.qmd`. Grou
 
 Use ordinary QMD, Markdown, native HTML and small Python helpers. Keep presentation logic close to its visible document structure.
 
-The template contains an initialization cell followed by independent presentation cells. Initialization establishes the originating document, reads local metadata, resolves presentation settings and prepares shared values needed by subsequent sections.
+The template contains an initialization cell followed by independent presentation cells. Initialization establishes the originating document, reads local metadata, resolves presentation settings, performs authorized resource refresh and prepares shared values needed by subsequent sections.
 
 Presentation cells consume that shared context and emit their own output. Their physical order in the template determines document presentation order.
 
@@ -501,9 +538,17 @@ Present available associated project files through appropriate local links or do
 
 Native fabrication projects are saved configurations, not evidence that a process was executed successfully.
 
-Do not inspect, import, synchronize or modify native project files as a side effect of presentation.
+Explicitly associated supported native projects may be interpreted by independent read-only presentation cells. Project links and viewers consume the same colocated copy. Resource refresh is governed separately by the resource architecture. Do not import unrelated projects or persist extracted metadata during presentation.
 
 Verify actual asset inclusion and download behavior separately from resource association.
+
+### XS projects
+
+Provide an independent XS viewer Python cell in the shared Notebook template. Identify associated local resources classified as `project` with an `.xs` extension (case-insensitive). Consume only the colocated copy, never the external source directly. Use the existing `lowkey_xs` extraction interface and small presentation helpers; do not introduce another native parser or generalized viewer framework.
+
+For each available XS file, present its local filename, available equipment and project notes. Support independent opt-out of embedded notes. For each canvas, present its title, available material and processing mode, followed by a table with one row per resolved processing configuration. Include processing module, process and relevant saved settings; object count may provide context. Select parameter columns dynamically from the canvas configurations, using established labels, units and applicability. Preserve unknowns and distinguish missing from inapplicable values. Do not infer one technology per native layer or one material per project.
+
+Use existing presentation configuration, visibility and diagnostic conventions. Escape native text appropriately. Handle unavailable, malformed or unsupported files independently. Preserve existing project links. Defer explicit layer visualization, artwork previews, interactive tables and cross-project comparisons until justified. Saved fabrication configuration is not evidence of execution.
 
 ### Video resources
 
@@ -529,7 +574,7 @@ Develop additional sections and thematic views from demonstrated content needs r
 
 ### Presentation integrity
 
-Rendering consumes stored metadata and authorized resources without modifying authored QMD, resource files or acquisition configuration.
+Rendering consumes stored metadata and authorized resources without modifying authored QMD or acquisition configuration. Only explicitly refresh-enabled local resource copies may be created or replaced under the resource refresh contract.
 
 Preserve native Quarto headings, table of contents, listings, links and asset handling.
 
@@ -541,9 +586,11 @@ No mandatory shortcode, generated QMD body, general template engine or render-ti
 
 ## Native fabrication integration
 
-Keep explicit import, initialization, inspection, synchronization and validation independent. Optional Git-ignored `local-projects/` may be external; never scan private workspaces implicitly. Copy selected native bytes unchanged; exact hashes establish identical copies, embedded IDs and filenames are clues rather than stable identities. Report ambiguity, changes and collisions. `lowkey_xs` owns read-only extraction; `lowkey_studies` owns maintenance and optional presentation. Preserve active device/mode, artwork, visibility, exclusions, profile overrides, actual material/technology/operation relationships and unknowns; do not infer Cartesian combinations. Saved configuration is not execution evidence.
+Native fabrication projects are ordinary associated resources. Acquire selected files through existing resource workflows or maintain colocated files manually. Optional external source association and refresh follow the resource architecture. Never implicitly scan private workspaces. Preserve native bytes; exact content hashes establish identical copies, while embedded IDs and filenames are clues rather than stable identities.
 
-Support configurable working roots and conservative matching. Synchronization may maintain an explicitly software-owned `fabrication` namespace from zero or more colocated native files; preserve authored data, report failures without erasing valid metadata and make unchanged reruns no-ops. External references are independent and excluded from derived fabrication metadata. Distinguish project drift, metadata drift and evidence applicability; synchronization is not evidence review. Validation is read-only. Composite maintenance must not implicitly import. Introduce semantic fingerprints, reviewed baselines and additional adapters only when justified.
+The native file is authoritative for its saved fabrication configuration. Authored QMD describes inquiry, preparation, observations, results and interpretation. Do not maintain a software-owned fabrication YAML namespace, derived metadata synchronization state or intermediate fabrication records.
+
+`lowkey_xs` owns read-only extraction, inspection and comparison of supported XS files. Preserve active device and mode, artwork, visibility, exclusions, profile overrides, actual material, technology and operation relationships, parameter applicability and unknowns. Do not infer Cartesian combinations. `lowkey_studies` owns resource acquisition, refresh and presentation helpers; Quarto owns rendering. Presentation consumes local resource copies and generates derived content at render time. Preserve regression fixtures and distinguish saved configuration from execution evidence, material compatibility and successful fabrication.
 
 ## Research and education
 
@@ -563,6 +610,6 @@ Prefer typed functions and existing dependencies. Native extraction remains read
 
 Atomic per-document replacement is not a batch transaction or durability guarantee. Interactive authorization does not replace validation, collision checking or ordinary failure recovery.
 
-Keep source editing independent of rendering. Do not perform implicit import, synchronization, publication or evidence review.
+Keep authored source editing independent of rendering. Only explicitly authorized local resource refresh may modify resource copies during rendering. Do not perform implicit import, derived metadata synchronization, publication or evidence review.
 
 Preserve regression evidence independently of curated Notebook content. Testing and delivery practices are specified in PROMPTS; implementation progress and known coverage gaps belong in CHANGEPLAN.

@@ -22,6 +22,7 @@ from lowkey_studies.discovery import NOTEBOOK_ROOT
 from lowkey_studies.frontmatter import edit_frontmatter, read_frontmatter
 from lowkey_studies.local_image import local_image
 from lowkey_studies.resource_metadata import validate_url
+from lowkey_studies.source_association import read_association
 
 ENTRY = (
     "title",
@@ -36,7 +37,18 @@ ENTRY = (
     "image",
     "image-alt",
 )
-RESOURCE = ("title", "type", "id-name", "url", "url-parent", "note", "image-alt")
+RESOURCE = (
+    "title",
+    "type",
+    "id-name",
+    "url",
+    "url-parent",
+    "note",
+    "image-alt",
+    "source",
+    "source-path",
+    "refresh",
+)
 PROTECTED = ("id", "filename", "provider", "provider-id")
 COLLECTION = "studio-resources"
 MIME = {
@@ -47,8 +59,6 @@ MIME = {
     ".gif": "image/gif",
     ".bmp": "image/bmp",
 }
-
-
 VIDEO_MIME = {".mp4": "video/mp4", ".webm": "video/webm"}
 
 
@@ -123,6 +133,11 @@ def apply_fields(
     protected: tuple[str, ...],
 ) -> None:
     for key, value in changes.items():
+        if key == "refresh" and key in fields:
+            if type(value) is not bool:
+                raise ValueError("Refresh must be Boolean")
+            data[key] = value
+            continue
         if not isinstance(value, str):
             raise ValueError("Expected text field")
         if key == "additional":
@@ -172,9 +187,9 @@ def update_document(
                 for index, fields in mapping(value).items():
                     if not index.isdecimal() or int(index) >= len(items):
                         raise ValueError("Invalid resource index")
-                    apply_fields(
-                        items[int(index)], mapping(fields), RESOURCE, PROTECTED
-                    )
+                    record = items[int(index)]
+                    apply_fields(record, mapping(fields), RESOURCE, PROTECTED)
+                    read_association(record)
             else:
                 raise ValueError("Unknown edit section")
 
@@ -182,6 +197,12 @@ def update_document(
 
 
 def field(group: str, key: str, value: object) -> str:
+    if key == "refresh":
+        checked = " checked" if value is True else ""
+        return (
+            f'<label>refresh <input type="checkbox" data-group="{group}" '
+            f'data-key="refresh"{checked}></label>'
+        )
     if isinstance(value, list):
         value = "\n".join(str(v) for v in cast(list[object], value))
     text = "false" if value is False else "" if value is None else str(value)
@@ -252,9 +273,10 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
     )
     parts.append(
         """<script>
-const fields = [...document.querySelectorAll('textarea')];
-const baseline = new Map(fields.map(f => [f, f.value]));
-const dirty = () => fields.some(f => f.value !== baseline.get(f));
+const fields = [...document.querySelectorAll('textarea,input[data-key="refresh"]')];
+const fieldValue = f => f.type === 'checkbox' ? f.checked : f.value;
+const baseline = new Map(fields.map(f => [f, fieldValue(f)]));
+const dirty = () => fields.some(f => fieldValue(f) !== baseline.get(f));
 window.addEventListener('beforeunload', e => {
  if(dirty()){e.preventDefault();e.returnValue='';}
 });
@@ -291,13 +313,13 @@ const status = message => {
 };
 const save = async () => {
  const changes = {entry:{},resources:{}};
- for(const f of fields) if(f.value !== baseline.get(f)) {
+ for(const f of fields) if(fieldValue(f) !== baseline.get(f)) {
    const g=f.dataset.group;
    const target=g==='entry'?changes.entry:(changes.resources[g]??={});
-   target[f.dataset.key]=f.value;
+   target[f.dataset.key]=fieldValue(f);
  }
  for(const button of saveButtons) button.disabled=true;
- const submitted=new Map(fields.map(f=>[f,f.value]));
+ const submitted=new Map(fields.map(f=>[f,fieldValue(f)]));
  try {
   const response=await fetch('/save',{method:'POST',
   headers:{'Content-Type':'application/json',

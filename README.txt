@@ -1,4 +1,16 @@
-Target HEAD: de2a9c2c5688aa39c49b79777615f4052ac7c1bd
-Apply from repository root: git apply --check SA.2c.patch && git apply SA.2c.patch
-Copy tests/test_source_association_cli.py into tests/.
-This is a PATCH delivery, not the required whole-file replacement ZIP. CHANGEPLAN.md not included.
+SA.2d — whole-file replacements
+Based on GitHub HEAD be9d1620d43ac203df339f2039dc49a1fc8b9b73.
+
+From repository root, after extracting this ZIP into a temporary directory:
+  cp /path/to/extracted/src/lowkey_studies/cli_edit.py src/lowkey_studies/
+  cp /path/to/extracted/tests/test_source_association_editor.py tests/
+  cp /path/to/extracted/CHANGEPLAN.md .
+
+Review changes with git diff before committing. Run:
+  uv run --locked pytest tests/test_source_association_editor.py tests/test_cli_edit.py -v
+  uv run --locked pytest -m 'not slow'
+  uv run --locked pytest -m slow
+  uv run --locked pyright
+  uv run --locked ruff check .
+
+SA.2d adds source and source-path fields, a Boolean refresh checkbox, and metadata validation before saving. It does not execute refresh.

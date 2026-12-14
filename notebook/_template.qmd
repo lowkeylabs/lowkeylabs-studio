@@ -118,6 +118,16 @@ def project_files():
 project_files()
 ```
 
+<!-- XS viewer -->
+
+```{python}
+#| echo: false
+#| output: asis
+from lowkey_studies.xs_viewer import xs_viewer
+
+print(xs_viewer(metadata, host, settings))
+```
+
 <!-- Supporting images -->
 
 ```{python}

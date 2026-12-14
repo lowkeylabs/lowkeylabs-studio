@@ -12,7 +12,7 @@ Notebook feature development is reopened only for the authorized resource refres
 
 The visual editor provides individual entry and resource enrichment, local image previews, video previews, additional YAML editing, explicit saves and selection of an existing local resource as the page image. Supporting image presentation uses local files; external image URLs retain provenance. Native Quarto remains responsible for rendering.
 
-The owner reports all 936 tests across slow and non-slow runs, Pyright and Ruff passing after SA.2c. The visual editor has been exercised manually. These results do not establish full browser playback, publication review or current website integration acceptance.
+The owner reports all 947 tests across slow and non-slow runs, Pyright and Ruff passing after SA.2d. SA.3 acceptance tests are pending local verification. The visual editor has been exercised manually. These results do not establish full browser playback, publication review or current website integration acceptance.
 
 Retire the detailed N5.6.12 representative-image proposals. Visual selection supersedes interactive dot selection and its associated prompts, previews and tests. Do not implement parallel single-entry image selection merely for CLI symmetry. Batch resource-based image reassignment and alternate collection selection remain optional candidates, not scheduled work. Manual browser tab closure is sufficient; no heartbeat or automatic tab closure is planned.
 
@@ -25,7 +25,7 @@ Resume S2.0.5 after acceptance of the following focused Notebook slices.
 - [x] SA.2a — Resource metadata association, validation and preservation.
 - [x] SA.2b — Acquisition transaction source identification and association.
 - [x] SA.2c — CLI and image-first note creation integration. Owner reports 936 tests across slow and non-slow runs, Pyright and Ruff passing.
-- [ ] SA.2d — Visual editor source association and explicit refresh controls, with save validation and preservation tests.
+- [x] SA.2d — Visual editor source association and explicit refresh controls, with save validation and preservation tests. Owner reports 947 tests across slow and non-slow runs, Pyright and Ruff passing.
 - [ ] SA.3 — Source association integration acceptance: verify actual acquisition and editor workflows, changed dialog directories, existing records, validation and failure preservation using isolated roots.
 - [ ] RF.1 — Refresh eligibility and transaction: verify explicit Boolean authorization, disabled refresh without source access, missing configuration/source fallback, unchanged-byte no-ops, containment and symlink checks, collision handling, same-file rejection, atomic replacement and failure preservation.
 - [ ] RF.2 — Notebook and Quarto refresh integration: perform format-independent refresh before presentation; verify execution and caching behavior, local asset inclusion, source and authored-byte preservation, and clean checkout rendering without external sources.

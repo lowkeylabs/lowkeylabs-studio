@@ -75,16 +75,16 @@ def project_header(result: XSResult, *, show_notes: bool = True) -> str:
             f"<p>{html.escape(result.error or 'Local XS file unavailable')}</p>"
         )
         return "\n".join(parts)
-    equipment = _text(project.device.get("extName"))
-    if equipment is not None:
-        parts.append(f"<p><strong>Equipment:</strong> {html.escape(equipment)}</p>")
     if show_notes:
         note = _text(project.metadata.notes.get("note"))
         if note is not None:
             parts.append(
-                "<p><strong>Project notes:</strong></p>\n"
+                "<p><strong>Project notes:</strong></p>\\n"
                 f'<p style="white-space: pre-wrap">{html.escape(note)}</p>'
             )
+    equipment = _text(project.device.get("extName"))
+    if equipment is not None:
+        parts.append(f"<p><strong>Equipment:</strong> {html.escape(equipment)}</p>")
     return "\n".join(parts)
 
 
@@ -195,11 +195,7 @@ def configuration_table(canvas: Canvas, *, diagnostic: bool = False) -> str:
 
 
 def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> str:
-    """An independently framed canvas with a preview slot and compact process table.
-
-    The current extracted Canvas has no image bytes or image path. A labeled
-    placeholder avoids misrepresenting the project-level cover as canvas art.
-    """
+    """Render canvas identity and processing settings without imagery."""
     title = _text(canvas.raw.get("title")) or f"Canvas {number}"
     material = _material(canvas)
     subtitle = (
@@ -212,11 +208,8 @@ def canvas_summary(canvas: Canvas, number: int, *, diagnostic: bool = False) -> 
             '<section class="studio-xs-canvas">',
             f"<h4>{html.escape(title)}</h4>",
             f'<p class="studio-xs-material">{subtitle}</p>',
-            '<div class="studio-xs-layout">',
-            '<div class="studio-xs-preview" role="note" '
-            'aria-label="Canvas preview unavailable">Canvas preview unavailable</div>',
             '<div class="studio-xs-processes">',
             configuration_table(canvas, diagnostic=diagnostic),
-            "</div></div></section>",
+            "</div></section>",
         )
     )

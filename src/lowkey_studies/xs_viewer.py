@@ -21,20 +21,11 @@ _XS_STYLE = """<style>
   padding: 1rem; margin: 1.5rem 0; }
 .studio-xs-canvas h4 { margin: 0 0 .35rem; }
 .studio-xs-material { margin: 0 0 1rem; color: var(--studio-muted, inherit); }
-.studio-xs-layout { display: grid; grid-template-columns: minmax(120px, 1fr)
-  minmax(0, 3fr); gap: 1rem; align-items: start; }
-.studio-xs-preview { min-height: 140px; display: flex; align-items: center;
-  justify-content: center; text-align: center; padding: 1rem;
-  border: 1px dashed var(--studio-border, #ccc); border-radius: .35rem;
-  background: var(--studio-surface, transparent);
-  color: var(--studio-muted, inherit); font-size: .85rem; }
 .studio-xs-processes { min-width: 0; }
 .studio-xs-table-wrap { overflow-x: auto; }
 .studio-xs-table { width: 100%; font-size: .85rem; }
 .studio-xs-table th, .studio-xs-table td { padding: .4rem .5rem; }
 .studio-xs-inactive { opacity: .65; }
-@media (max-width: 767px) { .studio-xs-layout { grid-template-columns: 1fr; }
-  .studio-xs-preview { min-height: 100px; } }
 </style>"""
 
 
@@ -56,7 +47,9 @@ def xs_viewer(
     if not section_visible(mode, enabled, True, available):
         return ""
     parts = [
-        section_heading("XS viewer", mode, enabled, True, available, width),
+        section_heading(
+            "Xtool XS Project Files", mode, enabled, True, available, width
+        ),
         _XS_STYLE,
     ]
     for result in results:

@@ -13,7 +13,7 @@ def test_empty_viewer(tmp_path: Path) -> None:
     assert xs_viewer({}, host, {}) == ""
     assert xs_viewer({}, host, {"mode": "all"}) == ""
     diagnostic = xs_viewer({}, host, {"mode": "diagnostic"})
-    assert "## XS viewer" in diagnostic
+    assert "## Xtool XS Project Files" in diagnostic
     assert "available: 0" in diagnostic
 
 
@@ -48,8 +48,9 @@ def test_multiple_projects_and_failure(tmp_path: Path) -> None:
     assert "missing.xs" not in output
     assert output.count("<table ") >= 2
     assert output.count('class="studio-xs-canvas"') >= 2
-    assert "Canvas preview unavailable" in output
+    assert "Canvas preview unavailable" not in output
     assert output.count("<style>") == 1
+    assert "## Xtool XS Project Files" in output
     diagnostic = xs_viewer(metadata, host, {"mode": "diagnostic"})
     assert "available: 2" in diagnostic
     assert "broken.xs" in diagnostic

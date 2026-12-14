@@ -116,6 +116,6 @@ def test_canvas_summary_is_separate_and_has_no_false_preview() -> None:
         markup = canvas_summary(item, number)
         assert f"<h4>{title}</h4>" in markup
         assert 'class="studio-xs-canvas"' in markup
-        assert "Canvas preview unavailable" in markup
+        assert "Canvas preview unavailable" not in markup
         assert "<img" not in markup
         assert markup.count("<table ") == 1

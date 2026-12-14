@@ -46,6 +46,7 @@ def extract_project(path: Path) -> Project:
                 data = record(mode.get("data") or {})
                 material, diagnostics = resolve_material(materials, cid, data)
                 configs, excluded, issues = resolve(mode, profiles, artwork)
+                inactive, _, _ = resolve(mode, profiles, artwork, inactive=True)
                 canvases.append(
                     Canvas(
                         cid,
@@ -57,6 +58,7 @@ def extract_project(path: Path) -> Project:
                         configs,
                         excluded,
                         diagnostics + issues,
+                        inactive,
                     )
                 )
             return Project(

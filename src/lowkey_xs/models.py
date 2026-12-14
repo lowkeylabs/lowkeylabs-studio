@@ -32,6 +32,7 @@ class Configuration:
     values: Record
     applicable: Record
     display_ids: tuple[str, ...]
+    state: str = "enabled"
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,7 @@ class Canvas:
     configurations: tuple[Configuration, ...]
     excluded_ids: tuple[str, ...]
     diagnostics: tuple[str, ...]
+    inactive_configurations: tuple[Configuration, ...] = ()
 
 
 @dataclass(frozen=True)

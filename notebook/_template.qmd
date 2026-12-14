@@ -3,6 +3,9 @@
 #| output: false
 from pathlib import Path
 from lowkey_studies.frontmatter import read_frontmatter
+from lowkey_studies.resource_refresh_integration import (
+    refresh_diagnostics, refresh_notebook_resources,
+)
 from lowkey_studies.presentation import (
     category_names, gallery, image_card, locator, positive_int,
     resource_link, resource_title, resources_for, section_heading,
@@ -12,6 +15,11 @@ from lowkey_studies.presentation import (
 
 host = Path.cwd() / "index.qmd"
 metadata = read_frontmatter(host)
+# Execute before any presentation code reads colocated resource bytes.
+refresh_outcomes = refresh_notebook_resources(host, metadata)
+for diagnostic in refresh_diagnostics(refresh_outcomes):
+    import warnings
+    warnings.warn(diagnostic, stacklevel=1)
 settings = settings_for(host, metadata)
 mode = settings.get("mode", "normal")
 section_visible(mode, True, True, 0)  # Validate mode even for empty entries.
@@ -218,7 +226,7 @@ def video_resources():
 
     print(section_heading(
         "Video resources", mode, enabled, True,
-        len(videos), width
+        len(videos), width,
     ))
 
     for title, markup, note in videos:

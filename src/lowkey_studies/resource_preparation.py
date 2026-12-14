@@ -14,6 +14,9 @@ PROTECTED_PROPERTIES = frozenset(
         "url",
         "provider",
         "provider-id",
+        "source",
+        "source-path",
+        "refresh",
     }
 )
 

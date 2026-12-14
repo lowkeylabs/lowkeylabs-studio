@@ -7,7 +7,13 @@ from pathlib import Path, PureWindowsPath
 from typing import cast
 
 from lowkey_studies.presentation import resources_for
-from lowkey_xs import Canvas, Project, extract_project
+from lowkey_studies.reporting.text import OPERATIONS, TECHNOLOGIES
+from lowkey_xs import Canvas, Configuration, Project, extract_project
+from lowkey_xs.parameters import (
+    DEFINITIONS,
+    parameter_applicability,
+    parameter_definition,
+)
 
 
 @dataclass(frozen=True)
@@ -103,4 +109,73 @@ def canvas_header(canvas: Canvas, number: int) -> str:
     if material is not None:
         parts.append(f"<p><strong>Material:</strong> {html.escape(material)}</p>")
     parts.append(f"<p><strong>Mode:</strong> {html.escape(canvas.mode)}</p>")
+    return "\n".join(parts)
+
+
+def _parameter_heading(key: str) -> str:
+    definition = parameter_definition(key)
+    if definition is None:
+        return key
+    if key in {"bitmapMode", "bitmapEngraveMode", "compensationStrength"}:
+        return definition.label
+    return f"{definition.label} ({definition.unit or 'unit unverified'})"
+
+
+def _parameter_cell(config: Configuration, key: str) -> str:
+    state = parameter_applicability(
+        key, config.values, config.technology, config.operation
+    )
+    if state == "inapplicable":
+        return "—"
+    if key not in config.values:
+        return "Missing"
+    value = config.values[key]
+    if value is None:
+        return "Unknown"
+    text = ("Yes" if value else "No") if isinstance(value, bool) else str(value)
+    return text + (" (?)" if state == "undetermined" else "")
+
+
+def configuration_table(canvas: Canvas) -> str:
+    """Render one row per resolved configuration, retaining uncertain settings."""
+    configs = canvas.configurations
+    if not configs:
+        return "<p>No resolved processing configurations.</p>"
+    keys = {key for config in configs for key in config.applicable}
+    columns = sorted(keys, key=lambda key: (key not in DEFINITIONS, key))
+    headings = ["Module", "Operation", "Objects", *map(_parameter_heading, columns)]
+    parts = [
+        '<div style="overflow-x: auto">',
+        "<table>",
+        "<thead><tr>"
+        + "".join(
+            f'<th scope="col">{html.escape(heading)}</th>' for heading in headings
+        )
+        + "</tr></thead>",
+        "<tbody>",
+    ]
+    for config in configs:
+        technology = config.technology
+        module = TECHNOLOGIES.get(technology, technology) if technology else "Unknown"
+        if config.nominal_power_w is not None:
+            module += f" · {config.nominal_power_w} W"
+        cells = [
+            module,
+            OPERATIONS.get(config.operation, config.operation),
+            str(len(config.display_ids)),
+            *(_parameter_cell(config, key) for key in columns),
+        ]
+        parts.append(
+            "<tr>"
+            + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells)
+            + "</tr>"
+        )
+    parts.extend(
+        (
+            "</tbody></table></div>",
+            "<p>— = inapplicable; Missing = absent; Unknown = null; "
+            "(?) = applicability undetermined. Saved fabrication configuration, "
+            "not evidence of execution.</p>",
+        )
+    )
     return "\n".join(parts)

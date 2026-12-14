@@ -226,100 +226,46 @@ Sticker
 <p>
 <strong>Mode:</strong> FREE_COMBINATION
 </p>
+<p>
+<strong>Diode · 20 W — Cut</strong>
+</p>
 <div style="overflow-x: auto">
 <table>
 <thead>
 <tr>
 <th scope="col">
-Module
-</th>
-<th scope="col">
-Operation
+State
 </th>
 <th scope="col">
 Objects
 </th>
 <th scope="col">
-Air assist (unit unverified)
-</th>
-<th scope="col">
 Power (%)
-</th>
-<th scope="col">
-Passes (count)
 </th>
 <th scope="col">
 Speed (mm/s)
 </th>
 <th scope="col">
-breakPointCount
+Passes (count)
 </th>
 <th scope="col">
-breakPointDistance
-</th>
-<th scope="col">
-breakPointGenMode
-</th>
-<th scope="col">
-breakPointMode
-</th>
-<th scope="col">
-breakPointPower
-</th>
-<th scope="col">
-breakPointSize
-</th>
-<th scope="col">
-cuttingDrop
-</th>
-<th scope="col">
-cuttingDropValue
-</th>
-<th scope="col">
-descentIntervalDescent
-</th>
-<th scope="col">
-descentPerStep
-</th>
-<th scope="col">
-enableBreakPoint
-</th>
-<th scope="col">
-enableKerf
-</th>
-<th scope="col">
-enableOverCut
-</th>
-<th scope="col">
-firstCuttingDropValue
-</th>
-<th scope="col">
-laser
-</th>
-<th scope="col">
-overCutDistance
-</th>
-<th scope="col">
-powerCutoffType
-</th>
-<th scope="col">
-powerCutoffValue
-</th>
-<th scope="col">
-processHead
-</th>
-<th scope="col">
-sinkingMethod
+Air assist (unit unverified)
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Diode · 20 W
+Enabled
 </td>
 <td>
-Vector cutting
+1
+</td>
+<td>
+70
+</td>
+<td>
+10
 </td>
 <td>
 1
@@ -327,74 +273,62 @@ Vector cutting
 <td>
 10 (?)
 </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+<strong>Printer — Inkjet printing</strong>
+</p>
+<div style="overflow-x: auto">
+<table>
+<thead>
+<tr>
+<th scope="col">
+State
+</th>
+<th scope="col">
+Objects
+</th>
+<th scope="col">
+Color density (%)
+</th>
+<th scope="col">
+Brightness (%)
+</th>
+<th scope="col">
+Resolution (dots/inch)
+</th>
+<th scope="col">
+Passes (count)
+</th>
+<th scope="col">
+Bitmap mode
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>
-70
+Ignored
 </td>
 <td>
-1
-</td>
-<td>
-10
-</td>
-<td>
-2 (?)
+5
 </td>
 <td>
 100 (?)
 </td>
 <td>
-auto (?)
+100 (?)
 </td>
 <td>
-count (?)
-</td>
-<td>
-0 (?)
-</td>
-<td>
-0.5 (?)
-</td>
-<td>
-No (?)
+1200 (?)
 </td>
 <td>
 1 (?)
 </td>
 <td>
-1 (?)
-</td>
-<td>
-1 (?)
-</td>
-<td>
-No (?)
-</td>
-<td>
-No (?)
-</td>
-<td>
-No (?)
-</td>
-<td>
-1 (?)
-</td>
-<td>
-laser_blue_20W (?)
-</td>
-<td>
-0.5 (?)
-</td>
-<td>
-FOLLOW_ACTUALLY_POWER (?)
-</td>
-<td>
-15 (?)
-</td>
-<td>
-LASER (?)
-</td>
-<td>
-one (?)
+grayscale (?)
 </td>
 </tr>
 </tbody>
@@ -412,231 +346,133 @@ Coaster
 <p>
 <strong>Mode:</strong> FREE_COMBINATION
 </p>
+<p>
+<strong>Diode · 10 W — Score</strong>
+</p>
 <div style="overflow-x: auto">
 <table>
 <thead>
 <tr>
 <th scope="col">
-Module
-</th>
-<th scope="col">
-Operation
+State
 </th>
 <th scope="col">
 Objects
 </th>
 <th scope="col">
-Air assist (unit unverified)
-</th>
-<th scope="col">
-Density (lines/cm)
-</th>
-<th scope="col">
 Power (%)
-</th>
-<th scope="col">
-Passes (count)
 </th>
 <th scope="col">
 Speed (mm/s)
 </th>
 <th scope="col">
-angleType
+Passes (count)
 </th>
 <th scope="col">
-bitmapScanMode
-</th>
-<th scope="col">
-crossAngle
-</th>
-<th scope="col">
-dpiX
-</th>
-<th scope="col">
-dpiY
-</th>
-<th scope="col">
-enableKerf
-</th>
-<th scope="col">
-fill_type
-</th>
-<th scope="col">
-laser
-</th>
-<th scope="col">
-needGapNumDensity
-</th>
-<th scope="col">
-offset_fill_direction
-</th>
-<th scope="col">
-outlineTrace
-</th>
-<th scope="col">
-powerCutoffType
-</th>
-<th scope="col">
-powerCutoffValue
-</th>
-<th scope="col">
-processHead
-</th>
-<th scope="col">
-ramp
-</th>
-<th scope="col">
-scanAngle
+Air assist (unit unverified)
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
-Diode · 10 W
-</td>
-<td>
-Vector engraving
+Enabled
 </td>
 <td>
 1
-</td>
-<td>
-15 (?)
-</td>
-<td>
-Missing
 </td>
 <td>
 16
 </td>
 <td>
-1
-</td>
-<td>
 70
 </td>
 <td>
-Missing
+1
 </td>
 <td>
-Missing
-</td>
-<td>
-Missing
-</td>
-<td>
-Missing
-</td>
-<td>
-Missing
-</td>
-<td>
-No (?)
-</td>
-<td>
-Missing
-</td>
-<td>
-laser_blue_10W (?)
-</td>
-<td>
-Missing
-</td>
-<td>
-Missing
-</td>
-<td>
-Missing
-</td>
-<td>
-FOLLOW_ACTUALLY_POWER (?)
-</td>
-<td>
-3 (?)
-</td>
-<td>
-LASER (?)
-</td>
-<td>
-Missing
-</td>
-<td>
-Missing
+15 (?)
 </td>
 </tr>
+</tbody>
+</table>
+</div>
+<p>
+<strong>Diode · 10 W — Engrave</strong>
+</p>
+<div style="overflow-x: auto">
+<table>
+<thead>
+<tr>
+<th scope="col">
+State
+</th>
+<th scope="col">
+Objects
+</th>
+<th scope="col">
+Power (%)
+</th>
+<th scope="col">
+Speed (mm/s)
+</th>
+<th scope="col">
+Passes (count)
+</th>
+<th scope="col">
+Density (lines/cm)
+</th>
+<th scope="col">
+Horizontal resolution (dpi)
+</th>
+<th scope="col">
+Vertical resolution (dpi)
+</th>
+<th scope="col">
+Scan mode
+</th>
+<th scope="col">
+Scan angle (unit unverified)
+</th>
+<th scope="col">
+Air assist (unit unverified)
+</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>
-Diode · 10 W
-</td>
-<td>
-Filled vector engraving
+Enabled
 </td>
 <td>
 5
 </td>
 <td>
-15 (?)
-</td>
-<td>
-160
-</td>
-<td>
 14
-</td>
-<td>
-1
 </td>
 <td>
 200
 </td>
 <td>
-2 (?)
+1
+</td>
+<td>
+160
+</td>
+<td>
+254 (?)
+</td>
+<td>
+254 (?)
 </td>
 <td>
 zMode (?)
 </td>
 <td>
-No (?)
-</td>
-<td>
-254 (?)
-</td>
-<td>
-254 (?)
-</td>
-<td>
-Missing
-</td>
-<td>
-regular (?)
-</td>
-<td>
-laser_blue_10W (?)
-</td>
-<td>
-Yes (?)
-</td>
-<td>
-IN_TO_OUT (?)
-</td>
-<td>
-No (?)
-</td>
-<td>
-FOLLOW_ACTUALLY_POWER (?)
-</td>
-<td>
-3 (?)
-</td>
-<td>
-LASER (?)
-</td>
-<td>
-No (?)
-</td>
-<td>
 0 (?)
+</td>
+<td>
+15 (?)
 </td>
 </tr>
 </tbody>

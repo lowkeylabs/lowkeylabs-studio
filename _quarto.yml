@@ -5,6 +5,8 @@ project:
   resources:
     - CNAME
     - "notebook/**/roadmap.yml"
+    - "notebook/**/*.xs"
+    - "notebook/**/*.XS"
   render:
     - "*.qmd"
     - "notebook/**/index.qmd"

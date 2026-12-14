@@ -38,11 +38,11 @@ format-check:
 	uv run ruff format --check src tests
 
 typecheck:
-	uv run --locked pyright
+	uv run pyright
 
 verify: test lint format-check typecheck
 
-check: test lint format typecheck coverage
+check: test lint reformat typecheck coverage
 
 import-projects:
 	uv run --locked lks import-projects $(if $(SOURCE),--source "$(SOURCE)")

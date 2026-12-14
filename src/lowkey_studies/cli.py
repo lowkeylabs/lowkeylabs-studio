@@ -139,11 +139,24 @@ def cli(
     """List Notebook entries or run explicit maintenance commands."""
     if edit_entry:
         if (
-            open_entries or audit or normalize or repair or interactive
-            or repair_value or categories is not None or move is not None
-            or rename is not None or merge is not None or remove or apply
-            or new_name is not None or source is not None or collection is not None
-            or overwrite or url is not None or properties
+            open_entries
+            or audit
+            or normalize
+            or repair
+            or interactive
+            or repair_value
+            or categories is not None
+            or move is not None
+            or rename is not None
+            or merge is not None
+            or remove
+            or apply
+            or new_name is not None
+            or source is not None
+            or collection is not None
+            or overwrite
+            or url is not None
+            or properties
             or ctx.invoked_subcommand is not None
         ):
             raise click.UsageError("--edit cannot be combined with other actions.")

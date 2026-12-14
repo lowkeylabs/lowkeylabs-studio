@@ -24,14 +24,29 @@ from lowkey_studies.local_image import local_image
 from lowkey_studies.resource_metadata import validate_url
 
 ENTRY = (
-    "title", "subtitle", "description", "abstract-title", "abstract", "author",
-    "date", "date-modified", "categories", "image", "image-alt",
+    "title",
+    "subtitle",
+    "description",
+    "abstract-title",
+    "abstract",
+    "author",
+    "date",
+    "date-modified",
+    "categories",
+    "image",
+    "image-alt",
 )
 RESOURCE = ("title", "type", "id-name", "url", "url-parent", "note", "image-alt")
 PROTECTED = ("id", "filename", "provider", "provider-id")
 COLLECTION = "studio-resources"
-MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-        ".webp": "image/webp", ".gif": "image/gif", ".bmp": "image/bmp"}
+MIME = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".bmp": "image/bmp",
+}
 
 
 VIDEO_MIME = {".mp4": "video/mp4", ".webm": "video/webm"}
@@ -101,8 +116,12 @@ def extra(data: dict[str, object], reserved: tuple[str, ...]) -> str:
     return dump(values) if values else ""
 
 
-def apply_fields(data: dict[str, object], changes: dict[str, object],
-                 fields: tuple[str, ...], protected: tuple[str, ...]) -> None:
+def apply_fields(
+    data: dict[str, object],
+    changes: dict[str, object],
+    fields: tuple[str, ...],
+    protected: tuple[str, ...],
+) -> None:
     for key, value in changes.items():
         if not isinstance(value, str):
             raise ValueError("Expected text field")
@@ -158,6 +177,7 @@ def update_document(
                     )
             else:
                 raise ValueError("Unknown edit section")
+
     return edit_frontmatter(source, edit)
 
 
@@ -166,26 +186,30 @@ def field(group: str, key: str, value: object) -> str:
         value = "\n".join(str(v) for v in cast(list[object], value))
     text = "false" if value is False else "" if value is None else str(value)
     rows = 5 if key in {"additional", "abstract", "note", "description"} else 1
-    return (f'<label>{html.escape(key)}<textarea data-group="{group}" '
-            f'data-key="{key}" rows="{rows}">{html.escape(text)}</textarea></label>')
+    return (
+        f'<label>{html.escape(key)}<textarea data-group="{group}" '
+        f'data-key="{key}" rows="{rows}">{html.escape(text)}</textarea></label>'
+    )
 
 
 def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
-    parts = ["<!doctype html><meta charset=utf-8><title>Studio editor</title>",
-             "<style>body{font:16px system-ui;max-width:1200px;"
-             "margin:auto;padding:24px}"
-             "label{display:block;margin:8px 0}textarea{display:block;width:100%;"
-             "box-sizing:border-box;font:inherit}"
-             "article{display:grid;grid-template-columns:"
-             "minmax(160px,30%) 1fr;gap:24px;border-top:1px solid #aaa;padding:20px 0}"
-             "video,.video-preview{width:100%;max-width:320px;"
-             "aspect-ratio:16/9;border:0}"
-             "img{max-width:100%;max-height:440px;object-fit:contain}"
-             "header{position:sticky;"
-             "top:0;background:white;padding:12px}button{padding:10px}</style>",
-             '<header><button id="save" class="save">Save changes</button> '
-             '<span id="status" class="status" role="status"></span></header>',
-             f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>"]
+    parts = [
+        "<!doctype html><meta charset=utf-8><title>Studio editor</title>",
+        "<style>body{font:16px system-ui;max-width:1200px;"
+        "margin:auto;padding:24px}"
+        "label{display:block;margin:8px 0}textarea{display:block;width:100%;"
+        "box-sizing:border-box;font:inherit}"
+        "article{display:grid;grid-template-columns:"
+        "minmax(160px,30%) 1fr;gap:24px;border-top:1px solid #aaa;padding:20px 0}"
+        "video,.video-preview{width:100%;max-width:320px;"
+        "aspect-ratio:16/9;border:0}"
+        "img{max-width:100%;max-height:440px;object-fit:contain}"
+        "header{position:sticky;"
+        "top:0;background:white;padding:12px}button{padding:10px}</style>",
+        '<header><button id="save" class="save">Save changes</button> '
+        '<span id="status" class="status" role="status"></span></header>',
+        f"<h1>{html.escape(str(path.parent.name))}</h1><h2>Entry metadata</h2>",
+    ]
     parts.extend(field("entry", k, metadata.get(k)) for k in ENTRY)
     parts.append(field("entry", "additional", extra(metadata, (*ENTRY, COLLECTION))))
     parts.append("<h2>Studio resources</h2>")
@@ -208,7 +232,7 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
                 parts.append(
                     f'<p><button type="button" class="page-image" '
                     f'data-index="{i}" data-filename="{escaped}">'
-                    'Use as page image</button></p>'
+                    "Use as page image</button></p>"
                 )
         elif resource.get("type") == "video":
             parts.append(video_preview(resource, i))
@@ -226,7 +250,8 @@ def page(path: Path, metadata: dict[str, object], token: str) -> bytes:
         '<footer><button id="save-bottom" class="save">Save changes</button> '
         '<span class="status" role="status"></span></footer>'
     )
-    parts.append('''<script>
+    parts.append(
+        """<script>
 const fields = [...document.querySelectorAll('textarea')];
 const baseline = new Map(fields.map(f => [f, f.value]));
 const dirty = () => fields.some(f => f.value !== baseline.get(f));
@@ -284,7 +309,8 @@ const save = async () => {
  finally{for(const button of saveButtons) button.disabled=false;}
 };
 for(const button of saveButtons) button.onclick = save;
-</script>'''.replace("TOKEN", json.dumps(token)))
+</script>""".replace("TOKEN", json.dumps(token))
+    )
     return "\n".join(parts).encode()
 
 
@@ -300,12 +326,14 @@ def serve(path: Path) -> None:
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy",
-                             "default-src 'none'; img-src 'self'; "
-                             "style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
-                             "connect-src 'self'; media-src 'self'; "
-                             "frame-src https://www.youtube-nocookie.com; "
-                             "frame-ancestors 'none'")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'none'; img-src 'self'; "
+                "style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+                "connect-src 'self'; media-src 'self'; "
+                "frame-src https://www.youtube-nocookie.com; "
+                "frame-ancestors 'none'",
+            )
             self.end_headers()
             self.wfile.write(body)
 
@@ -331,15 +359,18 @@ def serve(path: Path) -> None:
                     raise ValueError("Missing image")
                 types = MIME if prefix == "/image" else VIDEO_MIME
                 self.reply(200, asset.read_bytes(), types[asset.suffix.lower()])
-            except (ValueError, IndexError, KeyError, OSError):
+            except ValueError, IndexError, KeyError, OSError:
                 self.reply(404, b"Image unavailable")
 
         def do_POST(self) -> None:
             nonlocal snapshot, metadata
-            if (not self.valid_host() or self.path != "/save"
+            if (
+                not self.valid_host()
+                or self.path != "/save"
                 or self.headers.get("Origin")
                 != f"http://127.0.0.1:{server.server_port}"
-                or self.headers.get("X-Editor-Token") != token):
+                or self.headers.get("X-Editor-Token") != token
+            ):
                 self.reply(403, b"Invalid session")
                 return
             try:
@@ -379,11 +410,16 @@ def serve(path: Path) -> None:
             pass
 
 
-def run_edit(repository_root: Path, ids: str | None, entry: Path | None,
-             expressions: tuple[str, ...]) -> None:
+def run_edit(
+    repository_root: Path,
+    ids: str | None,
+    entry: Path | None,
+    expressions: tuple[str, ...],
+) -> None:
     try:
-        selected = resolve_selection(repository_root, ids=ids, entry=entry,
-                                     expressions=expressions)
+        selected = resolve_selection(
+            repository_root, ids=ids, entry=entry, expressions=expressions
+        )
         if len(selected) != 1:
             raise ValueError("--edit requires exactly one entry")
         path = repository_root / NOTEBOOK_ROOT / selected[0].path / "index.qmd"

@@ -92,8 +92,8 @@ def validate_image(
         raise ValueError(f"Invalid image signature: {filename}")
 
 
-def download_image(url: str, destination: Path) -> None:
-    """Download original image bytes into a temporary destination."""
+def download_image(url: str, destination: Path) -> Path:
+    """Download original bytes, returning the path with the actual format suffix."""
     validate_url(url)
 
     request = Request(
@@ -122,11 +122,20 @@ def download_image(url: str, destination: Path) -> None:
 
         data: bytes = response.read(MAX_IMAGE_BYTES + 1)
 
-    validate_image(
-        data,
-        destination.name,
-        content_type,
-    )
+    suffix = destination.suffix.lower()
+    if suffix not in IMAGE_MIME_TYPES:
+        raise ValueError(f"Unsupported image extension: {suffix}")
+    if IMAGE_MIME_TYPES[suffix] != content_type:
+        actual_suffix = next(
+            (ext for ext, mime in IMAGE_MIME_TYPES.items() if mime == content_type),
+            None,
+        )
+        if actual_suffix is None:
+            raise ValueError(f"Unexpected image content type: {content_type}")
+        destination = destination.with_suffix(actual_suffix)
+
+    validate_image(data, destination.name, content_type)
 
     with destination.open("xb") as stream:
         stream.write(data)
+    return destination

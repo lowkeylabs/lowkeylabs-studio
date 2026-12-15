@@ -1,0 +1,20 @@
+---
+title: "Fiber-MOPA material kit"
+categories:
+  - "Example"
+  - "Gift basket"
+author: "lowkeylabs"
+date: "2026-12-15"
+image: false
+studio-resources:
+  - id: 1
+    url: https://www.xtool.com/cdn/shop/files/mopa-laser-material-kit-01.png
+    type: image
+    url-parent: 
+      https://www.xtool.com/collections/material-package/products/material-xtool-selected-fiber-mopa-laser-material-kit
+    title: Contents of kit
+    filename: mopa-laser-material-kit-01.jpg
+---
+
+{{< include ../_template.qmd >}}
+

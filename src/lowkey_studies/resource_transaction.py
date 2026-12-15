@@ -238,7 +238,16 @@ def acquire_external_resource(
     with TemporaryDirectory(prefix="lks-image-") as directory:
         downloaded = Path(directory) / locator.image_filename
 
-        download_image(url, downloaded)
+        downloaded = download_image(url, downloaded)
+        candidate["filename"] = downloaded.name
+        proposed = associate_external_resource(
+            original,
+            candidate,
+            config,
+            collection=collection,
+        )
+        if proposed == original:
+            return ResourceTransactionResult((), (), False)
 
         plan = plan_acquisition(entry, (downloaded,))
 

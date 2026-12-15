@@ -12,7 +12,42 @@
 artifacts, and just about anything else that I encounter on this journey.
 </description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 13 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Fiber-MOPA material kit</title>
+  <dc:creator>lowkeylabs </dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/notes/fiber-mopa-material-kit/</link>
+  <description><![CDATA[ 
+
+
+
+
+<!-- Material transformation -->
+<!-- References -->
+<!-- Project files -->
+<!-- XS viewer -->
+<!-- Supporting images -->
+<section id="supporting-images" class="level2">
+<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
+<div class="studio-resource-grid" style="--studio-columns:3">
+<div class="studio-resource-card">
+<div class="studio-resource-title">
+<a href="https://www.xtool.com/collections/material-package/products/material-xtool-selected-fiber-mopa-laser-material-kit">Contents of kit</a>
+</div>
+<p><a href="mopa-laser-material-kit-01.jpg" class="lightbox" data-gallery="studio-resources"><img src="https://studio.lowkeylabs.com/notebook/notes/fiber-mopa-material-kit/mopa-laser-material-kit-01.jpg" class="img-fluid" alt="Contents of kit" width="600"></a></p>
+</div>
+</div>
+<!-- Video resources -->
+
+
+</section>
+
+ ]]></description>
+  <category>Example</category>
+  <category>Gift basket</category>
+  <guid>https://studio.lowkeylabs.com/notebook/notes/fiber-mopa-material-kit/</guid>
+  <pubDate>Tue, 15 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Real Estate Gift Baskets</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -2540,66 +2575,6 @@ calavera
   <guid>https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/</guid>
   <pubDate>Thu, 05 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://studio.lowkeylabs.com/notebook/equipment/airbrush-station/equipment-airbrush-station.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-  <title>Ornament and box</title>
-  <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/</link>
-  <description><![CDATA[ 
-
-
-
-
-<!-- Material transformation -->
-<!-- References -->
-<!-- Project files -->
-<!-- XS viewer -->
-<!-- Supporting images -->
-<section id="supporting-images" class="level2">
-<h2 class="anchored" data-anchor-id="supporting-images">Supporting images</h2>
-<div class="studio-resource-grid" style="--studio-columns:3">
-<div class="studio-resource-card">
-<div class="studio-resource-title">
-20261105_090025
-</div>
-<p><a href="20261105_090025.jpg" class="lightbox" data-gallery="studio-resources"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090025.jpg" class="img-fluid" alt="20261105_090025" width="600"></a></p>
-</div>
-<div class="studio-resource-card">
-<div class="studio-resource-title">
-20261105_085940
-</div>
-<p><a href="20261105_085940.jpg" class="lightbox" data-gallery="studio-resources"><img src="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_085940.jpg" class="img-fluid" alt="20261105_085940" width="600"></a></p>
-</div>
-</div>
-<!-- Video resources -->
-</section>
-<section id="video-resources" class="level2">
-<h2 class="anchored" data-anchor-id="video-resources">Video resources</h2>
-<section id="section" class="level3">
-<h3 class="anchored" data-anchor-id="section">20261105_090503</h3>
-<video controls="" preload="metadata" width="600" style="max-width:100%" src="20261105_090503.mp4">
-</video>
-<p><a href="20261105_090503.mp4">20261105_090503</a></p>
-</section>
-<section id="section-1" class="level3">
-<h3 class="anchored" data-anchor-id="section-1">20261103_192109</h3>
-<video controls="" preload="metadata" width="600" style="max-width:100%" src="20261103_192109.mp4">
-</video>
-<p><a href="20261103_192109.mp4">20261103_192109</a></p>
-
-
-</section>
-</section>
-
- ]]></description>
-  <category>Creation</category>
-  <category>Engraving</category>
-  <category>Laser: Diode</category>
-  <category>Mat: K5 Crystal</category>
-  <category>Ornament</category>
-  <guid>https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/</guid>
-  <pubDate>Thu, 05 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/ornament-and-box/20261105_090425.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 </channel>
 </rss>

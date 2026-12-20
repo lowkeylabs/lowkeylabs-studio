@@ -1,0 +1,48 @@
+---
+title: "Surf City Coaster"
+categories:
+  - "Coaster"
+  - "Engraving"
+  - "Laser: CO2"
+  - "Mat: Cork"
+author: "lowkeylabs"
+date: "2026-12-19"
+image: "Lifeguard lookout sunset badge.png"
+description: |
+  A coaster for my Huntington Beach family.  Images are sourced from
+  the HB visitors bureau, then adjusted using ChatGPT.  SVGs were
+  created for cork engraving with different powers.
+  
+studio-resources:
+  - id: 1
+    filename: Lifeguard lookout sunset badge.png
+    title: Lifeguard lookout sunset badge
+    type: image
+    source: downloads
+    source-path: Lifeguard lookout sunset badge.png
+    refresh: false
+  - id: 2
+    filename: lifeguard-sunset-four-layer.svg
+    title: lifeguard-sunset-four-layer
+    type: artwork
+    source: downloads
+    source-path: lifeguard-sunset-four-layer.svg
+    refresh: false
+  - id: 3
+    filename: surfcity-surfer-pier-circle.svg
+    title: surfcity-surfer-pier-circle
+    type: artwork
+    source: downloads
+    source-path: surfcity-surfer-pier-circle.svg
+    refresh: false
+  - id: 4
+    filename: surfcity-surfer-pier-circle.png
+    title: surfcity-surfer-pier-circle
+    type: image
+    source: downloads
+    source-path: surfcity-surfer-pier-circle.png
+    refresh: false
+---
+
+{{< include ../_template.qmd >}}
+

@@ -1,0 +1,70 @@
+---
+title: "Terrain elevator"
+categories:
+  - "Example"
+  - "Study"
+author: "lowkeylabs"
+date: "2026-12-19"
+image-alt: "Terrain elevator"
+image: "cucamonga-peak.jpg"
+description: |
+  A collection of images viewing Cucamonga Peak in the San Gabriel Mountains
+  in Southern California.  The only thing changing between images
+  is the elevation.  This study reveals what a person would see at the ground
+  moving up an elevator at 3000, 5000, 7000, 10000 and 15000 ft.
+
+  Cucamonga Peak itself is about 8800 ft and Old Baldy Peak (San Antonio Peak) is about 10000-ft.
+studio-resources:
+  - id: 1
+    filename: alta-loma-north-3000ft-relief.png
+    title: 3000-ft
+    type: image
+    source: downloads
+    source-path: alta-loma-north-3000ft-relief.png
+    refresh: false
+  - id: 2
+    filename: alta-loma-north-5000ft-reproduction.json
+    title: Elevation and camera positioning data
+    type: file
+    source: downloads
+    source-path: alta-loma-north-5000ft-reproduction.json
+    refresh: false
+  - id: 3
+    filename: alta-loma-north-5000ft-relief.png
+    title: 5000-ft
+    type: image
+    source: downloads
+    source-path: alta-loma-north-5000ft-relief.png
+    refresh: false
+  - id: 4
+    filename: alta-loma-north-7000ft-relief.png
+    title: 7000-ft
+    type: image
+    source: downloads
+    source-path: alta-loma-north-7000ft-relief.png
+    refresh: false
+  - id: 5
+    filename: alta-loma-north-10000ft-relief.png
+    title: 10000-ft
+    type: image
+    source: downloads
+    source-path: alta-loma-north-10000ft-relief.png
+    refresh: false
+  - id: 6
+    filename: alta-loma-north-15000ft-relief.png
+    title: 15000-ft
+    type: image
+    source: downloads
+    source-path: alta-loma-north-15000ft-relief.png
+    refresh: false
+  - id: 7
+    filename: cucamonga-peak.jpg
+    title: cucamonga-peak
+    type: image
+    source: downloads
+    source-path: cucamonga-peak.jpg
+    refresh: false
+---
+
+{{< include ../_template.qmd >}}
+

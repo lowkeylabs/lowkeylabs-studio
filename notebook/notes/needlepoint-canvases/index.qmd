@@ -1,0 +1,30 @@
+---
+title: "Needlepoint Canvases"
+categories:
+  - "Inkjet"
+  - "Study"
+  - "Example"
+  - "Mat: Needlepoint Canvas"
+author: "lowkeylabs"
+date: "2026-12-19"
+image: 20261219_075201.jpg
+description: |
+  Using the M2 and the software HC Align we can warp pixel-images
+  for inkjet printing on needle point canvases.
+studio-resources:
+  - id: 1
+    filename: bad-image-example.png
+    title: bad-image-example
+    type: image
+  - id: 2
+    filename: 20261219_075201.jpg
+    title: '20261219_075201'
+    type: image
+  - id: 3
+    filename: 20261219_075146.jpg
+    title: '20261219_075146'
+    type: image
+---
+
+{{< include ../_template.qmd >}}
+

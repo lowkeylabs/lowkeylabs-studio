@@ -43,7 +43,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Feasibility study initiated. The reference fixtures in this entry are synthetic digital probes, not manufactured samples or calibrated machining Products. No material-removal relationship, importer capability, plate proof, coin result, or new software library has yet been validated by this entry.</p>
+<p>Feasibility study initiated. The reference fixtures in this entry are synthetic digital probes, not manufactured samples or calibrated machining Products. The initial desk review records documented capabilities and library candidates. No local material-removal relationship, importer capability, plate proof, coin result or new software-library execution has yet been validated.</p>
 </div>
 </div>
 </section>
@@ -201,7 +201,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </section>
 <section id="source-and-software-library-survey" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="source-and-software-library-survey"><span class="header-section-number">7</span> Source and software library survey</h2>
-<p>Maintain a <a href="records/source-library-survey.csv">source and library survey</a> with one row per documented source or candidate tool. The initial table is deliberately empty. Record the source version/date, evidence, licensing (code and model weights separately when relevant), applicable formats, precision, runtime, offline use, limits and implications for LAB.</p>
+<p>Maintain a <a href="records/source-library-survey.csv">source and library survey</a> with one row per documented source or candidate tool. The initial desk review now populates the table. Record the source version/date, evidence, licensing (code and model weights separately when relevant), applicable formats, precision, runtime, offline use, limits and implications for LAB.</p>
 <p>Investigate:</p>
 <ul>
 <li>Equipment documentation and documented depth-processing modes.</li>
@@ -212,32 +212,333 @@ artifacts, and just about anything else that I encounter on this journey.
 <p>Earlier Studio observations about copper, printmaking with lasers and MOPA deep engraving motivate this investigation; they do not establish quantitative depth response. As the survey grows, cite accessible original sources and distinguish referenced claims from observations obtained here.</p>
 <p>The desired software result is a defensible choice: reuse current tools, adopt a suitable existing library, develop a minimal reusable utility, or defer a new dependency. Any prototype remains a locally validated study resource until an implementation decision is approved.</p>
 </section>
-<section id="research-approach" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">8</span> Research approach</h2>
-<section id="non-machining-import-probes" class="level3" data-number="8.1">
-<h3 data-number="8.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">8.1</span> Non-machining import probes</h3>
+<section id="initial-technical-literature-and-software-library-review" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="initial-technical-literature-and-software-library-review"><span class="header-section-number">8</span> Initial technical literature and software library review</h2>
+<p><strong>Study record: 2026-12-29 · DM-1.1a · Initial desk review</strong></p>
+<p>This review is evidence for the first feasibility-study activity, not production acceptance. The source index and candidate library matrix are in the <a href="records/source-library-survey.csv">populated survey CSV</a>. Reference IDs below correspond to its records. Links identify original sources; no third-party images, papers, software or model weights are copied into the study. The review is targeted rather than systematic. The findings below distinguish a vendor-documented capability, published research, an upstream software contract, and an actual local result. No new local manufacturing or software-library execution has occurred in this activity.</p>
+<section id="findings-at-a-glance" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="findings-at-a-glance"><span class="header-section-number">8.1</span> Findings at a glance</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>Implication for our study</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>xTool documents external depth-map import using darker tones for greater removal.</td>
+<td>Our provisional normalized removal convention agrees with the documented convention; check the selected XTS mode before accepting it.</td>
+</tr>
+<tr class="even">
+<td>Studio Desktop V1.10 release notes announce 16-bit depth maps and up to 1,024 relief layers.</td>
+<td>Prefer a precision-preserving neutral map; independently inspect actual X1 import and layer quantization.</td>
+</tr>
+<tr class="odd">
+<td>Published studies describe digital matrices for relief/intaglio printing and laser ablation of brass.</td>
+<td>The manufacturing objectives are credible; print quality and actual stock-specific response still require experiments.</td>
+</tr>
+<tr class="even">
+<td>Bas-relief research compresses spatial geometry, not merely brightness.</td>
+<td>Distinguish authored depth, distance-based shaping, mesh-derived fields and monocular depth estimation.</td>
+</tr>
+<tr class="odd">
+<td>LAB already declares Pillow, NumPy, SciPy, Shapely and svgpathtools.</td>
+<td>The first deterministic capability can probably be built from existing dependencies, without an AI model or a new general rendering stack.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="xtool-studio-and-the-x1-manufacturing-pathway" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="xtool-studio-and-the-x1-manufacturing-pathway"><span class="header-section-number">8.2</span> xTool Studio and the X1 manufacturing pathway</h3>
+<p>The manufacturer’s <a href="https://support.xtool.com/article/4038">depth-map guide</a> (XT-01, updated 2026-11-10) describes a relief map as a single-valued surface across a plane. It uses dark values for deeper recesses, recommends lossless inputs and warns that brightness is not physical depth. An ordinary grayscale image is not automatically a suitable depth map. The guide explicitly separates processing layers from repetitions and warns against inferring millimeters of material removal solely from pixel intensity. This is manufacturer documentation, not a measured LAB/X1 calibration.</p>
+<p>The <a href="https://support.xtool.com/article/3996">Desktop V1.10 release notes</a> (XT-02, 2026-11-06) advertise higher-precision depth maps, up to 1,024 relief layers, and additional cleaning-layer support. This substantiates the need to preserve a 16-bit source even if a downstream operation groups values into fewer levels. It does <strong>not</strong> establish that every import path, device selection or processing mode preserves 16 bits; 65,536 possible unsigned input codes, programmed processing layers, and physically distinguishable removal heights are separate concepts. The previously observed native XS target in LAB was XTS 1.11.9, so record the actual local version and firmware rather than treating a release note as a tested contract. Ordinary bitmap or dithering paths are separate from relief.</p>
+<p>The official <a href="https://support.xtool.com/academy/course?id=433">X1 laser embossing and deep engraving course</a> (XT-03) explicitly includes a brass relief plaque and stainless steel deep-engraving example. Its <a href="https://support.xtool.com/academy/lesson/4303?courseId=433">X1 brass plaque lesson</a> (XT-04) identifies the 60 W MOPA module and the protective/extraction setup for that workflow. The <a href="https://support.xtool.com/academy/lesson/3644?courseId=433">X1 embossment mode lesson</a> (XT-05) uses a diode example, not MOPA-specific validation, and notes device/material-dependent interface and protective assembly requirements. The <a href="https://support.xtool.com/academy/course?id=360">F2 Ultra brass-coin course</a> (XT-06) provides a closely related precedent, but is a different machine. Its documented example is not an X1 settings recommendation.</p>
+<p>Consequently, test the <strong>direct PNG relief handoff first</strong> in XTS, without machining. Native SVG grayscale fills remain a candidate for authoring regions, not a verified relief-processing representation. A native XS project that preserves an embedded PNG for ordinary engraving need not preserve the special relief mode, source precision, polarity or layer configuration. Do not claim XS depth-map interoperability until separately observed.</p>
+<p>Material processing remains subject to the current manufacturer’s equipment and material guidance, the correct protective assembly, containment/extraction and operator-approved safe procedures. Record material identity and finish; no third-party numerical settings are adopted from vendor demonstrations or literature in this review.</p>
+</section>
+<section id="literature-printmaking-and-controlled-removal" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="literature-printmaking-and-controlled-removal"><span class="header-section-number">8.3</span> Literature: printmaking and controlled removal</h3>
+<p>For printmaking principles, the Met’s <a href="https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-woodcut">Woodcut</a> (PR-01, 2018) and McGill’s <a href="https://digital.library.mcgill.ca/oslerprints/techniques.html">Printing Techniques</a> (PR-02) distinguish printing from elevated surfaces and from recessed marks. These establish the functional distinction; neither establishes a laser process for our equipment. The intended visible printed mark must be mapped to the correct engraved or retained region. Mirroring belongs to the printmaking handoff and should not implicitly change the registered master map.</p>
+<p>Salvador Haro, <a href="https://doi.org/10.5209/aris.99715"><em>Aplicaciones del corte láser digital a la producción de matrices de obra gráfica</em></a> (PR-03, <em>Arte, Individuo y Sociedad</em> 37(2), 367–377, 2025), reports artistic and experimental work on laser-produced matrices intended for traditional relief and intaglio printing. The reviewed publisher abstract establishes the relevance of both applications. It is not a recipe for the X1. The RIT Cary Collection’s <a href="https://www.rit.edu/carycollection/text-as-image"><em>Text as Image</em></a> (PR-04, 2024) records an artistic fellowship using digitally produced relief blocks and actual press prints. Its vector/halftone approach reinforces the utility of simple binary and region-based geometry before more complex relief inference. Neither source proves that arbitrary grayscale depths will produce proportional printed tones.</p>
+<p>A directly relevant technical materials study is Hribar et al., <a href="https://doi.org/10.3390/nano12020232"><em>The Influence of the Processing Parameters on the Laser-Ablation of Stainless Steel and Brass during the Engraving by Nanosecond Fiber Laser</em></a> (MT-01, <em>Nanomaterials</em> 12(2), 232, 2022). Its experiments distinguish volumetric removal rate from measured roughness, showing that processing choices affect the two criteria differently and that response varies with material. The study used a different laser system and controlled alloy specimens; do not transfer its experimental settings. It supports measuring both depth and surface quality rather than treating maximum removal rate as success. A smooth coin recess and an ink-bearing printing groove may demand different outcomes.</p>
+<p>For broader industrial context, Brüning et al., <a href="https://doi.org/10.1515/aot-2021-0025"><em>Multi beam microprocessing for printing and embossing applications with high power ultrashort pulsed lasers</em></a> (MT-02, 2021), investigates surface structuring in industrial printing and embossing. The available paper excerpt illustrates that such surfaces can be deliberately structured and characterized. The ultrashort-pulse multi-beam equipment is not the X1 MOPA; treat this as background only, not operational evidence. The actionable next evidence for the Studio is a measured coupon and a proof print on appropriate stock, not extrapolation from industrial equipment.</p>
+<p>The printmaking acceptance consequence is to retain actual proofs, including orientation, ink behavior and unwanted background marks. A relief plate needs adequate clearance and an intact printing surface; an intaglio plate needs useful recessed ink-bearing features and a wipeable nonprinting surface. A coin needs readable detail, surface quality and acceptable remaining stock. These are proposed functional acceptance criteria, not claims that the Studio has achieved them.</p>
+</section>
+<section id="representation-and-generating-a-shallow-relief" class="level3" data-number="8.4">
+<h3 data-number="8.4" class="anchored" data-anchor-id="representation-and-generating-a-shallow-relief"><span class="header-section-number">8.4</span> Representation and generating a shallow relief</h3>
+<p>Weyrich et al., <a href="https://gfx.cs.princeton.edu/pubs/Weyrich_2007_DBF/index.php"><em>Digital Bas-Relief from 3D Scenes</em></a> (GE-01, ACM SIGGRAPH 2007; DOI 10.1145/1275808.1276417), demonstrate compressing scene height variation while preserving perceptually important features, and include a physical CNC-milled example. The lesson for our study is not a particular algorithm or dependency: a useful shallow coin relief may require a deliberate compression of a much larger geometric range. A camera-distance estimate is not a finished bas-relief. A fabricable map must also respect the blank boundary and stock removal allowance.</p>
+<p>Select generation strategies by the available source and desired surface:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input and method</th>
+<th>Expected utility</th>
+<th>Evidence or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary mask or authored levels</td>
+<td>Direct relief plate masks, linework, coin lettering and borders</td>
+<td>Deterministic baseline, validate print and stock</td>
+</tr>
+<tr class="even">
+<td>Signed or unsigned distance-to-boundary field, then explicit shaping</td>
+<td>Controllable bevels, rounded letters and decorative transitions generated from vector/mask Artwork</td>
+<td>SciPy provides distance transforms; profile selection and physical performance are unverified</td>
+</tr>
+<tr class="odd">
+<td>Authored scalar raster</td>
+<td>Fine continuous relief and deliberately controlled tone levels</td>
+<td>Preserve raw sample precision; avoid appearance-based remapping</td>
+</tr>
+<tr class="even">
+<td>Orthographic mesh-to-height sampling</td>
+<td>Exact geometric relief derived from an authored 3D asset</td>
+<td>Optional, requires visibility/datum/overhang policy and registration</td>
+</tr>
+<tr class="odd">
+<td>Relative depth estimated from a photograph</td>
+<td>Possible portrait and architectural relief starting point</td>
+<td>Ambiguity and detail artifacts; must be reviewed and compressed, not treated as measured geometry</td>
+</tr>
+</tbody>
+</table>
+<p>For a binary relief-print illustration, the print-bearing surface can be specified independently of the recessed background. For intaglio, ink-bearing recessed marks are a different intended geometry. Do not globally invert an ordinary image or conflate an uncovered pixel with a covered zero-removal pixel.</p>
+<p>The <a href="https://www.w3.org/TR/png-3/">PNG specification, third edition</a> (FM-01, W3C) supports grayscale and grayscale-with-alpha, including 16-bit samples. It also permits transfer/color metadata. The image standard describes image encoding, not depth semantics. Define explicit interpretation of raw numerical codes and coverage, not display gamma or an RGB color conversion. A candidate neutral handoff is an unsigned 16-bit, single-channel PNG paired with dimension/registration/coverage metadata. This is not yet a normative Product or a demonstrated XTS mask format. Keep coverage logically separate pending the importer study. Do not flatten absent coverage to black because it could be interpreted as maximum intended removal.</p>
+</section>
+<section id="software-library-survey" class="level3" data-number="8.5">
+<h3 data-number="8.5" class="anchored" data-anchor-id="software-library-survey"><span class="header-section-number">8.5</span> Software library survey</h3>
+<p>The <a href="https://github.com/lowkeylabs/lowkey-artifact-builder/blob/276d18435a8e350f57e819bbdec653785c08fd89/pyproject.toml">LAB baseline pyproject.toml</a> (SW-00) declares Python &gt;=3.14 and the following already-selected runtime packages. Versions are declared lower bounds, not assertions about locally installed packages or previously observed tests of depth processing.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Existing package</th>
+<th>Declared minimum</th>
+<th>Proposed contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NumPy</td>
+<td>2.5.2</td>
+<td>Explicit array dtype, finite values, quantization, mask operations, deterministic layered composition</td>
+</tr>
+<tr class="even">
+<td>Pillow</td>
+<td>12.3.0</td>
+<td>Lossless image I/O, exact 8-bit and 16-bit grayscale probes, metadata and diagnostic previews</td>
+</tr>
+<tr class="odd">
+<td>SciPy</td>
+<td>1.18.0</td>
+<td>Distance fields, controlled profile shaping and explicitly selected interpolation</td>
+</tr>
+<tr class="even">
+<td>Shapely</td>
+<td>2.2.0</td>
+<td>Existing planar geometry, region validity, offsets and intersections where already supported</td>
+</tr>
+<tr class="odd">
+<td>svgpathtools</td>
+<td>1.8.0</td>
+<td>Existing SVG path interpretation and geometric sampling; not a complete SVG rasterizer</td>
+</tr>
+</tbody>
+</table>
+<p>Primary package documentation:</p>
+<ul>
+<li><a href="https://numpy.org/doc/stable/reference/arrays.scalars.html">SW-01 NumPy scalar types</a> and <a href="https://github.com/numpy/numpy/blob/main/LICENSE.txt">license</a>. Explicit unsigned precision matters; perform arithmetic in an appropriate computation dtype before quantizing. The upstream license is BSD-style, with separate bundled component notices where applicable.</li>
+<li><a href="https://pillow.readthedocs.io/en/stable/handbook/concepts.html">SW-02 Pillow concepts</a>, <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#png">PNG formats</a>, <a href="https://github.com/python-pillow/Pillow/blob/main/LICENSE">license</a> and <a href="https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html">13.0 release notes</a>. Single-channel I;16 is supported; Pillow’s general multichannel representation does not support more than 8 bits per channel. Do not assume a 16-bit grayscale-plus-alpha round-trip. The 13.0 notes also remove implicit saving of signed 32-bit I-mode PNGs, supporting explicit range validation and conversion. Upstream describes its PIL-derived code license; retain the exact license notice for the selected release.</li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html">SW-03 SciPy distance transform</a> and <a href="https://github.com/scipy/scipy/blob/main/LICENSE.txt">license</a>. The operation provides distance to a background pixel and can use defined axis spacing. It is an appropriate candidate for deliberately shaped bevels from a filled region, not a measurement of depth or a substitute for a validated boundary/coverage contract.</li>
+<li><a href="https://shapely.readthedocs.io/en/stable/">SW-04 Shapely documentation</a> and <a href="https://github.com/mathandy/svgpathtools">SW-05 svgpathtools documentation</a> (<a href="https://github.com/mathandy/svgpathtools/blob/master/LICENSE.txt">license</a>). Reuse the existing registered geometric interpretation and examine how to sample it into pixels while preserving holes and precedence. Do not invent a second arbitrary SVG interpreter. Shapely describes BSD licensing; svgpathtools lists MIT.</li>
+</ul>
+<p>Consider these additional local tools only when baseline evidence shows a gap:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Candidate</th>
+<th>Potential role</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://cairosvg.org/documentation/">CairoSVG</a> (SW-06)</td>
+<td>Render supported SVG to an ordinary raster for comparison</td>
+<td>Defer: appearance-oriented renderer, Cairo/native runtime and separate LGPL licensing review; no guarantee of depth-code precision</td>
+</tr>
+<tr class="even">
+<td><a href="https://scikit-image.org/docs/stable/auto_examples/transform/plot_rescale.html">scikit-image</a> (SW-07)</td>
+<td>Resampling and morphological processing</td>
+<td>Defer: SciPy and NumPy are already declared; review preservation of ranges and masks if needed</td>
+</tr>
+<tr class="odd">
+<td><a href="https://docs.blender.org/manual/en/4.5/render/layers/passes.html">Blender Z/render passes</a> (SW-08)</td>
+<td>External authored mesh/scene reference, depth sampling</td>
+<td>Optional authoring/benchmark tool, not a mandatory runtime dependency; decide projection, datum, visibility and compression</td>
+</tr>
+<tr class="even">
+<td><a href="https://trimesh.org/ray.html">Trimesh ray queries</a> (SW-09)</td>
+<td>Orthographic sampling of mesh intersections</td>
+<td>Defer: additional mesh/ray handling, coverage and performance contracts. Upstream <a href="https://github.com/mikedh/trimesh/blob/main/LICENSE.md">MIT license</a>, but check optional dependencies</td>
+</tr>
+</tbody>
+</table>
+<p>Licensing in this survey is an upstream metadata/source observation, not a legal determination for a particular distribution or an authorization to use third-party assets. Before adopting a dependency or checkpoint, confirm the exact release, code, weights, bundled dependencies, relevant notices and intended commercial deployment. Verify Python 3.14 support and installation locally; no new package is installed or selected here.</p>
+</section>
+<section id="optional-monocular-depth-estimation" class="level3" data-number="8.6">
+<h3 data-number="8.6" class="anchored" data-anchor-id="optional-monocular-depth-estimation"><span class="header-section-number">8.6</span> Optional monocular depth estimation</h3>
+<p>Lihe Yang et al., <a href="https://arxiv.org/abs/2406.09414"><em>Depth Anything V2</em></a> (AI-01, 2024), describes improved monocular depth estimation. Its <a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf">Small relative-depth Hugging Face model card</a> (AI-02) is labeled Apache-2.0. The <a href="https://github.com/DepthAnything/Depth-Anything-V2/issues/81">upstream licensing clarification</a> (AI-03) distinguishes Apache-licensed code from the more restrictive Base/Large/Giant checkpoint licenses (CC BY-NC 4.0). This difference matters for lowkeylabs’ intended commercial workflow; do not substitute a larger checkpoint on the assumption that the code license grants rights to the weights. Reserve review of checkpoint terms, training-data provenance and distribution for the actual adoption decision.</p>
+<p>Two alternatives are <a href="https://huggingface.co/prs-eth/marigold-depth-v1-1">Marigold Depth v1.1</a> (AI-04; model card labels OpenRAIL++ and describes a diffusion-based estimator), and <a href="https://github.com/apple-aiml-research/ml-depth-pro">Depth Pro</a> (AI-05; <a href="https://github.com/apple-aiml-research/ml-depth-pro/blob/main/LICENSE">terms</a> require separate review). Their local runtime, dependency compatibility, weights licensing and quality on representative study images have not been assessed. Metric camera-depth estimates do not automatically solve a shallow engraving’s geometry, missing surfaces or coverage.</p>
+<p>If photographic depth is promoted, evaluate the Small relative model first against an authored known-shape reference and operator-owned images. Compare orientation, silhouette/holes, fine-feature retention, unwanted background relief, repeatability, resource cost and the resulting shallow relief. Keep inference opt-in, offline after authorized model acquisition, and independent of deterministic mask and authored map workflows.</p>
+</section>
+<section id="initial-recommendations-and-next-evidence" class="level3" data-number="8.7">
+<h3 data-number="8.7" class="anchored" data-anchor-id="initial-recommendations-and-next-evidence"><span class="header-section-number">8.7</span> Initial recommendations and next evidence</h3>
+<ol type="1">
+<li><strong>No new required LAB dependency for authored or layered maps at this stage.</strong> Current libraries appear to cover the baseline primitives. This is a desk-review conclusion, not confirmed production compatibility. A small reusable depth utility may be worthwhile after studying stable array, mask, registration and lossless export semantics.</li>
+<li>Preserve raw code precision and explicit coverage. Start with direct lossless grayscale PNG imports in the actual X1 relief/embossment mode. Confirm the reference fixture dimensions, polarity and round-trip.</li>
+<li>Compare the existing 8-bit and 16-bit ramps and discrete levels. Their broad tonal range can reveal gross polarity and loss/clipping, but similar previews are not proof of 16-bit fidelity. A future focused probe should place multiple adjacent or narrowly separated 16-bit values within an 8-bit quantization interval, plus an 8-bit control. Where possible inspect the saved original data and separately the application’s derived layers; layer reduction can occur even with preserved input codes.</li>
+<li>The RGBA and vector probes test rejection/flattening and native grouping. They do not yet prove a no-process mask can be embedded in a 16-bit depth map. Reject or adapt at a verified boundary if the application cannot express coverage safely.</li>
+<li>Continue to physical trials only after supported mode, stock, setup, intended dimensions and safety have been confirmed. Measure appropriate reference depths/uncertainty and retain actual relief and intaglio print proofs and coin specimens. No numeric settings, achievable depth or machining calibration are claimed here.</li>
+<li>After experiments establish a useful handoff and explicit depth/coverage convention, propose the narrow ARTWORK Product and SHAPE consumption specification. Delay a new third-party library, AI model, 3D mesh sampling or native XS extension unless the study identifies a concrete unmet requirement.</li>
+</ol>
+<p><strong>Gate status:</strong> Initial source and library survey made significant progress. DM-1.1a remains active pending operator review, relevant full-text follow-up where only abstracts/excerpts were available, and the practical instrument and importer questions. DM-1.1b–e remain open; no production slice or physical manufacturing acceptance is advanced.</p>
+</section>
+</section>
+<section id="digital-import-and-emboss-settings-inspection-dm-1.1b" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="digital-import-and-emboss-settings-inspection-dm-1.1b"><span class="header-section-number">9</span> Digital import and emboss settings inspection (DM-1.1b)</h2>
+<p>On 2026-12-29, two native XS projects containing the five original synthetic reference fixtures were inspected as ZIP archives. Both were saved by xTool Studio 1.11.9 for the X1. The second project selected emboss processing for every canvas; the operator varied material and laser choices arbitrarily to investigate the saved file structure. <strong>Neither project represents approved processing parameters or a machining trial.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence (private project)</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dmap-fixtures.xs</code></td>
+<td><code>1a1d04cdefa09b1c5bee54acbb63384db3f2a0cb1d5117a44e14df6d8f782271</code></td>
+</tr>
+<tr class="even">
+<td><code>dmap-emboss-settings.xs</code></td>
+<td><code>065ee28d5c1bc927913f4ec9a2c862f707b5eafde3af0ac927ec9538f40459a2</code></td>
+</tr>
+</tbody>
+</table>
+<p>The raw XS files remain private; the digest identifies the inspected revision. Compare display references to the original <a href="fixtures/manifest.json">fixture manifest</a>, the actual resource bytes, display geometry and the active processing bindings. The <a href="records/import-probes.csv">import observations</a> record the two inspection contexts separately.</p>
+<section id="results" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="results"><span class="header-section-number">9.1</span> Results</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fixture</th>
+<th>Source persistence in both projects</th>
+<th>Baseline processing</th>
+<th>Emboss processing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DM-F01 Five-level steps</td>
+<td>320 × 96, 8-bit, five codes; exact bytes</td>
+<td>BITMAP_ENGRAVING</td>
+<td>RELIEF</td>
+</tr>
+<tr class="even">
+<td>DM-F02 8-bit ramp</td>
+<td>257 × 64, 8-bit, 256 distinct codes; exact bytes</td>
+<td>BITMAP_ENGRAVING</td>
+<td>RELIEF</td>
+</tr>
+<tr class="odd">
+<td>DM-F03 16-bit ramp</td>
+<td>257 × 64, 16-bit, 257 distinct codes; exact bytes</td>
+<td>BITMAP_ENGRAVING</td>
+<td>RELIEF</td>
+</tr>
+<tr class="even">
+<td>DM-F04 Coverage</td>
+<td>128 × 96 RGBA, exact bytes including transparent hole</td>
+<td>BITMAP_ENGRAVING</td>
+<td>RELIEF</td>
+</tr>
+<tr class="odd">
+<td>DM-F05 Layered vector</td>
+<td>Five native objects with original fill codes, groups and stacking order</td>
+<td>FILL_VECTOR_ENGRAVING</td>
+<td>INTAGLIO</td>
+</tr>
+</tbody>
+</table>
+<p>All four PNG payloads match their originals byte for byte; the original image precision and coverage are present in the saved project, including explicit 16-bit metadata. This is not evidence that the execution engine consumes all input bits or excludes transparent pixels from processing.</p>
+<p>The raster sizes correspond to a default 72 DPI (approximately 112.89 × 33.87, 90.66 × 22.58, 90.66 × 22.58 and 45.16 × 33.87 mm respectively). Switching modes retained these sizes to rounding tolerance although several placements changed. The SVG’s 60 × 40 mm page was represented by its 52 × 32 mm occupied artwork bounds; native circles have an internal transform convention that still needs visual dimension confirmation. Original grayscale fills persisted, but white and light gray were assigned the same XTS layer. Do not infer independent processing depths from the source colors or the grouping.</p>
+</section>
+<section id="native-processing-representation" class="level3" data-number="9.2">
+<h3 data-number="9.2" class="anchored" data-anchor-id="native-processing-representation"><span class="header-section-number">9.2</span> Native processing representation</h3>
+<p>All canvases changed from <code>LASER_PLANE</code> to <code>RELIEF_PROCESS</code>. The active mode is distinct from the processing type assigned to the artwork: raster objects are bound to <code>RELIEF</code>, whereas all five vector objects are bound together to <code>INTAGLIO</code>. No individual vector depth assignments were established. The original source objects and resource references remain present. No saved stack of derived relief-layer images or execution plan was found.</p>
+<p>The XS directory archive stores shared base profiles in <code>profiles.json</code> and per-device canvas processing in the device JSON. Mode bindings identify display IDs, a base profile and referenced patches, which may be sourced from a material preset or custom edits. Read the active binding and resolve referenced patches when interpreting the selected settings; a base profile or an unreferenced profile alone is not the effective selection. The observed bindings demonstrate both material and custom patches; precedence for conflicting overrides has not yet been independently tested.</p>
+<p>The recorded <code>sliceNumber</code> is 256 for all four raster fixtures and 100 for the vector fixture. Both ramp inputs retain their different native bit depths while using the same configured slice count. The schema also exposes <code>zAxisMove</code>, <code>vLayers</code>, <code>vDecline</code>, <code>reverseLayer</code> and cleanup-related fields (the available fields vary by profile type). Their physical meaning and valid combinations require separate validation; field presence is not a manufacturing recommendation.</p>
+</section>
+<section id="implications-and-next-digital-probe" class="level3" data-number="9.3">
+<h3 data-number="9.3" class="anchored" data-anchor-id="implications-and-next-digital-probe"><span class="header-section-number">9.3</span> Implications and next digital probe</h3>
+<p>Retain 16-bit grayscale as a candidate neutral depth representation, separate coverage from sample values, and preserve explicit physical registration independent of default DPI. Treat raster relief and native vector intaglio as separate candidate manufacturing handoffs. An XS encoder should distinguish active mode, bound processing type, base profile and overrides. Do not turn arbitrary settings from these projects into LAB defaults.</p>
+<p>Next, use a copy of the relief project with paired ramps and identical settings, including physical size. Inspect whether XTS allows a slice count greater than 256 for the 16-bit input and whether any preview or derived evidence distinguishes input codes within the same 8-bit bin. A new fixture with closely spaced 16-bit levels can isolate this question. Also verify reopen behavior, transparent coverage behavior, vector sizing and whether separate vector regions can receive distinct intaglio settings. A saved slice count alone does not establish the effective precision, depth polarity or physical removal.</p>
+<p>Digital file inspection is now partially evidenced; generated layer semantics, actual machine behavior, measurement and print/coin proofs remain open. No LAB source or normative contract is changed.</p>
+</section>
+</section>
+<section id="research-approach" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">10</span> Research approach</h2>
+<section id="non-machining-import-probes" class="level3" data-number="10.1">
+<h3 data-number="10.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">10.1</span> Non-machining import probes</h3>
 <p>Use the <a href="records/import-probes.csv">import observation table</a> to record actual format acceptance, machine selection, application version, size, orientation, sample/coverage behavior, supported grouping and save/reopen observations. Keep an original reference alongside any approved native project. Record unsupported properties or limitations rather than silently correcting them. A successful image preview is not proof that numerical depth data survive the handoff.</p>
 </section>
-<section id="material-removal-trials" class="level3" data-number="8.2">
-<h3 data-number="8.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">8.2</span> Material removal trials</h3>
+<section id="material-removal-trials" class="level3" data-number="10.2">
+<h3 data-number="10.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">10.2</span> Material removal trials</h3>
 <p>Only after a suitable workflow is established, select approved sacrificial stock and operator-controlled process conditions. Begin with known, ordered levels, then examine gradients and fine features if measurements justify doing so.</p>
 <p>Use a copy of the <a href="records/trial-record.yml">trial record template</a> to document material/finish, measured stock dimensions, initial surface datum, source input and digest, equipment/software, actual selected parameters, measurement method, uncertainty, repeated observations, appearance and outcome. Establish application-specific tolerances and measurement limits before interpreting results. A photograph alone does not establish a physical depth measurement. Do not assume a linear or portable transfer function between different stock, machine modules or processing modes.</p>
 </section>
-<section id="printmaking-and-coin-validation" class="level3" data-number="8.3">
-<h3 data-number="8.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">8.3</span> Printmaking and coin validation</h3>
+<section id="printmaking-and-coin-validation" class="level3" data-number="10.3">
+<h3 data-number="10.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">10.3</span> Printmaking and coin validation</h3>
 <p>For relief and intaglio trials, retain the plate evidence and actual ink proofs. Record ink/paper and relevant preparation, printed orientation, background clearing, unwanted retained ink, fine features and legibility. Determine when mirroring is required by the print workflow.</p>
 <p>For coin trials, inspect the physical stock and record measured depth where possible, remaining stock, boundary preservation, lettering, surface finish, detail retention and overall usability.</p>
 <p>Evaluate each application independently. A usable coin result does not validate a printing plate, and vice versa.</p>
 </section>
 </section>
-<section id="reusable-research-library" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">9</span> Reusable research library</h2>
+<section id="reusable-research-library" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">11</span> Reusable research library</h2>
 <p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
 <p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
-<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The blank records are templates to copy or fill with actual observations, not manufactured data.</p>
+<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey now contains documented sources; the blank import and trial records remain templates for actual observations, not manufactured data.</p>
 </section>
-<section id="progress-and-implementation-decision" class="level2" data-number="10">
-<h2 data-number="10" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">10</span> Progress and implementation decision</h2>
+<section id="progress-and-implementation-decision" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">12</span> Progress and implementation decision</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -260,7 +561,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </tr>
 <tr class="odd">
 <td>Source and software library survey</td>
-<td>Planned</td>
+<td>Initial desk review recorded; operator review and follow-up pending</td>
 </tr>
 <tr class="even">
 <td>Digital import and native-project inspection</td>

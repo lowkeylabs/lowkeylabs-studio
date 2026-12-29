@@ -66,8 +66,9 @@ surface finishes, processing techniques or print preparation.
 
 Feasibility study initiated. The reference fixtures in this entry are synthetic
 digital probes, not manufactured samples or calibrated machining Products.
-No material-removal relationship, importer capability, plate proof, coin
-result, or new software library has yet been validated by this entry.
+The initial desk review records documented capabilities and library candidates.
+No local material-removal relationship, importer capability, plate proof,
+coin result or new software-library execution has yet been validated.
 :::
 
 ## Questions and intended outcomes
@@ -217,8 +218,7 @@ existing fixtures; add a new named version for a substantive revision.
 ## Source and software library survey
 
 Maintain a [source and library survey](records/source-library-survey.csv)
-with one row per documented source or candidate tool. The initial table
-is deliberately empty. Record the source version/date, evidence, licensing
+with one row per documented source or candidate tool. The initial desk review now populates the table. Record the source version/date, evidence, licensing
 (code and model weights separately when relevant), applicable formats,
 precision, runtime, offline use, limits and implications for LAB.
 
@@ -240,6 +240,10 @@ The desired software result is a defensible choice: reuse current tools,
 adopt a suitable existing library, develop a minimal reusable utility, or
 defer a new dependency. Any prototype remains a locally validated study
 resource until an implementation decision is approved.
+
+{{< include _literature-review.qmd >}}
+
+{{< include _import-review.qmd >}}
 
 ## Research approach
 
@@ -300,8 +304,8 @@ Use the [roadmap](roadmap.yml), [fixture manifest](fixtures/manifest.json),
 [source survey](records/source-library-survey.csv),
 [import observations](records/import-probes.csv) and
 [trial record template](records/trial-record.yml) as the initial working
-library. The blank records are templates to copy or fill with actual
-observations, not manufactured data.
+library. The survey now contains documented sources; the blank import and trial
+records remain templates for actual observations, not manufactured data.
 
 ## Progress and implementation decision
 
@@ -309,7 +313,7 @@ observations, not manufactured data.
 | --- | --- |
 | Define research questions and create the study entry | Established |
 | Initial synthetic reference probes | Created and digitally checked outside XTS |
-| Source and software library survey | Planned |
+| Source and software library survey | Initial desk review recorded; operator review and follow-up pending |
 | Digital import and native-project inspection | Planned |
 | Physical removal and measurement | Planned |
 | Relief/intaglio proofs and challenge-coin specimens | Planned |

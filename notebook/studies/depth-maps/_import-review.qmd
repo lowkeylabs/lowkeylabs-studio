@@ -1,0 +1,96 @@
+## Digital import and emboss settings inspection (DM-1.1b)
+
+On 2026-12-29, two native XS projects containing the five original
+synthetic reference fixtures were inspected as ZIP archives. Both were
+saved by xTool Studio 1.11.9 for the X1. The second project selected
+emboss processing for every canvas; the operator varied material and
+laser choices arbitrarily to investigate the saved file structure.
+**Neither project represents approved processing parameters or a machining trial.**
+
+| Evidence (private project) | SHA-256 |
+| --- | --- |
+| `dmap-fixtures.xs` | `1a1d04cdefa09b1c5bee54acbb63384db3f2a0cb1d5117a44e14df6d8f782271` |
+| `dmap-emboss-settings.xs` | `065ee28d5c1bc927913f4ec9a2c862f707b5eafde3af0ac927ec9538f40459a2` |
+
+The raw XS files remain private; the digest identifies the inspected
+revision. Compare display references to the original [fixture manifest](fixtures/manifest.json),
+the actual resource bytes, display geometry and the active processing
+bindings. The [import observations](records/import-probes.csv) record
+the two inspection contexts separately.
+
+### Results
+
+| Fixture | Source persistence in both projects | Baseline processing | Emboss processing |
+| --- | --- | --- | --- |
+| DM-F01 Five-level steps | 320 × 96, 8-bit, five codes; exact bytes | BITMAP_ENGRAVING | RELIEF |
+| DM-F02 8-bit ramp | 257 × 64, 8-bit, 256 distinct codes; exact bytes | BITMAP_ENGRAVING | RELIEF |
+| DM-F03 16-bit ramp | 257 × 64, 16-bit, 257 distinct codes; exact bytes | BITMAP_ENGRAVING | RELIEF |
+| DM-F04 Coverage | 128 × 96 RGBA, exact bytes including transparent hole | BITMAP_ENGRAVING | RELIEF |
+| DM-F05 Layered vector | Five native objects with original fill codes, groups and stacking order | FILL_VECTOR_ENGRAVING | INTAGLIO |
+
+All four PNG payloads match their originals byte for byte; the original
+image precision and coverage are present in the saved project, including
+explicit 16-bit metadata. This is not evidence that the execution engine
+consumes all input bits or excludes transparent pixels from processing.
+
+The raster sizes correspond to a default 72 DPI (approximately
+112.89 × 33.87, 90.66 × 22.58, 90.66 × 22.58 and 45.16 × 33.87 mm
+respectively). Switching modes retained these sizes to rounding
+tolerance although several placements changed. The SVG's 60 × 40 mm
+page was represented by its 52 × 32 mm occupied artwork bounds;
+native circles have an internal transform convention that still needs
+visual dimension confirmation. Original grayscale fills persisted, but
+white and light gray were assigned the same XTS layer. Do not infer
+independent processing depths from the source colors or the grouping.
+
+### Native processing representation
+
+All canvases changed from `LASER_PLANE` to `RELIEF_PROCESS`.
+The active mode is distinct from the processing type assigned to the
+artwork: raster objects are bound to `RELIEF`, whereas all five
+vector objects are bound together to `INTAGLIO`. No individual
+vector depth assignments were established. The original source objects
+and resource references remain present. No saved stack of derived
+relief-layer images or execution plan was found.
+
+The XS directory archive stores shared base profiles in `profiles.json`
+and per-device canvas processing in the device JSON. Mode bindings
+identify display IDs, a base profile and referenced patches, which may
+be sourced from a material preset or custom edits. Read the active
+binding and resolve referenced patches when interpreting the selected
+settings; a base profile or an unreferenced profile alone is not the
+effective selection. The observed bindings demonstrate both material
+and custom patches; precedence for conflicting overrides has not yet
+been independently tested.
+
+The recorded `sliceNumber` is 256 for all four raster fixtures and
+100 for the vector fixture. Both ramp inputs retain their different
+native bit depths while using the same configured slice count.
+The schema also exposes `zAxisMove`, `vLayers`, `vDecline`,
+`reverseLayer` and cleanup-related fields (the available fields vary
+by profile type). Their physical meaning and valid combinations require
+separate validation; field presence is not a manufacturing recommendation.
+
+### Implications and next digital probe
+
+Retain 16-bit grayscale as a candidate neutral depth representation,
+separate coverage from sample values, and preserve explicit physical
+registration independent of default DPI. Treat raster relief and
+native vector intaglio as separate candidate manufacturing handoffs.
+An XS encoder should distinguish active mode, bound processing type,
+base profile and overrides. Do not turn arbitrary settings from these
+projects into LAB defaults.
+
+Next, use a copy of the relief project with paired ramps and identical
+settings, including physical size. Inspect whether XTS allows a slice
+count greater than 256 for the 16-bit input and whether any preview or
+derived evidence distinguishes input codes within the same 8-bit bin.
+A new fixture with closely spaced 16-bit levels can isolate this
+question. Also verify reopen behavior, transparent coverage behavior,
+vector sizing and whether separate vector regions can receive distinct
+intaglio settings. A saved slice count alone does not establish the
+effective precision, depth polarity or physical removal.
+
+Digital file inspection is now partially evidenced; generated layer
+semantics, actual machine behavior, measurement and print/coin proofs
+remain open. No LAB source or normative contract is changed.

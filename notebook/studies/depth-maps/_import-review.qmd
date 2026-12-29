@@ -7,13 +7,14 @@ emboss processing for every canvas; the operator varied material and
 laser choices arbitrarily to investigate the saved file structure.
 **Neither project represents approved processing parameters or a machining trial.**
 
-| Evidence (private project) | SHA-256 |
+| Evidence (settings-only XS fixture) | SHA-256 |
 | --- | --- |
-| `dmap-fixtures.xs` | `1a1d04cdefa09b1c5bee54acbb63384db3f2a0cb1d5117a44e14df6d8f782271` |
-| `dmap-emboss-settings.xs` | `065ee28d5c1bc927913f4ec9a2c862f707b5eafde3af0ac927ec9538f40459a2` |
+| [dmap-fixtures.xs](fixtures/dmap-fixtures.xs) | `1a1d04cdefa09b1c5bee54acbb63384db3f2a0cb1d5117a44e14df6d8f782271` |
+| [dmap-emboss-settings.xs](fixtures/dmap-emboss-settings.xs) | `065ee28d5c1bc927913f4ec9a2c862f707b5eafde3af0ac927ec9538f40459a2` |
 
-The raw XS files remain private; the digest identifies the inspected
-revision. Compare display references to the original [fixture manifest](fixtures/manifest.json),
+Both XS files are now included in the notebook fixture directory; their
+SHA-256 digests match the inspected revisions. These settings-only projects
+contain arbitrary parameter choices; do not execute them as laser jobs. Compare display references to the original [fixture manifest](fixtures/manifest.json),
 the actual resource bytes, display geometry and the active processing
 bindings. The [import observations](records/import-probes.csv) record
 the two inspection contexts separately.
@@ -81,12 +82,11 @@ An XS encoder should distinguish active mode, bound processing type,
 base profile and overrides. Do not turn arbitrary settings from these
 projects into LAB defaults.
 
-Next, use a copy of the relief project with paired ramps and identical
-settings, including physical size. Inspect whether XTS allows a slice
-count greater than 256 for the 16-bit input and whether any preview or
-derived evidence distinguishes input codes within the same 8-bit bin.
-A new fixture with closely spaced 16-bit levels can isolate this
-question. Also verify reopen behavior, transparent coverage behavior,
+The matched DM-F06 and DM-F07 fixtures now isolate codes within the same
+8-bit bin. Follow the controlled precision inspection protocol below using
+new project copies, identical settings and physical dimensions. Inspect
+whether XTS permits a slice count greater than 256 and whether a preview
+or derived evidence distinguishes the closely spaced input codes. Also verify reopen behavior, transparent coverage behavior,
 vector sizing and whether separate vector regions can receive distinct
 intaglio settings. A saved slice count alone does not establish the
 effective precision, depth polarity or physical removal.

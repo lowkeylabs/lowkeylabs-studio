@@ -39,6 +39,10 @@ phases:
             title: Additional plate, coin and hybrid probes as justified
           - id: DM-1.1b.05
             title: Import precision, orientation, selection, save and reopen evidence
+          - id: DM-1.1b.06
+            title: Matched 16-bit and 8-bit fixtures; controlled slice-count comparison
+          - id: DM-1.1b.07
+            title: Independent vector intaglio bindings, coverage and overlap limits
       - id: DM-1.1c
         title: Physical manufacturing and measurement
         topics:

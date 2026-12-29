@@ -299,6 +299,134 @@
           "fill": "#000000"
         }
       ]
+    },
+    {
+      "id": "DM-F06",
+      "file": "precision-16bit.png",
+      "sha256": "45848d3468aab0c6eda56154004d2c8048ec47024595f93712d5abc864dc9b03",
+      "width_px": 384,
+      "height_px": 96,
+      "mode": "16-bit grayscale",
+      "expected_samples": [
+        {
+          "xy": [
+            32,
+            48
+          ],
+          "value": 65535
+        },
+        {
+          "xy": [
+            96,
+            48
+          ],
+          "value": 32800
+        },
+        {
+          "xy": [
+            160,
+            48
+          ],
+          "value": 32864
+        },
+        {
+          "xy": [
+            224,
+            48
+          ],
+          "value": 32928
+        },
+        {
+          "xy": [
+            288,
+            48
+          ],
+          "value": 32992
+        },
+        {
+          "xy": [
+            352,
+            48
+          ],
+          "value": 0
+        }
+      ],
+      "band_values": [
+        65535,
+        32800,
+        32864,
+        32928,
+        32992,
+        0
+      ],
+      "band_width_px": 64,
+      "description": "Six full-height bands, left to right; black and white anchors plus four closely spaced intermediate codes.",
+      "comparison_fixture": "DM-F07",
+      "comparison_quantization": "8-bit control uses nearest integer to 255*g/65535 from DM-F06. Hypothetical equal-width N-bin model uses floor(N*g/(G+1)); not an XTS algorithm or calibrated depth."
+    },
+    {
+      "id": "DM-F07",
+      "file": "precision-8bit.png",
+      "sha256": "5e47cbd488e01f47159e4a2d786e4fee8e0ec928776e52386911874fe8c4aef1",
+      "width_px": 384,
+      "height_px": 96,
+      "mode": "8-bit grayscale",
+      "expected_samples": [
+        {
+          "xy": [
+            32,
+            48
+          ],
+          "value": 255
+        },
+        {
+          "xy": [
+            96,
+            48
+          ],
+          "value": 128
+        },
+        {
+          "xy": [
+            160,
+            48
+          ],
+          "value": 128
+        },
+        {
+          "xy": [
+            224,
+            48
+          ],
+          "value": 128
+        },
+        {
+          "xy": [
+            288,
+            48
+          ],
+          "value": 128
+        },
+        {
+          "xy": [
+            352,
+            48
+          ],
+          "value": 0
+        }
+      ],
+      "band_values": [
+        255,
+        128,
+        128,
+        128,
+        128,
+        0
+      ],
+      "band_width_px": 64,
+      "description": "Matched eight-bit control; four intermediate bands have identical code 128.",
+      "comparison_fixture": "DM-F06",
+      "comparison_quantization": "8-bit control uses nearest integer to 255*g/65535 from DM-F06. Hypothetical equal-width N-bin model uses floor(N*g/(G+1)); not an XTS algorithm or calibrated depth."
     }
   ]
 }

@@ -1,0 +1,133 @@
+## Controlled precision comparison (DM-1.1b.06)
+
+The initial XS inspection established lossless persistence of 8-bit and
+16-bit input resources, not effective relief-layer precision. This experiment
+isolates the distinction between source precision and configured slice count.
+
+::: {.callout-important}
+## Digital inspection only
+
+Do not start laser processing for these tests. The reference images have no
+calibrated depth, stock or machining parameters. The previously saved XS
+fixtures include arbitrary settings, so do not execute those projects.
+The six comparisons below are planned inspection conditions, not results.
+:::
+
+### Reference pair
+
+Both synthetic PNGs are opaque grayscale, 384 × 96 pixels, with six
+equal-width vertical bands (64 pixels each). They have no embedded physical
+resolution. The first and last bands provide white and black anchors;
+the middle bands distinguish 16-bit precision from an 8-bit control.
+
+| Band (left to right) | Sample x at y = 48 | DM-F06 16-bit code | DM-F07 8-bit code |
+| --- | ---: | ---: | ---: |
+| White anchor | 32 | 65535 | 255 |
+| A | 96 | 32800 | 128 |
+| B | 160 | 32864 | 128 |
+| C | 224 | 32928 | 128 |
+| D | 288 | 32992 | 128 |
+| Black anchor | 352 | 0 | 0 |
+
+[DM-F06: original 16-bit PNG](fixtures/precision-16bit.png) ·
+[DM-F07: original 8-bit PNG](fixtures/precision-8bit.png) ·
+[Exact sample and digest manifest](fixtures/manifest.json)
+
+The 8-bit control is the nearest-integer quantization of the 16-bit
+reference, $\operatorname{round}(255g/65535)$. The four intermediate
+codes all map to 128. Every row is identical; pixel $(x,y)$ is the
+value of band $\lfloor x/64\rfloor$ for $0\leq x<384$ and
+$0\leq y<96$. Both fixtures have been independently decoded and
+checked against all expected pixels. Browser appearance alone cannot
+distinguish the intermediate values.
+
+### Hypothetical quantization model
+
+For illustration only, suppose an unsigned code $g$ with maximum $G$
+is mapped into $N$ equally spaced bins using
+
+$$q_N(g)=\left\lfloor\frac{Ng}{G+1}\right\rfloor.$$
+
+For the 16-bit intermediate bands:
+
+| Band | 256 bins | 512 bins | 1,024 bins |
+| --- | ---: | ---: | ---: |
+| A | 128 | 256 | 512 |
+| B | 128 | 256 | 513 |
+| C | 128 | 257 | 514 |
+| D | 128 | 257 | 515 |
+
+The 8-bit control must have the same code in all four central regions.
+If the hypothetical mapping applied, the 16-bit source could distinguish
+additional regions as the bin count increases. The actual XTS mapping,
+polarity, thresholds, rounding, scaling, preview quantization, and meaning
+of a configured slice count are not established by this model. Bin indices
+are not measured depths, a pass schedule or laser instructions.
+
+### Controlled inspection matrix
+
+Use a new non-machining test project. Import the two original PNG files
+directly. For comparability, set both to the same **48 × 12 mm** display
+size, preserving the 4:1 aspect ratio; this is an inspection size only,
+not a recommended manufacturing dimension. Select emboss for both.
+Use the same device, any required material/laser selections, and identical
+processing configuration across the pair and across comparisons except for
+the requested slice count. Retain source data, orientation, and color
+adjustments unchanged; avoid resampling, filtering, inversion and automatic
+image enhancement. If altering a setting changes other profile values,
+record those differences and do not treat the comparison as fully controlled.
+
+| Planned comparison | DM-F06 | DM-F07 | Requested slice count |
+| --- | --- | --- | ---: |
+| A | precision-16bit-256 | precision-8bit-256 | 256 |
+| B | precision-16bit-512 | precision-8bit-512 | 512 (if offered) |
+| C | precision-16bit-1024 | precision-8bit-1024 | 1024 (if offered) |
+
+Use one fixture object per canvas, named as above, or separately saved
+paired projects if XTS does not allow all conditions in one project.
+If a count is unsupported or clamped, document the offered range, requested
+value and observed value; do not bypass the application or imply that the
+requested count took effect. Keep the baseline XS files unchanged.
+
+1. Record app version, device selection, physical width/height (both axes),
+   bit depth indicators if shown, and any displayed relief/layer controls.
+2. Inspect the image and any non-machining layer preview XTS exposes.
+   Record whether A–D are visually distinct, which preview or layer view
+   was inspected, and whether the white/black anchors make orientation
+   intelligible. Screenshots are supporting observations, not depth evidence.
+   If a preview cannot be obtained without processing, skip it.
+3. Save the new project as `dmap-precision-settings.xs` (or separate,
+   distinctly named project files), close and reopen it in XTS. Confirm
+   that the intended mode, slice count, dimensions and source objects
+   persist. Record any changes or unavailable controls.
+4. Inspect the saved archive without executing it. Resolve the active
+   canvas mode and processing binding, base profile and referenced patches;
+   check `sliceNumber`, resource references and original PNG digests,
+   bit-depth metadata, canvas dimensions, transform and any generated
+   layer representation. Record actual differences, including any other
+   changed settings affecting comparability.
+5. Append actual observations to
+   [import-probes.csv](records/import-probes.csv), using one row for each
+   fixture and condition actually inspected. Suggested probe IDs are
+   DM-F06-P256, DM-F07-P256, DM-F06-P512, DM-F07-P512,
+   DM-F06-P1024 and DM-F07-P1024. Include requested and observed
+   counts in the inspection context and limitations fields, with evidence
+   references and reopen results. Do not fill unperformed rows with
+   inferred results.
+
+### Interpretation and completion
+
+| Observed result | Defensible interpretation |
+| --- | --- |
+| 16-bit PNG digest unchanged | Source precision persisted, not necessarily consumed |
+| Higher count accepted, saved and reopened | Configuration accepts that count; execution remains unverified |
+| A–D distinguishable in a documented layer preview or derived layer representation | Evidence of sub-8-bit distinctions at that observed stage; not physical depth proof |
+| A–D indistinguishable, preview unavailable, or count unsupported | Record limitation; cannot conclude all processing is 8-bit from this alone |
+| Different material/profile, size or color adjustment across pair | Comparison confounded; repeat with matched conditions if possible |
+
+A successful digital result can inform the first LAB depth representation
+and XS handoff design. A physical transfer function must still be measured
+later against known stock and an operator-approved process. Keep separate
+open follow-up questions for vector intaglio bindings and transparency
+semantics. Native XS persistence, preview behavior and physical engraving
+are three distinct evidence levels.

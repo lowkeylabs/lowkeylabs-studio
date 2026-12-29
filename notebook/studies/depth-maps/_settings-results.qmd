@@ -1,0 +1,122 @@
+## Precision and independent intaglio settings results (DM-1.1b)
+
+Two further XS projects were inspected on 2026-12-29. Both were saved by
+xTool Studio 1.11.9 for the X1. These are digital settings experiments
+only; no material was processed or measured and none of the settings is
+a recommended manufacturing recipe.
+
+| Evidence (operator-supplied XS) | SHA-256 |
+| --- | --- |
+| `dmap-precision-settings.xs` | `01575247a5972e1b8487c843e9b807cbfe0ade19dd80e97834ff1d49b5135dfe` |
+| `dmap-intaglio-settings.xs` | `3945977004e0035ff1622a2e294cb0e9810e6c619bbdfff386b37396780d980e` |
+
+The digests identify the examined projects. The raw projects are not
+part of this documentation update. The operator may separately publish
+the authorized fixtures after review. Both archives passed ZIP CRC checks.
+
+### Matched precision comparison (DM-1.1b.06)
+
+The operator reported that the UI accepted 256 layers, but did not
+permit 512 or 1024, including after selecting thick brass, which exposed
+additional advanced settings. Treat this as an observed limitation of this
+XTS version, device selection and workflow, not as a universal format or
+machine limit. Do not bypass the UI to force a larger count.
+
+| Actual embedded source | Canvas title | PNG persistence | Saved slice count |
+| --- | --- | --- | ---: |
+| DM-F06, 16-bit | precision-8bit-256 | Byte-for-byte original, bitDepth 16 | 256 |
+| DM-F07, 8-bit | precision-16bit-256 | Byte-for-byte original, bitDepth 8 | 256 |
+
+The canvas titles were reversed relative to their embedded artwork;
+identification above follows actual resource hashes. Both images retained
+their default 72 DPI display dimensions (135.466667 × 33.866667 mm), not
+the proposed 48 × 12 mm, but their displayed dimensions match one another.
+Their active bindings were RELIEF in RELIEF_PROCESS mode. The canvas
+material identifiers differed (3680 for DM-F06, 2628 for DM-F07);
+the artwork-bound resolved profile values matched. An extra binding in
+the DM-F06 canvas referenced an absent display and was excluded from
+the active-object comparison. Resolve profiles by current display IDs,
+not by canvas title, unreferenced profile or orphaned binding.
+
+Both PNG resources matched the original manifest digests and retained
+all six bands, including the four precise 16-bit intermediate codes.
+No derived slice images or execution plan were identified in the archive.
+No specific layer preview or interactive reopen result was reported.
+Effective processing precision, coverage handling and physical depth
+remain unknown. The 512 and 1024 conditions were not completed because
+the UI did not offer them; record the limitation, not invented results.
+
+The evidence supports retaining 16-bit source precision as a neutral
+candidate and treating the supported slice count as a separate
+manufacturing-handoff property. Fields for vertical movement,
+processing order, scanning, feathering and cleanup were present in
+the profiles. The presence of such fields does not validate their
+physical semantics or authorize the selected values.
+
+### Independent vector intaglio comparison (DM-1.1b.07)
+
+The operator imported DM-F05 (`layered-vector.svg`), selected a brass
+coin blank, ungrouped the SVG and assigned distinct layer counts to
+individual objects. The saved X1 canvas is in RELIEF_PROCESS mode.
+The five original native shapes, colors, nominal dimensions and stacking
+order remain present. Named single-object groups persist; the enclosing
+multi-object group was removed. The file contains no raster artwork
+resource, only a project-cover image.
+
+| Object | Original fill | Nominal size (mm) | Configured sliceNumber |
+| --- | --- | --- | ---: |
+| White rectangle (background) | #ffffff | 52 × 32 | 222 |
+| Outer circle | #bfbfbf | Ø 28 | 128 |
+| Middle circle | #808080 | Ø 20 | 16 |
+| Inner circle | #404040 | Ø 12 | 256 |
+| Black marker | #000000 | 5 × 3 | 64 |
+
+The counts above are observations of test settings, not physical depths
+or processing recommendations. Native circle transforms still require
+visual confirmation. In the earlier grouped SVG, a single INTAGLIO
+binding covered all five objects and held sliceNumber 100. In the
+ungrouped file, each object has exactly one INTAGLIO binding, sharing
+one base profile with separate referenced patches. Four use custom
+overrides; the inner circle uses a material patch plus a custom laser/head
+patch. Resolving the referenced patches in their listed order reveals
+only sliceNumber differs across all five artwork-bound configurations.
+This demonstrates independent per-object stored settings, including
+two objects (white rectangle and light gray circle) sharing one UI
+color-layer tag but possessing different counts. The active mode's
+isProcessByLayer flag is false.
+
+### Representation and handoff implications
+
+Vector intaglio is a distinct candidate pathway alongside raster relief.
+Explicit processing assignments can be represented per native object;
+color, SVG z-order and XTS color-layer tags are not substitutes for
+those assignments. An opaque white shape is not automatically
+excluded: the white background in this settings-only experiment has
+an active INTAGLIO binding with 222 configured slices.
+
+The fixture uses **overlapping** filled regions. Independent stored
+slice counts do not establish whether XTS processes overlaps
+cumulatively, resolves them by precedence, or uses another strategy.
+The z-order is retained but execution order, actual removal, depth
+polarity and slice-to-depth transfer are unverified. For an initial
+controlled vector handoff, consider explicitly disjoint planar regions
+(e.g., rings and a central disk, with an explicit background policy)
+rather than relying on overlap semantics. Do not modify the original
+fixture or infer a machining sequence from its stacking order.
+
+### Next activity and feasibility limits
+
+The two main settings-only pathways have been identified with native
+XS evidence. Inspect coverage/transparent holes and overlapping vector
+regions in any available non-machining preview, including the distinction
+between unpainted background and explicitly bound white geometry.
+If accessible, verify save/reopen behavior and displayed dimensions.
+If neither layer preview nor execution evidence is exposed, record the
+limitation rather than infer the laser behavior.
+
+Then proceed to DM-1.1c only after stock compatibility, manufacturer
+guidance, suitable measurement methods, datum, repeatability and
+operator-approved procedures have been established. Use a simple
+measured step specimen rather than the arbitrary settings projects.
+Keep printmaking and challenge-coin validation separate. No physical
+trial or production LAB specification has been accepted.

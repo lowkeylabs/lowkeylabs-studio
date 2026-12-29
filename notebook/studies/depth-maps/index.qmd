@@ -31,6 +31,10 @@ resources:
   - fixtures/ramp-16bit.png
   - fixtures/asymmetric-coverage.png
   - fixtures/layered-vector.svg
+  - fixtures/precision-16bit.png
+  - fixtures/precision-8bit.png
+  - fixtures/dmap-fixtures.xs
+  - fixtures/dmap-emboss-settings.xs
   - records/source-library-survey.csv
   - records/import-probes.csv
   - records/trial-record.yml
@@ -66,9 +70,11 @@ surface finishes, processing techniques or print preparation.
 
 Feasibility study initiated. The reference fixtures in this entry are synthetic
 digital probes, not manufactured samples or calibrated machining Products.
-The initial desk review records documented capabilities and library candidates.
-No local material-removal relationship, importer capability, plate proof,
-coin result or new software-library execution has yet been validated.
+The initial desk review and native XS import/emboss inspection are recorded.
+The original PNG precision and native vector representations persist in saved
+projects; execution precision, coverage semantics and physical depth remain
+unverified. No physical material-removal relationship, plate proof, coin
+result or production software-library capability has yet been validated.
 :::
 
 ## Questions and intended outcomes
@@ -210,6 +216,16 @@ contains no manufacturing cut contour or mode assignments.
 
 [Original SVG](fixtures/layered-vector.svg)
 
+### Matched precision probes
+
+The new [16-bit precision fixture](fixtures/precision-16bit.png) (DM-F06)
+and [8-bit control](fixtures/precision-8bit.png) (DM-F07) contain six
+64-pixel-wide bands: white and black reference anchors and four near-middle
+sample values. Both images are 384 × 96 pixels. The four central values
+are distinct in DM-F06 and identical in DM-F07. See the controlled
+precision inspection protocol below for exact codes, comparison conditions
+and interpretation limits. These source files are digital probes only.
+
 Later probes can add line and lettering references, fine-detail
 measurements, plate and coin compositions, hybrid SVG and native XS, or
 smooth two-dimensional relief surfaces as evidence warrants. Preserve
@@ -244,6 +260,10 @@ resource until an implementation decision is approved.
 {{< include _literature-review.qmd >}}
 
 {{< include _import-review.qmd >}}
+
+{{< include _precision-protocol.qmd >}}
+
+{{< include _settings-results.qmd >}}
 
 ## Research approach
 
@@ -304,8 +324,10 @@ Use the [roadmap](roadmap.yml), [fixture manifest](fixtures/manifest.json),
 [source survey](records/source-library-survey.csv),
 [import observations](records/import-probes.csv) and
 [trial record template](records/trial-record.yml) as the initial working
-library. The survey now contains documented sources; the blank import and trial
-records remain templates for actual observations, not manufactured data.
+library. The survey and import records now contain documented sources and
+actual archive observations. The trial record is a blank template; planned
+precision tests are not observations. The two authorized XS fixtures are
+settings-only evidence and must not be used as manufacturing jobs.
 
 ## Progress and implementation decision
 
@@ -314,7 +336,9 @@ records remain templates for actual observations, not manufactured data.
 | Define research questions and create the study entry | Established |
 | Initial synthetic reference probes | Created and digitally checked outside XTS |
 | Source and software library survey | Initial desk review recorded; operator review and follow-up pending |
-| Digital import and native-project inspection | Planned |
+| Digital import and native-project inspection | In progress: baseline and emboss archives inspected; effective precision, coverage and reopen tests pending |
+| Matched 16-bit/8-bit precision comparison | Both sources preserved; 256 slices saved, larger counts unavailable in observed UI; effective processing precision unverified |
+| Independent vector intaglio settings | Five native objects with independent stored layer counts verified; overlap behavior unverified |
 | Physical removal and measurement | Planned |
 | Relief/intaglio proofs and challenge-coin specimens | Planned |
 | LAB normative specification and dependency decision | Awaiting evidence |

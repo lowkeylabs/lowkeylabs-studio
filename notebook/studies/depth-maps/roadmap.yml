@@ -43,6 +43,8 @@ phases:
             title: Matched 16-bit and 8-bit fixtures; controlled slice-count comparison
           - id: DM-1.1b.07
             title: Independent vector intaglio bindings, coverage and overlap limits
+          - id: DM-1.1b.08
+            title: Matched overlapping and disjoint geometry; alpha-only coverage controls
       - id: DM-1.1c
         title: Physical manufacturing and measurement
         topics:

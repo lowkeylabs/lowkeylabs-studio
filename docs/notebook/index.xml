@@ -200,6 +200,10 @@ artifacts, and just about anything else that I encounter on this journey.
 <section id="matched-precision-probes" class="level3" data-number="6.5">
 <h3 data-number="6.5" class="anchored" data-anchor-id="matched-precision-probes"><span class="header-section-number">6.5</span> Matched precision probes</h3>
 <p>The new <a href="fixtures/precision-16bit.png">16-bit precision fixture</a> (DM-F06) and <a href="fixtures/precision-8bit.png">8-bit control</a> (DM-F07) contain six 64-pixel-wide bands: white and black reference anchors and four near-middle sample values. Both images are 384 × 96 pixels. The four central values are distinct in DM-F06 and identical in DM-F07. See the controlled precision inspection protocol below for exact codes, comparison conditions and interpretation limits. These source files are digital probes only.</p>
+</section>
+<section id="matched-region-and-coverage-probes" class="level3" data-number="6.6">
+<h3 data-number="6.6" class="anchored" data-anchor-id="matched-region-and-coverage-probes"><span class="header-section-number">6.6</span> Matched region and coverage probes</h3>
+<p><a href="fixtures/overlapping-regions.svg">Overlapping vector regions</a> (DM-F08) and <a href="fixtures/disjoint-regions.svg">disjoint vector regions</a> (DM-F09) have identical visible appearance and different geometric memberships. <a href="fixtures/coverage-alpha.png">Explicit-alpha coverage</a> (DM-F10) and <a href="fixtures/coverage-opaque.png">opaque coverage control</a> (DM-F11) have identical RGB channels and differ only in alpha. See the disjoint region and coverage protocol below for the settings-only comparison.</p>
 <p>Later probes can add line and lettering references, fine-detail measurements, plate and coin compositions, hybrid SVG and native XS, or smooth two-dimensional relief surfaces as evidence warrants. Preserve existing fixtures; add a new named version for a substantive revision.</p>
 </section>
 </section>
@@ -834,32 +838,392 @@ artifacts, and just about anything else that I encounter on this journey.
 <p>Then proceed to DM-1.1c only after stock compatibility, manufacturer guidance, suitable measurement methods, datum, repeatability and operator-approved procedures have been established. Use a simple measured step specimen rather than the arbitrary settings projects. Keep printmaking and challenge-coin validation separate. No physical trial or production LAB specification has been accepted.</p>
 </section>
 </section>
-<section id="research-approach" class="level2" data-number="12">
-<h2 data-number="12" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">12</span> Research approach</h2>
-<section id="non-machining-import-probes" class="level3" data-number="12.1">
-<h3 data-number="12.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">12.1</span> Non-machining import probes</h3>
+<section id="disjoint-vector-regions-and-explicit-coverage-dm-1.1b.08" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="disjoint-vector-regions-and-explicit-coverage-dm-1.1b.08"><span class="header-section-number">12</span> Disjoint vector regions and explicit coverage (DM-1.1b.08)</h2>
+<p>Independent native INTAGLIO settings have been observed, but that does not establish how overlapping vector regions are executed or whether transparent source pixels remain excluded from relief processing. These matched fixtures isolate geometry and coverage as separate variables.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Digital inspection only
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These fixtures describe test geometry and source coverage, not an approved material, calibrated depth, laser recipe or processing job. Do not start laser operation, including to obtain a preview. Use only non-machining import/settings/preview tools; if no suitable preview is available, record that limitation.</p>
+</div>
+</div>
+<section id="reference-fixtures" class="level3" data-number="12.1">
+<h3 data-number="12.1" class="anchored" data-anchor-id="reference-fixtures"><span class="header-section-number">12.1</span> Reference fixtures</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Source</th>
+<th>Representation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DM-F08</td>
+<td><a href="fixtures/overlapping-regions.svg">overlapping-regions.svg</a></td>
+<td>Four native paths with intentional overlaps</td>
+</tr>
+<tr class="even">
+<td>DM-F09</td>
+<td><a href="fixtures/disjoint-regions.svg">disjoint-regions.svg</a></td>
+<td>Same appearance, four disjoint native paths</td>
+</tr>
+<tr class="odd">
+<td>DM-F10</td>
+<td><a href="fixtures/coverage-alpha.png">coverage-alpha.png</a></td>
+<td>RGBA, explicit transparent margin and hole</td>
+</tr>
+<tr class="even">
+<td>DM-F11</td>
+<td><a href="fixtures/coverage-opaque.png">coverage-opaque.png</a></td>
+<td>RGBA, same RGB channels, all pixels opaque</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/disjoint-regions.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Disjoint vector fixture. The transparency of the page margin and the small upper-left hole may not be visible on a white page."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/disjoint-regions.svg" class="img-fluid figure-img" style="width:60.0%" alt="White rectangular background with a small transparent square at upper left, gray nested rectangular regions in the center and a black square at lower left."></a></p>
+<figcaption>Disjoint vector fixture. The transparency of the page margin and the small upper-left hole may not be visible on a white page.</figcaption>
+</figure>
+</div>
+<p>The two SVGs intentionally use axis-aligned rectangles and compound paths rather than circles. This simplifies exact geometric and raster verification and avoids the internal circle transform convention observed earlier. Each SVG has a 60 × 40 mm viewBox in millimeters with four top-level filled paths, no strokes and the same occupied bounds: x=4 through 56 mm, y=4 through 36 mm (52 × 32 mm). The page margin is unpainted. A 6 × 6 mm interior hole at x=8..14, y=8..14 is genuinely unpainted; no white overlay represents it. All SVG compound path holes use even-odd fills and opposite winding for their inner contours.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th>Visible fill</th>
+<th style="text-align: right;">DM-F08 source area (mm²)</th>
+<th style="text-align: right;">DM-F09 source area (mm²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>White outer region</td>
+<td>#FFFFFF</td>
+<td style="text-align: right;">1628</td>
+<td style="text-align: right;">1032</td>
+</tr>
+<tr class="even">
+<td>Middle region</td>
+<td>#808080</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">432</td>
+</tr>
+<tr class="odd">
+<td>Inner region</td>
+<td>#404040</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">128</td>
+</tr>
+<tr class="even">
+<td>Black marker</td>
+<td>#000000</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td>Sum of individual regions</td>
+<td></td>
+<td style="text-align: right;">2352</td>
+<td style="text-align: right;">1628</td>
+</tr>
+<tr class="even">
+<td>Union of covered regions</td>
+<td></td>
+<td style="text-align: right;">1628</td>
+<td style="text-align: right;">1628</td>
+</tr>
+</tbody>
+</table>
+<p>The area sum for DM-F08 counts overlaps repeatedly; it does not imply that XTS executes those regions repeatedly. DM-F09 has zero positive-area intersection between its four regions (shared boundaries only). Both SVGs were rasterized independently with Inkscape at 10 px/mm and compared at all 240,000 pixels against an exact geometric sample model: coverage and visible RGB matched for both. That is a source-validation result, not a result about XTS.</p>
+<p>The raster pair has 600 × 400 pixels, two true 8-bit RGBA PNGs, no embedded DPI, and the same RGB channels at every pixel. DM-F10 has 162,800 covered pixels and 77,200 uncovered pixels. DM-F11 has 240,000 covered pixels. DM-F10’s uncovered pixels deliberately have hidden RGB white and zero alpha; DM-F11 changes only alpha to 255. Both look the same when composited against white. Exact samples, source membership, areas, dimensions and hashes are in the <a href="fixtures/manifest.json">fixture manifest</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/coverage-alpha.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="RGBA coverage probe; transparent margin and hole are not bound white."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/coverage-alpha.png" class="img-fluid figure-img" style="width:60.0%" alt="RGBA coverage probe; transparent margin and hole are not bound white."></a></p>
+<figcaption>RGBA coverage probe; transparent margin and hole are not bound white.</figcaption>
+</figure>
+</div>
+</section>
+<section id="part-a-native-vector-processing-comparison" class="level3" data-number="12.2">
+<h3 data-number="12.2" class="anchored" data-anchor-id="part-a-native-vector-processing-comparison"><span class="header-section-number">12.2</span> Part A — Native vector processing comparison</h3>
+<p>Create a fresh settings-only XS project, with one source file per canvas named <code>overlapping-regions</code> and <code>disjoint-regions</code>. Keep the original geometry, relative positions and nominal artwork dimensions; verify the displayed 52 × 32 mm occupied bounds rather than forcing each SVG to 60 × 40 mm. Record any deviations, including if XTS changes compound paths, converts them to images, fills holes, or crops the page.</p>
+<p>Select emboss mode for both. If necessary, ungroup to make all four source regions independently selectable, but do not split compound path holes into separate filled objects or alter the geometry. Use identical device, material and settings on the two canvases, except the deliberately distinct region-specific layer counts. For file-format inspection only, the following distinguishing values may be used if accepted by XTS; they are arbitrary identifiers for testing, not a machining recipe.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Region</th>
+<th style="text-align: right;">Test sliceNumber in both vector canvases</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>White outer region</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td>Middle gray</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="odd">
+<td>Dark gray</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td>Black marker</td>
+<td style="text-align: right;">96</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Verify whether four independent objects remain selectable, and whether the white outer region’s inner contours in DM-F09 remain actual holes.</li>
+<li>Confirm that the small upper-left hole remains unpainted in both. Inspect the middle and dark regions and black marker individually.</li>
+<li>If a non-machining layer or processing preview is available, compare representation at the overlap points listed below. Record the preview mode/layer, observed difference or absence of visible differences. An ordinary composited artwork preview alone is not evidence of how overlapping regions are processed.</li>
+<li>Optionally duplicate the disjoint canvas and label the duplicate <code>disjoint-white-excluded</code>. If XTS offers an explicit exclusion/ignore processing control for the white object, use it on the duplicate. Leave the four shapes in place. Do not simulate exclusion by changing fill color, deleting geometry or assuming zero slices is supported. Record the exact control used and whether its effect survives save/reopen. If unavailable, skip the optional canvas.</li>
+</ol>
+<p>The following exact source-region memberships are useful for comparing selectability or available layer data. Coordinates are in millimeters relative to the original SVG page, not XTS bed coordinates.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>Visible result</th>
+<th>DM-F08 source objects at point</th>
+<th>DM-F09 source objects at point</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(1,1)</td>
+<td>Unpainted margin</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>(10,10)</td>
+<td>Unpainted hole</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>(6,6)</td>
+<td>White</td>
+<td>White</td>
+<td>White</td>
+</tr>
+<tr class="even">
+<td>(20,12)</td>
+<td>Middle gray</td>
+<td>White, middle</td>
+<td>Middle</td>
+</tr>
+<tr class="odd">
+<td>(30,20)</td>
+<td>Dark gray</td>
+<td>White, middle, dark</td>
+<td>Dark</td>
+</tr>
+<tr class="even">
+<td>(10,28)</td>
+<td>Black</td>
+<td>White, marker</td>
+<td>Marker</td>
+</tr>
+</tbody>
+</table>
+<p>These memberships are computed from the <strong>source geometry</strong>, not a predicted execution sequence.</p>
+</section>
+<section id="part-b-explicit-raster-coverage-comparison" class="level3" data-number="12.3">
+<h3 data-number="12.3" class="anchored" data-anchor-id="part-b-explicit-raster-coverage-comparison"><span class="header-section-number">12.3</span> Part B — Explicit raster coverage comparison</h3>
+<p>In the same fresh project, import the two PNGs into separate canvases named <code>coverage-alpha</code> and <code>coverage-opaque</code>. Set both images to 60 × 40 mm (10 samples/mm), preserving the same aspect ratio and orientation, independently of the default imported DPI. Unlike the SVGs, the raster canvas includes the entire source page. Align comparisons by source page coordinates rather than assuming the XTS placement origins coincide.</p>
+<p>Select emboss for both, keeping every available processing parameter identical between the two canvases. If a slice count is required to compare saved settings, 256 is the previously observed selectable value. Do not invert, apply filters, remove background, or change image contrast. Alpha is the only deliberate source difference.</p>
+<ul>
+<li>Inspect whether the hole and exterior remain transparent in the alpha fixture and opaque white in the control. At a known white covered sample (6,6 mm), both fixtures should have identical RGBA.</li>
+<li>If XTS provides a non-machining relief-layer preview, compare the margin, hole and covered-white samples at matching locations. Distinguish a generic checkerboard or thumbnail from actual processing layer evidence. If a preview is unavailable without processing, skip it.</li>
+<li>If alpha is flattened, record the conversion rather than correcting the fixture. Do not infer that a transparent pixel is excluded from engraving simply because it appears transparent in the art editor.</li>
+<li>The existing DM-F04 RGBA source contains transparent black; this new pair deliberately uses transparent white to isolate alpha without changing any RGB values.</li>
+</ul>
+</section>
+<section id="save-reopen-and-collect-evidence" class="level3" data-number="12.4">
+<h3 data-number="12.4" class="anchored" data-anchor-id="save-reopen-and-collect-evidence"><span class="header-section-number">12.4</span> Save, reopen and collect evidence</h3>
+<ol type="1">
+<li>Save as <code>dmap-coverage-settings.xs</code> (or separately named vector and raster settings projects if necessary), close and reopen.</li>
+<li>Record actual canvas names, actual source identities, observed sizes, material/device choices, program version and the presence or absence of a preview. Keep the unaltered original reference fixtures.</li>
+<li>Inspect the saved project archive. For vector paths, compare actual shape types, fill rules, hole contours, grouping, bounds and artwork-bound processing profiles. Record ignored display IDs or other explicit exclusion data if present. A mere count of paths does not prove geometric equivalence. For PNGs, inspect the bound resource bytes, original digests, alpha values, profile differences and any emitted layer representation. Resolve bindings by active display ID, not just canvas title.</li>
+<li>Append actual observations to <a href="records/import-probes.csv">import-probes.csv</a>. Suggested IDs are DM-F08-OVERLAP, DM-F09-DISJOINT, DM-F09-EXCLUDE (optional), DM-F10-ALPHA and DM-F11-OPAQUE. No planned tests are prefilled as observations.</li>
+</ol>
+</section>
+<section id="interpretation-and-decision-point" class="level3" data-number="12.5">
+<h3 data-number="12.5" class="anchored" data-anchor-id="interpretation-and-decision-point"><span class="header-section-number">12.5</span> Interpretation and decision point</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>Supported conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compound paths and holes retained, four independent INTAGLIO bindings</td>
+<td>Native representation supports this disjoint geometry at the saved-file stage</td>
+</tr>
+<tr class="even">
+<td>Same displayed composition, distinct path membership</td>
+<td>Confirms source/import distinction; overlap execution still needs evidence</td>
+</tr>
+<tr class="odd">
+<td>Explicit processing exclusion persists</td>
+<td>Uncovered geometry and deliberately excluded objects can be distinguished in the saved configuration</td>
+</tr>
+<tr class="even">
+<td>RGBA resources differ only in alpha after save</td>
+<td>Source coverage data persisted; laser interpretation remains unverified</td>
+</tr>
+<tr class="odd">
+<td>Actual derived layer representation distinguishes masked and covered samples</td>
+<td>Evidence limited to that derived stage, not measured material removal</td>
+</tr>
+<tr class="even">
+<td>No such preview or derived representation available</td>
+<td>Record that overlap/coverage execution cannot be settled by the digital inspection</td>
+</tr>
+</tbody>
+</table>
+<p>If the disjoint geometry and explicit coverage representations persist, use them as candidates for a tightly scoped manufacturing handoff. A source representation that avoids overlapping regions can remove an unnecessary ambiguity without proving any particular behavior of the laser engine. Do not assume that opaque white always suppresses laser processing. Physical stock, process conditions, datum, depth measurement, repeatability and plate/coin outcomes remain the responsibility of DM-1.1c; no machining approval or normative LAB contract follows from this protocol alone.</p>
+</section>
+</section>
+<section id="disjoint-geometry-and-coverage-inspection-results-dm-1.1b.08" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="disjoint-geometry-and-coverage-inspection-results-dm-1.1b.08"><span class="header-section-number">13</span> Disjoint geometry and coverage inspection results (DM-1.1b.08)</h2>
+<p>The operator supplied <code>dmap-coverage-settings.xs</code> containing the four requested canvases on 2026-12-29. The archive passes ZIP CRC validation, was saved by xTool Studio 1.11.9 and selects the X1. Its SHA-256 is <code>625fe6ebd53fe0b3061def8efb10320109fcfea6fbad91a475e727a6ee81f1ba</code>. The raw XS is not included in this documentation update; the digest identifies the inspected revision. This is a saved-file inspection only, not a machining or measurement result. No preview or interactive reopen result was reported.</p>
+<section id="native-paths-and-hole-persistence" class="level3" data-number="13.1">
+<h3 data-number="13.1" class="anchored" data-anchor-id="native-paths-and-hole-persistence"><span class="header-section-number">13.1</span> Native paths and hole persistence</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Canvas</th>
+<th>Source</th>
+<th style="text-align: right;">Saved native objects</th>
+<th style="text-align: right;">Compound paths</th>
+<th>Occupied bounds (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>overlapping-regions</td>
+<td>DM-F08</td>
+<td style="text-align: right;">4 PATH</td>
+<td style="text-align: right;">1</td>
+<td>52 × 32</td>
+</tr>
+<tr class="even">
+<td>disjoint-regions</td>
+<td>DM-F09</td>
+<td style="text-align: right;">4 PATH</td>
+<td style="text-align: right;">2</td>
+<td>52 × 32</td>
+</tr>
+</tbody>
+</table>
+<p>All eight saved path command sequences match the original SVG path commands after normalizing whitespace and comma separators. Their original fills, even-odd fill rules, names and relative geometry persist. The four paths in each canvas share a translation, no scaling or rotation; the placement differs between canvases. Both retain the unpainted interior hole. The disjoint artwork also retains the explicit cutouts in the white and middle-gray compound paths. Because paths and fill rules match, the source-region membership and areas documented in the protocol persist in this saved representation.</p>
+<p>The geometry remains native vector, not rasterized. Both canvases are in RELIEF_PROCESS, with one INTAGLIO binding covering all four objects. The original enclosing group is retained and all four objects use sliceNumber 256. There are no ignored display IDs. The proposed per-region counts 16/32/64/96 were therefore not present in this archive, and the optional white-exclusion canvas was not supplied. The independent object-binding capability was already demonstrated separately in the earlier DM-F05 intaglio experiment.</p>
+</section>
+<section id="explicit-raster-coverage" class="level3" data-number="13.2">
+<h3 data-number="13.2" class="anchored" data-anchor-id="explicit-raster-coverage"><span class="header-section-number">13.2</span> Explicit raster coverage</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Canvas</th>
+<th>Original PNG</th>
+<th style="text-align: right;">Opaque pixels</th>
+<th style="text-align: right;">Transparent pixels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>coverage-alpha</td>
+<td>DM-F10</td>
+<td style="text-align: right;">162800</td>
+<td style="text-align: right;">77200</td>
+</tr>
+<tr class="even">
+<td>coverage-opaque</td>
+<td>DM-F11</td>
+<td style="text-align: right;">240000</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Both PNGs are byte-for-byte identical to the original fixture resources (600 × 400, 8-bit RGBA). Hidden RGB white and zero alpha survive in the uncovered pixels of DM-F10. The pair has the same RGB values throughout, with alpha as its only image-data difference. The entire page rather than only the painted bounds remains in the resource. Both canvases retained default 72 DPI dimensions of approximately 211.67 × 141.11 mm rather than the proposed 60 × 40 mm; the sizes match one another. Each has one RELIEF binding with sliceNumber 256 and no ignored display IDs. No derived relief-layer representation was found in the saved archive.</p>
+</section>
+<section id="comparison-limitations" class="level3" data-number="13.3">
+<h3 data-number="13.3" class="anchored" data-anchor-id="comparison-limitations"><span class="header-section-number">13.3</span> Comparison limitations</h3>
+<p>The four canvases all have material ID 357 and are in RELIEF_PROCESS. However, comparing effective settings obtained from the actual display bindings shows the pairs were not fully controlled beyond the retained source data:</p>
+<ul>
+<li>The vector pair differs in frequency, laser and speed.</li>
+<li>The raster pair differs in laser, power, speed, frequency, scan angle, vertical movement, layer-decline fields, reverse-order selection, density, feathering and cleanup-related settings.</li>
+</ul>
+<p>The source-level findings are still valid, but a processing-level comparison would need matched settings. Do not use these arbitrary settings as a recipe. No independent preview or execution evidence establishes whether overlapping regions accumulate, whether compound holes are excluded during execution, whether alpha suppresses removal, or whether white represents zero removal. The archive demonstrates persistence of the intended geometry and source coverage, not machine behavior. Interactive reopening and explicit processing exclusion remain unverified.</p>
+</section>
+<section id="digital-feasibility-checkpoint-and-handoff" class="level3" data-number="13.4">
+<h3 data-number="13.4" class="anchored" data-anchor-id="digital-feasibility-checkpoint-and-handoff"><span class="header-section-number">13.4</span> Digital feasibility checkpoint and handoff</h3>
+<p>The four requested fixture canvases have been inspected. The planned source/import investigation now has representative evidence for lossless 8-bit and 16-bit source persistence, original alpha retention, native disjoint compound-path representation, distinct RELIEF and INTAGLIO modes, and independent vector processing bindings in the separate DM-F05 experiment. The observed 256-slice UI limit is a configuration-specific result, not a universal processing precision claim. Use these findings as design candidates, not a normative production contract.</p>
+<p>Recommend moving to DM-1.1c planning while retaining the open digital execution questions. Initial candidate representations are an authored high-precision depth map with independent coverage and a disjoint planar vector-region map with explicit per-object processing assignment. Do not depend on overlapping-object execution or automatic RGB/alpha to processing semantics. A later operator-approved experiment should measure actual removed depth on identified compatible stock, establish surface datum, measurement uncertainty and repeatability, and validate relief and intaglio applications separately. This is a checkpoint in the feasibility study, not completion of physical validation or an approval of any saved processing settings.</p>
+</section>
+</section>
+<section id="research-approach" class="level2" data-number="14">
+<h2 data-number="14" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">14</span> Research approach</h2>
+<section id="non-machining-import-probes" class="level3" data-number="14.1">
+<h3 data-number="14.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">14.1</span> Non-machining import probes</h3>
 <p>Use the <a href="records/import-probes.csv">import observation table</a> to record actual format acceptance, machine selection, application version, size, orientation, sample/coverage behavior, supported grouping and save/reopen observations. Keep an original reference alongside any approved native project. Record unsupported properties or limitations rather than silently correcting them. A successful image preview is not proof that numerical depth data survive the handoff.</p>
 </section>
-<section id="material-removal-trials" class="level3" data-number="12.2">
-<h3 data-number="12.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">12.2</span> Material removal trials</h3>
+<section id="material-removal-trials" class="level3" data-number="14.2">
+<h3 data-number="14.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">14.2</span> Material removal trials</h3>
 <p>Only after a suitable workflow is established, select approved sacrificial stock and operator-controlled process conditions. Begin with known, ordered levels, then examine gradients and fine features if measurements justify doing so.</p>
 <p>Use a copy of the <a href="records/trial-record.yml">trial record template</a> to document material/finish, measured stock dimensions, initial surface datum, source input and digest, equipment/software, actual selected parameters, measurement method, uncertainty, repeated observations, appearance and outcome. Establish application-specific tolerances and measurement limits before interpreting results. A photograph alone does not establish a physical depth measurement. Do not assume a linear or portable transfer function between different stock, machine modules or processing modes.</p>
 </section>
-<section id="printmaking-and-coin-validation" class="level3" data-number="12.3">
-<h3 data-number="12.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">12.3</span> Printmaking and coin validation</h3>
+<section id="printmaking-and-coin-validation" class="level3" data-number="14.3">
+<h3 data-number="14.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">14.3</span> Printmaking and coin validation</h3>
 <p>For relief and intaglio trials, retain the plate evidence and actual ink proofs. Record ink/paper and relevant preparation, printed orientation, background clearing, unwanted retained ink, fine features and legibility. Determine when mirroring is required by the print workflow.</p>
 <p>For coin trials, inspect the physical stock and record measured depth where possible, remaining stock, boundary preservation, lettering, surface finish, detail retention and overall usability.</p>
 <p>Evaluate each application independently. A usable coin result does not validate a printing plate, and vice versa.</p>
 </section>
 </section>
-<section id="reusable-research-library" class="level2" data-number="13">
-<h2 data-number="13" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">13</span> Reusable research library</h2>
+<section id="reusable-research-library" class="level2" data-number="15">
+<h2 data-number="15" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">15</span> Reusable research library</h2>
 <p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
 <p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
 <p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey and import records now contain documented sources and actual archive observations. The trial record is a blank template; planned precision tests are not observations. The two authorized XS fixtures are settings-only evidence and must not be used as manufacturing jobs.</p>
 </section>
-<section id="progress-and-implementation-decision" class="level2" data-number="14">
-<h2 data-number="14" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">14</span> Progress and implementation decision</h2>
+<section id="progress-and-implementation-decision" class="level2" data-number="16">
+<h2 data-number="16" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">16</span> Progress and implementation decision</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -897,14 +1261,18 @@ artifacts, and just about anything else that I encounter on this journey.
 <td>Five native objects with independent stored layer counts verified; overlap behavior unverified</td>
 </tr>
 <tr class="odd">
-<td>Physical removal and measurement</td>
-<td>Planned</td>
+<td>Disjoint geometry and explicit coverage comparison</td>
+<td>Four native XS canvases inspected; compound paths and alpha persisted; paired execution comparison not controlled</td>
 </tr>
 <tr class="even">
+<td>Physical removal and measurement</td>
+<td>Next: plan compatible stock, measurement and operator-approved procedure</td>
+</tr>
+<tr class="odd">
 <td>Relief/intaglio proofs and challenge-coin specimens</td>
 <td>Planned</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>LAB normative specification and dependency decision</td>
 <td>Awaiting evidence</td>
 </tr>

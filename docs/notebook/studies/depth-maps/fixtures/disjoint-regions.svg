@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="40mm" viewBox="0 0 60 40">
+  <path id="covered-white" fill="#ffffff" fill-rule="evenodd" d="M 4,4 H 56 V 36 H 4 Z M 8,8 V 14 H 14 V 8 Z M 18,10 V 30 H 46 V 10 Z M 8,26 V 32 H 14 V 26 Z"/>
+  <path id="middle-gray" fill="#808080" fill-rule="evenodd" d="M 18,10 H 46 V 30 H 18 Z M 24,16 V 24 H 40 V 16 Z"/>
+  <path id="dark-gray" fill="#404040" fill-rule="evenodd" d="M 24,16 H 40 V 24 H 24 Z"/>
+  <path id="black-marker" fill="#000000" fill-rule="evenodd" d="M 8,26 H 14 V 32 H 8 Z"/>
+</svg>

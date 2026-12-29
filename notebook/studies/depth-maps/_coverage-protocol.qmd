@@ -1,0 +1,193 @@
+## Disjoint vector regions and explicit coverage (DM-1.1b.08)
+
+Independent native INTAGLIO settings have been observed, but that does
+not establish how overlapping vector regions are executed or whether
+transparent source pixels remain excluded from relief processing. These
+matched fixtures isolate geometry and coverage as separate variables.
+
+::: {.callout-important}
+## Digital inspection only
+
+These fixtures describe test geometry and source coverage, not an
+approved material, calibrated depth, laser recipe or processing job.
+Do not start laser operation, including to obtain a preview. Use only
+non-machining import/settings/preview tools; if no suitable preview is
+available, record that limitation.
+:::
+
+### Reference fixtures
+
+| ID | Source | Representation |
+| --- | --- | --- |
+| DM-F08 | [overlapping-regions.svg](fixtures/overlapping-regions.svg) | Four native paths with intentional overlaps |
+| DM-F09 | [disjoint-regions.svg](fixtures/disjoint-regions.svg) | Same appearance, four disjoint native paths |
+| DM-F10 | [coverage-alpha.png](fixtures/coverage-alpha.png) | RGBA, explicit transparent margin and hole |
+| DM-F11 | [coverage-opaque.png](fixtures/coverage-opaque.png) | RGBA, same RGB channels, all pixels opaque |
+
+![Disjoint vector fixture. The transparency of the page margin and the small upper-left hole may not be visible on a white page.](fixtures/disjoint-regions.svg){width=60% fig-alt="White rectangular background with a small transparent square at upper left, gray nested rectangular regions in the center and a black square at lower left."}
+
+The two SVGs intentionally use axis-aligned rectangles and compound
+paths rather than circles. This simplifies exact geometric and raster
+verification and avoids the internal circle transform convention observed
+earlier. Each SVG has a 60 × 40 mm viewBox in millimeters with four
+top-level filled paths, no strokes and the same occupied bounds: x=4
+through 56 mm, y=4 through 36 mm (52 × 32 mm). The page margin is
+unpainted. A 6 × 6 mm interior hole at x=8..14, y=8..14 is genuinely
+unpainted; no white overlay represents it. All SVG compound path holes
+use even-odd fills and opposite winding for their inner contours.
+
+| Region | Visible fill | DM-F08 source area (mm²) | DM-F09 source area (mm²) |
+| --- | --- | ---: | ---: |
+| White outer region | #FFFFFF | 1628 | 1032 |
+| Middle region | #808080 | 560 | 432 |
+| Inner region | #404040 | 128 | 128 |
+| Black marker | #000000 | 36 | 36 |
+| Sum of individual regions | | 2352 | 1628 |
+| Union of covered regions | | 1628 | 1628 |
+
+The area sum for DM-F08 counts overlaps repeatedly; it does not imply
+that XTS executes those regions repeatedly. DM-F09 has zero positive-area
+intersection between its four regions (shared boundaries only).
+Both SVGs were rasterized independently with Inkscape at 10 px/mm and
+compared at all 240,000 pixels against an exact geometric sample model:
+coverage and visible RGB matched for both. That is a source-validation
+result, not a result about XTS.
+
+The raster pair has 600 × 400 pixels, two true 8-bit RGBA PNGs, no embedded
+DPI, and the same RGB channels at every pixel. DM-F10 has 162,800
+covered pixels and 77,200 uncovered pixels. DM-F11 has 240,000 covered
+pixels. DM-F10's uncovered pixels deliberately have hidden RGB white
+and zero alpha; DM-F11 changes only alpha to 255. Both look the same
+when composited against white. Exact samples, source membership, areas,
+dimensions and hashes are in the [fixture manifest](fixtures/manifest.json).
+
+![RGBA coverage probe; transparent margin and hole are not bound white.](fixtures/coverage-alpha.png){width=60%}
+
+### Part A — Native vector processing comparison
+
+Create a fresh settings-only XS project, with one source file per canvas
+named `overlapping-regions` and `disjoint-regions`. Keep the original
+geometry, relative positions and nominal artwork dimensions; verify
+the displayed 52 × 32 mm occupied bounds rather than forcing each SVG
+to 60 × 40 mm. Record any deviations, including if XTS changes compound
+paths, converts them to images, fills holes, or crops the page.
+
+Select emboss mode for both. If necessary, ungroup to make all four
+source regions independently selectable, but do not split compound path
+holes into separate filled objects or alter the geometry. Use identical
+device, material and settings on the two canvases, except the deliberately
+distinct region-specific layer counts. For file-format inspection only,
+the following distinguishing values may be used if accepted by XTS;
+they are arbitrary identifiers for testing, not a machining recipe.
+
+| Region | Test sliceNumber in both vector canvases |
+| --- | ---: |
+| White outer region | 16 |
+| Middle gray | 32 |
+| Dark gray | 64 |
+| Black marker | 96 |
+
+1. Verify whether four independent objects remain selectable, and whether
+   the white outer region's inner contours in DM-F09 remain actual holes.
+2. Confirm that the small upper-left hole remains unpainted in both.
+   Inspect the middle and dark regions and black marker individually.
+3. If a non-machining layer or processing preview is available, compare
+   representation at the overlap points listed below. Record the
+   preview mode/layer, observed difference or absence of visible
+   differences. An ordinary composited artwork preview alone is not
+   evidence of how overlapping regions are processed.
+4. Optionally duplicate the disjoint canvas and label the duplicate
+   `disjoint-white-excluded`. If XTS offers an explicit exclusion/ignore
+   processing control for the white object, use it on the duplicate.
+   Leave the four shapes in place. Do not simulate exclusion by changing
+   fill color, deleting geometry or assuming zero slices is supported.
+   Record the exact control used and whether its effect survives save/reopen.
+   If unavailable, skip the optional canvas.
+
+The following exact source-region memberships are useful for comparing
+selectability or available layer data. Coordinates are in millimeters
+relative to the original SVG page, not XTS bed coordinates.
+
+| Point | Visible result | DM-F08 source objects at point | DM-F09 source objects at point |
+| --- | --- | --- | --- |
+| (1,1) | Unpainted margin | None | None |
+| (10,10) | Unpainted hole | None | None |
+| (6,6) | White | White | White |
+| (20,12) | Middle gray | White, middle | Middle |
+| (30,20) | Dark gray | White, middle, dark | Dark |
+| (10,28) | Black | White, marker | Marker |
+
+These memberships are computed from the **source geometry**, not a
+predicted execution sequence.
+
+### Part B — Explicit raster coverage comparison
+
+In the same fresh project, import the two PNGs into separate canvases
+named `coverage-alpha` and `coverage-opaque`. Set both images to
+60 × 40 mm (10 samples/mm), preserving the same aspect ratio and
+orientation, independently of the default imported DPI. Unlike the SVGs,
+the raster canvas includes the entire source page. Align comparisons
+by source page coordinates rather than assuming the XTS placement
+origins coincide.
+
+Select emboss for both, keeping every available processing parameter
+identical between the two canvases. If a slice count is required to
+compare saved settings, 256 is the previously observed selectable
+value. Do not invert, apply filters, remove background, or change image
+contrast. Alpha is the only deliberate source difference.
+
+- Inspect whether the hole and exterior remain transparent in the
+  alpha fixture and opaque white in the control. At a known white
+  covered sample (6,6 mm), both fixtures should have identical RGBA.
+- If XTS provides a non-machining relief-layer preview, compare the
+  margin, hole and covered-white samples at matching locations.
+  Distinguish a generic checkerboard or thumbnail from actual
+  processing layer evidence. If a preview is unavailable without
+  processing, skip it.
+- If alpha is flattened, record the conversion rather than correcting
+  the fixture. Do not infer that a transparent pixel is excluded from
+  engraving simply because it appears transparent in the art editor.
+- The existing DM-F04 RGBA source contains transparent black; this
+  new pair deliberately uses transparent white to isolate alpha without
+  changing any RGB values.
+
+### Save, reopen and collect evidence
+
+1. Save as `dmap-coverage-settings.xs` (or separately named vector and
+   raster settings projects if necessary), close and reopen.
+2. Record actual canvas names, actual source identities, observed sizes,
+   material/device choices, program version and the presence or absence
+   of a preview. Keep the unaltered original reference fixtures.
+3. Inspect the saved project archive. For vector paths, compare actual
+   shape types, fill rules, hole contours, grouping, bounds and
+   artwork-bound processing profiles. Record ignored display IDs or
+   other explicit exclusion data if present. A mere count of paths
+   does not prove geometric equivalence. For PNGs, inspect the bound
+   resource bytes, original digests, alpha values, profile differences
+   and any emitted layer representation. Resolve bindings by active
+   display ID, not just canvas title.
+4. Append actual observations to [import-probes.csv](records/import-probes.csv).
+   Suggested IDs are DM-F08-OVERLAP, DM-F09-DISJOINT,
+   DM-F09-EXCLUDE (optional), DM-F10-ALPHA and DM-F11-OPAQUE.
+   No planned tests are prefilled as observations.
+
+### Interpretation and decision point
+
+| Finding | Supported conclusion |
+| --- | --- |
+| Compound paths and holes retained, four independent INTAGLIO bindings | Native representation supports this disjoint geometry at the saved-file stage |
+| Same displayed composition, distinct path membership | Confirms source/import distinction; overlap execution still needs evidence |
+| Explicit processing exclusion persists | Uncovered geometry and deliberately excluded objects can be distinguished in the saved configuration |
+| RGBA resources differ only in alpha after save | Source coverage data persisted; laser interpretation remains unverified |
+| Actual derived layer representation distinguishes masked and covered samples | Evidence limited to that derived stage, not measured material removal |
+| No such preview or derived representation available | Record that overlap/coverage execution cannot be settled by the digital inspection |
+
+If the disjoint geometry and explicit coverage representations persist,
+use them as candidates for a tightly scoped manufacturing handoff.
+A source representation that avoids overlapping regions can remove an
+unnecessary ambiguity without proving any particular behavior of the
+laser engine. Do not assume that opaque white always suppresses laser
+processing. Physical stock, process conditions, datum, depth measurement,
+repeatability and plate/coin outcomes remain the responsibility of
+DM-1.1c; no machining approval or normative LAB contract follows from
+this protocol alone.

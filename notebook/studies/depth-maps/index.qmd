@@ -33,6 +33,10 @@ resources:
   - fixtures/layered-vector.svg
   - fixtures/precision-16bit.png
   - fixtures/precision-8bit.png
+  - fixtures/overlapping-regions.svg
+  - fixtures/disjoint-regions.svg
+  - fixtures/coverage-alpha.png
+  - fixtures/coverage-opaque.png
   - fixtures/dmap-fixtures.xs
   - fixtures/dmap-emboss-settings.xs
   - records/source-library-survey.csv
@@ -226,6 +230,16 @@ are distinct in DM-F06 and identical in DM-F07. See the controlled
 precision inspection protocol below for exact codes, comparison conditions
 and interpretation limits. These source files are digital probes only.
 
+### Matched region and coverage probes
+
+[Overlapping vector regions](fixtures/overlapping-regions.svg) (DM-F08)
+and [disjoint vector regions](fixtures/disjoint-regions.svg) (DM-F09)
+have identical visible appearance and different geometric memberships.
+[Explicit-alpha coverage](fixtures/coverage-alpha.png) (DM-F10) and
+[opaque coverage control](fixtures/coverage-opaque.png) (DM-F11)
+have identical RGB channels and differ only in alpha. See the disjoint
+region and coverage protocol below for the settings-only comparison.
+
 Later probes can add line and lettering references, fine-detail
 measurements, plate and coin compositions, hybrid SVG and native XS, or
 smooth two-dimensional relief surfaces as evidence warrants. Preserve
@@ -264,6 +278,10 @@ resource until an implementation decision is approved.
 {{< include _precision-protocol.qmd >}}
 
 {{< include _settings-results.qmd >}}
+
+{{< include _coverage-protocol.qmd >}}
+
+{{< include _coverage-results.qmd >}}
 
 ## Research approach
 
@@ -339,7 +357,8 @@ settings-only evidence and must not be used as manufacturing jobs.
 | Digital import and native-project inspection | In progress: baseline and emboss archives inspected; effective precision, coverage and reopen tests pending |
 | Matched 16-bit/8-bit precision comparison | Both sources preserved; 256 slices saved, larger counts unavailable in observed UI; effective processing precision unverified |
 | Independent vector intaglio settings | Five native objects with independent stored layer counts verified; overlap behavior unverified |
-| Physical removal and measurement | Planned |
+| Disjoint geometry and explicit coverage comparison | Four native XS canvases inspected; compound paths and alpha persisted; paired execution comparison not controlled |
+| Physical removal and measurement | Next: plan compatible stock, measurement and operator-approved procedure |
 | Relief/intaglio proofs and challenge-coin specimens | Planned |
 | LAB normative specification and dependency decision | Awaiting evidence |
 

@@ -1,0 +1,99 @@
+## Disjoint geometry and coverage inspection results (DM-1.1b.08)
+
+The operator supplied `dmap-coverage-settings.xs` containing the four
+requested canvases on 2026-12-29. The archive passes ZIP CRC validation,
+was saved by xTool Studio 1.11.9 and selects the X1. Its SHA-256 is
+`625fe6ebd53fe0b3061def8efb10320109fcfea6fbad91a475e727a6ee81f1ba`.
+The raw XS is not included in this documentation update; the digest
+identifies the inspected revision. This is a saved-file inspection only,
+not a machining or measurement result. No preview or interactive reopen
+result was reported.
+
+### Native paths and hole persistence
+
+| Canvas | Source | Saved native objects | Compound paths | Occupied bounds (mm) |
+| --- | --- | ---: | ---: | --- |
+| overlapping-regions | DM-F08 | 4 PATH | 1 | 52 × 32 |
+| disjoint-regions | DM-F09 | 4 PATH | 2 | 52 × 32 |
+
+All eight saved path command sequences match the original SVG path
+commands after normalizing whitespace and comma separators. Their
+original fills, even-odd fill rules, names and relative geometry
+persist. The four paths in each canvas share a translation, no scaling
+or rotation; the placement differs between canvases. Both retain the
+unpainted interior hole. The disjoint artwork also retains the
+explicit cutouts in the white and middle-gray compound paths. Because
+paths and fill rules match, the source-region membership and areas
+documented in the protocol persist in this saved representation.
+
+The geometry remains native vector, not rasterized. Both canvases are
+in RELIEF_PROCESS, with one INTAGLIO binding covering all four objects.
+The original enclosing group is retained and all four objects use
+sliceNumber 256. There are no ignored display IDs. The proposed
+per-region counts 16/32/64/96 were therefore not present in this archive,
+and the optional white-exclusion canvas was not supplied. The independent
+object-binding capability was already demonstrated separately in the
+earlier DM-F05 intaglio experiment.
+
+### Explicit raster coverage
+
+| Canvas | Original PNG | Opaque pixels | Transparent pixels |
+| --- | --- | ---: | ---: |
+| coverage-alpha | DM-F10 | 162800 | 77200 |
+| coverage-opaque | DM-F11 | 240000 | 0 |
+
+Both PNGs are byte-for-byte identical to the original fixture resources
+(600 × 400, 8-bit RGBA). Hidden RGB white and zero alpha survive in the
+uncovered pixels of DM-F10. The pair has the same RGB values throughout,
+with alpha as its only image-data difference. The entire page rather
+than only the painted bounds remains in the resource. Both canvases
+retained default 72 DPI dimensions of approximately 211.67 × 141.11 mm
+rather than the proposed 60 × 40 mm; the sizes match one another.
+Each has one RELIEF binding with sliceNumber 256 and no ignored display
+IDs. No derived relief-layer representation was found in the saved archive.
+
+### Comparison limitations
+
+The four canvases all have material ID 357 and are in RELIEF_PROCESS.
+However, comparing effective settings obtained from the actual display
+bindings shows the pairs were not fully controlled beyond the retained
+source data:
+
+- The vector pair differs in frequency, laser and speed.
+- The raster pair differs in laser, power, speed, frequency, scan angle,
+  vertical movement, layer-decline fields, reverse-order selection,
+  density, feathering and cleanup-related settings.
+
+The source-level findings are still valid, but a processing-level
+comparison would need matched settings. Do not use these arbitrary
+settings as a recipe. No independent preview or execution evidence
+establishes whether overlapping regions accumulate, whether compound
+holes are excluded during execution, whether alpha suppresses removal,
+or whether white represents zero removal. The archive demonstrates
+persistence of the intended geometry and source coverage, not machine
+behavior. Interactive reopening and explicit processing exclusion
+remain unverified.
+
+### Digital feasibility checkpoint and handoff
+
+The four requested fixture canvases have been inspected. The planned
+source/import investigation now has representative evidence for
+lossless 8-bit and 16-bit source persistence, original alpha retention,
+native disjoint compound-path representation, distinct RELIEF and
+INTAGLIO modes, and independent vector processing bindings in the
+separate DM-F05 experiment. The observed 256-slice UI limit is a
+configuration-specific result, not a universal processing precision
+claim. Use these findings as design candidates, not a normative
+production contract.
+
+Recommend moving to DM-1.1c planning while retaining the open digital
+execution questions. Initial candidate representations are an authored
+high-precision depth map with independent coverage and a disjoint
+planar vector-region map with explicit per-object processing assignment.
+Do not depend on overlapping-object execution or automatic RGB/alpha
+to processing semantics. A later operator-approved experiment should
+measure actual removed depth on identified compatible stock, establish
+surface datum, measurement uncertainty and repeatability, and validate
+relief and intaglio applications separately. This is a checkpoint
+in the feasibility study, not completion of physical validation or
+an approval of any saved processing settings.

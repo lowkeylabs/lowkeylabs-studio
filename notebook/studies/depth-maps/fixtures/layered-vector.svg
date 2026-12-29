@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="40mm" viewBox="0 0 60 40">
+  <title>Synthetic layered vector depth-map import probe</title>
+  <desc>Unpainted page surrounding a white rectangle, layered gray circles and asymmetric black marker. No processing or cut contour is specified.</desc>
+  <g id="covered-white">
+    <rect x="4" y="4" width="52" height="32" fill="#ffffff"/>
+  </g>
+  <g id="layer-light">
+    <circle cx="30" cy="20" r="14" fill="#bfbfbf"/>
+  </g>
+  <g id="layer-middle">
+    <circle cx="30" cy="20" r="10" fill="#808080"/>
+  </g>
+  <g id="layer-dark">
+    <circle cx="30" cy="20" r="6" fill="#404040"/>
+  </g>
+  <g id="marker-black">
+    <rect x="7" y="7" width="5" height="3" fill="#000000"/>
+  </g>
+</svg>

@@ -11,8 +11,292 @@
 <description>This electronic notebook captures ideas, examples, studies, observations,
 artifacts, and just about anything else that I encounter on this journey.
 </description>
-<generator>quarto-1.8.25</generator>
-<lastBuildDate>Sat, 19 Dec 2026 05:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Tue, 29 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Depth maps for printmaking and deep engraving</title>
+  <dc:creator>lowkeylabs Studio</dc:creator>
+  <link>https://studio.lowkeylabs.com/notebook/studies/depth-maps/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="purpose" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="purpose"><span class="header-section-number">1</span> Purpose</h2>
+<p>A two-dimensional image can describe much more than the appearance of an object. It can also express an intended surface: where material should remain, where it should be removed, and how those regions relate in depth.</p>
+<p>This study explores the use of that information in laser fabrication at lowkeylabs Studio. It accompanies the new depth-map development sequence in lowkey-artifact-builder (LAB), but is deliberately a manufacturing and representation study first. The findings will determine what LAB needs to implement, what existing tools or libraries can be reused, and which ideas should remain experimental.</p>
+<p>The initial application areas are:</p>
+<ul>
+<li><strong>Relief printmaking:</strong> retained surfaces carry the printed image while recessed regions are intended to clear the background.</li>
+<li><strong>Intaglio printmaking:</strong> investigate how engraved lines and recessed regions retain ink and transfer a recognizable image.</li>
+<li><strong>Challenge coins:</strong> deliberately layered lettering, motifs, architectural relief and, potentially, smoothly varying sculpted surfaces.</li>
+</ul>
+<p>These applications do not imply the same suitable materials, depths, surface finishes, processing techniques or print preparation.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Study status
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Feasibility study initiated. The reference fixtures in this entry are synthetic digital probes, not manufactured samples or calibrated machining Products. No material-removal relationship, importer capability, plate proof, coin result, or new software library has yet been validated by this entry.</p>
+</div>
+</div>
+</section>
+<section id="questions-and-intended-outcomes" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="questions-and-intended-outcomes"><span class="header-section-number">2</span> Questions and intended outcomes</h2>
+<ol type="1">
+<li>Which neutral representations can describe controlled material removal?</li>
+<li>Which documented xTool Studio inputs and processing modes preserve those representations, including physical size, orientation, coverage and grayscale precision?</li>
+<li>For selected materials and processes, can intended depth be related reproducibly to measured surface removal?</li>
+<li>Which representations and feature sizes produce useful prints or challenge-coin reliefs?</li>
+<li>What open-source tools, existing dependencies or small reusable utilities can support creation, validation and registration of these representations without unnecessary infrastructure?</li>
+</ol>
+<p>The planned sequence and its acceptance gate are maintained in the local <a href="roadmap.yml">research roadmap</a>. The roadmap describes intended work, not completed experiments.</p>
+</section>
+<section id="representing-an-intended-surface" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="representing-an-intended-surface"><span class="header-section-number">3</span> Representing an intended surface</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Representation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Photograph</td>
+<td>Appearance under particular lighting and viewing conditions</td>
+</tr>
+<tr class="even">
+<td>Grayscale image</td>
+<td>Brightness or tonal intensity</td>
+</tr>
+<tr class="odd">
+<td>Dithered image</td>
+<td>Distribution of discrete marks to represent tones</td>
+</tr>
+<tr class="even">
+<td>Height map</td>
+<td>Elevation relative to a defined reference</td>
+</tr>
+<tr class="odd">
+<td>Depth map</td>
+<td>Intended removal relative to a defined reference</td>
+</tr>
+</tbody>
+</table>
+<p>Ordinary brightness is not a measurement of height. A shadow, for example, does not establish that the corresponding surface is geometrically recessed.</p>
+<p>For the initial synthetic probes, define a <strong>candidate neutral removal convention</strong>: white means zero intended removal relative to the starting surface; black means maximum normalized intended removal; intermediate tones represent relative removal within that design range. For an unsigned sample value <img src="https://latex.codecogs.com/png.latex?g"> with maximum <img src="https://latex.codecogs.com/png.latex?G">, the candidate normalized removal value is</p>
+<p><img src="https://latex.codecogs.com/png.latex?d%20=%201%20-%20%5Cfrac%7Bg%7D%7BG%7D."></p>
+<p>This equation defines the intended numerical representation of these probes, not the response of a laser and not removal in millimeters. It is a hypothesis to confirm or adapt for the LAB contract after the study. Device-specific input polarity and any calibrated conversion remain separate.</p>
+<p>Coverage is another independent quantity. An uncovered pixel is outside the intended processing region. It must not be silently converted into either a zero-removal covered sample or a maximum-removal covered sample. The relationship between coverage, transparency and a native importer is an explicit test question.</p>
+<p>The study will decide whether physical target range, stock-surface reference, bit depth, sample pitch, image orientation, masking and resampling should be represented by the canonical map, accompanying metadata or the manufacturing handoff. No final LAB parameter names or Product formats are assumed.</p>
+</section>
+<section id="approaches-to-generating-depth-information" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="approaches-to-generating-depth-information"><span class="header-section-number">4</span> Approaches to generating depth information</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>Study priority</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Authored depth map</td>
+<td>Initial</td>
+<td>An artist creates a grayscale relief with deliberate surface levels</td>
+</tr>
+<tr class="even">
+<td>Binary mask</td>
+<td>Initial</td>
+<td>Retained and recessed regions of a relief plate</td>
+</tr>
+<tr class="odd">
+<td>Discrete layered map</td>
+<td>Initial</td>
+<td>Coin lettering, border and central motif at different intended levels</td>
+</tr>
+<tr class="even">
+<td>Continuous authored relief</td>
+<td>Follow-on</td>
+<td>A smooth or modeled surface represented as a sampled map</td>
+</tr>
+<tr class="odd">
+<td>Estimated photographic depth</td>
+<td>Conditional</td>
+<td>A relative surface estimate from a photograph</td>
+</tr>
+</tbody>
+</table>
+<p>Authored and layered methods are the first priority because they establish controlled inputs with known expected values. Photographic depth estimation will be considered only if it offers a demonstrated advantage over these baselines. No AI model is required to begin the study.</p>
+</section>
+<section id="equipment-stock-and-safety" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="equipment-stock-and-safety"><span class="header-section-number">5</span> Equipment, stock and safety</h2>
+<p>The installed xTool X1 and its 60 W MOPA module are the starting equipment candidates for the metal deep-engraving investigation. Other available modules or equipment may be considered when documented suitability warrants doing so. Specific plate material, coin alloy, surface preparation, process mode and removal range must be selected and recorded for each experiment.</p>
+<p>Before any material processing, verify current manufacturer guidance, equipment/material compatibility, stock identity and coatings, containment, extraction, fire precautions and appropriate safeguards. Use known, approved sacrificial stock and an operator-validated procedure. The synthetic files below are for digital/import inspection first and do not assign any processing operations or machine parameters. Do not engrave an unknown coating, adhesive, plastic or composite.</p>
+</section>
+<section id="digital-reference-fixtures" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="digital-reference-fixtures"><span class="header-section-number">6</span> Digital reference fixtures</h2>
+<p>The following original synthetic probes form the initial reusable evidence set. Their exact numeric samples, dimensions, orientation, file hashes and limitations are recorded in the <a href="fixtures/manifest.json">fixture manifest</a>. They contain no customer artwork. Raster probes have pixel dimensions only; assign and record the intended physical size during import inspection.</p>
+<section id="five-level-steps" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="five-level-steps"><span class="header-section-number">6.1</span> Five-level steps</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/steps-8bit.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Five known grayscale levels, white at left through black at right. This is synthetic test data, not an engraved specimen."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/steps-8bit.png" class="img-fluid figure-img" style="width:85.0%" alt="Five equal-width bands of white, light gray, mid gray, dark gray and black"></a></p>
+<figcaption>Five known grayscale levels, white at left through black at right. This is synthetic test data, not an engraved specimen.</figcaption>
+</figure>
+</div>
+<p>Inspect the levels in the target application for polarity, orientation and distinguishable intensities. The exact unsigned 8-bit values are 255, 191, 128, 64 and 0. These are encoder sample codes, not percentages of laser power or calibrated physical depth.</p>
+<p><a href="fixtures/steps-8bit.png">Original lossless PNG</a></p>
+</section>
+<section id="continuous-ramps" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="continuous-ramps"><span class="header-section-number">6.2</span> Continuous ramps</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/ramp-8bit.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="An eight-bit grayscale ramp from white to black."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/ramp-8bit.png" class="img-fluid figure-img" style="width:85.0%" alt="An eight-bit grayscale ramp from white to black."></a></p>
+<figcaption>An eight-bit grayscale ramp from white to black.</figcaption>
+</figure>
+</div>
+<p>Compare the <a href="fixtures/ramp-8bit.png">8-bit ramp</a> and <a href="fixtures/ramp-16bit.png">16-bit ramp</a>. They have the same 257 × 64 pixel dimensions and direction. Inspect any quantization, banding, format conversion or inversion; do not infer original precision from a viewer thumbnail. Use the raw file and recorded values wherever the application exposes them.</p>
+</section>
+<section id="asymmetric-coverage-and-transparent-hole" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="asymmetric-coverage-and-transparent-hole"><span class="header-section-number">6.3</span> Asymmetric coverage and transparent hole</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/asymmetric-coverage.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/asymmetric-coverage.png" class="img-fluid figure-img" style="width:55.0%" alt="An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole."></a></p>
+<figcaption>An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole.</figcaption>
+</figure>
+</div>
+<p>This RGBA probe differentiates covered white and covered black from absent coverage. The notch and hole also reveal mirroring or rotation. Examine whether transparency survives import, is flattened, or is rejected. Record the exact observed behavior before using transparency for manufacturing.</p>
+<p><a href="fixtures/asymmetric-coverage.png">Original lossless RGBA PNG</a></p>
+</section>
+<section id="layered-vector-regions" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="layered-vector-regions"><span class="header-section-number">6.4</span> Layered vector regions</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/layered-vector.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/layered-vector.svg" class="img-fluid figure-img" style="width:55.0%" alt="Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker."></a></p>
+<figcaption>Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker.</figcaption>
+</figure>
+</div>
+<p>The SVG specifies a nominal 60 × 40 mm page solely as an import-dimension probe. Its nested opaque regions and asymmetric marker enable inspection of native vector grouping, proportions, grayscale fills and orientation. Its unpainted page is distinct from the white-filled rectangle. The geometry contains no manufacturing cut contour or mode assignments.</p>
+<p><a href="fixtures/layered-vector.svg">Original SVG</a></p>
+<p>Later probes can add line and lettering references, fine-detail measurements, plate and coin compositions, hybrid SVG and native XS, or smooth two-dimensional relief surfaces as evidence warrants. Preserve existing fixtures; add a new named version for a substantive revision.</p>
+</section>
+</section>
+<section id="source-and-software-library-survey" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="source-and-software-library-survey"><span class="header-section-number">7</span> Source and software library survey</h2>
+<p>Maintain a <a href="records/source-library-survey.csv">source and library survey</a> with one row per documented source or candidate tool. The initial table is deliberately empty. Record the source version/date, evidence, licensing (code and model weights separately when relevant), applicable formats, precision, runtime, offline use, limits and implications for LAB.</p>
+<p>Investigate:</p>
+<ul>
+<li>Equipment documentation and documented depth-processing modes.</li>
+<li>Technical references and artists’ documented relief and intaglio methods.</li>
+<li>Existing LAB image/geometry dependencies and maintained open-source alternatives for lossless I/O, masks, depth conversion, precision, vector sampling, interpolation and registration.</li>
+<li>Optional photographic depth-estimation candidates only when justified.</li>
+</ul>
+<p>Earlier Studio observations about copper, printmaking with lasers and MOPA deep engraving motivate this investigation; they do not establish quantitative depth response. As the survey grows, cite accessible original sources and distinguish referenced claims from observations obtained here.</p>
+<p>The desired software result is a defensible choice: reuse current tools, adopt a suitable existing library, develop a minimal reusable utility, or defer a new dependency. Any prototype remains a locally validated study resource until an implementation decision is approved.</p>
+</section>
+<section id="research-approach" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">8</span> Research approach</h2>
+<section id="non-machining-import-probes" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">8.1</span> Non-machining import probes</h3>
+<p>Use the <a href="records/import-probes.csv">import observation table</a> to record actual format acceptance, machine selection, application version, size, orientation, sample/coverage behavior, supported grouping and save/reopen observations. Keep an original reference alongside any approved native project. Record unsupported properties or limitations rather than silently correcting them. A successful image preview is not proof that numerical depth data survive the handoff.</p>
+</section>
+<section id="material-removal-trials" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">8.2</span> Material removal trials</h3>
+<p>Only after a suitable workflow is established, select approved sacrificial stock and operator-controlled process conditions. Begin with known, ordered levels, then examine gradients and fine features if measurements justify doing so.</p>
+<p>Use a copy of the <a href="records/trial-record.yml">trial record template</a> to document material/finish, measured stock dimensions, initial surface datum, source input and digest, equipment/software, actual selected parameters, measurement method, uncertainty, repeated observations, appearance and outcome. Establish application-specific tolerances and measurement limits before interpreting results. A photograph alone does not establish a physical depth measurement. Do not assume a linear or portable transfer function between different stock, machine modules or processing modes.</p>
+</section>
+<section id="printmaking-and-coin-validation" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">8.3</span> Printmaking and coin validation</h3>
+<p>For relief and intaglio trials, retain the plate evidence and actual ink proofs. Record ink/paper and relevant preparation, printed orientation, background clearing, unwanted retained ink, fine features and legibility. Determine when mirroring is required by the print workflow.</p>
+<p>For coin trials, inspect the physical stock and record measured depth where possible, remaining stock, boundary preservation, lettering, surface finish, detail retention and overall usability.</p>
+<p>Evaluate each application independently. A usable coin result does not validate a printing plate, and vice versa.</p>
+</section>
+</section>
+<section id="reusable-research-library" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">9</span> Reusable research library</h2>
+<p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
+<p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
+<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The blank records are templates to copy or fill with actual observations, not manufactured data.</p>
+</section>
+<section id="progress-and-implementation-decision" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">10</span> Progress and implementation decision</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Define research questions and create the study entry</td>
+<td>Established</td>
+</tr>
+<tr class="even">
+<td>Initial synthetic reference probes</td>
+<td>Created and digitally checked outside XTS</td>
+</tr>
+<tr class="odd">
+<td>Source and software library survey</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Digital import and native-project inspection</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>Physical removal and measurement</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Relief/intaglio proofs and challenge-coin specimens</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>LAB normative specification and dependency decision</td>
+<td>Awaiting evidence</td>
+</tr>
+</tbody>
+</table>
+<p>When the initial study is complete, decide whether to proceed, proceed only for an evidenced application, revise an experiment, or defer production implementation. Require a practical import/handoff, a clear depth and coverage convention, representative physical evidence and repeatable reference fixtures before selecting the first LAB production slice. Existing ARTWORK, SHAPE, COIN and NEEDLEPOINT contracts remain unchanged while the study is underway.</p>
+<p>The first useful capability may be a deliberately authored or layered depth map. More complex surface estimation, native output extensions or calibration tooling should follow demonstrated requirements rather than be assumed by the initial investigation.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Study</category>
+  <category>Digital Fabrication</category>
+  <category>Laser: MOPA</category>
+  <category>Deep Engraving</category>
+  <category>Print making</category>
+  <category>Depth Maps</category>
+  <guid>https://studio.lowkeylabs.com/notebook/studies/depth-maps/</guid>
+  <pubDate>Tue, 29 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/steps-8bit.png" medium="image" type="image/png" height="43" width="144"/>
+</item>
 <item>
   <title>Needlepoint Canvases</title>
   <dc:creator>lowkeylabs </dc:creator>
@@ -61,7 +345,7 @@ bad-image-example
   <category>Mat: Needlepoint Canvas</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/needlepoint-canvases/</guid>
   <pubDate>Sat, 19 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/needlepoint-canvases/20261219_075201.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/needlepoint-canvases/20261219_075201.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 <item>
   <title>Surf City Coaster</title>
@@ -171,7 +455,7 @@ cucamonga-peak
   <category>Study</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/terrain-elevator/</guid>
   <pubDate>Sat, 19 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/terrain-elevator/cucamonga-peak.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/terrain-elevator/cucamonga-peak.jpg" medium="image" type="image/jpeg" height="160" width="144"/>
 </item>
 <item>
   <title>Fiber-MOPA material kit</title>
@@ -315,7 +599,7 @@ Same basket as before, different image.
   <category>Gift basket</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/</guid>
   <pubDate>Sun, 13 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6770014588_oayt.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/real-estate-gift-baskets/il_1588xN.6770014588_oayt.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 <item>
   <title>Coasters front and back</title>
@@ -561,7 +845,7 @@ This coaster side was engraved using a diode laser.
   <category>Mat: Cork</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/Morrison family coasters/</guid>
   <pubDate>Sat, 12 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/Morrison family coasters/20261211_162721.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/Morrison family coasters/20261211_162721.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 <item>
   <title>Trivia Kings logo</title>
@@ -867,7 +1151,7 @@ sample note for laser engraved lino.
   <category>Print making</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/</guid>
   <pubDate>Wed, 09 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/print-making-and-lasers/8XnceYHTaT6X8x7S6bQF2Kvryg.jpg" medium="image" type="image/jpeg" height="81" width="144"/>
 </item>
 <item>
   <title>Computing and Systems Engineering</title>
@@ -999,102 +1283,109 @@ sample note for laser engraved lino.
 <h2 class="anchored" data-anchor-id="related-studio-equipment">Related Studio equipment</h2>
 <div id="listing-equipment-list" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1797721199822" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291773" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">Airbrush Station</a>
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">Airbrush Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
 <p>A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796943291780" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">Original Prusa XL</a>
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">Original Prusa XL</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
 <p>A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796943291778" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/photo-station/index.html" class="no-external">Photo Station</a>
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">Photo Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/photo-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">
 <p>A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/photo-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDVmlkZW8=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDVmlkZW8=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291782" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="827">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/video-production/index.html" class="no-external">Video Production Station</a>
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">Video Production Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/video-production/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/video-production/index.html" class="no-external-icon">
 <p>An integrated workstation for video production, multimedia communication, instructional content, screen recording and documentation of Studio research and creative practice.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/video-production/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796943291783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">Woodworking Station</a>
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">Woodworking Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
 <p>Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796943291785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">xTool M2</a>
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">xTool M2</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
 <p>A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796943291787" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">xTool X1</a>
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">xTool X1</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
 <p>A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">
-</a>
+
 </div>
 </div>
 </div>
@@ -1308,102 +1599,109 @@ sample note for laser engraved lino.
 <h2 class="anchored" data-anchor-id="related-notebook-entries">Related Notebook entries</h2>
 <div id="listing-equipment-list" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1797721199822" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
+<div class="quarto-post image-right" data-index="0" data-categories="RXF1aXBtZW50JTJDQWlyYnJ1c2g=" data-listing-date-sort="1793854800000" data-listing-file-modified-sort="1796943291773" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="845">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">Airbrush Station</a>
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">Airbrush Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external-icon">
 <p>A controlled workspace for applying color, preparing surfaces and finishing artifacts through airbrush coating and hybrid fabrication.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/airbrush-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDQ29tcHV0aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="847">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RXF1aXBtZW50JTJDQ29tcHV0aW5n" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291776" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="847">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external">Computing and Systems Engineering</a>
+<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external-icon">Computing and Systems Engineering</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/computing-systems/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external-icon">
 <p>An integrated environment for computational design, software engineering, embedded systems, physical computing, digital infrastructure and experimental instrumentation.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/computing-systems/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="RXF1aXBtZW50JTJDM0QlMjBQcmludGluZw==" data-listing-date-sort="1721793600000" data-listing-file-modified-sort="1796943291780" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="916">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">Original Prusa XL</a>
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">Original Prusa XL</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external-icon">
 <p>A five-toolhead additive manufacturing platform for multi-material fabrication, artistic exploration, prototyping and studio tooling.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/prusa-xl5/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1797721199831" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="RXF1aXBtZW50JTJDUGhvdG9ncmFwaHk=" data-listing-date-sort="1764997200000" data-listing-file-modified-sort="1796943291778" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="935">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/photo-station/index.html" class="no-external">Photo Station</a>
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">Photo Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/photo-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/photo-station/index.html" class="no-external-icon">
 <p>A photographic imaging resource for artistic image acquisition, digital fabrication, field photography and documentation of Studio inquiry.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/photo-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="RXF1aXBtZW50JTJDV29vZHdvcmtpbmc=" data-listing-date-sort="1471492800000" data-listing-file-modified-sort="1796943291783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="590">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">Woodworking Station</a>
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">Woodworking Station</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external-icon">
 <p>Conventional woodworking and mechanical fabrication supporting material preparation, artistic construction and hybrid digital fabrication.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/woodworking-station/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBEaW9kZSUyQ0xhc2VyJTNBJTIwSVIlMkNJbmtqZXQ=" data-listing-date-sort="1791604800000" data-listing-file-modified-sort="1796943291785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="687">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">xTool M2</a>
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">xTool M2</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external-icon">
 <p>A modular digital fabrication platform combining diode laser, infrared laser and inkjet printing technologies for creative exploration and material transformation.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="../../../notebook/equipment/xtool-m2/index.html" class="no-external">
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1797721199850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
+<div class="metadata">
+
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="RXF1aXBtZW50JTJDTGFzZXIlM0ElMjBDTzIlMkNMYXNlciUzQSUyME1PUEElMkNMYXNlciUzQSUyMFVWJTJDTGFzZXIlM0ElMjBEaW9kZQ==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796943291787" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1188">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">xTool X1</a>
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">xTool X1</a>
 </h3>
-<div class="delink listing-description"><a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">
+<div class="listing-description">
+<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external-icon">
 <p>A multi-wavelength digital fabrication platform combining diode, CO₂, MOPA fiber and ultraviolet lasers for material transformation, precision fabrication and artistic inquiry.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../../../notebook/equipment/xtool-x1/index.html" class="no-external">
-</a>
+
 </div>
 </div>
 </div>
@@ -1607,8 +1905,8 @@ data-instgrm-permalink="https://www.instagram.com/reel/DYY7w1aoeL2/?utm_source=i
 <h1 data-number="1"><span class="header-section-number">1</span> Artistic and fabrication examples</h1>
 <div id="listing-copper-examples" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1797721199888" data-listing-date-modified-sort="1797721199000" data-listing-reading-time-sort="3" data-listing-word-count-sort="528">
-<a href="../../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="0" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0NvbG9yYXRpb24=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291788" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="3" data-listing-word-count-sort="528">
+<a href="../../../notebook/examples/mopa-copper-coloration/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-coloration/copper-coloration.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Coloration of copper plate">
@@ -1628,14 +1926,14 @@ MOPA Laser Coloration of Copper
 <div class="listing-category" onclick="window.quartoListingCategory('Q29sb3JhdGlvbg=='); return false;">Coloration</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Exploring the use of MOPA fiber lasers to produce controlled coloration on copper through localized heating, surface oxidation and modification of optical surface…</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1797721199888" data-listing-date-modified-sort="1797721199000" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
-<a href="../../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="1" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0RlZXAlMjBFbmdyYXZpbmc=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291789" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
+<a href="../../../notebook/examples/mopa-copper-deep-engrave/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-deep-engrave/copper-mopa-deep-engrave.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Copper mopa deep engrave">
@@ -1655,14 +1953,14 @@ MOPA Laser Deep Engraving of Copper
 <div class="listing-category" onclick="window.quartoListingCategory('RGVlcCUyMEVuZ3JhdmluZw=='); return false;">Deep Engraving</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Exploring the potential of MOPA fiber laser ablation for deep engraving, surface texturing and relief fabrication in copper.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1797721199888" data-listing-date-modified-sort="1797721199000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
-<a href="../../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="2" data-categories="RXhhbXBsZSUyQ0xhc2VyJTNBJTIwTU9QQSUyQ01hdCUzQSUyMENvcHBlciUyQ0VuZ3JhdmluZyUyQ0N1dHRpbmclMkNKZXdlbHJ5" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796943291790" data-listing-date-modified-sort="1796943291000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<a href="../../../notebook/examples/mopa-copper-pendant/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="https://studio.lowkeylabs.com/notebook/examples/mopa-copper-pendant/popeye-and-olive.webp" class="thumbnail-image card-img" style="height: 150px;" alt="Popeye and Olive Pendant">
@@ -1686,7 +1984,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
 <div class="listing-category" onclick="window.quartoListingCategory('SmV3ZWxyeQ=='); return false;">Jewelry</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Exploring the use of MOPA fiber lasers to engrave decorative patterns and cut pendant profiles from copper sheet, combining surface modification and precision material…</p>
 </div>
 </div>
@@ -2119,7 +2417,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>Ornament</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/</guid>
   <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/20261201_061813.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-124349/20261201_061813.jpg" medium="image" type="image/jpeg" height="126" width="144"/>
 </item>
 <item>
   <title>Cork coasters using 20W diode laser</title>
@@ -2147,7 +2445,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>Mat: Cork</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/note-20261209-152118/</guid>
   <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-152118/97b9239d-cb68-45e8-82e9-c460b9868f24.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-152118/97b9239d-cb68-45e8-82e9-c460b9868f24.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 <item>
   <title>Ornament</title>
@@ -2175,54 +2473,7 @@ MOPA Laser Engraving and Cutting of a Copper Pendant
   <category>Ornament</category>
   <guid>https://studio.lowkeylabs.com/notebook/notes/note-20261209-152225/</guid>
   <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-152225/a1067da4-48b0-48c4-950b-4eb52fbc2cd3.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Exploring the Capabilities of the UV Laser</title>
-  <dc:creator>lowkeylabs </dc:creator>
-  <link>https://studio.lowkeylabs.com/notebook/studies/uv/</link>
-  <description><![CDATA[ 
-
-
-
-
-<section id="purpose" class="level2">
-<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p>Investigate the capabilities and limitations of UV laser processing through systematic material studies, experimental characterization and artistic inquiry. The initial equipment is the 5 W UV laser in the xTool X1.</p>
-</section>
-<section id="objectives" class="level2">
-<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
-<ul>
-<li>Characterize material interactions and the effects of processing parameters.</li>
-<li>Establish documented methods, evaluation criteria and repeatable processing conditions where feasible.</li>
-<li>Explore line, tone, texture, form and other artistic possibilities through physical samples.</li>
-<li>Develop educational resources grounded in documented evidence.</li>
-</ul>
-</section>
-<section id="scope" class="level2">
-<h2 class="anchored" data-anchor-id="scope">Scope</h2>
-<p>The planned research program spans fourteen modules and 162 proposed topics, from fundamentals and material studies through selective ablation, subsurface engraving, relief, precision tooling and micromachining. These are exploratory intentions, not claims that the machine supports every proposed operation.</p>
-<p>The initial work focuses on the UV laser independently of other laser technologies. The detailed <a href="roadmap.yml">research roadmap (YAML)</a> is maintained alongside this investigation. It is the authoritative record of planned topics; it does not record completion or establish feasibility.</p>
-</section>
-<section id="research-approach" class="level2">
-<h2 class="anchored" data-anchor-id="research-approach">Research approach</h2>
-<p>Use focused experiments to examine material identity, preparation, focus, processing parameters and outcomes. Treat external settings as hypotheses for local evaluation. Preserve unsuccessful results and distinguish observations from interpretations, repeatability and transferability.</p>
-<p>Material compatibility, extraction, optical safety and equipment limitations must be evaluated before experimental work. Proposed research activities are not validated operating procedures.</p>
-</section>
-<section id="progress" class="level2">
-<h2 class="anchored" data-anchor-id="progress">Progress</h2>
-<p>This document establishes the investigation and its objectives. Individual experiments, references, observations and learning resources will be documented separately as the collection grows.</p>
-
-
-</section>
-
- ]]></description>
-  <category>Laser: UV</category>
-  <category>Study</category>
-  <category>Digital Fabrication</category>
-  <guid>https://studio.lowkeylabs.com/notebook/studies/uv/</guid>
-  <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://studio.lowkeylabs.com/notebook/studies/uv/20261206_104052.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://studio.lowkeylabs.com/notebook/notes/note-20261209-152225/a1067da4-48b0-48c4-950b-4eb52fbc2cd3.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
 </item>
 </channel>
 </rss>

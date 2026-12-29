@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="lowkeylabs Studio">
+<meta name="dcterms.date" content="2026-12-29">
+<meta name="description" content="An investigation into depth-map representations, laser material removal, printmaking plates and sculpted challenge coins, with reusable reference fixtures and documented manufacturing observations.">
+
+<title>Depth maps for printmaking and deep engraving – STUDIO</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-22b974a7d087c79cb26df500fcbfe9df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">STUDIO</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../capabilities/index.html"> 
+<span class="menu-text">Capabilities</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../capabilities/equipment.html"> 
+<span class="menu-text">Equipment</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../capabilities/studies.html"> 
+<span class="menu-text">Studies</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../notebook/index.html"> 
+<span class="menu-text">Notebook</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://lowkeylabs.com/"> 
+<span class="menu-text">LLC Site</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/lowkeylabs/lowkeylabs-studio"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#purpose" id="toc-purpose" class="nav-link active" data-scroll-target="#purpose"><span class="header-section-number">1</span> Purpose</a></li>
+  <li><a href="#questions-and-intended-outcomes" id="toc-questions-and-intended-outcomes" class="nav-link" data-scroll-target="#questions-and-intended-outcomes"><span class="header-section-number">2</span> Questions and intended outcomes</a></li>
+  <li><a href="#representing-an-intended-surface" id="toc-representing-an-intended-surface" class="nav-link" data-scroll-target="#representing-an-intended-surface"><span class="header-section-number">3</span> Representing an intended surface</a></li>
+  <li><a href="#approaches-to-generating-depth-information" id="toc-approaches-to-generating-depth-information" class="nav-link" data-scroll-target="#approaches-to-generating-depth-information"><span class="header-section-number">4</span> Approaches to generating depth information</a></li>
+  <li><a href="#equipment-stock-and-safety" id="toc-equipment-stock-and-safety" class="nav-link" data-scroll-target="#equipment-stock-and-safety"><span class="header-section-number">5</span> Equipment, stock and safety</a></li>
+  <li><a href="#digital-reference-fixtures" id="toc-digital-reference-fixtures" class="nav-link" data-scroll-target="#digital-reference-fixtures"><span class="header-section-number">6</span> Digital reference fixtures</a>
+  <ul class="collapse">
+  <li><a href="#five-level-steps" id="toc-five-level-steps" class="nav-link" data-scroll-target="#five-level-steps"><span class="header-section-number">6.1</span> Five-level steps</a></li>
+  <li><a href="#continuous-ramps" id="toc-continuous-ramps" class="nav-link" data-scroll-target="#continuous-ramps"><span class="header-section-number">6.2</span> Continuous ramps</a></li>
+  <li><a href="#asymmetric-coverage-and-transparent-hole" id="toc-asymmetric-coverage-and-transparent-hole" class="nav-link" data-scroll-target="#asymmetric-coverage-and-transparent-hole"><span class="header-section-number">6.3</span> Asymmetric coverage and transparent hole</a></li>
+  <li><a href="#layered-vector-regions" id="toc-layered-vector-regions" class="nav-link" data-scroll-target="#layered-vector-regions"><span class="header-section-number">6.4</span> Layered vector regions</a></li>
+  </ul></li>
+  <li><a href="#source-and-software-library-survey" id="toc-source-and-software-library-survey" class="nav-link" data-scroll-target="#source-and-software-library-survey"><span class="header-section-number">7</span> Source and software library survey</a></li>
+  <li><a href="#research-approach" id="toc-research-approach" class="nav-link" data-scroll-target="#research-approach"><span class="header-section-number">8</span> Research approach</a>
+  <ul class="collapse">
+  <li><a href="#non-machining-import-probes" id="toc-non-machining-import-probes" class="nav-link" data-scroll-target="#non-machining-import-probes"><span class="header-section-number">8.1</span> Non-machining import probes</a></li>
+  <li><a href="#material-removal-trials" id="toc-material-removal-trials" class="nav-link" data-scroll-target="#material-removal-trials"><span class="header-section-number">8.2</span> Material removal trials</a></li>
+  <li><a href="#printmaking-and-coin-validation" id="toc-printmaking-and-coin-validation" class="nav-link" data-scroll-target="#printmaking-and-coin-validation"><span class="header-section-number">8.3</span> Printmaking and coin validation</a></li>
+  </ul></li>
+  <li><a href="#reusable-research-library" id="toc-reusable-research-library" class="nav-link" data-scroll-target="#reusable-research-library"><span class="header-section-number">9</span> Reusable research library</a></li>
+  <li><a href="#progress-and-implementation-decision" id="toc-progress-and-implementation-decision" class="nav-link" data-scroll-target="#progress-and-implementation-decision"><span class="header-section-number">10</span> Progress and implementation decision</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+
+<div class="studio-title-layout">
+
+  <div class="studio-title-content">
+
+    <div class="quarto-title">
+            <h1 class="title">Depth maps for printmaking and deep engraving</h1>
+      
+            <p class="subtitle lead">A feasibility study of controlled material removal</p>
+      
+                      <div class="quarto-categories">
+                    <div class="quarto-category">Study</div>
+                    <div class="quarto-category">Digital Fabrication</div>
+                    <div class="quarto-category">Laser: MOPA</div>
+                    <div class="quarto-category">Deep Engraving</div>
+                    <div class="quarto-category">Print making</div>
+                    <div class="quarto-category">Depth Maps</div>
+                  </div>
+                  </div>
+
+        <div>
+      <div class="description">
+        <p>An investigation into depth-map representations, laser material removal, printmaking plates and sculpted challenge coins, with reusable reference fixtures and documented manufacturing observations.</p>
+      </div>
+    </div>
+    
+    
+    <div class="quarto-title-meta">
+
+        <div>
+        <div class="quarto-title-meta-heading">Author</div>
+        <div class="quarto-title-meta-contents">
+                 <p>lowkeylabs Studio </p>
+              </div>
+      </div>
+        
+        <div>
+        <div class="quarto-title-meta-heading">Published</div>
+        <div class="quarto-title-meta-contents">
+          <p class="date">December 29, 2026</p>
+        </div>
+      </div>
+      
+        <div>
+        <div class="quarto-title-meta-heading">Modified</div>
+        <div class="quarto-title-meta-contents">
+          <p class="date-modified">December 29, 2026</p>
+        </div>
+      </div>
+        
+      </div>
+      
+
+  </div>
+
+    <div class="studio-title-image">
+    <img src="fixtures/steps-8bit.png" alt="Depth maps for printmaking and deep engraving">
+  </div>
+  
+</div>
+
+</header>
+
+
+<section id="purpose" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="purpose"><span class="header-section-number">1</span> Purpose</h2>
+<p>A two-dimensional image can describe much more than the appearance of an object. It can also express an intended surface: where material should remain, where it should be removed, and how those regions relate in depth.</p>
+<p>This study explores the use of that information in laser fabrication at lowkeylabs Studio. It accompanies the new depth-map development sequence in lowkey-artifact-builder (LAB), but is deliberately a manufacturing and representation study first. The findings will determine what LAB needs to implement, what existing tools or libraries can be reused, and which ideas should remain experimental.</p>
+<p>The initial application areas are:</p>
+<ul>
+<li><strong>Relief printmaking:</strong> retained surfaces carry the printed image while recessed regions are intended to clear the background.</li>
+<li><strong>Intaglio printmaking:</strong> investigate how engraved lines and recessed regions retain ink and transfer a recognizable image.</li>
+<li><strong>Challenge coins:</strong> deliberately layered lettering, motifs, architectural relief and, potentially, smoothly varying sculpted surfaces.</li>
+</ul>
+<p>These applications do not imply the same suitable materials, depths, surface finishes, processing techniques or print preparation.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Study status
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Feasibility study initiated. The reference fixtures in this entry are synthetic digital probes, not manufactured samples or calibrated machining Products. No material-removal relationship, importer capability, plate proof, coin result, or new software library has yet been validated by this entry.</p>
+</div>
+</div>
+</section>
+<section id="questions-and-intended-outcomes" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="questions-and-intended-outcomes"><span class="header-section-number">2</span> Questions and intended outcomes</h2>
+<ol type="1">
+<li>Which neutral representations can describe controlled material removal?</li>
+<li>Which documented xTool Studio inputs and processing modes preserve those representations, including physical size, orientation, coverage and grayscale precision?</li>
+<li>For selected materials and processes, can intended depth be related reproducibly to measured surface removal?</li>
+<li>Which representations and feature sizes produce useful prints or challenge-coin reliefs?</li>
+<li>What open-source tools, existing dependencies or small reusable utilities can support creation, validation and registration of these representations without unnecessary infrastructure?</li>
+</ol>
+<p>The planned sequence and its acceptance gate are maintained in the local <a href="roadmap.yml">research roadmap</a>. The roadmap describes intended work, not completed experiments.</p>
+</section>
+<section id="representing-an-intended-surface" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="representing-an-intended-surface"><span class="header-section-number">3</span> Representing an intended surface</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Representation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Photograph</td>
+<td>Appearance under particular lighting and viewing conditions</td>
+</tr>
+<tr class="even">
+<td>Grayscale image</td>
+<td>Brightness or tonal intensity</td>
+</tr>
+<tr class="odd">
+<td>Dithered image</td>
+<td>Distribution of discrete marks to represent tones</td>
+</tr>
+<tr class="even">
+<td>Height map</td>
+<td>Elevation relative to a defined reference</td>
+</tr>
+<tr class="odd">
+<td>Depth map</td>
+<td>Intended removal relative to a defined reference</td>
+</tr>
+</tbody>
+</table>
+<p>Ordinary brightness is not a measurement of height. A shadow, for example, does not establish that the corresponding surface is geometrically recessed.</p>
+<p>For the initial synthetic probes, define a <strong>candidate neutral removal convention</strong>: white means zero intended removal relative to the starting surface; black means maximum normalized intended removal; intermediate tones represent relative removal within that design range. For an unsigned sample value <span class="math inline">\(g\)</span> with maximum <span class="math inline">\(G\)</span>, the candidate normalized removal value is</p>
+<p><span class="math display">\[d = 1 - \frac{g}{G}.\]</span></p>
+<p>This equation defines the intended numerical representation of these probes, not the response of a laser and not removal in millimeters. It is a hypothesis to confirm or adapt for the LAB contract after the study. Device-specific input polarity and any calibrated conversion remain separate.</p>
+<p>Coverage is another independent quantity. An uncovered pixel is outside the intended processing region. It must not be silently converted into either a zero-removal covered sample or a maximum-removal covered sample. The relationship between coverage, transparency and a native importer is an explicit test question.</p>
+<p>The study will decide whether physical target range, stock-surface reference, bit depth, sample pitch, image orientation, masking and resampling should be represented by the canonical map, accompanying metadata or the manufacturing handoff. No final LAB parameter names or Product formats are assumed.</p>
+</section>
+<section id="approaches-to-generating-depth-information" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="approaches-to-generating-depth-information"><span class="header-section-number">4</span> Approaches to generating depth information</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>Study priority</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Authored depth map</td>
+<td>Initial</td>
+<td>An artist creates a grayscale relief with deliberate surface levels</td>
+</tr>
+<tr class="even">
+<td>Binary mask</td>
+<td>Initial</td>
+<td>Retained and recessed regions of a relief plate</td>
+</tr>
+<tr class="odd">
+<td>Discrete layered map</td>
+<td>Initial</td>
+<td>Coin lettering, border and central motif at different intended levels</td>
+</tr>
+<tr class="even">
+<td>Continuous authored relief</td>
+<td>Follow-on</td>
+<td>A smooth or modeled surface represented as a sampled map</td>
+</tr>
+<tr class="odd">
+<td>Estimated photographic depth</td>
+<td>Conditional</td>
+<td>A relative surface estimate from a photograph</td>
+</tr>
+</tbody>
+</table>
+<p>Authored and layered methods are the first priority because they establish controlled inputs with known expected values. Photographic depth estimation will be considered only if it offers a demonstrated advantage over these baselines. No AI model is required to begin the study.</p>
+</section>
+<section id="equipment-stock-and-safety" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="equipment-stock-and-safety"><span class="header-section-number">5</span> Equipment, stock and safety</h2>
+<p>The installed xTool X1 and its 60 W MOPA module are the starting equipment candidates for the metal deep-engraving investigation. Other available modules or equipment may be considered when documented suitability warrants doing so. Specific plate material, coin alloy, surface preparation, process mode and removal range must be selected and recorded for each experiment.</p>
+<p>Before any material processing, verify current manufacturer guidance, equipment/material compatibility, stock identity and coatings, containment, extraction, fire precautions and appropriate safeguards. Use known, approved sacrificial stock and an operator-validated procedure. The synthetic files below are for digital/import inspection first and do not assign any processing operations or machine parameters. Do not engrave an unknown coating, adhesive, plastic or composite.</p>
+</section>
+<section id="digital-reference-fixtures" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="digital-reference-fixtures"><span class="header-section-number">6</span> Digital reference fixtures</h2>
+<p>The following original synthetic probes form the initial reusable evidence set. Their exact numeric samples, dimensions, orientation, file hashes and limitations are recorded in the <a href="fixtures/manifest.json">fixture manifest</a>. They contain no customer artwork. Raster probes have pixel dimensions only; assign and record the intended physical size during import inspection.</p>
+<section id="five-level-steps" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="five-level-steps"><span class="header-section-number">6.1</span> Five-level steps</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/steps-8bit.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Five known grayscale levels, white at left through black at right. This is synthetic test data, not an engraved specimen."><img src="fixtures/steps-8bit.png" class="img-fluid figure-img" style="width:85.0%" alt="Five equal-width bands of white, light gray, mid gray, dark gray and black"></a></p>
+<figcaption>Five known grayscale levels, white at left through black at right. This is synthetic test data, not an engraved specimen.</figcaption>
+</figure>
+</div>
+<p>Inspect the levels in the target application for polarity, orientation and distinguishable intensities. The exact unsigned 8-bit values are 255, 191, 128, 64 and 0. These are encoder sample codes, not percentages of laser power or calibrated physical depth.</p>
+<p><a href="fixtures/steps-8bit.png">Original lossless PNG</a></p>
+</section>
+<section id="continuous-ramps" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="continuous-ramps"><span class="header-section-number">6.2</span> Continuous ramps</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/ramp-8bit.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="An eight-bit grayscale ramp from white to black."><img src="fixtures/ramp-8bit.png" class="img-fluid figure-img" style="width:85.0%" alt="An eight-bit grayscale ramp from white to black."></a></p>
+<figcaption>An eight-bit grayscale ramp from white to black.</figcaption>
+</figure>
+</div>
+<p>Compare the <a href="fixtures/ramp-8bit.png">8-bit ramp</a> and <a href="fixtures/ramp-16bit.png">16-bit ramp</a>. They have the same 257 × 64 pixel dimensions and direction. Inspect any quantization, banding, format conversion or inversion; do not infer original precision from a viewer thumbnail. Use the raw file and recorded values wherever the application exposes them.</p>
+</section>
+<section id="asymmetric-coverage-and-transparent-hole" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="asymmetric-coverage-and-transparent-hole"><span class="header-section-number">6.3</span> Asymmetric coverage and transparent hole</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/asymmetric-coverage.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole."><img src="fixtures/asymmetric-coverage.png" class="img-fluid figure-img" style="width:55.0%" alt="An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole."></a></p>
+<figcaption>An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole.</figcaption>
+</figure>
+</div>
+<p>This RGBA probe differentiates covered white and covered black from absent coverage. The notch and hole also reveal mirroring or rotation. Examine whether transparency survives import, is flattened, or is rejected. Record the exact observed behavior before using transparency for manufacturing.</p>
+<p><a href="fixtures/asymmetric-coverage.png">Original lossless RGBA PNG</a></p>
+</section>
+<section id="layered-vector-regions" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="layered-vector-regions"><span class="header-section-number">6.4</span> Layered vector regions</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/layered-vector.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker."><img src="fixtures/layered-vector.svg" class="img-fluid figure-img" style="width:55.0%" alt="Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker."></a></p>
+<figcaption>Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker.</figcaption>
+</figure>
+</div>
+<p>The SVG specifies a nominal 60 × 40 mm page solely as an import-dimension probe. Its nested opaque regions and asymmetric marker enable inspection of native vector grouping, proportions, grayscale fills and orientation. Its unpainted page is distinct from the white-filled rectangle. The geometry contains no manufacturing cut contour or mode assignments.</p>
+<p><a href="fixtures/layered-vector.svg">Original SVG</a></p>
+<p>Later probes can add line and lettering references, fine-detail measurements, plate and coin compositions, hybrid SVG and native XS, or smooth two-dimensional relief surfaces as evidence warrants. Preserve existing fixtures; add a new named version for a substantive revision.</p>
+</section>
+</section>
+<section id="source-and-software-library-survey" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="source-and-software-library-survey"><span class="header-section-number">7</span> Source and software library survey</h2>
+<p>Maintain a <a href="records/source-library-survey.csv">source and library survey</a> with one row per documented source or candidate tool. The initial table is deliberately empty. Record the source version/date, evidence, licensing (code and model weights separately when relevant), applicable formats, precision, runtime, offline use, limits and implications for LAB.</p>
+<p>Investigate:</p>
+<ul>
+<li>Equipment documentation and documented depth-processing modes.</li>
+<li>Technical references and artists’ documented relief and intaglio methods.</li>
+<li>Existing LAB image/geometry dependencies and maintained open-source alternatives for lossless I/O, masks, depth conversion, precision, vector sampling, interpolation and registration.</li>
+<li>Optional photographic depth-estimation candidates only when justified.</li>
+</ul>
+<p>Earlier Studio observations about copper, printmaking with lasers and MOPA deep engraving motivate this investigation; they do not establish quantitative depth response. As the survey grows, cite accessible original sources and distinguish referenced claims from observations obtained here.</p>
+<p>The desired software result is a defensible choice: reuse current tools, adopt a suitable existing library, develop a minimal reusable utility, or defer a new dependency. Any prototype remains a locally validated study resource until an implementation decision is approved.</p>
+</section>
+<section id="research-approach" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-approach"><span class="header-section-number">8</span> Research approach</h2>
+<section id="non-machining-import-probes" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="non-machining-import-probes"><span class="header-section-number">8.1</span> Non-machining import probes</h3>
+<p>Use the <a href="records/import-probes.csv">import observation table</a> to record actual format acceptance, machine selection, application version, size, orientation, sample/coverage behavior, supported grouping and save/reopen observations. Keep an original reference alongside any approved native project. Record unsupported properties or limitations rather than silently correcting them. A successful image preview is not proof that numerical depth data survive the handoff.</p>
+</section>
+<section id="material-removal-trials" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="material-removal-trials"><span class="header-section-number">8.2</span> Material removal trials</h3>
+<p>Only after a suitable workflow is established, select approved sacrificial stock and operator-controlled process conditions. Begin with known, ordered levels, then examine gradients and fine features if measurements justify doing so.</p>
+<p>Use a copy of the <a href="records/trial-record.yml">trial record template</a> to document material/finish, measured stock dimensions, initial surface datum, source input and digest, equipment/software, actual selected parameters, measurement method, uncertainty, repeated observations, appearance and outcome. Establish application-specific tolerances and measurement limits before interpreting results. A photograph alone does not establish a physical depth measurement. Do not assume a linear or portable transfer function between different stock, machine modules or processing modes.</p>
+</section>
+<section id="printmaking-and-coin-validation" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="printmaking-and-coin-validation"><span class="header-section-number">8.3</span> Printmaking and coin validation</h3>
+<p>For relief and intaglio trials, retain the plate evidence and actual ink proofs. Record ink/paper and relevant preparation, printed orientation, background clearing, unwanted retained ink, fine features and legibility. Determine when mirroring is required by the print workflow.</p>
+<p>For coin trials, inspect the physical stock and record measured depth where possible, remaining stock, boundary preservation, lettering, surface finish, detail retention and overall usability.</p>
+<p>Evaluate each application independently. A usable coin result does not validate a printing plate, and vice versa.</p>
+</section>
+</section>
+<section id="reusable-research-library" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">9</span> Reusable research library</h2>
+<p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
+<p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
+<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The blank records are templates to copy or fill with actual observations, not manufactured data.</p>
+</section>
+<section id="progress-and-implementation-decision" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">10</span> Progress and implementation decision</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Define research questions and create the study entry</td>
+<td>Established</td>
+</tr>
+<tr class="even">
+<td>Initial synthetic reference probes</td>
+<td>Created and digitally checked outside XTS</td>
+</tr>
+<tr class="odd">
+<td>Source and software library survey</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Digital import and native-project inspection</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>Physical removal and measurement</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Relief/intaglio proofs and challenge-coin specimens</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>LAB normative specification and dependency decision</td>
+<td>Awaiting evidence</td>
+</tr>
+</tbody>
+</table>
+<p>When the initial study is complete, decide whether to proceed, proceed only for an evidenced application, revise an experiment, or defer production implementation. Require a practical import/handoff, a clear depth and coverage convention, representative physical evidence and repeatable reference fixtures before selecting the first LAB production slice. Existing ARTWORK, SHAPE, COIN and NEEDLEPOINT contracts remain unchanged while the study is underway.</p>
+<p>The first useful capability may be a deliberately authored or layered depth map. More complex surface estimation, native output extensions or calibration tooling should follow demonstrated requirements rather than be assumed by the initial investigation.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/studio\.lowkeylabs\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Studio @ lowkeylabs · Richmond, Virginia</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>© 2026 <a href="https://lowkeylabs.com/">lowkeylabs LLC</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

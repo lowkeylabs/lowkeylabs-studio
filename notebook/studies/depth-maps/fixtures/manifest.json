@@ -1,0 +1,304 @@
+{
+  "status": "synthetic digital import probes; no machining instructions or calibrated physical depth",
+  "convention": "Candidate normalized removal = 1 - code / maximum. White is zero, black is maximum intended removal. Coverage is independent. Not a device calibration.",
+  "pixel_orientation": "Row 0 is top, column 0 is left; coordinates below are x,y and zero based.",
+  "fixtures": [
+    {
+      "id": "DM-F01",
+      "file": "steps-8bit.png",
+      "sha256": "5632a6b821b6873723cd9a9f5f5afb7c0ecb34869579a6ac636d324595df3a40",
+      "width_px": 320,
+      "height_px": 96,
+      "mode": "8-bit grayscale",
+      "expected_samples": [
+        {
+          "xy": [
+            32,
+            48
+          ],
+          "value": 255
+        },
+        {
+          "xy": [
+            96,
+            48
+          ],
+          "value": 191
+        },
+        {
+          "xy": [
+            160,
+            48
+          ],
+          "value": 128
+        },
+        {
+          "xy": [
+            224,
+            48
+          ],
+          "value": 64
+        },
+        {
+          "xy": [
+            288,
+            48
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "DM-F02",
+      "file": "ramp-8bit.png",
+      "sha256": "8a3ae753030fe63e6e6e9ab4d980722cf1b18858207a21d88213283f92dd4e48",
+      "width_px": 257,
+      "height_px": 64,
+      "mode": "8-bit grayscale",
+      "expected_samples": [
+        {
+          "xy": [
+            0,
+            32
+          ],
+          "value": 255
+        },
+        {
+          "xy": [
+            1,
+            32
+          ],
+          "value": 254
+        },
+        {
+          "xy": [
+            64,
+            32
+          ],
+          "value": 191
+        },
+        {
+          "xy": [
+            128,
+            32
+          ],
+          "value": 127
+        },
+        {
+          "xy": [
+            192,
+            32
+          ],
+          "value": 64
+        },
+        {
+          "xy": [
+            255,
+            32
+          ],
+          "value": 1
+        },
+        {
+          "xy": [
+            256,
+            32
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "DM-F03",
+      "file": "ramp-16bit.png",
+      "sha256": "19e02b65bdd8b08869657d2b50d96cf1f1e1aea09d13d82f9ef2691b00c410b6",
+      "width_px": 257,
+      "height_px": 64,
+      "mode": "16-bit grayscale",
+      "expected_samples": [
+        {
+          "xy": [
+            0,
+            32
+          ],
+          "value": 65535
+        },
+        {
+          "xy": [
+            1,
+            32
+          ],
+          "value": 65279
+        },
+        {
+          "xy": [
+            64,
+            32
+          ],
+          "value": 49151
+        },
+        {
+          "xy": [
+            128,
+            32
+          ],
+          "value": 32767
+        },
+        {
+          "xy": [
+            192,
+            32
+          ],
+          "value": 16384
+        },
+        {
+          "xy": [
+            255,
+            32
+          ],
+          "value": 256
+        },
+        {
+          "xy": [
+            256,
+            32
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "DM-F04",
+      "file": "asymmetric-coverage.png",
+      "sha256": "ddb5560715c60271fe8f4f3798b849feedd751eb35a2b4f56846dca4f3f44271",
+      "width_px": 128,
+      "height_px": 96,
+      "mode": "8-bit RGBA",
+      "expected_samples": [
+        {
+          "xy": [
+            0,
+            0
+          ],
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "xy": [
+            20,
+            20
+          ],
+          "value": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "xy": [
+            55,
+            55
+          ],
+          "value": [
+            128,
+            128,
+            128,
+            255
+          ]
+        },
+        {
+          "xy": [
+            100,
+            55
+          ],
+          "value": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "xy": [
+            100,
+            20
+          ],
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "xy": [
+            50,
+            40
+          ],
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DM-F05",
+      "file": "layered-vector.svg",
+      "sha256": "ca7a7d70a07562e7b56bae19042c778ec55ecdfb89a8366299dea68410194e03",
+      "width_mm": 60,
+      "height_mm": 40,
+      "mode": "native vector grayscale groups",
+      "expected_regions": [
+        {
+          "xy_mm": [
+            1,
+            1
+          ],
+          "fill": null
+        },
+        {
+          "xy_mm": [
+            6,
+            6
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "xy_mm": [
+            18,
+            20
+          ],
+          "fill": "#bfbfbf"
+        },
+        {
+          "xy_mm": [
+            22,
+            20
+          ],
+          "fill": "#808080"
+        },
+        {
+          "xy_mm": [
+            30,
+            20
+          ],
+          "fill": "#404040"
+        },
+        {
+          "xy_mm": [
+            8,
+            8
+          ],
+          "fill": "#000000"
+        }
+      ]
+    }
+  ]
+}

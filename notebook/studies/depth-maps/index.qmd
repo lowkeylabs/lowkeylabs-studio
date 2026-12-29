@@ -1,0 +1,329 @@
+---
+title: "Depth maps for printmaking and deep engraving"
+subtitle: "A feasibility study of controlled material removal"
+description: >
+  An investigation into depth-map representations, laser material removal,
+  printmaking plates and sculpted challenge coins, with reusable reference
+  fixtures and documented manufacturing observations.
+author: "lowkeylabs Studio"
+date: "2026-12-29"
+date-modified: last-modified
+categories:
+  - "Study"
+  - "Digital Fabrication"
+  - "Laser: MOPA"
+  - "Deep Engraving"
+  - "Print making"
+  - "Depth Maps"
+status: active
+draft: false
+image: fixtures/steps-8bit.png
+image-alt: "Five synthetic grayscale steps from white to black, representing proposed relative material removal"
+toc: true
+toc-depth: 3
+toc-title: "Contents"
+number-sections: true
+resources:
+  - roadmap.yml
+  - fixtures/manifest.json
+  - fixtures/steps-8bit.png
+  - fixtures/ramp-8bit.png
+  - fixtures/ramp-16bit.png
+  - fixtures/asymmetric-coverage.png
+  - fixtures/layered-vector.svg
+  - records/source-library-survey.csv
+  - records/import-probes.csv
+  - records/trial-record.yml
+---
+
+## Purpose
+
+A two-dimensional image can describe much more than the appearance of an
+object. It can also express an intended surface: where material should remain,
+where it should be removed, and how those regions relate in depth.
+
+This study explores the use of that information in laser fabrication at
+lowkeylabs Studio. It accompanies the new depth-map development sequence in
+lowkey-artifact-builder (LAB), but is deliberately a manufacturing and
+representation study first. The findings will determine what LAB needs to
+implement, what existing tools or libraries can be reused, and which ideas
+should remain experimental.
+
+The initial application areas are:
+
+- **Relief printmaking:** retained surfaces carry the printed image while
+  recessed regions are intended to clear the background.
+- **Intaglio printmaking:** investigate how engraved lines and recessed
+  regions retain ink and transfer a recognizable image.
+- **Challenge coins:** deliberately layered lettering, motifs, architectural
+  relief and, potentially, smoothly varying sculpted surfaces.
+
+These applications do not imply the same suitable materials, depths,
+surface finishes, processing techniques or print preparation.
+
+::: {.callout-note}
+## Study status
+
+Feasibility study initiated. The reference fixtures in this entry are synthetic
+digital probes, not manufactured samples or calibrated machining Products.
+No material-removal relationship, importer capability, plate proof, coin
+result, or new software library has yet been validated by this entry.
+:::
+
+## Questions and intended outcomes
+
+1. Which neutral representations can describe controlled material removal?
+2. Which documented xTool Studio inputs and processing modes preserve those
+   representations, including physical size, orientation, coverage and
+   grayscale precision?
+3. For selected materials and processes, can intended depth be related
+   reproducibly to measured surface removal?
+4. Which representations and feature sizes produce useful prints or
+   challenge-coin reliefs?
+5. What open-source tools, existing dependencies or small reusable
+   utilities can support creation, validation and registration of these
+   representations without unnecessary infrastructure?
+
+The planned sequence and its acceptance gate are maintained in the local
+[research roadmap](roadmap.yml). The roadmap describes intended work, not
+completed experiments.
+
+## Representing an intended surface
+
+| Representation | Meaning |
+| --- | --- |
+| Photograph | Appearance under particular lighting and viewing conditions |
+| Grayscale image | Brightness or tonal intensity |
+| Dithered image | Distribution of discrete marks to represent tones |
+| Height map | Elevation relative to a defined reference |
+| Depth map | Intended removal relative to a defined reference |
+
+Ordinary brightness is not a measurement of height. A shadow, for example,
+does not establish that the corresponding surface is geometrically recessed.
+
+For the initial synthetic probes, define a **candidate neutral removal
+convention**: white means zero intended removal relative to the starting
+surface; black means maximum normalized intended removal; intermediate tones
+represent relative removal within that design range. For an unsigned sample
+value $g$ with maximum $G$, the candidate normalized removal value is
+
+$$d = 1 - \frac{g}{G}.$$
+
+This equation defines the intended numerical representation of these probes,
+not the response of a laser and not removal in millimeters. It is a
+hypothesis to confirm or adapt for the LAB contract after the study.
+Device-specific input polarity and any calibrated conversion remain separate.
+
+Coverage is another independent quantity. An uncovered pixel is outside
+the intended processing region. It must not be silently converted into
+either a zero-removal covered sample or a maximum-removal covered sample.
+The relationship between coverage, transparency and a native importer
+is an explicit test question.
+
+The study will decide whether physical target range, stock-surface reference,
+bit depth, sample pitch, image orientation, masking and resampling should be
+represented by the canonical map, accompanying metadata or the manufacturing
+handoff. No final LAB parameter names or Product formats are assumed.
+
+## Approaches to generating depth information
+
+| Approach | Study priority | Example |
+| --- | --- | --- |
+| Authored depth map | Initial | An artist creates a grayscale relief with deliberate surface levels |
+| Binary mask | Initial | Retained and recessed regions of a relief plate |
+| Discrete layered map | Initial | Coin lettering, border and central motif at different intended levels |
+| Continuous authored relief | Follow-on | A smooth or modeled surface represented as a sampled map |
+| Estimated photographic depth | Conditional | A relative surface estimate from a photograph |
+
+Authored and layered methods are the first priority because they establish
+controlled inputs with known expected values. Photographic depth estimation
+will be considered only if it offers a demonstrated advantage over these
+baselines. No AI model is required to begin the study.
+
+## Equipment, stock and safety
+
+The installed xTool X1 and its 60 W MOPA module are the starting equipment
+candidates for the metal deep-engraving investigation. Other available modules
+or equipment may be considered when documented suitability warrants doing so.
+Specific plate material, coin alloy, surface preparation, process mode and
+removal range must be selected and recorded for each experiment.
+
+Before any material processing, verify current manufacturer guidance,
+equipment/material compatibility, stock identity and coatings, containment,
+extraction, fire precautions and appropriate safeguards. Use known,
+approved sacrificial stock and an operator-validated procedure. The synthetic
+files below are for digital/import inspection first and do not assign any
+processing operations or machine parameters. Do not engrave an unknown
+coating, adhesive, plastic or composite.
+
+## Digital reference fixtures
+
+The following original synthetic probes form the initial reusable evidence
+set. Their exact numeric samples, dimensions, orientation, file hashes and
+limitations are recorded in the [fixture manifest](fixtures/manifest.json).
+They contain no customer artwork. Raster probes have pixel dimensions only;
+assign and record the intended physical size during import inspection.
+
+### Five-level steps
+
+![Five known grayscale levels, white at left through black at right. This is synthetic test data, not an engraved specimen.](fixtures/steps-8bit.png){width=85% fig-alt="Five equal-width bands of white, light gray, mid gray, dark gray and black"}
+
+Inspect the levels in the target application for polarity, orientation and
+distinguishable intensities. The exact unsigned 8-bit values are 255, 191,
+128, 64 and 0. These are encoder sample codes, not percentages of laser power
+or calibrated physical depth.
+
+[Original lossless PNG](fixtures/steps-8bit.png)
+
+### Continuous ramps
+
+![An eight-bit grayscale ramp from white to black.](fixtures/ramp-8bit.png){width=85%}
+
+Compare the [8-bit ramp](fixtures/ramp-8bit.png) and
+[16-bit ramp](fixtures/ramp-16bit.png). They have the same 257 × 64 pixel
+dimensions and direction. Inspect any quantization, banding, format
+conversion or inversion; do not infer original precision from a viewer
+thumbnail. Use the raw file and recorded values wherever the application
+exposes them.
+
+### Asymmetric coverage and transparent hole
+
+![An asymmetric covered region with distinct white, gray and black bands, a notch, transparent background and a transparent interior hole.](fixtures/asymmetric-coverage.png){width=55%}
+
+This RGBA probe differentiates covered white and covered black from absent
+coverage. The notch and hole also reveal mirroring or rotation. Examine
+whether transparency survives import, is flattened, or is rejected. Record
+the exact observed behavior before using transparency for manufacturing.
+
+[Original lossless RGBA PNG](fixtures/asymmetric-coverage.png)
+
+### Layered vector regions
+
+![Synthetic rectangular vector document with nested grayscale circular regions and an asymmetric marker.](fixtures/layered-vector.svg){width=55%}
+
+The SVG specifies a nominal 60 × 40 mm page solely as an import-dimension
+probe. Its nested opaque regions and asymmetric marker enable inspection of
+native vector grouping, proportions, grayscale fills and orientation.
+Its unpainted page is distinct from the white-filled rectangle. The geometry
+contains no manufacturing cut contour or mode assignments.
+
+[Original SVG](fixtures/layered-vector.svg)
+
+Later probes can add line and lettering references, fine-detail
+measurements, plate and coin compositions, hybrid SVG and native XS, or
+smooth two-dimensional relief surfaces as evidence warrants. Preserve
+existing fixtures; add a new named version for a substantive revision.
+
+## Source and software library survey
+
+Maintain a [source and library survey](records/source-library-survey.csv)
+with one row per documented source or candidate tool. The initial table
+is deliberately empty. Record the source version/date, evidence, licensing
+(code and model weights separately when relevant), applicable formats,
+precision, runtime, offline use, limits and implications for LAB.
+
+Investigate:
+
+- Equipment documentation and documented depth-processing modes.
+- Technical references and artists' documented relief and intaglio methods.
+- Existing LAB image/geometry dependencies and maintained open-source
+  alternatives for lossless I/O, masks, depth conversion, precision,
+  vector sampling, interpolation and registration.
+- Optional photographic depth-estimation candidates only when justified.
+
+Earlier Studio observations about copper, printmaking with lasers and
+MOPA deep engraving motivate this investigation; they do not establish
+quantitative depth response. As the survey grows, cite accessible original
+sources and distinguish referenced claims from observations obtained here.
+
+The desired software result is a defensible choice: reuse current tools,
+adopt a suitable existing library, develop a minimal reusable utility, or
+defer a new dependency. Any prototype remains a locally validated study
+resource until an implementation decision is approved.
+
+## Research approach
+
+### Non-machining import probes
+
+Use the [import observation table](records/import-probes.csv) to record actual
+format acceptance, machine selection, application version, size, orientation,
+sample/coverage behavior, supported grouping and save/reopen observations.
+Keep an original reference alongside any approved native project. Record
+unsupported properties or limitations rather than silently correcting them.
+A successful image preview is not proof that numerical depth data survive
+the handoff.
+
+### Material removal trials
+
+Only after a suitable workflow is established, select approved sacrificial
+stock and operator-controlled process conditions. Begin with known,
+ordered levels, then examine gradients and fine features if measurements
+justify doing so.
+
+Use a copy of the [trial record template](records/trial-record.yml) to
+document material/finish, measured stock dimensions, initial surface datum,
+source input and digest, equipment/software, actual selected parameters,
+measurement method, uncertainty, repeated observations, appearance and
+outcome. Establish application-specific tolerances and measurement limits
+before interpreting results. A photograph alone does not establish a
+physical depth measurement. Do not assume a linear or portable transfer
+function between different stock, machine modules or processing modes.
+
+### Printmaking and coin validation
+
+For relief and intaglio trials, retain the plate evidence and actual ink
+proofs. Record ink/paper and relevant preparation, printed orientation,
+background clearing, unwanted retained ink, fine features and legibility.
+Determine when mirroring is required by the print workflow.
+
+For coin trials, inspect the physical stock and record measured depth
+where possible, remaining stock, boundary preservation, lettering, surface
+finish, detail retention and overall usability.
+
+Evaluate each application independently. A usable coin result does not
+validate a printing plate, and vice versa.
+
+## Reusable research library
+
+This entry is the public study overview and initial reference collection.
+It uses local links with paths relative to its own directory and does not
+depend on the publication server, external image URLs, installed depth-AI
+models or Python execution during rendering.
+
+Colocate approved reusable reference fixtures and results. Keep unreviewed
+native projects, large raw observations, private manufacturing settings and
+customer files outside the public repository. Only publish authorized
+records, appropriately attributed material and evidence cleared for
+publication. Do not place confidential information in public Git history.
+
+Use the [roadmap](roadmap.yml), [fixture manifest](fixtures/manifest.json),
+[source survey](records/source-library-survey.csv),
+[import observations](records/import-probes.csv) and
+[trial record template](records/trial-record.yml) as the initial working
+library. The blank records are templates to copy or fill with actual
+observations, not manufactured data.
+
+## Progress and implementation decision
+
+| Activity | Status |
+| --- | --- |
+| Define research questions and create the study entry | Established |
+| Initial synthetic reference probes | Created and digitally checked outside XTS |
+| Source and software library survey | Planned |
+| Digital import and native-project inspection | Planned |
+| Physical removal and measurement | Planned |
+| Relief/intaglio proofs and challenge-coin specimens | Planned |
+| LAB normative specification and dependency decision | Awaiting evidence |
+
+When the initial study is complete, decide whether to proceed, proceed
+only for an evidenced application, revise an experiment, or defer
+production implementation. Require a practical import/handoff, a clear
+depth and coverage convention, representative physical evidence and
+repeatable reference fixtures before selecting the first LAB production
+slice. Existing ARTWORK, SHAPE, COIN and NEEDLEPOINT contracts remain
+unchanged while the study is underway.
+
+The first useful capability may be a deliberately authored or layered
+depth map. More complex surface estimation, native output extensions or
+calibration tooling should follow demonstrated requirements rather than
+be assumed by the initial investigation.

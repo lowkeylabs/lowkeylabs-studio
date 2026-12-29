@@ -1,0 +1,80 @@
+# Exploratory research intentions, not validated capabilities or operating procedures.
+id: depth-maps
+title: Depth maps for printmaking and deep engraving
+objectives:
+  - Establish depth-map representation and manufacturing feasibility before LAB implementation.
+  - Compare reusable software tools and libraries with a controlled authored baseline.
+  - Investigate relief and intaglio plate proofs and measured challenge-coin relief separately.
+  - Preserve synthetic fixtures, expected data, observed limitations and authorized evidence.
+  - Decide the first supported neutral Product and manufacturing handoff, or defer implementation.
+phases:
+  - id: DM-feasibility
+    title: Phase 1.1 — Feasibility study and specification
+    modules:
+      - id: DM-1.1a
+        title: Source, format and software library survey
+        topics:
+          - id: DM-1.1a.01
+            title: Equipment documentation, supported processing modes and materials
+          - id: DM-1.1a.02
+            title: Relief and intaglio printmaking and coin manufacture references
+          - id: DM-1.1a.03
+            title: Neutral raster, vector and native formats, supported precision and polarity
+          - id: DM-1.1a.04
+            title: Image processing, mask, sampling and registration tools and license review
+          - id: DM-1.1a.05
+            title: Optional photographic depth estimation and model-weight licensing
+          - id: DM-1.1a.06
+            title: Reuse, adopt, prototype or defer library decision
+      - id: DM-1.1b
+        title: Reference fixtures and digital import feasibility
+        topics:
+          - id: DM-1.1b.01
+            title: Known step codes and 8-bit and 16-bit ramps
+          - id: DM-1.1b.02
+            title: Asymmetry, coverage, alpha and unpainted regions
+          - id: DM-1.1b.03
+            title: Layered vector region import and physical page dimensions
+          - id: DM-1.1b.04
+            title: Additional plate, coin and hybrid probes as justified
+          - id: DM-1.1b.05
+            title: Import precision, orientation, selection, save and reopen evidence
+      - id: DM-1.1c
+        title: Physical manufacturing and measurement
+        topics:
+          - id: DM-1.1c.01
+            title: Compatible stock, documented process and safety review
+          - id: DM-1.1c.02
+            title: Depth reference, measurement uncertainty and repeatability
+          - id: DM-1.1c.03
+            title: Step and ramp removal relationships and observed limitations
+          - id: DM-1.1c.04
+            title: Relief printing plate and actual proof print
+          - id: DM-1.1c.05
+            title: Intaglio printing plate and actual proof print
+          - id: DM-1.1c.06
+            title: Challenge coin relief, feature retention and stock preservation
+      - id: DM-1.1d
+        title: Reusable study and utility library
+        topics:
+          - id: DM-1.1d.01
+            title: Reference source hashes, exact samples, expected data and provenance
+          - id: DM-1.1d.02
+            title: Observations, measurements, proofs and authorized local evidence
+          - id: DM-1.1d.03
+            title: Candidate reusable utility with narrow inputs and outputs if justified
+          - id: DM-1.1d.04
+            title: Privacy, publication, copyright and licensing review
+      - id: DM-1.1e
+        title: Findings and implementation gate
+        topics:
+          - id: DM-1.1e.01
+            title: Format compatibility and material-specific limitations
+          - id: DM-1.1e.02
+            title: Neutral depth convention, coverage, precision, registration and physical range
+          - id: DM-1.1e.03
+            title: ARTWORK and SHAPE ownership, first supported Product and handoff
+          - id: DM-1.1e.04
+            title: Operator decision to proceed, scope, investigate further or defer
+          - id: DM-1.1e.05
+            title: Record evidence and propose applicable permanent LAB specification changes

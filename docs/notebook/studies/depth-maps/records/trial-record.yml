@@ -1,0 +1,61 @@
+# Blank trial record. Copy for each actual trial. Null means unrecorded;
+# do not infer defaults or use this as a machine configuration.
+trial_id: null
+date: null
+operator: null
+application: null # relief plate, intaglio plate, challenge coin, or preliminary coupon
+status: planned
+fixture:
+  id: null
+  filename: null
+  sha256: null
+  intended_width_mm: null
+  intended_height_mm: null
+  intended_depth_convention: null
+  coverage_convention: null
+stock:
+  material: null
+  grade_or_alloy: null
+  coating_or_finish: null
+  width_mm: null
+  height_mm: null
+  thickness_mm: null
+  original_surface_reference: null
+  allowable_removal_mm: null
+  compatibility_and_safety_review: null
+equipment:
+  machine: null
+  module: null
+  accessories: null
+  software: null
+  software_version: null
+  firmware_version: null
+  selected_process: null
+  actual_operator_settings: {} # record privately; not portable defaults
+measurement:
+  method: null
+  instrument: null
+  resolution_mm: null
+  uncertainty_mm: null
+  zero_reference: null
+  acceptance_tolerance: null
+  observations: [] # location, input code, measured removal, units, repeat, notes
+surface_observations:
+  polarity: null
+  registration: null
+  finish: null
+  edge_definition: null
+  feature_retention: null
+  remaining_stock: null
+printing_proof:
+  method: null
+  ink_and_paper: null
+  preparation: null
+  image_orientation: null
+  clearing_and_detail: null
+  observation: null
+evidence: [] # approved local references or private record IDs, not private absolute paths
+result: null # pass, fail, limited, or inconclusive after observation
+limitations: null
+next_action: null
+publication_authorized: false

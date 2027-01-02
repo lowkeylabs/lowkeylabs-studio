@@ -1,0 +1,125 @@
+# Retrospective operator reports; deliberately not an executable configuration.
+# Null means not recorded, not zero. No native job or raw measurements supplied.
+record_date: '2027-01-02'
+study: depth-maps
+phase: DM-1.1c
+evidence: operator conversation, retrospective summary
+publication_status: proposed notebook record; operator review required before publishing
+processing_dates: null
+fixture:
+  id: DM-F12
+  file: ../fixtures/measurement-coupon.svg
+  sha256: 298c9655625269b72699891d27ed1e7b11dba5d3c22f23ddfcd2d46642aff80a
+  intended_pad_mm: [6, 6]
+  actual_import_dimensions_verified: false
+stock:
+  id: WE-40-UNKNOWN
+  description: Weparmeety 50Pcs 40mm Blanks Challenge Coin for Engraving with Box
+  advertised_diameter_mm: 40
+  advertised_thickness_mm: 2
+  advertised_material: unspecified alloy, non-electroplated brushed finish
+  observed_outside_diameter_mm: null
+  observed_face_thickness_mm: 3.00
+  observed_rim_thickness_mm: 3.37
+  observed_rim_width_mm: 0.75
+  observed_mass_g: 29.2
+  magnetic_attraction: true
+  exterior_color: gold
+  cut_interior_color: silver/metallic
+  cut_method_reported: hacksaw
+  estimated_volume_cm3: 3.804
+  estimated_density_g_cm3: 7.68
+  density_assumptions: nominal diameter; ideal circular rim of reported width; ignores edge texture and dimensional uncertainty
+  interpretation: likely ferrous substrate with superficial gold-colored treatment; exact alloy and treatment unknown
+  compatibility_confirmed: false
+  status: hold further laser processing pending verified composition and treatment
+measurement:
+  instrument: digital caliper with depth rod
+  display_resolution_mm: 0.01
+  instrument_accuracy_mm: null
+  datum_method: null
+  repeatability: null
+  raw_readings: null
+  uncertainty_mm: null
+trials:
+  - id: DM-F12
+    description: Exploratory bulk removal, four equal conditions rather than planned differing counts
+    stock_id: WE-40-UNKNOWN
+    stock_attribution: initially described as brass; retrospectively identified as unknown gold-colored coin stock
+    specimen_identity_across_runs: null
+    machine: xTool X1
+    module: 60 W MOPA
+    intended_mode: Embossment / Incise
+    native_project: null
+    common_reported_settings:
+      layers: 128
+      power_percent: 100
+      speed_mm_s: 1000
+      lines_per_cm: 300
+      angle_as_reported: '15%'
+      vertical_adjustment_mm: 0.04
+      vertical_adjustment_interval_layers: 10
+      vertical_adjustment_direction_as_reported: rise
+      pulse_width_ns: 200
+      frequency_kHz: 60
+      feathering: null
+      cleaning_passes: null
+    pads: [A, B, C, D]
+    measured_depth_range_mm: [0.30, 0.50]
+    individual_depths_mm: null
+    depth_range_status: operator-reported approximate readings; not verified against datum or repeat measurements
+    observations:
+      edges: very rough
+      floor: deep, rough and black; slag-like appearance
+      optical_contamination: lens very very dirty
+      visible_shavings_or_tailings: none observed
+    result: limited evidence of substantial apparent material removal; quality unacceptable; not a calibrated depth response
+  - id: DM-F13
+    description: Four-cell surface quality screen with separate runs
+    stock_id: WE-40-UNKNOWN
+    stock_attribution: operator confirmed gold coin rather than 304 plate
+    specimen_identity_across_runs: null
+    machine: xTool X1
+    module: 60 W MOPA
+    intended_mode: Embossment / Incise
+    native_project: null
+    settings_status: discussion-specified matrix reported completed; not independently reconciled with a saved XS
+    common_planned_settings:
+      layers: 8
+      power_percent: 60
+      speed_mm_s: 1000
+      frequency_kHz: 40
+      angle_degrees: 15
+      vertical_adjustment: 'off'
+      feather_power_percent: 0
+      automatic_cleaning: 'off'
+    cells:
+      A: {pulse_width_ns: 100, lines_per_cm: 300, tactile_observation: superficial, appearance: black, measured_depth_mm: null}
+      B: {pulse_width_ns: 45, lines_per_cm: 300, tactile_observation: superficial, appearance: black, measured_depth_mm: null}
+      C: {pulse_width_ns: 100, lines_per_cm: 400, tactile_observation: perceived removal, appearance: black, measured_depth_mm: null}
+      D: {pulse_width_ns: 45, lines_per_cm: 400, tactile_observation: superficial, appearance: black, measured_depth_mm: null}
+    observations:
+      metallic_floor: none observed
+      lens_contamination: no visible cumulative contamination after four runs
+      pre_run_maintenance: operator reports lens and system cleaned
+      floor_roughness: null
+      emissions_measurement: null
+    result: inconclusive quantitative removal; C candidate for further controlled investigation only on verified compatible stock
+device_observations:
+  pulse_width_ns_observed_ui: [13, 20, 30, 45, 60, 80, 100, 150, 200, 250, 350, 500]
+  pulse_width_context: X1 60 W MOPA, operator report; not universal device contract
+  manual_workflow: isolate each cell; enable only its processing and disable other outputs
+  timed_pause_support: unverified
+  automatic_gcode_editing: not authorized or validated
+evidence_missing:
+  - Material composition and coating certification
+  - Exact measured diameter and specimen linkage by run
+  - Saved XS and screenshots of actual effective settings
+  - Recorded calibration, raw pre/post datum readings, per-cell depths and uncertainty
+  - Photographs or physical surface profile and post-cleanup measurements
+  - Confirmed protective assembly and extraction performance
+decision:
+  physical_calibration_status: blocked pending known compatible material and metrology
+  manufacturing_acceptance: not achieved
+  next_stock_candidate: verified compatible uncoated solid C260 brass, flat smooth satin, 40 or 50 mm diameter, 3 to 4 mm thick
+  alternate_stock: verified compatible uncoated C110 copper or 304 stainless steel

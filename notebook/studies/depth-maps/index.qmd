@@ -37,11 +37,15 @@ resources:
   - fixtures/disjoint-regions.svg
   - fixtures/coverage-alpha.png
   - fixtures/coverage-opaque.png
+  - fixtures/measurement-coupon.svg
   - fixtures/dmap-fixtures.xs
   - fixtures/dmap-emboss-settings.xs
   - records/source-library-survey.csv
   - records/import-probes.csv
   - records/trial-record.yml
+  - records/coupon-run.yml
+  - records/coupon-measurements.csv
+  - records/physical-observations.yml
 ---
 
 ## Purpose
@@ -72,13 +76,16 @@ surface finishes, processing techniques or print preparation.
 ::: {.callout-note}
 ## Study status
 
-Feasibility study initiated. The reference fixtures in this entry are synthetic
-digital probes, not manufactured samples or calibrated machining Products.
-The initial desk review and native XS import/emboss inspection are recorded.
-The original PNG precision and native vector representations persist in saved
-projects; execution precision, coverage semantics and physical depth remain
-unverified. No physical material-removal relationship, plate proof, coin
-result or production software-library capability has yet been validated.
+Feasibility study active, at DM-1.1c. The digital reference and native XS
+inspection have documented source precision, geometry, coverage persistence
+and separate vector processing bindings; execution precision and coverage
+semantics remain unverified. Two exploratory physical trials on unidentified
+gold-finished ferrous stock demonstrated apparent bulk removal but poor
+finish and limited shallow removal. Subsequent material identification
+established that the stock is not verified brass. Calibration is on hold
+pending known compatible stock, measurement readiness and approved procedure.
+No repeatable material-removal relationship, accepted coin, plate proof or
+production software capability has been validated. Phase 1.2 remains gated.
 :::
 
 ## Questions and intended outcomes
@@ -325,6 +332,10 @@ finish, detail retention and overall usability.
 Evaluate each application independently. A usable coin result does not
 validate a printing plate, and vice versa.
 
+{{< include _measurement-protocol.qmd >}}
+
+{{< include _physical-results.qmd >}}
+
 ## Reusable research library
 
 This entry is the public study overview and initial reference collection.
@@ -343,8 +354,11 @@ Use the [roadmap](roadmap.yml), [fixture manifest](fixtures/manifest.json),
 [import observations](records/import-probes.csv) and
 [trial record template](records/trial-record.yml) as the initial working
 library. The survey and import records now contain documented sources and
-actual archive observations. The trial record is a blank template; planned
-precision tests are not observations. The two authorized XS fixtures are
+actual archive observations. The generic trial and coupon records remain
+blank templates. The separate
+[physical observation record](records/physical-observations.yml) preserves
+retrospective operator reports; raw point measurements remain unavailable.
+The two authorized XS fixtures are
 settings-only evidence and must not be used as manufacturing jobs.
 
 ## Progress and implementation decision
@@ -358,8 +372,10 @@ settings-only evidence and must not be used as manufacturing jobs.
 | Matched 16-bit/8-bit precision comparison | Both sources preserved; 256 slices saved, larger counts unavailable in observed UI; effective processing precision unverified |
 | Independent vector intaglio settings | Five native objects with independent stored layer counts verified; overlap behavior unverified |
 | Disjoint geometry and explicit coverage comparison | Four native XS canvases inspected; compound paths and alpha persisted; paired execution comparison not controlled |
-| Physical removal and measurement | Next: plan compatible stock, measurement and operator-approved procedure |
-| Relief/intaglio proofs and challenge-coin specimens | Planned |
+| Physical removal and measurement | DM-F12/DM-F13 exploratory observations recorded; stock unidentified, datum and quantitative repeatability unverified; controlled calibration on hold |
+| Stock identification and finishing | Likely ferrous substrate with superficial gold finish; clean relief and compatible replacement stock not yet validated |
+| Reusable study library | Fixtures, survey, measurement protocol and retrospective record retained; no justified new software dependency or utility yet |
+| Relief/intaglio proofs and challenge-coin specimens | Planned; no accepted print proof or finished coin |
 | LAB normative specification and dependency decision | Awaiting evidence |
 
 When the initial study is complete, decide whether to proceed, proceed

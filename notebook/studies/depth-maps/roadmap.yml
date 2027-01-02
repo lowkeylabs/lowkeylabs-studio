@@ -60,6 +60,10 @@ phases:
             title: Intaglio printing plate and actual proof print
           - id: DM-1.1c.06
             title: Challenge coin relief, feature retention and stock preservation
+          - id: DM-1.1c.07
+            title: Material identification, roughing, finishing and cleanup investigation on known stock
+          - id: DM-1.1c.08
+            title: Independent object sequencing, cooling and device-specific setting limits
       - id: DM-1.1d
         title: Reusable study and utility library
         topics:

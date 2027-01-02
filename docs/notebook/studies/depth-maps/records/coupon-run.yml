@@ -1,0 +1,70 @@
+# Blank specimen-specific record for DM-F12. Copy for each actual trial.
+# This is not an executable machine configuration. Null is unknown/unassigned.
+trial_id: null
+coupon_id: null
+date: null
+operator: null
+status: planned
+fixture_id: DM-F12
+generic_trial_record: null
+raw_measurement_csv: null
+stock:
+  identity_and_supplier: null
+  alloy_or_grade: null
+  coating_or_finish: null
+  actual_dimensions_mm: null
+  thickness_mm: null
+  allowable_removal_mm: null
+  minimum_remaining_stock_mm: null
+registration:
+  page_origin_on_stock: null
+  orientation: null
+  occupied_width_mm: null
+  occupied_height_mm: null
+  datum_sites_unchanged: null
+measurement:
+  method: null
+  instrument_make_model: null
+  tip_or_spot_geometry: null
+  stand_or_reference_fixture: null
+  units: mm
+  positive_up_conversion: null
+  resolution_mm: null
+  calibration_or_reference_check: null
+  reference_step_mm: null
+  reference_step_observed_mm: null
+  repeatability_observed_mm: null
+  estimated_uncertainty_mm: null
+  minimum_detectable_difference_mm: null
+  datum_method_and_check_limit: null
+  temperature_and_restabilization: null
+  baseline_evidence: null
+processing:
+  machine: null
+  module: null
+  software_version: null
+  process_type: null
+  approved_procedure_reference: null
+  common_settings_private_record: null
+  saved_project_evidence: null
+  pad_assignments:
+    A: {slice_count: null, condition_id: null}
+    B: {slice_count: null, condition_id: null}
+    C: {slice_count: null, condition_id: null}
+    D: {slice_count: null, condition_id: null}
+  other_changed_settings: null
+readiness:
+  stock_identity_and_compatibility_confirmed: false
+  safeguards_and_extraction_confirmed: false
+  measurement_method_verified: false
+  unprocessed_baseline_recorded: false
+  geometry_datum_and_registration_verified: false
+  operator_approved_conditions: false
+  operator_approval_reference: null
+result:
+  datum_stability: null
+  uncertainty_summary: null
+  pad_summary: null
+  limitations: null
+  next_action: null
+publication_authorized: false

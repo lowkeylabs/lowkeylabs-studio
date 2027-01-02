@@ -43,7 +43,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Feasibility study initiated. The reference fixtures in this entry are synthetic digital probes, not manufactured samples or calibrated machining Products. The initial desk review and native XS import/emboss inspection are recorded. The original PNG precision and native vector representations persist in saved projects; execution precision, coverage semantics and physical depth remain unverified. No physical material-removal relationship, plate proof, coin result or production software-library capability has yet been validated.</p>
+<p>Feasibility study active, at DM-1.1c. The digital reference and native XS inspection have documented source precision, geometry, coverage persistence and separate vector processing bindings; execution precision and coverage semantics remain unverified. Two exploratory physical trials on unidentified gold-finished ferrous stock demonstrated apparent bulk removal but poor finish and limited shallow removal. Subsequent material identification established that the stock is not verified brass. Calibration is on hold pending known compatible stock, measurement readiness and approved procedure. No repeatable material-removal relationship, accepted coin, plate proof or production software capability has been validated. Phase 1.2 remains gated.</p>
 </div>
 </div>
 </section>
@@ -1153,7 +1153,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </tbody>
 </table>
 <p>All eight saved path command sequences match the original SVG path commands after normalizing whitespace and comma separators. Their original fills, even-odd fill rules, names and relative geometry persist. The four paths in each canvas share a translation, no scaling or rotation; the placement differs between canvases. Both retain the unpainted interior hole. The disjoint artwork also retains the explicit cutouts in the white and middle-gray compound paths. Because paths and fill rules match, the source-region membership and areas documented in the protocol persist in this saved representation.</p>
-<p>The geometry remains native vector, not rasterized. Both canvases are in RELIEF_PROCESS, with one INTAGLIO binding covering all four objects. The original enclosing group is retained and all four objects use sliceNumber 256. There are no ignored display IDs. The proposed per-region counts 16/32/64/96 were therefore not present in this archive, and the optional white-exclusion canvas was not supplied. The independent object-binding capability was already demonstrated separately in the earlier DM-F05 intaglio experiment.</p>
+<p>The geometry remains native vector, not rasterized. Both canvases are in RELIEF_PROCESS, with one INTAGLIO binding covering all four objects. The original enclosing group is retained and all four objects use sliceNumber 256. There are no ignored display IDs. The operator confirmed that individual layer counts were intentionally not varied in this project. The proposed per-region counts 16/32/64/96 were therefore not present in this archive, and the optional white-exclusion canvas was not supplied. The independent object-binding capability was already demonstrated separately in the earlier DM-F05 intaglio experiment.</p>
 </section>
 <section id="explicit-raster-coverage" class="level3" data-number="13.2">
 <h3 data-number="13.2" class="anchored" data-anchor-id="explicit-raster-coverage"><span class="header-section-number">13.2</span> Explicit raster coverage</h3>
@@ -1185,7 +1185,7 @@ artifacts, and just about anything else that I encounter on this journey.
 </section>
 <section id="comparison-limitations" class="level3" data-number="13.3">
 <h3 data-number="13.3" class="anchored" data-anchor-id="comparison-limitations"><span class="header-section-number">13.3</span> Comparison limitations</h3>
-<p>The four canvases all have material ID 357 and are in RELIEF_PROCESS. However, comparing effective settings obtained from the actual display bindings shows the pairs were not fully controlled beyond the retained source data:</p>
+<p>The four canvases all have material ID 357 and are in RELIEF_PROCESS. The operator subsequently confirmed that the laser module was intentionally varied across the four canvases. Comparing effective settings obtained from the actual display bindings shows the pairs were not fully controlled beyond the retained source data:</p>
 <ul>
 <li>The vector pair differs in frequency, laser and speed.</li>
 <li>The raster pair differs in laser, power, speed, frequency, scan angle, vertical movement, layer-decline fields, reverse-order selection, density, feathering and cleanup-related settings.</li>
@@ -1216,14 +1216,331 @@ artifacts, and just about anything else that I encounter on this journey.
 <p>Evaluate each application independently. A usable coin result does not validate a printing plate, and vice versa.</p>
 </section>
 </section>
-<section id="reusable-research-library" class="level2" data-number="15">
-<h2 data-number="15" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">15</span> Reusable research library</h2>
+<section id="first-physical-measurement-slice-dm-1.1c.0103" class="level2" data-number="15">
+<h2 data-number="15" class="anchored" data-anchor-id="first-physical-measurement-slice-dm-1.1c.0103"><span class="header-section-number">15</span> First physical measurement slice (DM-1.1c.01–03)</h2>
+<p>The first physical activity is a metrology and controlled-removal pilot, not a production plate or coin. The settings-only XS experiments established source and profile persistence. They did not establish a transfer function from a requested layer count or a grayscale code to measured material removal. In the coverage experiment, the operator deliberately changed laser selections and retained a shared 256-layer setting; those projects are not controlled processing comparisons.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Gate before processing
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This specimen contains geometry only. Neither the artwork nor the blank measurement records specify laser power, speed, pulse settings, layer counts, removal depth, stock or a machine job. Do not use the settings-only XS projects as processing recipes. Complete the stock, equipment, measurement and operator-approval checks below before any physical trial.</p>
+</div>
+</div>
+<section id="specimen-dm-f12" class="level3" data-number="15.1">
+<h3 data-number="15.1" class="anchored" data-anchor-id="specimen-dm-f12"><span class="header-section-number">15.1</span> Specimen DM-F12</h3>
+<p><a href="fixtures/measurement-coupon.svg">Measurement coupon SVG</a> contains four independent, disjoint 6 × 6 mm square pads, all with identical black fill. Its nominal page is 24 × 24 mm; its occupied artwork bounds are 16 × 16 mm (x=4..20, y=4..20), and the individual pads are separated by 4 mm. There is no border, label, cut path, datum graphic, or other processing geometry. All remaining space is unpainted. The diagram and measurement coordinates are provided separately from the processing artwork.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/measurement-coupon.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Four identical square pads; the cross-shaped gaps and margin remain unpainted."><img src="https://studio.lowkeylabs.com/notebook/studies/depth-maps/fixtures/measurement-coupon.svg" class="img-fluid figure-img" style="width:45.0%" alt="Four black squares arranged in a two by two grid, with unpainted space between and around them."></a></p>
+<figcaption>Four identical square pads; the cross-shaped gaps and margin remain unpainted.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pad</th>
+<th>Center (mm)</th>
+<th>Interior reading points (mm; left, center, right)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>(7,7)</td>
+<td>(6,7), (7,7), (8,7)</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>(17,7)</td>
+<td>(16,7), (17,7), (18,7)</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>(7,17)</td>
+<td>(6,17), (7,17), (8,17)</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>(17,17)</td>
+<td>(16,17), (17,17), (18,17)</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Datum point</th>
+<th>Location (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>(12,7)</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>(7,12)</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>(17,12)</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>(12,17)</td>
+</tr>
+<tr class="odd">
+<td>RC (check point)</td>
+<td>(12,12)</td>
+</tr>
+</tbody>
+</table>
+<p>The datum points are unpainted and must remain unprocessed. Coordinates refer to the original SVG page, not the machine bed or a cropped artwork origin. The site map, exact geometry and digest are in the <a href="fixtures/manifest.json">fixture manifest</a>. This fixture is differently interpreted from grayscale raster fixtures: black identifies equal test regions, not a calibrated maximum depth. Assign test conditions explicitly by pad; do not derive them from color.</p>
+</section>
+<section id="stock-and-equipment-selection-dm-1.1c.01" class="level3" data-number="15.2">
+<h3 data-number="15.2" class="anchored" data-anchor-id="stock-and-equipment-selection-dm-1.1c.01"><span class="header-section-number">15.2</span> 1. Stock and equipment selection (DM-1.1c.01)</h3>
+<p>Candidate first workflow: X1 / 60 W MOPA, native vector INTAGLIO, flat known-composition, uncoated manufacturer-compatible sacrificial stock. This selection is proposed, not approved for a particular alloy or blank. A consistently flat coupon is preferable for the first measurement pilot to a finished coin or printing plate. Do not process unknown alloy, plating, coating or contamination.</p>
+<p>Before any laser operation, confirm material identity, grade/alloy, surface condition, dimensions, thickness, permissible removal and remaining-stock requirement. Check manufacturer material/source compatibility and applicable safety instructions, reflective-stock precautions, focus, suitable fume extraction, enclosure/interlock operation, fire safeguards and continuous supervision. Consult the manufacturer if compatibility or procedural safety is uncertain. Use only operator-approved material-specific parameters after verification. No laser process may begin solely on the basis of this document.</p>
+<p>Use the generic <a href="records/trial-record.yml">trial record</a> for actual material, equipment and outcomes, and copy the new <a href="records/coupon-run.yml">coupon run template</a> for the specimen-specific gate, registration, metrology and pad assignments.</p>
+</section>
+<section id="measurement-capability-first-dm-1.1c.02" class="level3" data-number="15.3">
+<h3 data-number="15.3" class="anchored" data-anchor-id="measurement-capability-first-dm-1.1c.02"><span class="header-section-number">15.3</span> 2. Measurement capability first (DM-1.1c.02)</h3>
+<p>Establish a repeatable method before engraving. A contact indicator or comparator mounted on a stable stand with a flat reference surface is a candidate for localized step measurements; a suitable depth gauge or optical/contact profilometer may also be used. Verify the measuring tip or optical spot fits the pad, and that the base or fixture does not rest on a region whose depth will change. Use an instrument suitable for the actual required uncertainty. A caliper or broad-foot gauge is not automatically suitable: its contact geometry may span the recess. Resolution is not accuracy or uncertainty.</p>
+<p>Record the instrument, tip size/contact geometry, calibration or verification reference, instrument resolution, expected uncertainty, zero stability, environmental and fixturing conditions, and intended minimum detectable depth difference. Check repeatability on a known reference step (if available) and on the actual unprocessed coupon. If the instrument cannot resolve the difference of interest or the coupon cannot be seated repeatably, pause before engraving rather than report unreliable differences. Record the instrument sign convention so that larger reported elevations mean a higher surface.</p>
+<p>Place a physical registration reference outside the active geometry (e.g., a reproducible non-laser orientation marker on a safely measured specimen, or the coordinate fixture itself). Do not add an engraved datum or label. Record intended page origin relative to measured stock; XTS may import only the 16 × 16 mm occupied bounds. Check that the entire artwork and datum area fit the actual stock with the margins required by the operator-approved procedure.</p>
+</section>
+<section id="baseline-and-repeat-readings" class="level3" data-number="15.4">
+<h3 data-number="15.4" class="anchored" data-anchor-id="baseline-and-repeat-readings"><span class="header-section-number">15.4</span> 3. Baseline and repeat readings</h3>
+<p>Before processing, measure the four datum sites R1–R4, check site RC, and the three sites per pad. Take three separately reseated readings per site if the instrument allows; log the repetition and exact location. For the first unprocessed baseline, this is 17 sites × 3 readings = 51 raw readings. A different feasible repeat schedule may be used if recorded. Preserve all raw readings in a copy of <a href="records/coupon-measurements.csv">coupon-measurements.csv</a>. This is a header-only template, not observed data.</p>
+<p>After an operator-approved pilot, allow the coupon to return to stable measurement conditions, clean only by an approved method that does not alter the measured surface, and repeat the same locations and datum checks. If residue, roughness, distortion, temperature or registration makes a reading unreliable, flag it; do not force a numeric result.</p>
+<p>For each stage, estimate a reference plane from the four unprocessed datum sites and use RC to check the plane and local stability. If a prevalidated flat-datum method supports a constant reference instead, document that choice and its limitation. With positive-up elevations <img src="https://latex.codecogs.com/png.latex?z"> and estimated datum elevation <img src="https://latex.codecogs.com/png.latex?r(x,y)">, define relative surface elevation <img src="https://latex.codecogs.com/png.latex?h=z-r(x,y)">. Then the pre/post removal estimate at the same registered point is</p>
+<p><img src="https://latex.codecogs.com/png.latex?d(x,y)=h_%7Bbefore%7D(x,y)-h_%7Bafter%7D(x,y)."></p>
+<p>Positive values indicate apparent material removal. Keep negative values as observations (possible noise, raised material or drift), not silently clipped zeros. Use repeat means at each site, report within-pad variation across the three sites, and report instrument and datum-related uncertainty. The results are local profile heights, not a full surface-flatness or roughness measurement. If the datum changes or checks fail, mark the trial inconclusive.</p>
+<p>For both stages, the proposed complete reading set is 102 readings per coupon. Three repeated instrument readings at a point quantify measurement repeatability, not manufacturing repeatability. After a satisfactory pilot, use independently processed coupons and compare their outcomes; rotate or permute the assignments across pads in subsequent runs to investigate location effects.</p>
+</section>
+<section id="controlled-removal-pilot-dm-1.1c.03" class="level3" data-number="15.5">
+<h3 data-number="15.5" class="anchored" data-anchor-id="controlled-removal-pilot-dm-1.1c.03"><span class="header-section-number">15.5</span> 4. Controlled removal pilot (DM-1.1c.03)</h3>
+<p>Only after the readiness gate is complete, create a <strong>new</strong> project with the approved specimen stock and correct machine/module. Import the four-pad vector source. Confirm four independently selectable native objects and assign separate INTAGLIO processing bindings; all four black pads may share a UI color-layer tag. Save the settings-only project for review before processing. Verify occupied bounds, datum exclusion, registration, remaining-stock limit and the resolved actual profiles.</p>
+<p>Choose one variable for the initial experiment: configured layer count. Select four distinct, conservative, supported conditions only after the material, actual allowable removal, measurement capability, and manufacturer-approved procedure are confirmed. Keep other processing settings fixed unless the approved method requires a change; if they differ, record the confound rather than attributing removal to slice count alone. Keep the selected values in the run record, not in this protocol or SVG. Do not reuse the earlier arbitrary XS settings. Start with an approved limited pilot and inspect results before continuing.</p>
+<p>Report measured depths and uncertainty versus the actual configured counts. Do not assume proportionality or extrapolate to deeper cuts. A monotonic response is an experimental question. Do not interpret this vector INTAGLIO pilot as evidence about raster RELIEF transfer: a matched raster study may follow separately once measurements are reliable. Application-specific relief and intaglio print proofs and challenge-coin validation also remain separate later topics.</p>
+</section>
+<section id="readiness-and-next-decision" class="level3" data-number="15.6">
+<h3 data-number="15.6" class="anchored" data-anchor-id="readiness-and-next-decision"><span class="header-section-number">15.6</span> Readiness and next decision</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gate</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compatible stock and approved safeguards</td>
+<td>Known stock identity and source-specific approval/procedure</td>
+</tr>
+<tr class="even">
+<td>Measurement ready</td>
+<td>Demonstrated repeatability, suitable resolution and uncertainty, reproducible datum and location</td>
+</tr>
+<tr class="odd">
+<td>Pilot geometry ready</td>
+<td>Four separate native regions, preserved unpainted datum, matching intended physical placement</td>
+</tr>
+<tr class="even">
+<td>Pilot approved</td>
+<td>Actual conditions reviewed; allowable removal and remaining stock recorded</td>
+</tr>
+<tr class="odd">
+<td>Proceed beyond pilot</td>
+<td>Valid pre/post observations, no failed safety/datum checks; enough evidence to select next limited trial</td>
+</tr>
+</tbody>
+</table>
+<p>The controlled pilot requires a <strong>measurement-ready specimen and unprocessed baseline</strong>, not merely an engraved output. Exploratory trials were subsequently reported without evidence that these readiness gates were met. See the physical results below; the controlled calibration remains on hold until the readiness evidence is recorded.</p>
+</section>
+<section id="technical-references" class="level3" data-number="15.7">
+<h3 data-number="15.7" class="anchored" data-anchor-id="technical-references"><span class="header-section-number">15.7</span> Technical references</h3>
+<ul>
+<li><a href="https://support.xtool.com/academy/lesson/3844?courseId=427">xTool X1 safety instructions</a>: verify stock, enclosure, material-specific protections and safe use.</li>
+<li><a href="https://support.xtool.com/article/3652">Processing capabilities of X1 laser sources</a>: the manufacturer identifies MOPA as a candidate for deep metal engraving.</li>
+<li><a href="https://www.nist.gov/publications/traceability-considerations-characterization-and-use-measuring-systems">NIST, <em>Traceability Considerations for the Characterization and Use of Measuring Systems</em></a>: informs distinction between instrument characterization, repeatability and measurement uncertainty.</li>
+</ul>
+<p>These sources were consulted on 2026-12-29. They do not establish calibrated physical settings for the Studio’s specimen.</p>
+</section>
+</section>
+<section id="exploratory-physical-results-and-material-identification-dm-1.1c" class="level2" data-number="16">
+<h2 data-number="16" class="anchored" data-anchor-id="exploratory-physical-results-and-material-identification-dm-1.1c"><span class="header-section-number">16</span> Exploratory physical results and material identification (DM-1.1c)</h2>
+<p><strong>Recorded 2027-01-02; operator-reported observations.</strong> These are retrospective results from DM-F12 and DM-F13, not a controlled material calibration. The first trial was initially discussed as brass; subsequent identification showed the commercial gold-colored stock was not established as brass. The actual processing dates, native XS projects, photographs, pre/post datum measurements and individual numerical depths were not supplied with these observations. No physical trial has been independently reproduced. See the <a href="records/physical-observations.yml">structured observation record</a>. The raw measurement template remains empty rather than fabricating readings.</p>
+<section id="identify-the-commercial-blank" class="level3" data-number="16.1">
+<h3 data-number="16.1" class="anchored" data-anchor-id="identify-the-commercial-blank"><span class="header-section-number">16.1</span> Identify the commercial blank</h3>
+<p>The listing for Weparmeety 50Pcs 40mm Blanks Challenge Coin for Engraving with Box describes an unspecified alloy, brushed non-electroplated finish, nominal 40 mm diameter and 2 mm thickness. Actual observations contradict the advertised thickness and do not establish an alloy grade.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Reported value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mass (blank as reported)</td>
+<td>29.2 g</td>
+</tr>
+<tr class="even">
+<td>Nominal diameter (actual not reported)</td>
+<td>40 mm</td>
+</tr>
+<tr class="odd">
+<td>Thickness through face</td>
+<td>3.00 mm</td>
+</tr>
+<tr class="even">
+<td>Thickness through rim</td>
+<td>3.37 mm</td>
+</tr>
+<tr class="odd">
+<td>Rim width</td>
+<td>0.75 mm</td>
+</tr>
+<tr class="even">
+<td>Magnetic attraction</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Surface</td>
+<td>Gold-colored</td>
+</tr>
+<tr class="even">
+<td>Cross-section after hacksaw cut</td>
+<td>Silver/metallic; gold superficial</td>
+</tr>
+</tbody>
+</table>
+<p>Treating the stock as an ideal circular disc with a raised annulus, with nominal radius 20 mm, interior radius 19.25 mm and thicknesses 3.00 and 3.37 mm, gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?V=%5Cpi(20)%5E2(3.00)+%5Cpi(20%5E2-19.25%5E2)(3.37-3.00)%0A%5Capprox%203804%5C%20%5Cmathrm%7Bmm%5E3%7D."></p>
+<p>The approximate density is 29.2/3.804 = <strong>7.68 g/cm³</strong>. This estimate ignores edge texture and dimensional uncertainty; the actual maximum diameter has not been reported. Density, magnetic response and the silver-colored cross-section are consistent with a ferrous substrate, potentially carbon or magnetic stainless steel, not confirmed solid brass. They do not identify the exact grade, treatment, or hazardous constituents. A superficial gold treatment is not necessarily plating. The manufacturer’s generic description does not exclude other coatings. The saw cut is identification evidence, not a recommended test procedure.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stock decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not continue laser processing this unidentified alloy or surface treatment until composition, coating and laser compatibility are confirmed. Lack of visible lens contamination does not establish safe emissions or adequate extraction. Do not disperse unknown residue with compressed air, dry sweeping or abrasive cleaning. Use the manufacturer’s approved maintenance procedure; establish safe handling and disposal of potential metal contamination. These trials are retained as exploratory evidence of limitations, not recipes or validated stock approval.</p>
+</div>
+</div>
+</section>
+<section id="dm-f12-bulk-removal-observation" class="level3" data-number="16.2">
+<h3 data-number="16.2" class="anchored" data-anchor-id="dm-f12-bulk-removal-observation"><span class="header-section-number">16.2</span> DM-F12: bulk removal observation</h3>
+<p>The planned layer-count progression was not used: the operator reported 128 layers on all four cells. The recorded X1 60 W MOPA settings were 100% power, 1000 mm/s, 300 lines/cm, 200 ns pulse width, 60 kHz, angle reported as “15%” (unit not confirmed), and a 0.04 mm vertical rise every 10 layers. Feathering, cleanup, actual focus direction and effective XS bindings were not independently verified.</p>
+<p>Reported depths ranged from 0.30 to 0.50 mm; no per-cell readings were supplied. Edges and floors were very rough and black with slag-like deposits; no visible shavings or tailings were observed; the lens became very dirty. The effective apparent removal divided by 128 is about 2.34–3.91 µm per requested layer, <strong>not</strong> a calibrated rate, a statistical mean, or grounds for linear extrapolation. The 0.20 mm spread cannot be attributed to any one cause. The 0.01 mm display resolution of the caliper is not its accuracy; the baseline, datum, repeated readings and uncertainty were not reported.</p>
+<p>The outcome is limited bulk removal evidence, with poor surface finish and significant optical contamination. Melting, oxidation, recast metal or redeposition are hypotheses; the black material was not analyzed. An absence of visible chips is not evidence that material stayed out of airborne dust or the exhaust path.</p>
+</section>
+<section id="dm-f13-surface-quality-screen" class="level3" data-number="16.3">
+<h3 data-number="16.3" class="anchored" data-anchor-id="dm-f13-surface-quality-screen"><span class="header-section-number">16.3</span> DM-F13: surface-quality screen</h3>
+<p>The original DM-F12 four-pad SVG was reused with separate objects. The discussion-specified matrix for verified stock was as follows; the operator instead confirmed use of the unknown gold-colored coin. All four runs were reported complete. No saved XS has been received to independently confirm the effective settings; they are recorded as proposed/used-by-report, not validated machining parameters.</p>
+<p>Common planned settings: 8 layers, 60% power, 1000 mm/s, 40 kHz, 15° engraving angle, vertical adjustment off, feather power 0%, automatic cleaning off. The originally proposed 50 ns was replaced by the supported 45 ns value.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cell</th>
+<th style="text-align: right;">Pulse width (ns)</th>
+<th style="text-align: right;">LPC</th>
+<th>Tactile observation</th>
+<th>Appearance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">300</td>
+<td>Superficial</td>
+<td>Black</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">300</td>
+<td>Superficial</td>
+<td>Black</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">400</td>
+<td>Perceptible removal</td>
+<td>Black</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">400</td>
+<td>Superficial</td>
+<td>Black</td>
+</tr>
+</tbody>
+</table>
+<p>None showed a silver/metallic floor. No quantitative depth values were reported. Following cleaning before the experiment, the operator observed no visible cumulative lens contamination after the four runs. This is an encouraging equipment observation, not an exposure measurement or proof that any particular changed parameter caused it. Several settings and layer count changed together versus DM-F12. Neither the difference between specimens nor between runs is controlled; exact specimen linkage and physical processing dates remain unrecorded.</p>
+<p>C is a candidate for a subsequent screen on verified compatible stock, not an accepted recipe. Without replicates and measured depth, apparent differences cannot establish a pulse-width or line-density response. The unknown-stock results cannot transfer to C260, C110 or 304. No follow-on trial on this unidentified material is planned. A previously proposed 8/16/24/32-layer follow-up remains deferred, not authorized for this stock.</p>
+</section>
+<section id="machine-and-sequencing-observations" class="level3" data-number="16.4">
+<h3 data-number="16.4" class="anchored" data-anchor-id="machine-and-sequencing-observations"><span class="header-section-number">16.4</span> Machine and sequencing observations</h3>
+<p>The operator observed these selectable pulse widths in the X1 60 W MOPA UI: 13, 20, 30, 45, 60, 80, 100, 150, 200, 250, 350 and 500 ns. This is a device/configuration observation, not a universal enumeration. A future exporter may need validated device-specific parameter domains if selection support is explicitly approved. Existing native INTAGLIO object bindings already provide a digital precedent for independently assigned counts. The DM-F13 native job has not been inspected.</p>
+<p>Sequentially enable a single cell and ignore the others; cool and inspect between separate jobs under the approved procedure. Design layers and embossment layers are distinct. User-defined processing paths can order objects; no timed cooling pause in X1 galvo firmware or XS has been verified. Conventional G-code dwell/stop semantics must not be assumed for the X1. If desired, a later settings-only comparison of documented exports can inspect object/layer boundaries without modifying or executing unverified commands. Manual isolation remains sufficient for the study.</p>
+<p>Feathering is a separate tile-seam treatment, not a general cleanup operation. Disable it in a controlled small-pad experiment unless the manufacturer-approved material procedure requires otherwise; evaluate seam treatment separately on a larger relief. Likewise, roughing, finishing, residue removal and cooling are separate process candidates. xTool reports a thick 304 stainless example with roughing, cooling and a dedicated cleanup pass. This supports investigating the workflow, not adopting its settings on other material. No cleanup process or smooth finished relief is yet validated here.</p>
+</section>
+<section id="next-material-and-design-targets" class="level3" data-number="16.5">
+<h3 data-number="16.5" class="anchored" data-anchor-id="next-material-and-design-targets"><span class="header-section-number">16.5</span> Next material and design targets</h3>
+<p>For controlled coin calibration, prioritize a verified compatible, uncoated, solid C260 cartridge brass (70/30 nominal copper/zinc), smooth flat satin/mill finish, no decorative coating or preformed rim. Consider precut 40 or 50 mm diameter, 3–4 mm thick stock. A 50 × 4 mm blank is the preferred larger test/product candidate; 40 mm remains the initial challenge-coin reference and 60 mm a future art-medallion option. C110 copper and 304 stainless are comparative material candidates. Do not use leaded C360 free-machining brass as the preferred reference. All alloys, including C260 with trace constituents, require confirmation of actual composition and compatibility. Precut discs avoid long contour-cutting runs; xTool’s published 60 W MOPA brass cutting table includes 0.8, 1 and 2 mm, not a verified 4 mm production capability.</p>
+<p>Provisional <strong>design targets</strong>, not calibrated laser depths or industry classifications, are 0.25, 0.50, 0.75 and 1.00 mm. A clean 0.60 mm maximum depth on a 40 mm disc is a motivating milestone, subject to remaining-stock requirements, surface quality and machine verification. A two-sided 4 mm flat blank with coincident 0.60 mm recesses leaves 2.80 mm nominal stock; measure before accepting any two-sided design. Engraving is subtractive; preserved highlights and rim start at the original surface. Keep intended geometry distinct from physical response.</p>
+</section>
+<section id="decision-and-remaining-evidence" class="level3" data-number="16.6">
+<h3 data-number="16.6" class="anchored" data-anchor-id="decision-and-remaining-evidence"><span class="header-section-number">16.6</span> Decision and remaining evidence</h3>
+<p>Retain the measurement coupon and readiness protocol. Before further machining, choose known compatible stock, establish the local datum and measurement uncertainty, record actual settings and safeguards, then perform a small independently controlled removal pilot. Establish repeatable clean removal before a layer-count/depth curve or a raster grayscale transfer test. Inspect before/after cleanup separately, record profile heights and photographs, then validate a representative coin. Printmaking relief and intaglio ink proofs remain independent work; neither is validated by these coin-stock experiments.</p>
+<p>The digital representation evidence justifies continuing feasibility, but no production implementation gate is met yet. A candidate normalized depth representation plus independent coverage and explicit disjoint vector regions remain promising. Preserve material- and process-specific trial data outside the normative LAB Product until an operator-approved contract is justified. Do not automatically infer removal settings from grayscale, stock dimensions or a commercial listing.</p>
+</section>
+<section id="follow-up-references" class="level3" data-number="16.7">
+<h3 data-number="16.7" class="anchored" data-anchor-id="follow-up-references"><span class="header-section-number">16.7</span> Follow-up references</h3>
+<p>The following references informed the discussion; detailed citations and limitations are in the <a href="records/source-library-survey.csv">source survey</a>.</p>
+<ul>
+<li><a href="https://support.xtool.com/article/4355">xTool X1 stainless deep engraving demonstration</a> — multistage removal/cleanup on thick 304.</li>
+<li><a href="https://support.xtool.com/article/3656">X1 advanced parameters</a> — feather power/speed and tile seams.</li>
+<li><a href="https://support.xtool.com/article/3623">X1 optical component guide</a>, <a href="https://support.xtool.com/article/3655">embossment cleaning</a> and <a href="https://support.xtool.com/article/3622">lens guards</a> — manufacturer-specific maintenance and protection.</li>
+<li><a href="https://support.xtool.com/article/1900">User-defined processing paths</a>, <a href="https://support.xtool.com/academy/lesson/3657?courseId=427">X1 pause behavior</a> — order and documented manual pause; no confirmed programmable dwell.</li>
+<li><a href="https://alloys.copper.org/alloy/C26000">C26000 composition</a> and <a href="https://alloys.copper.org/alloy/C36000">C36000 composition</a> — grade-specific compositions, not material approval.</li>
+<li><a href="https://support.xtool.com/article/4294">xTool metal cutting reference</a> — material-specific thickness examples, not coin manufacturing calibration.</li>
+<li><a href="https://www.cdc.gov/niosh/lead/prevention/information-for-workers.html">NIOSH lead exposure prevention for workers</a> — precautions for potentially contaminated metal dust; does not establish presence of lead in this specimen.</li>
+</ul>
+</section>
+</section>
+<section id="reusable-research-library" class="level2" data-number="17">
+<h2 data-number="17" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">17</span> Reusable research library</h2>
 <p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
 <p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
-<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey and import records now contain documented sources and actual archive observations. The trial record is a blank template; planned precision tests are not observations. The two authorized XS fixtures are settings-only evidence and must not be used as manufacturing jobs.</p>
+<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey and import records now contain documented sources and actual archive observations. The generic trial and coupon records remain blank templates. The separate <a href="records/physical-observations.yml">physical observation record</a> preserves retrospective operator reports; raw point measurements remain unavailable. The two authorized XS fixtures are settings-only evidence and must not be used as manufacturing jobs.</p>
 </section>
-<section id="progress-and-implementation-decision" class="level2" data-number="16">
-<h2 data-number="16" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">16</span> Progress and implementation decision</h2>
+<section id="progress-and-implementation-decision" class="level2" data-number="18">
+<h2 data-number="18" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">18</span> Progress and implementation decision</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1266,11 +1583,19 @@ artifacts, and just about anything else that I encounter on this journey.
 </tr>
 <tr class="even">
 <td>Physical removal and measurement</td>
-<td>Next: plan compatible stock, measurement and operator-approved procedure</td>
+<td>DM-F12/DM-F13 exploratory observations recorded; stock unidentified, datum and quantitative repeatability unverified; controlled calibration on hold</td>
+</tr>
+<tr class="odd">
+<td>Stock identification and finishing</td>
+<td>Likely ferrous substrate with superficial gold finish; clean relief and compatible replacement stock not yet validated</td>
+</tr>
+<tr class="even">
+<td>Reusable study library</td>
+<td>Fixtures, survey, measurement protocol and retrospective record retained; no justified new software dependency or utility yet</td>
 </tr>
 <tr class="odd">
 <td>Relief/intaglio proofs and challenge-coin specimens</td>
-<td>Planned</td>
+<td>Planned; no accepted print proof or finished coin</td>
 </tr>
 <tr class="even">
 <td>LAB normative specification and dependency decision</td>

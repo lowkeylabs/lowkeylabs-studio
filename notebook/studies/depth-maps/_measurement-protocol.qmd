@@ -1,0 +1,207 @@
+## First physical measurement slice (DM-1.1c.01–03)
+
+The first physical activity is a metrology and controlled-removal pilot,
+not a production plate or coin. The settings-only XS experiments established
+source and profile persistence. They did not establish a transfer function
+from a requested layer count or a grayscale code to measured material
+removal. In the coverage experiment, the operator deliberately changed
+laser selections and retained a shared 256-layer setting; those projects
+are not controlled processing comparisons.
+
+::: {.callout-important}
+## Gate before processing
+
+This specimen contains geometry only. Neither the artwork nor the blank
+measurement records specify laser power, speed, pulse settings, layer
+counts, removal depth, stock or a machine job. Do not use the settings-only
+XS projects as processing recipes. Complete the stock, equipment,
+measurement and operator-approval checks below before any physical trial.
+:::
+
+### Specimen DM-F12
+
+[Measurement coupon SVG](fixtures/measurement-coupon.svg) contains four
+independent, disjoint 6 × 6 mm square pads, all with identical black fill.
+Its nominal page is 24 × 24 mm; its occupied artwork bounds are 16 × 16 mm
+(x=4..20, y=4..20), and the individual pads are separated by 4 mm.
+There is no border, label, cut path, datum graphic, or other processing
+geometry. All remaining space is unpainted. The diagram and measurement
+coordinates are provided separately from the processing artwork.
+
+![Four identical square pads; the cross-shaped gaps and margin remain unpainted.](fixtures/measurement-coupon.svg){width=45% fig-alt="Four black squares arranged in a two by two grid, with unpainted space between and around them."}
+
+| Pad | Center (mm) | Interior reading points (mm; left, center, right) |
+| --- | --- | --- |
+| A | (7,7) | (6,7), (7,7), (8,7) |
+| B | (17,7) | (16,7), (17,7), (18,7) |
+| C | (7,17) | (6,17), (7,17), (8,17) |
+| D | (17,17) | (16,17), (17,17), (18,17) |
+
+| Datum point | Location (mm) |
+| --- | --- |
+| R1 | (12,7) |
+| R2 | (7,12) |
+| R3 | (17,12) |
+| R4 | (12,17) |
+| RC (check point) | (12,12) |
+
+The datum points are unpainted and must remain unprocessed. Coordinates
+refer to the original SVG page, not the machine bed or a cropped
+artwork origin. The site map, exact geometry and digest are in the
+[fixture manifest](fixtures/manifest.json). This fixture is differently
+interpreted from grayscale raster fixtures: black identifies equal
+test regions, not a calibrated maximum depth. Assign test conditions
+explicitly by pad; do not derive them from color.
+
+### 1. Stock and equipment selection (DM-1.1c.01)
+
+Candidate first workflow: X1 / 60 W MOPA, native vector INTAGLIO, flat
+known-composition, uncoated manufacturer-compatible sacrificial stock.
+This selection is proposed, not approved for a particular alloy or blank.
+A consistently flat coupon is preferable for the first measurement pilot
+to a finished coin or printing plate. Do not process unknown alloy,
+plating, coating or contamination.
+
+Before any laser operation, confirm material identity, grade/alloy,
+surface condition, dimensions, thickness, permissible removal and
+remaining-stock requirement. Check manufacturer material/source
+compatibility and applicable safety instructions, reflective-stock
+precautions, focus, suitable fume extraction, enclosure/interlock
+operation, fire safeguards and continuous supervision. Consult the
+manufacturer if compatibility or procedural safety is uncertain.
+Use only operator-approved material-specific parameters after verification.
+No laser process may begin solely on the basis of this document.
+
+Use the generic [trial record](records/trial-record.yml) for actual
+material, equipment and outcomes, and copy the new
+[coupon run template](records/coupon-run.yml) for the specimen-specific
+gate, registration, metrology and pad assignments.
+
+### 2. Measurement capability first (DM-1.1c.02)
+
+Establish a repeatable method before engraving. A contact indicator or
+comparator mounted on a stable stand with a flat reference surface is
+a candidate for localized step measurements; a suitable depth gauge
+or optical/contact profilometer may also be used. Verify the measuring
+tip or optical spot fits the pad, and that the base or fixture does
+not rest on a region whose depth will change. Use an instrument suitable
+for the actual required uncertainty. A caliper or broad-foot gauge is
+not automatically suitable: its contact geometry may span the recess.
+Resolution is not accuracy or uncertainty.
+
+Record the instrument, tip size/contact geometry, calibration or
+verification reference, instrument resolution, expected uncertainty,
+zero stability, environmental and fixturing conditions, and intended
+minimum detectable depth difference. Check repeatability on a known
+reference step (if available) and on the actual unprocessed coupon.
+If the instrument cannot resolve the difference of interest or the coupon
+cannot be seated repeatably, pause before engraving rather than report
+unreliable differences. Record the instrument sign convention so that
+larger reported elevations mean a higher surface.
+
+Place a physical registration reference outside the active geometry
+(e.g., a reproducible non-laser orientation marker on a safely measured
+specimen, or the coordinate fixture itself). Do not add an engraved
+datum or label. Record intended page origin relative to measured stock;
+XTS may import only the 16 × 16 mm occupied bounds. Check that the
+entire artwork and datum area fit the actual stock with the margins
+required by the operator-approved procedure.
+
+### 3. Baseline and repeat readings
+
+Before processing, measure the four datum sites R1–R4, check site RC,
+and the three sites per pad. Take three separately reseated readings per
+site if the instrument allows; log the repetition and exact location.
+For the first unprocessed baseline, this is 17 sites × 3 readings = 51
+raw readings. A different feasible repeat schedule may be used if
+recorded. Preserve all raw readings in a copy of
+[coupon-measurements.csv](records/coupon-measurements.csv).
+This is a header-only template, not observed data.
+
+After an operator-approved pilot, allow the coupon to return to stable
+measurement conditions, clean only by an approved method that does not
+alter the measured surface, and repeat the same locations and datum
+checks. If residue, roughness, distortion, temperature or registration
+makes a reading unreliable, flag it; do not force a numeric result.
+
+For each stage, estimate a reference plane from the four unprocessed
+datum sites and use RC to check the plane and local stability. If a
+prevalidated flat-datum method supports a constant reference instead,
+document that choice and its limitation. With positive-up elevations
+$z$ and estimated datum elevation $r(x,y)$, define relative surface
+elevation $h=z-r(x,y)$. Then the pre/post removal estimate at the same
+registered point is
+
+$$d(x,y)=h_{before}(x,y)-h_{after}(x,y).$$
+
+Positive values indicate apparent material removal. Keep negative
+values as observations (possible noise, raised material or drift),
+not silently clipped zeros. Use repeat means at each site, report
+within-pad variation across the three sites, and report instrument and
+datum-related uncertainty. The results are local profile heights, not
+a full surface-flatness or roughness measurement. If the datum changes
+or checks fail, mark the trial inconclusive.
+
+For both stages, the proposed complete reading set is 102 readings per
+coupon. Three repeated instrument readings at a point quantify
+measurement repeatability, not manufacturing repeatability. After a
+satisfactory pilot, use independently processed coupons and compare
+their outcomes; rotate or permute the assignments across pads in
+subsequent runs to investigate location effects.
+
+### 4. Controlled removal pilot (DM-1.1c.03)
+
+Only after the readiness gate is complete, create a **new** project with
+the approved specimen stock and correct machine/module. Import the
+four-pad vector source. Confirm four independently selectable native
+objects and assign separate INTAGLIO processing bindings; all four
+black pads may share a UI color-layer tag. Save the settings-only project
+for review before processing. Verify occupied bounds, datum exclusion,
+registration, remaining-stock limit and the resolved actual profiles.
+
+Choose one variable for the initial experiment: configured layer count.
+Select four distinct, conservative, supported conditions only after
+the material, actual allowable removal, measurement capability, and
+manufacturer-approved procedure are confirmed. Keep other processing
+settings fixed unless the approved method requires a change; if they
+differ, record the confound rather than attributing removal to slice
+count alone. Keep the selected values in the run record, not in this
+protocol or SVG. Do not reuse the earlier arbitrary XS settings. Start
+with an approved limited pilot and inspect results before continuing.
+
+Report measured depths and uncertainty versus the actual configured
+counts. Do not assume proportionality or extrapolate to deeper cuts.
+A monotonic response is an experimental question. Do not interpret
+this vector INTAGLIO pilot as evidence about raster RELIEF transfer:
+a matched raster study may follow separately once measurements are
+reliable. Application-specific relief and intaglio print proofs and
+challenge-coin validation also remain separate later topics.
+
+### Readiness and next decision
+
+| Gate | Evidence required |
+| --- | --- |
+| Compatible stock and approved safeguards | Known stock identity and source-specific approval/procedure |
+| Measurement ready | Demonstrated repeatability, suitable resolution and uncertainty, reproducible datum and location |
+| Pilot geometry ready | Four separate native regions, preserved unpainted datum, matching intended physical placement |
+| Pilot approved | Actual conditions reviewed; allowable removal and remaining stock recorded |
+| Proceed beyond pilot | Valid pre/post observations, no failed safety/datum checks; enough evidence to select next limited trial |
+
+The controlled pilot requires a **measurement-ready specimen and
+unprocessed baseline**, not merely an engraved output. Exploratory trials
+were subsequently reported without evidence that these readiness gates were
+met. See the physical results below; the controlled calibration remains
+on hold until the readiness evidence is recorded.
+
+### Technical references
+
+- [xTool X1 safety instructions](https://support.xtool.com/academy/lesson/3844?courseId=427):
+  verify stock, enclosure, material-specific protections and safe use.
+- [Processing capabilities of X1 laser sources](https://support.xtool.com/article/3652):
+  the manufacturer identifies MOPA as a candidate for deep metal engraving.
+- [NIST, *Traceability Considerations for the Characterization and Use of Measuring Systems*](https://www.nist.gov/publications/traceability-considerations-characterization-and-use-measuring-systems):
+  informs distinction between instrument characterization, repeatability
+  and measurement uncertainty.
+
+These sources were consulted on 2026-12-29. They do not establish
+calibrated physical settings for the Studio's specimen.

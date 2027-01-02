@@ -29,8 +29,9 @@ documented in the protocol persist in this saved representation.
 The geometry remains native vector, not rasterized. Both canvases are
 in RELIEF_PROCESS, with one INTAGLIO binding covering all four objects.
 The original enclosing group is retained and all four objects use
-sliceNumber 256. There are no ignored display IDs. The proposed
-per-region counts 16/32/64/96 were therefore not present in this archive,
+sliceNumber 256. There are no ignored display IDs. The operator confirmed that individual layer counts were intentionally
+not varied in this project. The proposed per-region counts 16/32/64/96
+were therefore not present in this archive,
 and the optional white-exclusion canvas was not supplied. The independent
 object-binding capability was already demonstrated separately in the
 earlier DM-F05 intaglio experiment.
@@ -55,9 +56,10 @@ IDs. No derived relief-layer representation was found in the saved archive.
 ### Comparison limitations
 
 The four canvases all have material ID 357 and are in RELIEF_PROCESS.
-However, comparing effective settings obtained from the actual display
-bindings shows the pairs were not fully controlled beyond the retained
-source data:
+The operator subsequently confirmed that the laser module was
+intentionally varied across the four canvases. Comparing effective
+settings obtained from the actual display bindings shows the pairs
+were not fully controlled beyond the retained source data:
 
 - The vector pair differs in frequency, laser and speed.
 - The raster pair differs in laser, power, speed, frequency, scan angle,

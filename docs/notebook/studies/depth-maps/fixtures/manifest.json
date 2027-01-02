@@ -855,6 +855,153 @@
       ],
       "expected_covered_pixels": 240000,
       "description": "Exact 10 px/mm sample-grid representation of vector fixture appearance; unpainted area encoded transparent white for DM-F10 and opaque white for DM-F11. RGB channels are identical; only alpha differs. No embedded DPI."
+    },
+    {
+      "id": "DM-F12",
+      "file": "measurement-coupon.svg",
+      "sha256": "298c9655625269b72699891d27ed1e7b11dba5d3c22f23ddfcd2d46642aff80a",
+      "width_mm": 24,
+      "height_mm": 24,
+      "mode": "native vector, equal disjoint pads for controlled measurement",
+      "occupied_bounds_mm": [
+        4,
+        4,
+        16,
+        16
+      ],
+      "pads": [
+        {
+          "id": "A",
+          "bounds_mm": [
+            4,
+            4,
+            6,
+            6
+          ],
+          "measurement_points_mm": [
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "bounds_mm": [
+            14,
+            4,
+            6,
+            6
+          ],
+          "measurement_points_mm": [
+            [
+              16,
+              7
+            ],
+            [
+              17,
+              7
+            ],
+            [
+              18,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "C",
+          "bounds_mm": [
+            4,
+            14,
+            6,
+            6
+          ],
+          "measurement_points_mm": [
+            [
+              6,
+              17
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              17
+            ]
+          ]
+        },
+        {
+          "id": "D",
+          "bounds_mm": [
+            14,
+            14,
+            6,
+            6
+          ],
+          "measurement_points_mm": [
+            [
+              16,
+              17
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              18,
+              17
+            ]
+          ]
+        }
+      ],
+      "datum_sites": [
+        {
+          "id": "R1",
+          "xy_mm": [
+            12,
+            7
+          ]
+        },
+        {
+          "id": "R2",
+          "xy_mm": [
+            7,
+            12
+          ]
+        },
+        {
+          "id": "R3",
+          "xy_mm": [
+            17,
+            12
+          ]
+        },
+        {
+          "id": "R4",
+          "xy_mm": [
+            12,
+            17
+          ]
+        },
+        {
+          "id": "RC",
+          "xy_mm": [
+            12,
+            12
+          ]
+        }
+      ],
+      "expected_union_area_mm2": 144,
+      "description": "Four equal black source regions; no border, cut contour, engraved datum or processing assignments. Black denotes test region membership, not a physical depth or maximum-removal instruction. All datum sites lie outside geometry."
     }
   ]
 }

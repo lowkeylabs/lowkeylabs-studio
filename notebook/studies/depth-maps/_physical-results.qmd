@@ -117,9 +117,11 @@ C is a candidate for a subsequent screen on verified compatible stock,
 not an accepted recipe. Without replicates and measured depth, apparent
 differences cannot establish a pulse-width or line-density response.
 The unknown-stock results cannot transfer to C260, C110 or 304.
-No follow-on trial on this unidentified material is planned. A previously
-proposed 8/16/24/32-layer follow-up remains deferred, not authorized
-for this stock.
+At this checkpoint, no follow-on trial on this unidentified material was
+planned. Subsequent exploratory operator observations are recorded separately
+in the reverse-relief and surface-ablation section below; they do not
+constitute authorization or validated processing parameters. The proposed
+8/16/24/32-layer follow-up remains deferred for this stock.
 
 ### Machine and sequencing observations
 
@@ -147,8 +149,10 @@ seam treatment separately on a larger relief. Likewise, roughing,
 finishing, residue removal and cooling are separate process candidates.
 xTool reports a thick 304 stainless example with roughing, cooling and
 a dedicated cleanup pass. This supports investigating the workflow,
-not adopting its settings on other material. No cleanup process or
-smooth finished relief is yet validated here.
+not adopting its settings on other material. At the DM-F12/DM-F13
+checkpoint no cleanup result was recorded. The subsequent DM-F14 report
+records visually successful selective cleanup; no calibrated smooth relief
+or validated process is yet established.
 
 ### Next material and design targets
 

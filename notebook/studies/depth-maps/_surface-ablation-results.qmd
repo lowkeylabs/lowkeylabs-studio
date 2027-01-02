@@ -1,0 +1,162 @@
+## Reverse relief and multi-tone surface ablation (DM-1.1c.09)
+
+**Recorded 2027-01-02.** These observations extend DM-F12/DM-F13 with
+a distinct decorative surface-treatment investigation. They are operator
+reports, not quantitative depth or color calibration. The stock remains
+the unidentified gold-finished ferrous coin described in the earlier
+[physical observation record](records/physical-observations.yml).
+The [structured follow-up record](records/surface-ablation-observations.yml)
+distinguishes proposed settings, actual reported outcomes and unknowns.
+
+### DM-F14: preserve gold and reveal silver
+
+The [reverse relief coupon](fixtures/reverse-relief-coupon.svg) consists
+of four independently selectable 10 × 10 mm compound paths with
+identical L-shaped unpainted islands and a flat background region.
+The intended 30 × 30 mm page has a 23 × 23 mm occupied envelope. A 3 mm
+gap separates the cells and the L is not a separately painted object.
+This is geometry only, not a cutting template or a machine recipe.
+
+![DM-F14 source geometry: black indicates the intended background processing region; the L-shaped holes are unpainted retained features.](fixtures/reverse-relief-coupon.svg){width=45%}
+
+Each cell received its primary Incise operation. The operator subsequently
+reported that the original gold color of each L was preserved. Cells A,
+B and C had black engraved backgrounds. After a separate laser cleanup
+operation, cell D exhibited the desired silver-colored background.
+
+| Cell | Intended treatment | Observed retained feature | Observed background |
+| --- | --- | --- | --- |
+| A | Shallow marking reference | Gold | Black |
+| B | Material removal reference | Gold | Black |
+| C | Matched removal, optional non-laser cleanup | Gold | Black |
+| D | Matched removal and separate laser cleanup | Gold | **Silver** |
+
+Whether the proposed non-laser cleanup of C was actually performed was
+not reported. No measured physical depth, quantitative surface roughness,
+repeat trials or photos accompanied this report. We cannot infer that the
+floor is perfectly flat, that all black material was loose residue, or
+that the visible silver is a particular steel grade.
+
+The original review-only XS had four independent INTAGLIO bindings,
+all ignored, with a 4/16/16/16 layer matrix. The discussion proposed
+matched initial removal conditions (60% power, 1000 mm/s, 400 LPC,
+100 ns, 40 kHz, 15° angle, no descent or feathering), followed by a separate
+D cleanup based on the documented thick-stainless reference (61%,
+2564 mm/s, 4 layers, 500 LPC, 13 ns, 40 kHz, 15° angle, no descent or
+feathering). These are **historical, discussion-specified reference
+conditions**, not independently extracted effective settings or validated
+parameters for the unknown stock. No executed XS file was supplied.
+The assistant-authored review file is identified by digest in the record;
+it is not included as a manufacturing job.
+
+This is the first reported visual demonstration of **selective silver
+exposure while preserving raised gold-colored features**. The reported
+physical outcome is more substantial than merely persisting an unpainted
+hole in an XS archive. It motivates a gold/black/silver decorative
+engraving workflow, without establishing dimensional accuracy, coating
+identity, safe process compatibility or manufacturing acceptance.
+
+### DM-F15: attempt to brighten the matte gold finish
+
+The operator investigated mild treatment of the original gold-colored
+surface, based on the short-pulse cleanup approach. The discussion held
+speed (2564 mm/s), 500 LPC, 13 ns pulse width, 40 kHz, 15° angle, descent
+off and feather power at zero constant; the low-power screen proposed
+one pass per cell. Actual effective common parameters were not independently
+verified. Four low-power treatments were confirmed to use fresh, separate
+squares.
+
+| Power | Pass count | Independent fresh region | Visual result |
+| ---: | --- | --- | --- |
+| 5% | 1 proposed | Confirmed | No observable tonal change |
+| 10% | 1 proposed | Confirmed | No observable tonal change |
+| 15% | 1 proposed | Confirmed | No observable tonal change |
+| 20% | 1 proposed | Confirmed | No observable tonal change |
+| 60% | 2 reported | Not reported | Silver square |
+| 50% | 1 reported | Not reported | Very light mixture of gold and silver |
+
+The last two rows are in the reported execution order, not an ordered
+calibration ramp. Their power and pass count both differ, and fresh
+specimen independence is unconfirmed, so they cannot establish a
+single-variable transition threshold. The absence of visible change
+at 5–20% does not prove no microscopic alteration occurred.
+
+The intended improvement in satin sheen was not demonstrated. The
+higher-power observations instead suggest partial or more complete
+modification/removal of the superficial gold-colored layer. This is a
+hypothesis consistent with the earlier silver-colored saw cross-section,
+not a measured coating depth or chemical characterization. No
+fingerprint, gloss, corrosion or abrasion tests were reported.
+
+The original matte gold remains the preferred retained finish. The earlier
+success of selective cleanup in cell D does not justify running the cleanup
+over the entire gold surface; the later silver and mixed results show
+why that could compromise retained gold features.
+
+### Candidate eight-tone surface ablation engraving
+
+The study has now visually observed three distinct useful surface
+appearances: original gold, engraved black and cleaned silver. A very
+light mixed gold/silver appearance is an additional candidate, not a
+calibrated fourth tone. The research question is whether we can obtain
+a reproducible palette of **approximately eight distinguishable visual
+states** on verified compatible stock, including intermediate tones.
+
+This is a multi-tone or multi-finish study, not inherently an achromatic
+grayscale or depth scale. Reflectance and apparent ordering may change
+with illumination, camera angle, and specular highlights. A tone code
+is not a laser power percentage, nor a material-removal depth.
+
+| Candidate approach | Question |
+| --- | --- |
+| Direct modulation | Can independent processing conditions produce repeatable, visibly distinct intermediate surface states? |
+| Spatial dithering | Can controlled proportions and feature sizes of retained gold, black and silver produce stable intermediate apparent tones? |
+| Explicit treatment regions | Can a design deliberately combine preserved gold, dark engraved regions and selected cleaned silver regions without affecting adjacent features? |
+
+An eight-position target is intentionally open: no values, recipe,
+monotone ordering, production palette or automatic grayscale-to-power
+curve are established. For a future calibrated fixture, keep separate
+untreated gold controls, independent fresh patches and replicate
+measurements; compare color and gloss under fixed lighting and viewing
+geometry, inspect edges and texture, measure removal where appropriate,
+and assess wear, rubbing, fingerprints and corrosion. Compare direct
+modulation with dithering rather than assuming one is superior. Record
+actual processing settings and native project, distinct material
+identity, surface condition, cleaning sequence, measurements and
+photos. Any procedure requires verified material and finish compatibility,
+approved safeguards and operator review first.
+
+### Relationship to Artifact Builder
+
+Treat neutral intended depth and decorative appearance as different
+quantities. Candidate design information may carry:
+
+- normalized intended removal and explicit coverage;
+- logical surface-treatment regions or an intended appearance palette;
+- separately defined registration and exposure masks;
+- an ordered list of manufacturing operations targeting registered
+  geometry, such as removal and selective cleanup.
+
+The observed D operation motivates repeated use of the same geometry
+with different independently assigned processing parameters, but is
+not a normative native XS schema or an automatic manufacturing profile.
+An assistant-authored XS review archive is not evidence of the executed
+job or the exact settings that created the result.
+
+The eight-tone investigation is an exploratory branch within the study,
+separate from physical depth calibration on known uncoated brass, copper
+or stainless steel. No new permanent LAB Product, Model, dependency or
+production RED/GREEN slice is authorized. Relief/intaglio plate proof
+and quantitative coin acceptance remain open.
+
+::: {.callout-important}
+## Interpretation and material decision
+
+The operator's visual observations are useful evidence; they do not
+establish safe laser compatibility for this unidentified stock, retention
+of coating adhesion, or a production-ready product. Confirm actual alloy,
+surface treatment, compatible processing and safeguards before further
+laser trials or commercialization. Retain the sample as exploratory
+evidence; do not assume a laser-cleaned silver appearance establishes
+the exact alloy or an acceptable finish.
+:::

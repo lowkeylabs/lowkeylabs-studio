@@ -1,0 +1,109 @@
+# Retrospective operator reports, not executable machine configurations.
+# Null means unrecorded, not zero. Settings from discussion are not verified saved job values.
+record_date: '2027-01-02'
+study: depth-maps
+phase: DM-1.1c
+publication_status: proposed notebook record; operator review required before publishing
+evidence: operator conversation, retrospective summary
+processing_dates: null
+stock_reference:
+  id: WE-40-UNKNOWN
+  earlier_observations: physical-observations.yml
+  description: Gold-finished magnetic 40 mm nominal coin; silver/metallic interior; exact alloy and coating unverified
+  compatibility_confirmed: false
+  decision: hold further laser processing pending material and finish identification and confirmed compatibility
+equipment:
+  machine: xTool X1
+  module: 60 W MOPA
+  process: Embossment / Incise
+  software_version_actual: null
+  protective_assembly_actual: null
+  extraction_performance: null
+trials:
+  - id: DM-F14
+    description: Reverse relief and selective cleanup comparison
+    fixture:
+      id: DM-F14
+      file: ../fixtures/reverse-relief-coupon.svg
+      sha256: 24ebc90bed508c6d375de79b0000a73f659a686aca689f844a323b1534e00cf1
+      nominal_page_mm: [30, 30]
+      intended_occupied_bounds_mm: [3.5, 3.5, 23, 23]
+      intended_cell_mm: [10, 10]
+      review_only_xs:
+        filename: DM-F14-reverse-relief-settings-review.xs
+        sha256: 6fa1d3411bf15a89b1afcece2ea8116dc71b75732cf76a178958bba196eb0d61
+        status: assistant-authored geometry/settings review archive; not the executed job
+        archived_in_notebook: false
+      actual_saved_execution_xs: null
+      actual_import_dimensions: null
+    common_discussion_settings:
+      laser: 60 W MOPA
+      mode: Incise
+      power_percent: 60
+      speed_mm_s: 1000
+      lines_per_cm: 400
+      pulse_width_ns: 100
+      frequency_kHz: 40
+      angle_degrees: 15
+      vertical_adjustment: 'off'
+      feather_power_percent: 0
+    cells:
+      A: {initial_layers_planned: 4, retained_L: gold, final_background: black}
+      B: {initial_layers_planned: 16, retained_L: gold, final_background: black}
+      C: {initial_layers_planned: 16, retained_L: gold, final_background: black, non_laser_cleanup_confirmed: null}
+      D: {initial_layers_planned: 16, retained_L: gold, final_background: silver, separate_laser_cleanup_reported: true}
+    cleanup_discussion_settings_D:
+      power_percent: 61
+      speed_mm_s: 2564
+      layers: 4
+      lines_per_cm: 500
+      pulse_width_ns: 13
+      frequency_kHz: 40
+      angle_degrees: 15
+      vertical_adjustment: 'off'
+      feather_power_percent: 0
+    settings_status: proposed matrix and cleanup reference; operator confirmed outcome but exact effective settings not independently verified
+    result: selective cleanup visually revealed silver-colored background while preserving gold L; A B C black; product-like three-finish result
+    depth_mm: null
+    surface_roughness: null
+    lens_contamination: null
+    photos: null
+    limitations: no verified coating composition, measured depth, replicated trial, surface analysis, final project or wear testing
+  - id: DM-F15
+    description: Mild gold surface treatment / selective silver exposure
+    fixture: independent test squares for 5 through 20 percent; geometry and project not supplied
+    common_discussion_settings:
+      speed_mm_s: 2564
+      lines_per_cm: 500
+      pulse_width_ns: 13
+      frequency_kHz: 40
+      angle_degrees: 15
+      vertical_adjustment: 'off'
+      feather_power_percent: 0
+    settings_status: common settings and one pass at low power were proposed; exact effective common settings and low-power pass counts not independently confirmed
+    cases:
+      - {power_percent: 5, passes_planned: 1, passes_reported: null, fresh_independent_square: true, appearance: no observable tonal change}
+      - {power_percent: 10, passes_planned: 1, passes_reported: null, fresh_independent_square: true, appearance: no observable tonal change}
+      - {power_percent: 15, passes_planned: 1, passes_reported: null, fresh_independent_square: true, appearance: no observable tonal change}
+      - {power_percent: 20, passes_planned: 1, passes_reported: null, fresh_independent_square: true, appearance: no observable tonal change}
+      - {power_percent: 60, passes_planned: null, passes_reported: 2, fresh_independent_square: null, appearance: silver square}
+      - {power_percent: 50, passes_planned: null, passes_reported: 1, fresh_independent_square: null, appearance: very light mix of gold and silver}
+    result:
+      polishing: no demonstrated improvement in matte gold sheen
+      low_power: no visible tonal response on four independently treated squares
+      high_power: visually mixed gold/silver and silver outcomes observed; not a single-factor transfer curve
+      fingerprint_resistance: null
+      durability: null
+      depth_mm: null
+      quantitative_color: null
+      photos: null
+      native_execution_xs: null
+candidate_followup:
+  application: decorative multi-tone surface ablation engraving
+  demonstrated_visual_states: [retained gold, black engraved background, silver cleaned background]
+  observed_additional_candidate: mixed gold/silver appearance
+  intended_levels: 8
+  levels_status: proposed research target; not eight calibrated levels or guaranteed gray scale
+  alternatives: [direct intensity modulation, spatial dithering of discrete treatments]
+  implementation_status: feasibility only; no production LAB contract or device parameter mapping authorized
+  measurement_requirements: [independent fresh patches, repeated observations, fixed illumination and view angle, color and gloss measurement where available, measured depth, edge and surface quality, finish durability, verified compatible stock]

@@ -64,6 +64,10 @@ phases:
             title: Material identification, roughing, finishing and cleanup investigation on known stock
           - id: DM-1.1c.08
             title: Independent object sequencing, cooling and device-specific setting limits
+          - id: DM-1.1c.09
+            title: Reverse relief, selective cleanup and exploratory multi-tone surface ablation on verified compatible stock
+          - id: DM-1.1c.10
+            title: Compare a candidate eight-tone palette, discrete treatment regions and spatial dithering; evaluate repeatability and durability
       - id: DM-1.1d
         title: Reusable study and utility library
         topics:

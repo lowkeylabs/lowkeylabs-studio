@@ -38,6 +38,7 @@ resources:
   - fixtures/coverage-alpha.png
   - fixtures/coverage-opaque.png
   - fixtures/measurement-coupon.svg
+  - fixtures/reverse-relief-coupon.svg
   - fixtures/dmap-fixtures.xs
   - fixtures/dmap-emboss-settings.xs
   - records/source-library-survey.csv
@@ -46,6 +47,7 @@ resources:
   - records/coupon-run.yml
   - records/coupon-measurements.csv
   - records/physical-observations.yml
+  - records/surface-ablation-observations.yml
 ---
 
 ## Purpose
@@ -79,10 +81,12 @@ surface finishes, processing techniques or print preparation.
 Feasibility study active, at DM-1.1c. The digital reference and native XS
 inspection have documented source precision, geometry, coverage persistence
 and separate vector processing bindings; execution precision and coverage
-semantics remain unverified. Two exploratory physical trials on unidentified
-gold-finished ferrous stock demonstrated apparent bulk removal but poor
-finish and limited shallow removal. Subsequent material identification
-established that the stock is not verified brass. Calibration is on hold
+semantics remain unverified. Exploratory physical trials on unidentified
+gold-finished ferrous stock demonstrated apparent bulk removal, black
+backgrounds and selective cleanup revealing silver while retaining gold.
+Attempts to brighten the matte gold did not demonstrate polishing; a mixed
+gold/silver appearance suggests an exploratory multi-tone surface-treatment
+branch. The stock is not verified brass. Controlled calibration is on hold
 pending known compatible stock, measurement readiness and approved procedure.
 No repeatable material-removal relationship, accepted coin, plate proof or
 production software capability has been validated. Phase 1.2 remains gated.
@@ -336,6 +340,8 @@ validate a printing plate, and vice versa.
 
 {{< include _physical-results.qmd >}}
 
+{{< include _surface-ablation-results.qmd >}}
+
 ## Reusable research library
 
 This entry is the public study overview and initial reference collection.
@@ -358,6 +364,8 @@ actual archive observations. The generic trial and coupon records remain
 blank templates. The separate
 [physical observation record](records/physical-observations.yml) preserves
 retrospective operator reports; raw point measurements remain unavailable.
+The [surface-ablation follow-up record](records/surface-ablation-observations.yml)
+documents reverse relief, selective cleanup and proposed multi-tone inquiry.
 The two authorized XS fixtures are
 settings-only evidence and must not be used as manufacturing jobs.
 
@@ -373,7 +381,8 @@ settings-only evidence and must not be used as manufacturing jobs.
 | Independent vector intaglio settings | Five native objects with independent stored layer counts verified; overlap behavior unverified |
 | Disjoint geometry and explicit coverage comparison | Four native XS canvases inspected; compound paths and alpha persisted; paired execution comparison not controlled |
 | Physical removal and measurement | DM-F12/DM-F13 exploratory observations recorded; stock unidentified, datum and quantitative repeatability unverified; controlled calibration on hold |
-| Stock identification and finishing | Likely ferrous substrate with superficial gold finish; clean relief and compatible replacement stock not yet validated |
+| Stock identification and finishing | Likely ferrous substrate with superficial gold finish; selective cleanup revealed silver visually in DM-F14, but material compatibility, floor quality and durability unverified |
+| Multi-tone decorative surface ablation | DM-F14 preserved gold features against black and selectively cleaned silver backgrounds; DM-F15 no visual change at 5–20%, mixed/silver outcomes at higher treatments; eight-tone palette proposed, not calibrated |
 | Reusable study library | Fixtures, survey, measurement protocol and retrospective record retained; no justified new software dependency or utility yet |
 | Relief/intaglio proofs and challenge-coin specimens | Planned; no accepted print proof or finished coin |
 | LAB normative specification and dependency decision | Awaiting evidence |

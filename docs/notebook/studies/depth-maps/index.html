@@ -260,8 +260,15 @@ window.Quarto = {
   <li><a href="#decision-and-remaining-evidence" id="toc-decision-and-remaining-evidence" class="nav-link" data-scroll-target="#decision-and-remaining-evidence"><span class="header-section-number">16.6</span> Decision and remaining evidence</a></li>
   <li><a href="#follow-up-references" id="toc-follow-up-references" class="nav-link" data-scroll-target="#follow-up-references"><span class="header-section-number">16.7</span> Follow-up references</a></li>
   </ul></li>
-  <li><a href="#reusable-research-library" id="toc-reusable-research-library" class="nav-link" data-scroll-target="#reusable-research-library"><span class="header-section-number">17</span> Reusable research library</a></li>
-  <li><a href="#progress-and-implementation-decision" id="toc-progress-and-implementation-decision" class="nav-link" data-scroll-target="#progress-and-implementation-decision"><span class="header-section-number">18</span> Progress and implementation decision</a></li>
+  <li><a href="#reverse-relief-and-multi-tone-surface-ablation-dm-1.1c.09" id="toc-reverse-relief-and-multi-tone-surface-ablation-dm-1.1c.09" class="nav-link" data-scroll-target="#reverse-relief-and-multi-tone-surface-ablation-dm-1.1c.09"><span class="header-section-number">17</span> Reverse relief and multi-tone surface ablation (DM-1.1c.09)</a>
+  <ul class="collapse">
+  <li><a href="#dm-f14-preserve-gold-and-reveal-silver" id="toc-dm-f14-preserve-gold-and-reveal-silver" class="nav-link" data-scroll-target="#dm-f14-preserve-gold-and-reveal-silver"><span class="header-section-number">17.1</span> DM-F14: preserve gold and reveal silver</a></li>
+  <li><a href="#dm-f15-attempt-to-brighten-the-matte-gold-finish" id="toc-dm-f15-attempt-to-brighten-the-matte-gold-finish" class="nav-link" data-scroll-target="#dm-f15-attempt-to-brighten-the-matte-gold-finish"><span class="header-section-number">17.2</span> DM-F15: attempt to brighten the matte gold finish</a></li>
+  <li><a href="#candidate-eight-tone-surface-ablation-engraving" id="toc-candidate-eight-tone-surface-ablation-engraving" class="nav-link" data-scroll-target="#candidate-eight-tone-surface-ablation-engraving"><span class="header-section-number">17.3</span> Candidate eight-tone surface ablation engraving</a></li>
+  <li><a href="#relationship-to-artifact-builder" id="toc-relationship-to-artifact-builder" class="nav-link" data-scroll-target="#relationship-to-artifact-builder"><span class="header-section-number">17.4</span> Relationship to Artifact Builder</a></li>
+  </ul></li>
+  <li><a href="#reusable-research-library" id="toc-reusable-research-library" class="nav-link" data-scroll-target="#reusable-research-library"><span class="header-section-number">18</span> Reusable research library</a></li>
+  <li><a href="#progress-and-implementation-decision" id="toc-progress-and-implementation-decision" class="nav-link" data-scroll-target="#progress-and-implementation-decision"><span class="header-section-number">19</span> Progress and implementation decision</a></li>
   </ul>
 </nav>
     </div>
@@ -354,7 +361,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Feasibility study active, at DM-1.1c. The digital reference and native XS inspection have documented source precision, geometry, coverage persistence and separate vector processing bindings; execution precision and coverage semantics remain unverified. Two exploratory physical trials on unidentified gold-finished ferrous stock demonstrated apparent bulk removal but poor finish and limited shallow removal. Subsequent material identification established that the stock is not verified brass. Calibration is on hold pending known compatible stock, measurement readiness and approved procedure. No repeatable material-removal relationship, accepted coin, plate proof or production software capability has been validated. Phase 1.2 remains gated.</p>
+<p>Feasibility study active, at DM-1.1c. The digital reference and native XS inspection have documented source precision, geometry, coverage persistence and separate vector processing bindings; execution precision and coverage semantics remain unverified. Exploratory physical trials on unidentified gold-finished ferrous stock demonstrated apparent bulk removal, black backgrounds and selective cleanup revealing silver while retaining gold. Attempts to brighten the matte gold did not demonstrate polishing; a mixed gold/silver appearance suggests an exploratory multi-tone surface-treatment branch. The stock is not verified brass. Controlled calibration is on hold pending known compatible stock, measurement readiness and approved procedure. No repeatable material-removal relationship, accepted coin, plate proof or production software capability has been validated. Phase 1.2 remains gated.</p>
 </div>
 </div>
 </section>
@@ -1813,13 +1820,13 @@ window.Quarto = {
 </tbody>
 </table>
 <p>None showed a silver/metallic floor. No quantitative depth values were reported. Following cleaning before the experiment, the operator observed no visible cumulative lens contamination after the four runs. This is an encouraging equipment observation, not an exposure measurement or proof that any particular changed parameter caused it. Several settings and layer count changed together versus DM-F12. Neither the difference between specimens nor between runs is controlled; exact specimen linkage and physical processing dates remain unrecorded.</p>
-<p>C is a candidate for a subsequent screen on verified compatible stock, not an accepted recipe. Without replicates and measured depth, apparent differences cannot establish a pulse-width or line-density response. The unknown-stock results cannot transfer to C260, C110 or 304. No follow-on trial on this unidentified material is planned. A previously proposed 8/16/24/32-layer follow-up remains deferred, not authorized for this stock.</p>
+<p>C is a candidate for a subsequent screen on verified compatible stock, not an accepted recipe. Without replicates and measured depth, apparent differences cannot establish a pulse-width or line-density response. The unknown-stock results cannot transfer to C260, C110 or 304. At this checkpoint, no follow-on trial on this unidentified material was planned. Subsequent exploratory operator observations are recorded separately in the reverse-relief and surface-ablation section below; they do not constitute authorization or validated processing parameters. The proposed 8/16/24/32-layer follow-up remains deferred for this stock.</p>
 </section>
 <section id="machine-and-sequencing-observations" class="level3" data-number="16.4">
 <h3 data-number="16.4" class="anchored" data-anchor-id="machine-and-sequencing-observations"><span class="header-section-number">16.4</span> Machine and sequencing observations</h3>
 <p>The operator observed these selectable pulse widths in the X1 60 W MOPA UI: 13, 20, 30, 45, 60, 80, 100, 150, 200, 250, 350 and 500 ns. This is a device/configuration observation, not a universal enumeration. A future exporter may need validated device-specific parameter domains if selection support is explicitly approved. Existing native INTAGLIO object bindings already provide a digital precedent for independently assigned counts. The DM-F13 native job has not been inspected.</p>
 <p>Sequentially enable a single cell and ignore the others; cool and inspect between separate jobs under the approved procedure. Design layers and embossment layers are distinct. User-defined processing paths can order objects; no timed cooling pause in X1 galvo firmware or XS has been verified. Conventional G-code dwell/stop semantics must not be assumed for the X1. If desired, a later settings-only comparison of documented exports can inspect object/layer boundaries without modifying or executing unverified commands. Manual isolation remains sufficient for the study.</p>
-<p>Feathering is a separate tile-seam treatment, not a general cleanup operation. Disable it in a controlled small-pad experiment unless the manufacturer-approved material procedure requires otherwise; evaluate seam treatment separately on a larger relief. Likewise, roughing, finishing, residue removal and cooling are separate process candidates. xTool reports a thick 304 stainless example with roughing, cooling and a dedicated cleanup pass. This supports investigating the workflow, not adopting its settings on other material. No cleanup process or smooth finished relief is yet validated here.</p>
+<p>Feathering is a separate tile-seam treatment, not a general cleanup operation. Disable it in a controlled small-pad experiment unless the manufacturer-approved material procedure requires otherwise; evaluate seam treatment separately on a larger relief. Likewise, roughing, finishing, residue removal and cooling are separate process candidates. xTool reports a thick 304 stainless example with roughing, cooling and a dedicated cleanup pass. This supports investigating the workflow, not adopting its settings on other material. At the DM-F12/DM-F13 checkpoint no cleanup result was recorded. The subsequent DM-F14 report records visually successful selective cleanup; no calibrated smooth relief or validated process is yet established.</p>
 </section>
 <section id="next-material-and-design-targets" class="level3" data-number="16.5">
 <h3 data-number="16.5" class="anchored" data-anchor-id="next-material-and-design-targets"><span class="header-section-number">16.5</span> Next material and design targets</h3>
@@ -1845,14 +1852,192 @@ window.Quarto = {
 </ul>
 </section>
 </section>
-<section id="reusable-research-library" class="level2" data-number="17">
-<h2 data-number="17" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">17</span> Reusable research library</h2>
+<section id="reverse-relief-and-multi-tone-surface-ablation-dm-1.1c.09" class="level2" data-number="17">
+<h2 data-number="17" class="anchored" data-anchor-id="reverse-relief-and-multi-tone-surface-ablation-dm-1.1c.09"><span class="header-section-number">17</span> Reverse relief and multi-tone surface ablation (DM-1.1c.09)</h2>
+<p><strong>Recorded 2027-01-02.</strong> These observations extend DM-F12/DM-F13 with a distinct decorative surface-treatment investigation. They are operator reports, not quantitative depth or color calibration. The stock remains the unidentified gold-finished ferrous coin described in the earlier <a href="records/physical-observations.yml">physical observation record</a>. The <a href="records/surface-ablation-observations.yml">structured follow-up record</a> distinguishes proposed settings, actual reported outcomes and unknowns.</p>
+<section id="dm-f14-preserve-gold-and-reveal-silver" class="level3" data-number="17.1">
+<h3 data-number="17.1" class="anchored" data-anchor-id="dm-f14-preserve-gold-and-reveal-silver"><span class="header-section-number">17.1</span> DM-F14: preserve gold and reveal silver</h3>
+<p>The <a href="fixtures/reverse-relief-coupon.svg">reverse relief coupon</a> consists of four independently selectable 10 × 10 mm compound paths with identical L-shaped unpainted islands and a flat background region. The intended 30 × 30 mm page has a 23 × 23 mm occupied envelope. A 3 mm gap separates the cells and the L is not a separately painted object. This is geometry only, not a cutting template or a machine recipe.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fixtures/reverse-relief-coupon.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="DM-F14 source geometry: black indicates the intended background processing region; the L-shaped holes are unpainted retained features."><img src="fixtures/reverse-relief-coupon.svg" class="img-fluid figure-img" style="width:45.0%" alt="DM-F14 source geometry: black indicates the intended background processing region; the L-shaped holes are unpainted retained features."></a></p>
+<figcaption>DM-F14 source geometry: black indicates the intended background processing region; the L-shaped holes are unpainted retained features.</figcaption>
+</figure>
+</div>
+<p>Each cell received its primary Incise operation. The operator subsequently reported that the original gold color of each L was preserved. Cells A, B and C had black engraved backgrounds. After a separate laser cleanup operation, cell D exhibited the desired silver-colored background.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cell</th>
+<th>Intended treatment</th>
+<th>Observed retained feature</th>
+<th>Observed background</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Shallow marking reference</td>
+<td>Gold</td>
+<td>Black</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Material removal reference</td>
+<td>Gold</td>
+<td>Black</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Matched removal, optional non-laser cleanup</td>
+<td>Gold</td>
+<td>Black</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Matched removal and separate laser cleanup</td>
+<td>Gold</td>
+<td><strong>Silver</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Whether the proposed non-laser cleanup of C was actually performed was not reported. No measured physical depth, quantitative surface roughness, repeat trials or photos accompanied this report. We cannot infer that the floor is perfectly flat, that all black material was loose residue, or that the visible silver is a particular steel grade.</p>
+<p>The original review-only XS had four independent INTAGLIO bindings, all ignored, with a 4/16/16/16 layer matrix. The discussion proposed matched initial removal conditions (60% power, 1000 mm/s, 400 LPC, 100 ns, 40 kHz, 15° angle, no descent or feathering), followed by a separate D cleanup based on the documented thick-stainless reference (61%, 2564 mm/s, 4 layers, 500 LPC, 13 ns, 40 kHz, 15° angle, no descent or feathering). These are <strong>historical, discussion-specified reference conditions</strong>, not independently extracted effective settings or validated parameters for the unknown stock. No executed XS file was supplied. The assistant-authored review file is identified by digest in the record; it is not included as a manufacturing job.</p>
+<p>This is the first reported visual demonstration of <strong>selective silver exposure while preserving raised gold-colored features</strong>. The reported physical outcome is more substantial than merely persisting an unpainted hole in an XS archive. It motivates a gold/black/silver decorative engraving workflow, without establishing dimensional accuracy, coating identity, safe process compatibility or manufacturing acceptance.</p>
+</section>
+<section id="dm-f15-attempt-to-brighten-the-matte-gold-finish" class="level3" data-number="17.2">
+<h3 data-number="17.2" class="anchored" data-anchor-id="dm-f15-attempt-to-brighten-the-matte-gold-finish"><span class="header-section-number">17.2</span> DM-F15: attempt to brighten the matte gold finish</h3>
+<p>The operator investigated mild treatment of the original gold-colored surface, based on the short-pulse cleanup approach. The discussion held speed (2564 mm/s), 500 LPC, 13 ns pulse width, 40 kHz, 15° angle, descent off and feather power at zero constant; the low-power screen proposed one pass per cell. Actual effective common parameters were not independently verified. Four low-power treatments were confirmed to use fresh, separate squares.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Power</th>
+<th>Pass count</th>
+<th>Independent fresh region</th>
+<th>Visual result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5%</td>
+<td>1 proposed</td>
+<td>Confirmed</td>
+<td>No observable tonal change</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10%</td>
+<td>1 proposed</td>
+<td>Confirmed</td>
+<td>No observable tonal change</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15%</td>
+<td>1 proposed</td>
+<td>Confirmed</td>
+<td>No observable tonal change</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20%</td>
+<td>1 proposed</td>
+<td>Confirmed</td>
+<td>No observable tonal change</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">60%</td>
+<td>2 reported</td>
+<td>Not reported</td>
+<td>Silver square</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50%</td>
+<td>1 reported</td>
+<td>Not reported</td>
+<td>Very light mixture of gold and silver</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows are in the reported execution order, not an ordered calibration ramp. Their power and pass count both differ, and fresh specimen independence is unconfirmed, so they cannot establish a single-variable transition threshold. The absence of visible change at 5–20% does not prove no microscopic alteration occurred.</p>
+<p>The intended improvement in satin sheen was not demonstrated. The higher-power observations instead suggest partial or more complete modification/removal of the superficial gold-colored layer. This is a hypothesis consistent with the earlier silver-colored saw cross-section, not a measured coating depth or chemical characterization. No fingerprint, gloss, corrosion or abrasion tests were reported.</p>
+<p>The original matte gold remains the preferred retained finish. The earlier success of selective cleanup in cell D does not justify running the cleanup over the entire gold surface; the later silver and mixed results show why that could compromise retained gold features.</p>
+</section>
+<section id="candidate-eight-tone-surface-ablation-engraving" class="level3" data-number="17.3">
+<h3 data-number="17.3" class="anchored" data-anchor-id="candidate-eight-tone-surface-ablation-engraving"><span class="header-section-number">17.3</span> Candidate eight-tone surface ablation engraving</h3>
+<p>The study has now visually observed three distinct useful surface appearances: original gold, engraved black and cleaned silver. A very light mixed gold/silver appearance is an additional candidate, not a calibrated fourth tone. The research question is whether we can obtain a reproducible palette of <strong>approximately eight distinguishable visual states</strong> on verified compatible stock, including intermediate tones.</p>
+<p>This is a multi-tone or multi-finish study, not inherently an achromatic grayscale or depth scale. Reflectance and apparent ordering may change with illumination, camera angle, and specular highlights. A tone code is not a laser power percentage, nor a material-removal depth.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Candidate approach</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Direct modulation</td>
+<td>Can independent processing conditions produce repeatable, visibly distinct intermediate surface states?</td>
+</tr>
+<tr class="even">
+<td>Spatial dithering</td>
+<td>Can controlled proportions and feature sizes of retained gold, black and silver produce stable intermediate apparent tones?</td>
+</tr>
+<tr class="odd">
+<td>Explicit treatment regions</td>
+<td>Can a design deliberately combine preserved gold, dark engraved regions and selected cleaned silver regions without affecting adjacent features?</td>
+</tr>
+</tbody>
+</table>
+<p>An eight-position target is intentionally open: no values, recipe, monotone ordering, production palette or automatic grayscale-to-power curve are established. For a future calibrated fixture, keep separate untreated gold controls, independent fresh patches and replicate measurements; compare color and gloss under fixed lighting and viewing geometry, inspect edges and texture, measure removal where appropriate, and assess wear, rubbing, fingerprints and corrosion. Compare direct modulation with dithering rather than assuming one is superior. Record actual processing settings and native project, distinct material identity, surface condition, cleaning sequence, measurements and photos. Any procedure requires verified material and finish compatibility, approved safeguards and operator review first.</p>
+</section>
+<section id="relationship-to-artifact-builder" class="level3" data-number="17.4">
+<h3 data-number="17.4" class="anchored" data-anchor-id="relationship-to-artifact-builder"><span class="header-section-number">17.4</span> Relationship to Artifact Builder</h3>
+<p>Treat neutral intended depth and decorative appearance as different quantities. Candidate design information may carry:</p>
+<ul>
+<li>normalized intended removal and explicit coverage;</li>
+<li>logical surface-treatment regions or an intended appearance palette;</li>
+<li>separately defined registration and exposure masks;</li>
+<li>an ordered list of manufacturing operations targeting registered geometry, such as removal and selective cleanup.</li>
+</ul>
+<p>The observed D operation motivates repeated use of the same geometry with different independently assigned processing parameters, but is not a normative native XS schema or an automatic manufacturing profile. An assistant-authored XS review archive is not evidence of the executed job or the exact settings that created the result.</p>
+<p>The eight-tone investigation is an exploratory branch within the study, separate from physical depth calibration on known uncoated brass, copper or stainless steel. No new permanent LAB Product, Model, dependency or production RED/GREEN slice is authorized. Relief/intaglio plate proof and quantitative coin acceptance remain open.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Interpretation and material decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The operator’s visual observations are useful evidence; they do not establish safe laser compatibility for this unidentified stock, retention of coating adhesion, or a production-ready product. Confirm actual alloy, surface treatment, compatible processing and safeguards before further laser trials or commercialization. Retain the sample as exploratory evidence; do not assume a laser-cleaned silver appearance establishes the exact alloy or an acceptable finish.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="reusable-research-library" class="level2" data-number="18">
+<h2 data-number="18" class="anchored" data-anchor-id="reusable-research-library"><span class="header-section-number">18</span> Reusable research library</h2>
 <p>This entry is the public study overview and initial reference collection. It uses local links with paths relative to its own directory and does not depend on the publication server, external image URLs, installed depth-AI models or Python execution during rendering.</p>
 <p>Colocate approved reusable reference fixtures and results. Keep unreviewed native projects, large raw observations, private manufacturing settings and customer files outside the public repository. Only publish authorized records, appropriately attributed material and evidence cleared for publication. Do not place confidential information in public Git history.</p>
-<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey and import records now contain documented sources and actual archive observations. The generic trial and coupon records remain blank templates. The separate <a href="records/physical-observations.yml">physical observation record</a> preserves retrospective operator reports; raw point measurements remain unavailable. The two authorized XS fixtures are settings-only evidence and must not be used as manufacturing jobs.</p>
+<p>Use the <a href="roadmap.yml">roadmap</a>, <a href="fixtures/manifest.json">fixture manifest</a>, <a href="records/source-library-survey.csv">source survey</a>, <a href="records/import-probes.csv">import observations</a> and <a href="records/trial-record.yml">trial record template</a> as the initial working library. The survey and import records now contain documented sources and actual archive observations. The generic trial and coupon records remain blank templates. The separate <a href="records/physical-observations.yml">physical observation record</a> preserves retrospective operator reports; raw point measurements remain unavailable. The <a href="records/surface-ablation-observations.yml">surface-ablation follow-up record</a> documents reverse relief, selective cleanup and proposed multi-tone inquiry. The two authorized XS fixtures are settings-only evidence and must not be used as manufacturing jobs.</p>
 </section>
-<section id="progress-and-implementation-decision" class="level2" data-number="18">
-<h2 data-number="18" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">18</span> Progress and implementation decision</h2>
+<section id="progress-and-implementation-decision" class="level2" data-number="19">
+<h2 data-number="19" class="anchored" data-anchor-id="progress-and-implementation-decision"><span class="header-section-number">19</span> Progress and implementation decision</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1899,17 +2084,21 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>Stock identification and finishing</td>
-<td>Likely ferrous substrate with superficial gold finish; clean relief and compatible replacement stock not yet validated</td>
+<td>Likely ferrous substrate with superficial gold finish; selective cleanup revealed silver visually in DM-F14, but material compatibility, floor quality and durability unverified</td>
 </tr>
 <tr class="even">
+<td>Multi-tone decorative surface ablation</td>
+<td>DM-F14 preserved gold features against black and selectively cleaned silver backgrounds; DM-F15 no visual change at 5–20%, mixed/silver outcomes at higher treatments; eight-tone palette proposed, not calibrated</td>
+</tr>
+<tr class="odd">
 <td>Reusable study library</td>
 <td>Fixtures, survey, measurement protocol and retrospective record retained; no justified new software dependency or utility yet</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Relief/intaglio proofs and challenge-coin specimens</td>
 <td>Planned; no accepted print proof or finished coin</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>LAB normative specification and dependency decision</td>
 <td>Awaiting evidence</td>
 </tr>

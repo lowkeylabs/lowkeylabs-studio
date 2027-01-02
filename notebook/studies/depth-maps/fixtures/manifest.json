@@ -1002,6 +1002,30 @@
       ],
       "expected_union_area_mm2": 144,
       "description": "Four equal black source regions; no border, cut contour, engraved datum or processing assignments. Black denotes test region membership, not a physical depth or maximum-removal instruction. All datum sites lie outside geometry."
+    },
+    {
+      "id": "DM-F14",
+      "file": "reverse-relief-coupon.svg",
+      "sha256": "24ebc90bed508c6d375de79b0000a73f659a686aca689f844a323b1534e00cf1",
+      "width_mm": 30,
+      "height_mm": 30,
+      "mode": "native vector, four disjoint compound paths with unpainted L-shaped holes",
+      "occupied_bounds_mm": [
+        3.5,
+        3.5,
+        23,
+        23
+      ],
+      "cell_dimensions_mm": [
+        10,
+        10
+      ],
+      "gap_mm": 3,
+      "fill_rule": "evenodd",
+      "retained_island_area_mm2": 11.25,
+      "expected_processed_area_per_cell_mm2": 88.75,
+      "expected_union_area_mm2": 355.0,
+      "description": "Four equal 10 mm squares with opposite-wound L-shaped holes, preserved gold islands intended to remain unprocessed; geometry only, no cut contour, depth, manufacturing settings, or marker labels. The IDs A-D are source path identifiers."
     }
   ]
 }
